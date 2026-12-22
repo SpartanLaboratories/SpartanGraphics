@@ -1,0 +1,33 @@
+# Normalise line endings: LF in the index and, because of eol=lf, in every checkout, Windows included.
+* text=auto eol=lf
+
+# Windows batch scripts keep CRLF in the working tree so cmd.exe runs them; the index still holds LF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# gradlew is a shell script: CRLF in a checkout breaks its shebang on Linux and macOS. Its executable bit is not an
+# attribute: it is mode 100755 in the index (git update-index --chmod=+x gradlew), which CI re-checks.
+gradlew text eol=lf
+*.sh text eol=lf
+
+# ABI reference dumps stay LF in the index and in every checkout. checkKotlinAbi compares line by line, so line endings
+# cannot fail the check; this keeps `git diff` empty after updateKotlinAbi and the files identical on every OS.
+# The leading **/ is required: a pattern with a slash in the middle is relative to this file, so `api/*.api` would
+# match only /api/ and never graphics-core/api/. `*` also covers the *.klib.api name.
+**/api/*.api text eol=lf
+
+# The stored Yarn lock stays LF whichever system wrote it; the build's lock check ignores line endings.
+kotlin-js-store/**/yarn.lock text eol=lf
+
+# Binaries: the wrapper jar and images are never diffed or normalised.
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+
+# Generated wrapper files stay out of language statistics.
+gradlew linguist-vendored
+gradlew.bat linguist-vendored

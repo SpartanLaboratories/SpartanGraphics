@@ -1,0 +1,23 @@
+// Integration-set probe, appended inside RealBuildWorkspace.mutating { }. Configured options are the only observable:
+// with no source the compile tasks are NO-SOURCE.
+tasks.register("printCompilerContract") {
+    notCompatibleWithConfigurationCache("reads project state at execution time")
+    doLast {
+        project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask::class.java).forEach { compile ->
+            val options = compile.compilerOptions
+            println("CONTRACT ${compile.path}.languageVersion=${options.languageVersion.orNull?.version}")
+            println("CONTRACT ${compile.path}.apiVersion=${options.apiVersion.orNull?.version}")
+            if (options is org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions) {
+                println("CONTRACT ${compile.path}.jvmTarget=${options.jvmTarget.orNull?.target}")
+                println("CONTRACT ${compile.path}.jvmDefault=${options.jvmDefault.orNull?.name}")
+            }
+            if (compile is org.jetbrains.kotlin.gradle.tasks.UsesKotlinJavaToolchain) {
+                println("CONTRACT ${compile.path}.toolchainJava=${compile.kotlinJavaToolchain.javaVersion.orNull?.majorVersion}")
+            }
+        }
+        // The toolchain the project requests: toolchainJava alone also reads 21 when Gradle itself runs on a JDK 21.
+        project.extensions.findByType(org.gradle.api.plugins.JavaPluginExtension::class.java)?.let { java ->
+            println("CONTRACT ${project.path}.javaToolchain=${java.toolchain.languageVersion.orNull?.asInt()}")
+        }
+    }
+}
