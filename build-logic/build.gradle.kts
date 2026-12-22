@@ -1,4 +1,10 @@
+// The included build that supplies the spartangraphics.* convention plugins (src/main/kotlin/*.gradle.kts) and their
+// helpers (com.spartanlabs.graphics.build), with the tests of both, one package per test set.
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.time.Duration // in the test wiring below, `java.time.Duration` would resolve `java` to the java extension
+//endregion
 
 plugins {
     // kotlin-dsl supplies Gradle's embedded Kotlin and the precompiled-script-plugin machinery.
@@ -7,6 +13,7 @@ plugins {
     `kotlin-dsl`
 }
 
+//region The plugins the conventions apply
 dependencies {
     // The four plugins the conventions apply by id, as plugin-marker dependencies derived from the SAME four catalog
     // aliases the root build's plugins {} block applies, so the two cannot disagree on a version.
@@ -19,8 +26,9 @@ dependencies {
 // Marker coordinates for a catalog [plugins] alias (the helper Gradle's version-catalog documentation shows).
 fun DependencyHandlerScope.plugin(plugin: Provider<PluginDependency>): Provider<String> =
     plugin.map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version.requiredVersion}" }
+//endregion
 
-// ===== Tests of the build logic =====
+//region Tests of the build logic: dependencies and shared settings
 // The component and deterministic sets run in `test`: in-process, seconds, part of `check`.
 // The integration, e2e and nonfunctional sets run in three separate tasks that spawn nested Gradle builds. They are
 // not part of `check` (a root `./gradlew build` never runs an included build's tests anyway); CI and developers name
@@ -37,8 +45,9 @@ dependencies {
 }
 
 // Plain strings, resolved at configuration time: the Test tasks hand them to the test JVM as system properties.
+// build-logic sits directly under the repository root, so ".." is that root.
 val testRepoRoot: String = layout.projectDirectory.dir("..").asFile.absolutePath
-// Lever for Windows path length: -Pspartangraphics.testkitRoot=C:\sg-tk moves every nested workspace and the TestKit
+// Lever for Windows path length: "-Pspartangraphics.testkitRoot=C:\sg-tk" moves every nested workspace and the TestKit
 // home.
 val testKitRootPath: String = providers.gradleProperty("spartangraphics.testkitRoot")
     .orElse(layout.buildDirectory.dir("testkit").map { it.asFile.absolutePath })
@@ -60,7 +69,9 @@ tasks.withType<Test>().configureEach {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }
+//endregion
 
+//region Tests of the build logic: the tasks
 // The component and deterministic sets. The heavy packages are excluded by name, so a new heavy class cannot slip into
 // `check`.
 tasks.test {
@@ -82,10 +93,12 @@ heavyTestSets.forEach { (taskName, testSet) ->
         // The build under test is a set of files outside this task's declared inputs, so the task must never be skipped
         // as up to date.
         outputs.upToDateWhen { false }
-        maxParallelForks = 1 // the three suites share one mutable workspace
+        maxParallelForks = 1 // the classes of a set change one shared workspace
         // the test JVM only drives TestKit; the nested daemons take org.gradle.jvmargs from the copied
         // gradle.properties
         maxHeapSize = "1g"
+        // Far above a normal run, so only a hung nested build reaches it. The task then fails, and neither the test JVM
+        // nor the nested daemon is left running.
         timeout.set(Duration.ofMinutes(30))
         systemProperty("org.gradle.testkit.dir", "$testKitRootPath/gradle-home")
         systemProperty("spartangraphics.testkit.root", testKitRootPath)
@@ -97,5 +110,8 @@ heavyTestSets.forEach { (taskName, testSet) ->
         )
     }
 }
+// The suites change one shared workspace, and unordered tasks may run in parallel. Each suite is ordered after every
+// earlier one, not only the one before it, because an order through a task that is not in the run does not hold.
 tasks.named("e2eTest") { mustRunAfter("integrationTest") }
-tasks.named("nonfunctionalTest") { mustRunAfter("e2eTest") }
+tasks.named("nonfunctionalTest") { mustRunAfter("integrationTest", "e2eTest") }
+//endregion

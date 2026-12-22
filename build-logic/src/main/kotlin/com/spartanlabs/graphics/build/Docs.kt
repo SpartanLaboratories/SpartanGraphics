@@ -1,6 +1,13 @@
 package com.spartanlabs.graphics.build
 
+//region 2. Intended Function
 import com.vanniktech.maven.publish.tasks.JavadocJar as JavadocJarTask
+import org.jetbrains.dokka.gradle.DokkaExtension
+import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.3 Third party
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.Project
@@ -12,18 +19,21 @@ import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 import org.gradle.work.DisableCachingByDefault
-import org.jetbrains.dokka.gradle.DokkaExtension
-import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
+//endregion
 
 /**
  * The Dokka task that holds a module's HTML site in a declared `@OutputDirectory`; the input of every javadoc jar.
- * The lifecycle task `dokkaGenerate` has no outputs and would give an empty jar.
  */
-internal const val DOKKA_HTML_PUBLICATION = "dokkaGeneratePublicationHtml"
+internal const val DOKKA_HTML_PUBLICATION = "dokkaGeneratePublicationHtml" // not dokkaGenerate: it has no outputs
 
 private const val SOURCE_LINK_ROOT_URL = "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main"
 
-/** The failure message of [VerifyDokkaSourceSets]; names the module, the likely cause and the repair. */
+/**
+ * The failure message of [VerifyDokkaSourceSets]; names the module, the likely cause and the repair.
+ *
+ * @param modulePath the Gradle path of the module, e.g. `:graphics-core`.
+ * @return the message.
+ */
 internal fun noDokkaSourceSetsMessage(modulePath: String): String =
     "Dokka has no source set to document in $modulePath, so its site and javadoc jar would be empty. This almost " +
         "always means Dokka could not load KotlinBasePlugin: a run that configures the build prints that warning, a " +
@@ -32,30 +42,26 @@ internal fun noDokkaSourceSetsMessage(modulePath: String): String =
         "version everywhere else."
 
 /**
- * Fails the build when Dokka would document nothing because it registered no source set.
+ * Fails the build when Dokka has no source set to document in a module, so that its site and javadoc jar would be
+ * empty. A module whose configured source sets hold no source yet passes.
  *
- * Dokka itself only warns when it cannot load `KotlinBasePlugin` (the Kotlin plugin lives in another classloader) and
- * then renders an empty site; a module with no Kotlin source yet also renders nothing, so only the *configured*
- * source sets tell the two apart. On a run that reuses a configuration cache entry Dokka does not warn at all, and
- * this task is the only signal.
- *
- * @property documentedSourceSets names of the Dokka source sets that will be documented (not suppressed). Captured at
- *   configuration time so the task does not touch the project at execution time.
- * @property modulePath the owning project's path, used in the message.
+ * On a run that reuses a configuration cache entry this failure is the only signal: Dokka warns only while the build is
+ * configured.
  */
 @DisableCachingByDefault(because = "Compares configured names only; there is nothing to cache.")
 public abstract class VerifyDokkaSourceSets : DefaultTask() {
+    /** The names of the module's Dokka source sets that will be documented (not suppressed). */
     @get:Input
     public abstract val documentedSourceSets: ListProperty<String>
 
+    /** The owning project's path, used in the message. */
     @get:Input
     public abstract val modulePath: Property<String>
 
     /**
      * Succeeds when [documentedSourceSets] is non-empty.
      *
-     * @throws GradleException with [noDokkaSourceSetsMessage] when it is empty. This throw is the task's contract (the
-     *   guard exists to fail the build), the one place the condition becomes an exception.
+     * @throws GradleException with [noDokkaSourceSetsMessage] when it is empty.
      */
     @TaskAction
     public fun verify() {
@@ -70,19 +76,17 @@ public abstract class VerifyDokkaSourceSets : DefaultTask() {
  * `verifyDokkaSourceSets` guard and the `javadocJars` lifecycle task. Call it once per project, from
  * `withPlugin(<kotlin plugin>)`, never for the BOM.
  *
- * Dokka is requested by id with no version: the root `plugins {}` block loaded it, and the root script's `dokka {}`
- * block does not compile without that line, so the typed `DokkaExtension` lookup always sees that one copy.
+ * `check`, `dokkaGenerateModuleHtml` (what the root aggregate consumes) and `dokkaGeneratePublicationHtml` (what every
+ * javadoc jar consumes) depend on `verifyDokkaSourceSets`. A Dokka warning, such as a KDoc link to a name that does not
+ * exist, fails both HTML tasks.
  *
- * Wiring: `verifyDokkaSourceSets` is on `check` and runs ahead of `dokkaGenerateModuleHtml` (what the root aggregate
- * consumes) and `dokkaGeneratePublicationHtml` (what every javadoc jar consumes). `tasks.named` is used on purpose:
- * Dokka registers both tasks while its plugin applies, and a rename in a future Dokka should fail here, not silently
- * un-guard the module.
- *
- * @throws org.gradle.api.UnknownTaskException if a Dokka task renamed (a Dokka upgrade), or
- *   `org.gradle.api.UnknownDomainObjectException` if the Dokka extension is not the one this build compiled against.
+ * @throws org.gradle.api.UnknownTaskException if Dokka registers no task of one of those names (a Dokka upgrade).
+ * @throws org.gradle.api.UnknownDomainObjectException if the Dokka extension is not the one this build compiled
+ *   against.
  */
 internal fun Project.configureDokka() {
-    pluginManager.apply("org.jetbrains.dokka") // no version: the root plugins {} block loaded the plugin
+    // No version: the root plugins {} block loaded the plugin, the one copy the typed lookup below can see.
+    pluginManager.apply("org.jetbrains.dokka")
 
     val dokka = extensions.getByType<DokkaExtension>()
     val repositoryRoot = isolated.rootProject.projectDirectory // Isolated-Projects-safe way to name the root
@@ -95,6 +99,7 @@ internal fun Project.configureDokka() {
             remoteUrl(SOURCE_LINK_ROOT_URL)
         }
     }
+    dokka.dokkaPublications.configureEach { failOnWarning.set(true) }
     // Module pages render with their OWN html configuration; the root block only styles the aggregate pages.
     dokka.pluginsConfiguration.withType<DokkaHtmlPluginParameters>().configureEach {
         footerMessage.set(SpartanBuild.DOKKA_FOOTER)
@@ -109,6 +114,7 @@ internal fun Project.configureDokka() {
         )
         modulePath.set(owner)
     }
+    // tasks.named fails here when a Dokka upgrade renames a task; a lazy match would leave the module unguarded.
     tasks.named("check") { dependsOn(verify) }
     tasks.named("dokkaGenerateModuleHtml") { dependsOn(verify) }
     tasks.named(DOKKA_HTML_PUBLICATION) { dependsOn(verify) }
