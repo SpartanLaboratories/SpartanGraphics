@@ -1,11 +1,18 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.ModuleMetadata
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+//endregion
 
 /**
  * Set: integration. Guards: the BOM's coverage of the library modules on a copy of the real build: the committed
@@ -35,6 +42,7 @@ class BomCoverageGuardTest {
         runCatching {
             val tasks = workspace.taskNames(listOf(":graphics-core", ":graphics-bom"))
             val targets = tasks.getValue(":graphics-core").mapNotNull { POM_TASK.matchEntire(it)?.groupValues?.get(1) }
+                // The root publication is graphics-core itself, which has no target suffix to compare.
                 .filter { it != "KotlinMultiplatform" }
                 .map { it.replaceFirstChar(Char::lowercaseChar).kebabCased() }
                 .toSet()
@@ -44,6 +52,7 @@ class BomCoverageGuardTest {
             }
             val bomTask = bomTasks.single()
             workspace.build(":graphics-bom:$bomTask")
+            // The task's name holds the publication's name capitalised; the directory's name does not.
             val publication = METADATA_TASK.matchEntire(bomTask)!!.groupValues[1].replaceFirstChar(Char::lowercaseChar)
             val metadata = ModuleMetadata.read(
                 workspace.dir.resolve("graphics-bom/build/publications/$publication/module.json"),
@@ -80,11 +89,14 @@ class BomCoverageGuardTest {
     }
 
     // wasmJs becomes wasm-js, the artifact suffix the Kotlin Gradle plugin publishes.
+    //language=RegExp
     private fun String.kebabCased(): String = replace(Regex("[A-Z]")) { "-" + it.value.lowercase() }
 
     private companion object {
         const val CORE_PREFIX = "graphics-core-"
+        //language=RegExp
         val POM_TASK = Regex("generatePomFileFor(\\w+)Publication")
+        //language=RegExp
         val METADATA_TASK = Regex("generateMetadataFileFor(\\w+)Publication")
     }
 }

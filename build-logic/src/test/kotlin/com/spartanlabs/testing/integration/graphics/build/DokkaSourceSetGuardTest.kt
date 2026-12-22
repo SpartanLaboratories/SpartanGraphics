@@ -1,6 +1,17 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -8,15 +19,13 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import java.io.File
+//endregion
 
 /**
  * Set: integration. Guards: the Dokka guard `verifyDokkaSourceSets` (it passes and logs the documented source sets of
  * each library module, and runs ahead of the javadoc jar and the aggregate, which documents every library module and
- * never the BOM), the `javadocJars` task, the Dokka task the javadoc jars are built from, and the root hoist, through
- * two negative controls that remove its lines from the copy's root script: without the Kotlin aliases configuration
- * fails where the publish plugin applies; without the Kotlin and publish aliases Dokka only warns, documents nothing,
- * and the guard fails.
+ * never the BOM), the `javadocJars` task, the Dokka task the javadoc jars are built from, and two negative controls of
+ * the root hoist.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class DokkaSourceSetGuardTest {
@@ -55,11 +64,12 @@ class DokkaSourceSetGuardTest {
         }
     }
 
-    // Removes the root script's lines matching [pattern]; a control that finds fewer lines than [expected] removes
-    // nothing it means to.
+    // Removes the root script's lines matching [pattern]; a control whose count of lines differs from [expected] does
+    // not remove what it means to.
     private fun RealBuildWorkspace.removeRootLines(pattern: Regex, expected: Int) {
         edit("build.gradle.kts") { text ->
             val lines = text.split("\n")
+            // "." matches no "\r", which a script with CRLF line ends leaves at the end of each line.
             val kept = lines.filterNot { pattern.matches(it.removeSuffix("\r")) }
             check(lines.size - kept.size == expected) {
                 "the control removed ${lines.size - kept.size} lines of the root script, expected $expected"
@@ -130,6 +140,7 @@ class DokkaSourceSetGuardTest {
     @Test
     fun `the aggregate documents every library module and never the bom`() {
         val lines = dryRun.getOrThrow().output.lines()
+        // A library module is a directory whose build script names one of the two library conventions.
         val libraryModules = workspace.dir.listFiles().orEmpty().filter { dir ->
             File(dir, "build.gradle.kts").takeIf(File::isFile)?.readText()?.let { KMP_ID in it || JVM_ID in it } == true
         }.map { it.name }
@@ -140,6 +151,7 @@ class DokkaSourceSetGuardTest {
                 "the aggregate does not document $module",
             )
         }
+        // "okka" is in every Dokka task's name, dokkaGenerate and jvmDokkaJavadocJar alike.
         assertFalse(lines.any { ":graphics-bom:" in it && "okka" in it }, "the BOM must have no Dokka task")
     }
 
@@ -182,9 +194,14 @@ class DokkaSourceSetGuardTest {
         const val KMP_ID = "\"spartangraphics.kmp-library\""
         const val JVM_ID = "\"spartangraphics.jvm-library\""
 
+        // The line verifyDokkaSourceSets logs at --info: group 1 is the list of source sets, group 2 the module's path.
+        //language=RegExp
         val DOCUMENTED = Regex("""Dokka documents \[([^\]]*)] in (:\S+)""")
+        // The root script's `alias(...) apply false` lines: the two Kotlin plugins, then those and the publish plugin.
+        //language=RegExp
         val KOTLIN_ALIASES = Regex("""^\s*alias\(libs\.plugins\.kotlin\.(multiplatform|jvm)\)\s+apply\s+false.*$""")
         val KOTLIN_AND_PUBLISH_ALIASES = Regex(
+            //language=RegExp
             """^\s*alias\(libs\.plugins\.(kotlin\.(multiplatform|jvm)|vanniktech\.publish)\)\s+apply\s+false.*$""",
         )
     }

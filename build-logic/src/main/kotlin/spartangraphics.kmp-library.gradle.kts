@@ -1,6 +1,8 @@
 // Convention: a published Kotlin Multiplatform library module (targets jvm and js/node).
 // A module applies this id and declares only its POM text and its inter-module `api` edges.
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.SpartanBuild
 import com.spartanlabs.graphics.build.applyFloor
 import com.spartanlabs.graphics.build.applyJvmShape
@@ -9,7 +11,12 @@ import com.spartanlabs.graphics.build.configureTestSets
 import com.spartanlabs.graphics.build.guardPublicApi
 import com.spartanlabs.graphics.build.kotlinFloor
 import com.spartanlabs.graphics.build.library
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.3 Third party
 import org.gradle.api.attributes.java.TargetJvmVersion
+//endregion
 
 plugins {
     // No version on any plugin request in build-logic: the root build's plugins {} block loads these plugins once, with

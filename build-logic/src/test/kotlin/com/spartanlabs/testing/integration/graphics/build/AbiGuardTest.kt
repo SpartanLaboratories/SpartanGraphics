@@ -1,6 +1,12 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -8,6 +14,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+//endregion
 
 /**
  * Set: integration. Guards: the ABI validation of both library modules: `check` reaches `checkKotlinAbi` in each and
@@ -109,6 +116,7 @@ class AbiGuardTest {
     fun `missing dumps fail the check with the expected-file message`() {
         val output = missingDumps.getOrThrow().output
 
+        // One message for each of the two deleted dumps, at least: --stacktrace repeats them.
         assertTrue(output.split(EXPECTED_FILE_MESSAGE).size - 1 >= 2, output)
         assertTrue("graphics-desktop.api" in output, output)
         assertTrue("graphics-core.klib.api" in output, output)
@@ -157,7 +165,7 @@ class AbiGuardTest {
         const val DESKTOP_DUMP = "graphics-desktop/api/graphics-desktop.api"
         val CORE_DUMPS = listOf(CORE_DUMP, CORE_KLIB_DUMP)
 
-        // The Kotlin Gradle plugin's own wording; a plugin bump may reword it.
+        // Both are the Kotlin Gradle plugin's own wording; a plugin bump may reword them.
         const val EXPECTED_FILE_MESSAGE = "Expected file with ABI declarations"
         const val ABI_CHANGED_MESSAGE = "<<<ABI has changed>>>"
 

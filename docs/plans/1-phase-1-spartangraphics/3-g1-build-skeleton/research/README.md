@@ -186,8 +186,8 @@ whose verification re-opened every load-bearing claim on 2026-10-18 and 2026-10-
 
 ## Questions
 
-The questions are researched in this order, each researcher reading the findings that precede
-it. Three lenses apply inside every question:
+The questions are researched in this order, the research of each reading the findings that
+precede it. Three lenses apply inside every question:
 
 - the best systems for the purpose;
 - common practice and the conventions of this repository's sibling builds;
@@ -540,6 +540,31 @@ All hold.
   - registry publishing is manual, with no registry credentials in CI;
   - a `-SNAPSHOT` version sits on the default branch;
   - each repository's `CONTRIBUTING.md` states where its version lives.
+
+**Did not hold in the build (2026-12-22).** Three findings differ from what the build found. The
+plans give what the build found, so none of them is a deviation from a plan.
+
+- **The hoist's negative control**
+  ([`dokka-multi-module.md` §6.6](dokka-multi-module.md#66-what-the-implementation-must-run-the-wiring-was-not-executed),
+  step 2, and "Known gaps" below). Removing the root script's two `apply false` Kotlin aliases does
+  not leave Dokka with nothing to document: configuration fails first, where vanniktech's
+  `MavenPublishBasePlugin` cannot access the Kotlin plugin classes. Dokka warns that it could not
+  load `KotlinBasePlugin`, and `verifyDokkaSourceSets` fails, only once the vanniktech alias is
+  removed as well.
+- **The documentation-only skip**
+  ([`ci-release-and-branch-protection.md` §6.8](ci-release-and-branch-protection.md#68-skipping-the-heavy-job-for-some-pull-requests-without-leaving-a-required-check-pending),
+  the sketch of the detection step). The sketch runs `git diff` inside an `if` condition, where a
+  failure does not stop the script: a failing `git diff` and an empty diff both write
+  `relevant=false`, and the jobs it gates skip and report success on a change they never built. The
+  built `ci.yml` runs `git diff` in a plain assignment, so under `bash -e` a failing `git diff` fails
+  the step before it writes an output, and the four jobs run on the missing output; an empty list of
+  changed files counts as relevant.
+- **The set of `VerifyBomCoverageTest`**
+  ([`testing-build-logic.md` §6.1](testing-build-logic.md#61-levels-mechanisms-and-what-each-leaves-uncovered)
+  and §6.2 row 7, and "Testing the build logic" below). The test writes module scripts into a
+  temporary directory and reads them back. Tests that read files are in the integration set
+  ([`architecture.md`](../architecture.md) R12), which `:build-logic:integrationTest` runs, so the
+  test is not in the component set of `:build-logic:test`.
 
 ---
 

@@ -1,20 +1,31 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+import java.util.Properties
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import java.util.Properties
+//endregion
 
 /**
  * Set: integration. Guards: the repository contract the build relies on but no task checks: committed ABI dumps for
  * every library module and none for the BOM, `include(...)` entries that match the module directories with no renames,
  * the group and version in `gradle.properties`, the line-ending rules in `.gitattributes`, the exceptions in
  * `.gitignore` that keep the wrapper jar and the package directories named `build`, and the absence of a
- * `testing.gating` package anywhere. Runs in process, with no nested build, on the real repository.
+ * `testing.gating` package anywhere.
  */
 class RepositoryContractTest {
     @TempDir
@@ -201,9 +212,15 @@ class RepositoryContractTest {
     private companion object {
         const val KMP_ID = "\"spartangraphics.kmp-library\""
         const val JVM_ID = "\"spartangraphics.jvm-library\""
+        // An include(...) call, never includeBuild(...); group 1 is its arguments.
+        //language=RegExp
         val INCLUDE_CALL = Regex("""\binclude\(([^)]*)\)""")
+        // A string literal among those arguments; group 1 is its text.
+        //language=RegExp
         val STRING_LITERAL = Regex(""""([^"]+)"""")
+        // The name or projectDir of project(...) or findProject(...), also after "?." or "!!.".
         val PROJECT_RENAME =
+            //language=RegExp
             Regex("""\b(?:findProject|project)\([^)]*\)\s*(?:\?|!!)?\s*\.\s*(name|projectDir)\b""")
     }
 }

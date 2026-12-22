@@ -1,11 +1,18 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+//endregion
 
 /**
  * Set: integration. Guards: strict explicit API mode in the main compilations of both library conventions, and its

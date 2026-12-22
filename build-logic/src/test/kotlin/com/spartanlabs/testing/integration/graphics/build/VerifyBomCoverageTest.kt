@@ -1,7 +1,19 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.VerifyBomCoverage
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+// 3.3 Third party
 import org.gradle.api.GradleException
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -10,7 +22,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
+//endregion
 
 /**
  * Set: integration. Guards: the `VerifyBomCoverage` task, which reads the module build scripts from disk and fails when
@@ -27,8 +39,11 @@ class VerifyBomCoverageTest {
     @TempDir
     lateinit var tempDir: File
 
+    //language=kotlin
     private val kmpScript = """plugins { id("spartangraphics.kmp-library") }"""
+    //language=kotlin
     private val jvmScript = """plugins { id("spartangraphics.jvm-library") }"""
+    //language=kotlin
     private val platformScript = """plugins { `java-platform`; id("spartangraphics.publishing") }"""
 
     private fun writeModule(module: String, script: String) {

@@ -1,5 +1,9 @@
 package com.spartanlabs.graphics.build
 
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+// 3.3 Third party
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.ConfigurableFileCollection
@@ -10,7 +14,7 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
-import java.io.File
+//endregion
 
 private const val KMP_LIBRARY_ID = "spartangraphics.kmp-library"
 private const val JVM_LIBRARY_ID = "spartangraphics.jvm-library"
@@ -18,11 +22,15 @@ private const val BOM_SCRIPT = "graphics-bom/build.gradle.kts"
 
 // A whole token: starts at "spartangraphics." and runs over every id character, so `spartangraphics.kmp-library-x`
 // is one token and is not `spartangraphics.kmp-library`.
+//language=RegExp
 private val PLUGIN_ID_TOKEN = Regex("""(?<![A-Za-z0-9_.\-])spartangraphics\.[A-Za-z0-9_.\-]+""")
+// The id of a library convention, known here or not: one segment that ends in "-library".
+//language=RegExp
 private val LIBRARY_ID_SHAPE = Regex("""^spartangraphics\.[A-Za-z0-9_\-]+-library$""")
 // One left-to-right pass over both comment forms, so the comment that opens first wins: a "/*" inside a line comment
 // and a "//" inside a block comment are comment text. A line comment needs a line start or whitespace before it, so
 // "https://" in a string survives; the replacement keeps that whitespace.
+//language=RegExp
 private val COMMENT = Regex("""(?m)(^|\s)//.*$|/\*[\s\S]*?\*/""")
 
 /** Which library convention ids a module script applies. */
@@ -51,7 +59,9 @@ private fun classify(script: String): LibraryIds {
  *   convention;
  * - a module applying an unknown `spartangraphics.*-library` id ("teach VerifyBomCoverage the new module kind");
  * - a module applying both known library ids.
- * Problems are ordered by module name, directory-side problems before list-side problems.
+ *
+ * Directory-side problems come first, by module name; list-side problems follow, `kmpModules` before `jvmModules`, each
+ * by module name.
  *
  * @param scripts module directory name to the text of its `build.gradle.kts`.
  * @param kmp the BOM's `kmpModules`.
@@ -111,7 +121,13 @@ internal fun bomCoverageProblems(scripts: Map<String, String>, kmp: Set<String>,
         listSide("jvmModules", jvm, JVM_LIBRARY_ID, KMP_LIBRARY_ID, { it.jvm }, { it.kmp })
 }
 
-/** Reads each module build script; a failure is the unreadable file's path and cause, never a partial map. */
+/**
+ * Reads each module build script as UTF-8, one after the other, on the calling thread.
+ *
+ * @param files the scripts, each directly in its module's directory.
+ * @return success with each module directory name mapped to its script's text, or failure with the exception the first
+ *   unreadable file raised; never a partial map.
+ */
 internal fun readModuleScripts(files: Collection<File>): Result<Map<String, String>> =
     runCatching { files.associate { it.parentFile.name to it.readText() } }
 
@@ -119,21 +135,22 @@ internal fun readModuleScripts(files: Collection<File>): Result<Map<String, Stri
  * Fails `check` when the library modules on disk and the BOM's two module lists disagree: a forgotten BOM entry, a
  * stale one, or a module of a kind the BOM does not know. Registered by `graphics-bom/build.gradle.kts` and wired into
  * its `check`. Reads files only, never another project, so it is configuration-cache and Isolated-Projects safe.
- *
- * @property moduleScripts the `build.gradle.kts` of every module directory, one level below the repository root
- *   (relative-path sensitive inputs; the module name is the file's parent directory name).
- * @property kotlinMultiplatformModules the BOM's `kmpModules` (directory names).
- * @property kotlinJvmModules the BOM's `jvmModules` (directory names).
  */
 @DisableCachingByDefault(because = "Reads build scripts and declares no output; there is nothing to cache.")
 public abstract class VerifyBomCoverage : DefaultTask() {
+    /**
+     * The `build.gradle.kts` of every module directory, one level below the repository root (relative-path sensitive
+     * inputs; the module name is the file's parent directory name).
+     */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     public abstract val moduleScripts: ConfigurableFileCollection
 
+    /** The BOM's `kmpModules` (directory names). */
     @get:Input
     public abstract val kotlinMultiplatformModules: SetProperty<String>
 
+    /** The BOM's `jvmModules` (directory names). */
     @get:Input
     public abstract val kotlinJvmModules: SetProperty<String>
 
@@ -141,8 +158,7 @@ public abstract class VerifyBomCoverage : DefaultTask() {
      * Succeeds when [bomCoverageProblems] is empty.
      *
      * @throws GradleException containing every problem, one per line, or reporting that a module script could not be
-     *   read (cause attached). These throws are the task's contract and the one place the pure results become
-     *   exceptions.
+     *   read (cause attached).
      */
     @TaskAction
     public fun verify() {

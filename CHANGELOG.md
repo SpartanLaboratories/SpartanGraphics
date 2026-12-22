@@ -27,7 +27,8 @@ released to Maven Central automatically and tagged; nothing is published yet.
   `.api` and `.klib.api` dumps committed; `check` fails on an unrecorded public-API change. `./gradlew updateKotlinAbi`
   rewrites the dumps.
 - Dokka: a javadoc jar for each library module and one aggregated API site (`./gradlew :dokkaGeneratePublicationHtml`,
-  in `build/dokka/html/`), with a check that fails the build when Dokka would document nothing.
+  in `build/dokka/html/`), with a check that fails the build when Dokka would document nothing. A Dokka warning, such as
+  a KDoc link to a name that does not exist, fails the documentation build.
 - Test sets selected by package filter: `-PtestSet=<set>[,<set>]` over `com.spartanlabs.testing.<set>.*` for
   `component`, `integration`, `deterministic`, `e2e`, `nonfunctional` and `uat`. The gating set is the pre-commit run
   defined in `CONTRIBUTING.md`.

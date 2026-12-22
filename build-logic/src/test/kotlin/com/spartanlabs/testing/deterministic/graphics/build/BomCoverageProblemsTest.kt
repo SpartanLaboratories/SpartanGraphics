@@ -1,17 +1,27 @@
 package com.spartanlabs.testing.deterministic.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.bomCoverageProblems
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+//endregion
 
 /**
  * Set: deterministic. Guards: `bomCoverageProblems`, the comparison of the module build scripts with the BOM's two
  * module lists that `verifyBomCoverage` reports.
  */
 class BomCoverageProblemsTest {
+    //language=kotlin
     private val kmpScript = """plugins { id("spartangraphics.kmp-library") }"""
+    //language=kotlin
     private val jvmScript = """plugins { id("spartangraphics.jvm-library") }"""
+    //language=kotlin
     private val bomScript = """plugins { `java-platform`; id("spartangraphics.publishing") }"""
     private val consistentScripts = mapOf("core" to kmpScript, "desktop" to jvmScript, "bom" to bomScript)
 
@@ -139,6 +149,7 @@ class BomCoverageProblemsTest {
 
     @Test
     fun `a convention id inside a comment does not classify a script`() {
+        //language=kotlin
         val script = """
             // Not a library: spartangraphics.jvm-library is applied by the modules, not here.
             /* spartangraphics.jvm-library */
@@ -150,6 +161,7 @@ class BomCoverageProblemsTest {
 
     @Test
     fun `a block comment opener inside a line comment hides no code`() {
+        //language=kotlin
         val script = """
             // Sources: see docs/* in the repository root.
             plugins { id("spartangraphics.jvm-library") }
@@ -165,6 +177,7 @@ class BomCoverageProblemsTest {
 
     @Test
     fun `a line comment opener inside a block comment hides no code`() {
+        //language=kotlin
         val script = """
             /* POM text // note */
             plugins { id("spartangraphics.jvm-library") }
@@ -180,6 +193,7 @@ class BomCoverageProblemsTest {
 
     @Test
     fun `a url in a string hides no code`() {
+        //language=kotlin
         val script = """val url = "https://example.org"; plugins { id("spartangraphics.jvm-library") }"""
 
         val problems = bomCoverageProblems(mapOf("extra" to script), emptySet(), emptySet())
@@ -201,6 +215,7 @@ class BomCoverageProblemsTest {
     }
 
     private companion object {
+        //language=RegExp
         val QUOTED_NAME = Regex("""'([^']+)'""")
     }
 }

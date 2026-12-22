@@ -1,18 +1,30 @@
 package com.spartanlabs.testing.component.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.configureTestSets
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+// 3.3 Third party
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.tasks.testing.Test
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test as JUnitTest
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import org.junit.jupiter.api.Test as JUnitTest
+//endregion
 
 /**
  * Set: component. Guards: `Project.configureTestSets`, which turns a `-PtestSet` request into include patterns on every

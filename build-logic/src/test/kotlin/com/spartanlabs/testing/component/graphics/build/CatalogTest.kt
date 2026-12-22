@@ -1,11 +1,17 @@
 package com.spartanlabs.testing.component.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.catalog
 import com.spartanlabs.graphics.build.kotlinFloor
 import com.spartanlabs.graphics.build.library
 import com.spartanlabs.graphics.build.version
-import io.mockk.every
-import io.mockk.mockk
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.util.Optional
+// 3.3 Third party
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.artifacts.MinimalExternalModuleDependency
@@ -16,12 +22,18 @@ import org.gradle.api.plugins.ExtensionContainer
 import org.gradle.api.provider.Provider
 import org.gradle.api.reflect.TypeOf
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import java.util.Optional
+//endregion
 
 /**
  * Set: component. Guards: the catalog helpers `VersionCatalog.version`, `VersionCatalog.library` and
@@ -71,9 +83,9 @@ class CatalogTest {
 
     @Test
     fun `kotlinFloor with an invalid floor fails naming the catalog key`() {
-        // The single place the floor's Result becomes an exception.
         stubVersion("kotlin-floor", "9.9.0")
 
+        // The single place the floor's Result becomes an exception.
         val failure = assertThrows<GradleException> { catalog.kotlinFloor() }
 
         val message = failure.message.orEmpty()

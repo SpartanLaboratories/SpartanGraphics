@@ -1,3 +1,5 @@
+// graphics-desktop: the desktop backend for the JVM, which implements the backend contracts of graphics-core.
+
 plugins {
     id("spartangraphics.jvm-library")
 }

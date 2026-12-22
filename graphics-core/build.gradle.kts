@@ -1,3 +1,6 @@
+// graphics-core: the renderer-independent graphics model and the backend contracts. The base of the family: it depends
+// on no other library module, and every backend module builds on it.
+
 plugins {
     id("spartangraphics.kmp-library")
 }

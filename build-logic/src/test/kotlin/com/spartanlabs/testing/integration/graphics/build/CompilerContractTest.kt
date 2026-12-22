@@ -1,15 +1,21 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+//endregion
 
 /**
  * Set: integration. Guards: the compiler options of every Kotlin compile task of both library modules: language and
- * API version at the consumer floor 2.2, JVM target 21 with default methods enabled, and a JDK 21 toolchain. Reads the
- * configured options through a probe, since with no source the compile tasks are `NO-SOURCE`.
+ * API version at the consumer floor 2.2, JVM target 21 with default methods enabled, and a JDK 21 toolchain.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class CompilerContractTest {
@@ -18,6 +24,7 @@ class CompilerContractTest {
     private val contract by lazy {
         runCatching {
             workspace.mutating {
+                // The probe prints the configured options: with no source the compile tasks are NO-SOURCE.
                 appendProbe("graphics-desktop/build.gradle.kts", "compiler-options")
                 appendProbe("graphics-core/build.gradle.kts", "compiler-options")
                 RealBuildWorkspace.contract(build("printCompilerContract").output)

@@ -1,18 +1,22 @@
 package com.spartanlabs.graphics.build
 
+//region 2. Intended Function
 import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.KotlinCommonCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion // the Gradle DSL enum, not kotlin.KotlinVersion
+//endregion
 
 /** The catalog key of the consumer floor; used in every message about it. */
 internal const val KOTLIN_FLOOR_KEY = "kotlin-floor"
 
+// <major>.<minor>, then optionally a dot and anything: what follows the minor version is not read.
+//language=RegExp
 private val FLOOR_LEVEL = Regex("""^(\d+)\.(\d+)(?:\..*)?$""")
 
 /**
  * Pure. Maps a floor version string to the Kotlin language level it implies: the first two components.
- * `"2.2.0"`, `"2.2.21"` and `"2.2"` give [KotlinVersion.KOTLIN_2_2].
+ * Surrounding whitespace is ignored. `"2.2.0"`, `"2.2.21"` and `"2.2"` give [KotlinVersion.KOTLIN_2_2].
  *
  * @param version the value of the catalog's [KOTLIN_FLOOR_KEY] entry.
  * @return success with the language level, or failure (an [IllegalArgumentException]) whose message names the
@@ -46,8 +50,6 @@ internal fun parseKotlinFloor(version: String): Result<KotlinVersion> {
  * extension level, so it covers every target and shared source set. The js/web klib ABI still follows the compiler;
  * `coreLibrariesVersion` is not lowered.
  *
- * `.set` rather than `=` keeps this independent of the assignment plugin reaching into `.kt` files.
- *
  * @param floor the language and API level, from [kotlinFloor].
  */
 internal fun KotlinCommonCompilerOptions.applyFloor(floor: KotlinVersion) {
@@ -56,11 +58,11 @@ internal fun KotlinCommonCompilerOptions.applyFloor(floor: KotlinVersion) {
 }
 
 /**
- * The JVM bytecode level plus the published default-method shape. `ENABLE` also emits `DefaultImpls`, so a consumer on
- * an older Kotlin that implements a published interface still compiles. It is the compiler default only because
- * language 2.2 switches it on; stating it keeps the shape fixed across later floor changes.
+ * The JVM bytecode level plus the published default-method shape: `DefaultImpls` are also emitted, so a consumer on an
+ * older Kotlin that implements a published interface still compiles.
  */
 internal fun KotlinJvmCompilerOptions.applyJvmShape() {
     jvmTarget.set(SpartanBuild.JVM_TARGET)
+    // The compiler's own default depends on the language level, which applyFloor sets.
     jvmDefault.set(JvmDefaultMode.ENABLE)
 }

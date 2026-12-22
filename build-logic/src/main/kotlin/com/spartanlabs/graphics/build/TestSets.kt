@@ -1,10 +1,13 @@
 package com.spartanlabs.graphics.build
 
+//region 3. Utility / Catch-all
+// 3.3 Third party
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.testing.AbstractTestTask
 import org.gradle.kotlin.dsl.withType
+//endregion
 
 private const val GATING = "gating"
 
@@ -39,7 +42,8 @@ private fun unknownSetsMessage(unknown: List<String>, known: List<String>): Stri
 }
 
 /**
- * Pure. The test-class filter pattern of a test set: every test of that set, in any production package, on any target.
+ * Pure. The filter pattern that selects a test set: every test class in the package `com.spartanlabs.testing.<testSet>`
+ * and below it, in any module, on any target.
  *
  * @param testSet a name from [SpartanBuild.TEST_SETS].
  * @return `com.spartanlabs.testing.<testSet>.*`.
@@ -56,8 +60,7 @@ internal fun testSetFilterPattern(testSet: String): String = "com.spartanlabs.te
  * configuration-cache input; in a composite build the including build's `-P` value reaches this build, and an unknown
  * set fails with this build's message.
  *
- * @param requested the raw property; a parameter so component tests can supply a value (a `ProjectBuilder` project
- *   cannot receive `-P`). Defaults to the Gradle property `testSet`.
+ * @param requested the raw `-PtestSet` value; defaults to the Gradle property `testSet`.
  * @throws GradleException (cause: the parser's failure) when the requested value names an unknown set.
  */
 internal fun Project.configureTestSets(requested: Provider<String> = providers.gradleProperty("testSet")) {
@@ -67,6 +70,7 @@ internal fun Project.configureTestSets(requested: Provider<String> = providers.g
     if (testSets.isEmpty()) return
     logger.info("Test sets selected for {}: {}", path, testSets)
     tasks.withType<AbstractTestTask>().configureEach {
+        // A set with no tests on this target is a no-op, not a failure.
         filter.isFailOnNoMatchingTests = false
         testSets.forEach { filter.includeTestsMatching(testSetFilterPattern(it)) }
     }

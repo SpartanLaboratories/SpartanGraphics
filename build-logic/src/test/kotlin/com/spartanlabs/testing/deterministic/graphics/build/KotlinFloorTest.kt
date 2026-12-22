@@ -1,11 +1,22 @@
 package com.spartanlabs.testing.deterministic.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.parseKotlinFloor
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.3 Third party
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+//endregion
 
 /**
  * Set: deterministic. Guards: `parseKotlinFloor`, the mapping of the catalog's `kotlin-floor` to the Kotlin language

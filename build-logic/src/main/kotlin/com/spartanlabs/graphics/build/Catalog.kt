@@ -1,5 +1,7 @@
 package com.spartanlabs.graphics.build
 
+//region 3. Utility / Catch-all
+// 3.3 Third party
 import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.artifacts.MinimalExternalModuleDependency
@@ -8,17 +10,18 @@ import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+//endregion
 
 private const val CATALOG_NAME = "libs"
 private const val CATALOG_FILE = "gradle/libs.versions.toml"
 
 /**
- * The version catalog `libs` of the build this project belongs to. Precompiled script plugins cannot use generated
- * `libs` accessors, so every lookup in `build-logic` goes through this property and [version]/[library].
+ * The version catalog `libs` of the build this project belongs to.
  *
  * @throws GradleException if no catalog named `libs` is registered (a settings misconfiguration).
  */
 internal val Project.catalog: VersionCatalog
+    // Precompiled script plugins have no generated `libs` accessors, so every lookup in build-logic goes through here.
     get() = extensions.getByType<VersionCatalogsExtension>().find(CATALOG_NAME).orElseThrow {
         GradleException(
             "No version catalog '$CATALOG_NAME' is registered; $CATALOG_FILE must be the build's default catalog.",
@@ -50,7 +53,8 @@ internal fun VersionCatalog.library(alias: String): Provider<MinimalExternalModu
  * 2.2). This is the single place a floor failure becomes a `GradleException`; the parsing is [parseKotlinFloor].
  *
  * @return the Kotlin language level to pass to [applyFloor].
- * @throws GradleException (cause: the parser's failure) when `kotlin-floor` is missing, malformed or unsupported.
+ * @throws GradleException without a cause when the `kotlin-floor` entry is missing, or with the parser's failure as its
+ *   cause when the entry is malformed or unsupported.
  */
 internal fun VersionCatalog.kotlinFloor(): KotlinVersion =
     parseKotlinFloor(version(KOTLIN_FLOOR_KEY)).getOrElse { cause ->

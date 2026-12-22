@@ -1,7 +1,13 @@
 package com.spartanlabs.testing.support
 
+//region 2. Intended Function
 import groovy.json.JsonSlurper
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
+//endregion
 
 /**
  * The variants of a Gradle module metadata file (`module.json`, format 1.1), as far as the published-metadata tests
@@ -14,8 +20,13 @@ internal class ModuleMetadata private constructor(val variants: List<Variant>) {
     /**
      * A dependency or a dependency constraint of a variant.
      *
+     * @property group the group, or `""` when absent.
+     * @property module the module name, or `""` when absent.
      * @property requires the `version.requires` value, or `null` when absent.
      * @property strictly the `version.strictly` value, or `null` when absent.
+     * @property endorseStrictVersions whether the dependency endorses the strict versions of its target; `false` when
+     *   absent.
+     * @property attributes the requested attributes by name; empty when absent.
      */
     data class Dependency(
         val group: String,
@@ -26,18 +37,35 @@ internal class ModuleMetadata private constructor(val variants: List<Variant>) {
         val attributes: Map<String, String>,
     )
 
-    /** A published variant: its name, attributes, dependencies and dependency constraints. */
+    /**
+     * A published variant.
+     *
+     * @property name the variant's name, e.g. `apiElements`.
+     * @property attributes the variant's attributes by name; empty when absent.
+     * @property dependencies the dependencies in file order; empty when absent.
+     * @property dependencyConstraints the dependency constraints in file order; empty when absent.
+     */
     data class Variant(
         val name: String,
         val attributes: Map<String, String>,
         val dependencies: List<Dependency>,
         val dependencyConstraints: List<Dependency>,
     ) {
-        /** The first dependency on [module], or `null`. */
+        /**
+         * The first dependency on [module], whatever its group.
+         *
+         * @param module the module name.
+         * @return the dependency, or `null` when there is none.
+         */
         fun dependency(module: String): Dependency? = dependencies.firstOrNull { it.module == module }
     }
 
-    /** @return the variant, or a failure naming [name] and the variants present. */
+    /**
+     * The variant named [name].
+     *
+     * @param name the variant's name, e.g. `apiElements`.
+     * @return success with the variant, or failure naming [name] and the variants present.
+     */
     fun variant(name: String): Result<Variant> = variants.firstOrNull { it.name == name }?.let { Result.success(it) }
         ?: Result.failure(
             NoSuchElementException(
@@ -47,8 +75,10 @@ internal class ModuleMetadata private constructor(val variants: List<Variant>) {
 
     companion object {
         /**
-         * Parses Gradle module metadata 1.1 (`variants[].name/attributes/dependencies/dependencyConstraints`);
-         * malformed JSON or a missing `variants` array is a failure.
+         * Parses Gradle module metadata 1.1 (`variants[].name/attributes/dependencies/dependencyConstraints`).
+         *
+         * @param json the text of a `module.json`.
+         * @return success with the metadata, or failure when [json] is malformed or has no `variants` array.
          */
         fun parse(json: String): Result<ModuleMetadata> = runCatching {
             val root = JsonSlurper().parseText(json) as? Map<*, *> ?: error("the module metadata is not a JSON object")
@@ -58,7 +88,12 @@ internal class ModuleMetadata private constructor(val variants: List<Variant>) {
             )
         }
 
-        /** Reads and parses [file]; an unreadable file is a failure naming it. */
+        /**
+         * Reads [file] as UTF-8, on the calling thread, and parses it.
+         *
+         * @param file a published `module.json`.
+         * @return as [parse]; an unreadable file is a failure with the exception that reading it raised.
+         */
         fun read(file: File): Result<ModuleMetadata> =
             runCatching { file.readText() }.mapCatching { parse(it).getOrThrow() }
 

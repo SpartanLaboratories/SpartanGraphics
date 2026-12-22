@@ -1,7 +1,15 @@
 package com.spartanlabs.testing.e2e.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.ConsumerFixture
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import org.slf4j.LoggerFactory
+// 4.3 Testing
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -11,7 +19,7 @@ import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.fail
-import org.slf4j.LoggerFactory
+//endregion
 
 /**
  * Set: e2e. Guards: the consumer floor of a composite build: a Kotlin 2.1.20 consumer on Gradle 9.0.0 includes this
@@ -42,6 +50,7 @@ class CompositeConsumerFloorTest {
     private val java17 by lazy {
         runCatching {
             consumer.writeBuild(jvmTarget = 17)
+            // The other runs use the same consumer, so the default build script comes back even when this run throws.
             runCatching { workspace.buildAndFailIn(consumer.dir, "compileKotlin") }
                 .also { consumer.writeBuild() }
                 .getOrThrow()
@@ -83,9 +92,13 @@ class CompositeConsumerFloorTest {
     fun `the modules and the bom are substituted by project`() {
         val output = compile.getOrThrow().output
 
+        // Lines of the consumer's `dependencies` report; [^\s]* takes in the included build's path before the project.
         listOf(
+            //language=RegExp
             """-> project :[^\s]*graphics-desktop""",
+            //language=RegExp
             """project :[^\s]*graphics-core""",
+            //language=RegExp
             """project :[^\s]*graphics-bom""",
         ).forEach { pattern ->
             assertTrue(Regex(pattern).containsMatchIn(output), "no match for $pattern: $output")
@@ -94,6 +107,7 @@ class CompositeConsumerFloorTest {
 
     @Test
     fun `the stdlib resolves to the floor`() {
+        // The fragments below end in "\n"; the nested build prints the platform's line ends.
         val insight = compile.getOrThrow().output.replace("\r\n", "\n")
             .substringAfter("> Task :dependencyInsight\n", missingDelimiterValue = "")
 

@@ -42,11 +42,11 @@ Gradle starts on JDK 17 or newer and downloads the JDK 21 toolchain the build co
 pins Gradle 9.9.4.
 
 ```sh
-./gradlew build                                                     # compile, test, check the public API, assemble
-./gradlew check :build-logic:test -PtestSet=component,deterministic # the pre-commit run (the gating set)
-./gradlew updateKotlinAbi                                           # after an intended public-API change; commit
-                                                                    # the dump diff
-./gradlew :dokkaGeneratePublicationHtml                             # the API site, in build/dokka/html/
+./gradlew build                                                       # compile, test, check the public API, assemble
+./gradlew check :build-logic:test "-PtestSet=component,deterministic" # the pre-commit run (the gating set)
+./gradlew updateKotlinAbi                                             # after an intended public-API change; commit
+                                                                      # the dump diff
+./gradlew :dokkaGeneratePublicationHtml                               # the API site, in build/dokka/html/
 ```
 
 Tests live in `com.spartanlabs.testing.<set>.<production package>`, one package segment per set: `component`,
@@ -90,7 +90,8 @@ version. After the release, a Maven build imports the BOM and names the JVM arti
 
 The target architecture and the phases are in
 [`docs/roadmap/vision-and-roadmap.md`](docs/roadmap/vision-and-roadmap.md); the plans for each stage are under
-[`docs/plans/`](docs/plans/). Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md), which supplements the
+[`docs/plans/`](docs/plans/). What each system is and does, as built, is on the dashboards under
+[`docs/dashboards/`](docs/dashboards/). Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md), which supplements the
 [Spartan Labs contributing guide](https://github.com/SpartanLaboratories/.github/blob/main/CONTRIBUTING.md). The changes
 of each release are in [CHANGELOG.md](CHANGELOG.md).
 

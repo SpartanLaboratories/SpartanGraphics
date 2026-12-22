@@ -1,10 +1,18 @@
 package com.spartanlabs.testing.support
 
-import org.gradle.testkit.runner.BuildResult
-import org.gradle.testkit.runner.GradleRunner
-import org.slf4j.LoggerFactory
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
 import java.util.Properties
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import org.slf4j.LoggerFactory
+// 4.3 Testing
+import org.gradle.testkit.runner.BuildResult
+import org.gradle.testkit.runner.GradleRunner
+//endregion
 
 /**
  * A copy of the real build under the TestKit root, in which the integration, e2e and nonfunctional sets run their
@@ -21,7 +29,8 @@ import java.util.Properties
  * passes a configuration-cache flag). Files change only inside [mutating], which restores the tree on every exit; a
  * failed restore taints the workspace and every later run throws.
  *
- * Not thread-safe: the heavy test tasks run one fork and JUnit runs the classes sequentially.
+ * Not thread-safe: the heavy test tasks run one fork and JUnit runs the classes sequentially. Every call blocks its
+ * thread until its run or file operation has ended; [read], [write], [append] and [edit] use UTF-8.
  *
  * @property dir the copy of the real build.
  * @property gradleVersion the Gradle version of the nested runs; `null` is the Gradle that runs the tests.
@@ -48,6 +57,7 @@ internal class RealBuildWorkspace private constructor(
                 deleteTree(File(root, relativePath))
                 deleted++
             }
+            // Longest path first, so a directory goes before its parent.
             present.dirs.filterNot(dirs::contains).sortedByDescending { it.length }.forEach { relativePath ->
                 val directory = File(root, relativePath)
                 if (directory.exists()) {
@@ -87,11 +97,12 @@ internal class RealBuildWorkspace private constructor(
     private var mutationActive = false
     private var tainted = false
 
-    // ===== Nested runs =====
-
+    //region Nested runs
     /**
      * Runs a nested build in [dir] that must succeed.
      *
+     * @param args the task names and options, passed after the common arguments.
+     * @return the result of the build.
      * @throws org.gradle.testkit.runner.UnexpectedBuildFailure if the build fails.
      * @throws IllegalArgumentException on a forbidden task name (`check`, `build`, `allTests` or a `js` test task)
      *   without `--dry-run` or `-m`.
@@ -102,15 +113,37 @@ internal class RealBuildWorkspace private constructor(
     /**
      * Runs a nested build in [dir] that must fail.
      *
-     * @throws org.gradle.testkit.runner.UnexpectedBuildSuccess if the build succeeds; otherwise as [build].
+     * @param args as for [build].
+     * @return the result of the failed build.
+     * @throws org.gradle.testkit.runner.UnexpectedBuildSuccess if the build succeeds.
+     * @throws IllegalArgumentException as [build].
+     * @throws IllegalStateException as [build].
      */
     fun buildAndFail(vararg args: String): BuildResult = buildAndFailIn(dir, *args)
 
-    /** As [build], in [projectDir] (the consumer of the composite-consumer test), on this workspace's Gradle. */
+    /**
+     * As [build], in [projectDir], on this workspace's Gradle.
+     *
+     * @param projectDir the root directory of the build to run.
+     * @param args as for [build].
+     * @return the result of the build.
+     * @throws org.gradle.testkit.runner.UnexpectedBuildFailure if the build fails.
+     * @throws IllegalArgumentException as [build].
+     * @throws IllegalStateException as [build].
+     */
     fun buildIn(projectDir: File, vararg args: String): BuildResult =
         run(projectDir, args.toList(), expectFailure = false)
 
-    /** As [buildAndFail], in [projectDir], on this workspace's Gradle. */
+    /**
+     * As [buildAndFail], in [projectDir], on this workspace's Gradle.
+     *
+     * @param projectDir the root directory of the build to run.
+     * @param args as for [build].
+     * @return the result of the failed build.
+     * @throws org.gradle.testkit.runner.UnexpectedBuildSuccess if the build succeeds.
+     * @throws IllegalArgumentException as [build].
+     * @throws IllegalStateException as [build].
+     */
     fun buildAndFailIn(projectDir: File, vararg args: String): BuildResult =
         run(projectDir, args.toList(), expectFailure = true)
 
@@ -155,13 +188,17 @@ internal class RealBuildWorkspace private constructor(
             "nested runs name their tasks; $forbidden would run tests or Node.js (only with --dry-run or -m)"
         }
     }
+    //endregion
 
-    // ===== Mutation =====
-
+    //region Mutation
     /**
-     * Snapshots every non-build-output file and directory, runs [block], and restores the tree in `finally`: changed
-     * and deleted files are rewritten, files and directories that did not exist at the snapshot are deleted.
+     * Runs [block], in which the workspace's files may change, and leaves the tree as it was before, whether [block]
+     * returns or throws: changed and deleted files have their old content, files and directories it added are gone.
+     * Build output ([isBuildOutput]) is not put back.
      *
+     * @param T the type of the block's result.
+     * @param block the changes and the runs that need them.
+     * @return the result of [block].
      * @throws IllegalStateException when nested, when the workspace is tainted, or when the restore itself fails (the
      *   exception thrown by [block], if any, is added as suppressed; the workspace is then tainted).
      */
@@ -200,21 +237,37 @@ internal class RealBuildWorkspace private constructor(
     }
 
     /**
-     * Writes [text] to [relativePath] (`/`-separated), creating parents; the bytes are as given, with no newline
-     * translation.
+     * Writes [text] to [relativePath], creating parents; the bytes are as given, with no newline translation.
+     *
+     * @param relativePath the file, relative to [dir] and `/`-separated.
+     * @param text the file's whole new content.
+     * @throws IllegalStateException outside [mutating].
+     * @throws java.io.IOException when the file cannot be written.
      */
     fun write(relativePath: String, text: String) {
         requireMutation()
         File(dir, relativePath).apply { parentFile.mkdirs() }.writeText(text)
     }
 
-    /** Appends [text] to [relativePath]. */
+    /**
+     * Appends [text] to [relativePath].
+     *
+     * @param relativePath the file, relative to [dir] and `/`-separated.
+     * @param text the text to add at the end.
+     * @throws IllegalStateException outside [mutating].
+     * @throws java.io.IOException when the file cannot be written.
+     */
     fun append(relativePath: String, text: String) {
         requireMutation()
         File(dir, relativePath).appendText(text)
     }
 
-    /** Deletes a file or directory tree; an absent path is a no-op. */
+    /**
+     * Deletes a file or directory tree; an absent path is a no-op.
+     *
+     * @param relativePath the file or directory, relative to [dir] and `/`-separated.
+     * @throws IllegalStateException outside [mutating], or when the path cannot be deleted.
+     */
     fun delete(relativePath: String) {
         requireMutation()
         deleteTree(File(dir, relativePath))
@@ -223,7 +276,10 @@ internal class RealBuildWorkspace private constructor(
     /**
      * Replaces the text of [relativePath] with [transform] of it.
      *
-     * @throws IllegalStateException when the transform leaves the text unchanged.
+     * @param relativePath the file, relative to [dir] and `/`-separated.
+     * @param transform gives the new text for the old one.
+     * @throws IllegalStateException outside [mutating], or when the transform leaves the text unchanged.
+     * @throws java.io.IOException when the file does not exist.
      */
     fun edit(relativePath: String, transform: (String) -> String) {
         requireMutation()
@@ -234,13 +290,20 @@ internal class RealBuildWorkspace private constructor(
         file.writeText(after)
     }
 
-    /** Appends a newline and the probe resource [probeName] (see [probe]) to the build script [relativeScript]. */
+    /**
+     * Appends a newline and the probe resource [probeName] to the build script [relativeScript].
+     *
+     * @param relativeScript the script, relative to [dir] and `/`-separated.
+     * @param probeName the name of the resource, as for [probe].
+     * @throws IllegalStateException outside [mutating], or when the resource is missing.
+     */
     fun appendProbe(relativeScript: String, probeName: String) = append(relativeScript, "\n" + probe(probeName))
 
     /**
      * Deletes build output only (for example `graphics-desktop/build/test-results`); allowed outside [mutating].
      *
-     * @throws IllegalStateException when the path is not build output.
+     * @param relativePath the file or directory, relative to [dir] and `/`-separated; an absent one is a no-op.
+     * @throws IllegalStateException when the path is not build output, or cannot be deleted.
      */
     fun deleteOutput(relativePath: String) {
         check(isBuildOutput(relativePath)) { "$relativePath is not build output" }
@@ -252,23 +315,46 @@ internal class RealBuildWorkspace private constructor(
     private fun checkNotTainted() = check(!tainted) {
         "workspace $dir is tainted by a failed restore; delete it and re-run"
     }
+    //endregion
 
-    // ===== Reads =====
-
-    /** The text of [relativePath] in the copy. */
+    //region Reads
+    /**
+     * The text of [relativePath] in the copy.
+     *
+     * @param relativePath the file, relative to [dir] and `/`-separated.
+     * @return the whole text, line ends as they are in the file.
+     * @throws java.io.IOException when the file does not exist.
+     */
     fun read(relativePath: String): String = File(dir, relativePath).readText()
 
-    /** Whether [relativePath] exists in the copy. */
+    /**
+     * Whether [relativePath] exists in the copy.
+     *
+     * @param relativePath the file or directory, relative to [dir] and `/`-separated.
+     * @return `true` for an existing file or directory.
+     */
     fun exists(relativePath: String): Boolean = File(dir, relativePath).exists()
 
-    /** The property [name] of the copy's `gradle.properties`; the failure names the key. */
+    /**
+     * The property [name] of the copy's `gradle.properties`.
+     *
+     * @param name the key.
+     * @return success with the value, or failure naming the key when it is not set.
+     */
     fun gradleProperty(name: String): Result<String> = runCatching {
         val properties = Properties().apply { File(dir, "gradle.properties").inputStream().use(::load) }
         properties.getProperty(name) ?: error("$name is not set in the gradle.properties of $dir")
     }
 
-    /** The version `alias = "x"` in the `[versions]` table of the copy's catalog; the failure names the alias. */
+    /**
+     * The version `alias = "x"` in the `[versions]` table of the copy's catalog.
+     *
+     * @param alias the entry name as written in the TOML.
+     * @return success with the version, or failure naming the alias when the table has no such line.
+     */
     fun catalogVersion(alias: String): Result<String> = runCatching {
+        // A line `<alias> = "<version>"`, whatever follows it; group 1 is the version.
+        //language=RegExp
         val entry = Regex("""^\s*${Regex.escape(alias)}\s*=\s*"([^"]*)".*$""")
         var table = ""
         var version: String? = null
@@ -280,8 +366,9 @@ internal class RealBuildWorkspace private constructor(
     }
 
     /**
-     * Runs one `tasks --all` invocation over [projectPaths] (for example `:graphics-core`).
+     * Runs one `tasks --all` invocation over [projectPaths].
      *
+     * @param projectPaths the Gradle paths of the projects, e.g. `:graphics-core`.
      * @return the task names of each project path, read from the lines `<name> - <description>` under its
      *   `> Task <path>:tasks` header.
      * @throws org.gradle.testkit.runner.UnexpectedBuildFailure if the build fails.
@@ -299,6 +386,7 @@ internal class RealBuildWorkspace private constructor(
         }
         return names
     }
+    //endregion
 
     private fun logRestored(report: RestoreReport) {
         if (report.rewritten != 0 || report.deleted != 0) {
@@ -336,26 +424,50 @@ internal class RealBuildWorkspace private constructor(
             "build-logic/build.gradle.kts",
         )
         private val COPIED_TREES = listOf(
+            //language=RegExp
             Regex("build-logic/src/main(/.*)?"),
+            //language=RegExp
             Regex("graphics-[^/]+(/.*)?"),
+            //language=RegExp
             Regex("kotlin-js-store(/.*)?"),
         )
         private val COPIED_PARENTS = setOf("gradle", "build-logic", "build-logic/src")
 
+        // A TOML table header, `[versions]`, with or without a comment after it; group 1 is the table's name.
+        //language=RegExp
         private val TABLE_HEADER = Regex("""^\s*\[([^\]]+)]\s*(#.*)?$""")
+        // The header Gradle's plain console prints over a `tasks` report; group 1 is the project path.
+        //language=RegExp
         private val TASKS_HEADER = Regex("""^> Task (:\S+):tasks\b.*$""")
+        // A line of that report, `<name> - <description>`; group 1 is the task's name.
+        //language=RegExp
         private val TASK_LINE = Regex("""^(\w+) - """)
         private const val CONTRACT_PREFIX = "CONTRACT "
 
-        /** The copy of the real build that runs on the Gradle running the tests; created and synced on first use. */
+        /**
+         * The copy of the real build that runs on the Gradle running the tests; created and synced on first use.
+         *
+         * @throws IllegalStateException when a system property the heavy test tasks set is missing.
+         * @throws java.io.IOException when a file cannot be read from the repository or written to the copy.
+         */
         val shared: RealBuildWorkspace by lazy { create(gradleVersion = null).getOrThrow() }
 
         /**
          * A separate copy, with its own `build-logic/build`, synced now, whose nested runs use Gradle [gradleVersion].
+         *
+         * @param gradleVersion the Gradle version, e.g. `9.0.0`; one version always names the same copy.
+         * @return the synced copy.
+         * @throws IllegalStateException when a system property the heavy test tasks set is missing.
+         * @throws java.io.IOException when a file cannot be read from the repository or written to the copy.
          */
         fun fresh(gradleVersion: String): RealBuildWorkspace = create(gradleVersion).getOrThrow()
 
-        /** The real repository's root, from the system property the heavy test tasks set. */
+        /**
+         * The real repository's root, from the system property every test task of `build-logic` sets.
+         *
+         * @return success with the directory, or failure (an [IllegalStateException]) naming the property when it is
+         *   not set, is blank or names no directory.
+         */
         fun repoRoot(): Result<File> = runCatching {
             val path = System.getProperty(REPO_ROOT)?.takeIf(String::isNotBlank)
                 ?: missingProperty(
@@ -371,12 +483,18 @@ internal class RealBuildWorkspace private constructor(
          * Whether [relativePath] (`/`-separated) is build output: its first or second segment is `build`, `.gradle` or
          * `.kotlin`. The rule is positional so the package directory `.../com/spartanlabs/graphics/build/` stays
          * source.
+         *
+         * @param relativePath a path relative to the root of a build.
+         * @return `true` for build output, `false` for source.
          */
         fun isBuildOutput(relativePath: String): Boolean = relativePath.split('/').take(2).any { it in OUTPUT_SEGMENTS }
 
         /**
          * The `CONTRACT <key>=<value>` lines of [output]; the value starts after the first `=`, and a repeated key
          * keeps its last value.
+         *
+         * @param output the output of a nested run.
+         * @return the values by key; empty when [output] holds no such line.
          */
         fun contract(output: String): Map<String, String> = output.lineSequence()
             .filter { it.startsWith(CONTRACT_PREFIX) && '=' in it }
@@ -386,6 +504,8 @@ internal class RealBuildWorkspace private constructor(
         /**
          * The text of the classpath resource `/probes/<name>.probe`.
          *
+         * @param name the resource's name, without folder and extension.
+         * @return the whole text.
          * @throws IllegalStateException when the resource is missing.
          */
         fun probe(name: String): String = RealBuildWorkspace::class.java.getResource("/probes/$name.probe")?.readText()

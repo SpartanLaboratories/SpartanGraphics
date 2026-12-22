@@ -2,13 +2,19 @@
 // Applies the coordinates, signing, POM and the platform for the module's KIND. Releasing happens from the merged
 // default branch, outside this build; nothing here holds a credential.
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.DOKKA_HTML_PUBLICATION
 import com.spartanlabs.graphics.build.configureDokka
+//endregion
+
+//region 2. Intended Function
 import com.vanniktech.maven.publish.JavaPlatform
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
+//endregion
 
 plugins {
     // By id, no version: the root plugins {} block loaded vanniktech. No Dokka here: the BOM applies this convention
@@ -24,8 +30,8 @@ val publicationArtifact = name
 val publicationVersion = version.toString()
 
 mavenPublishing {
-    publishToMavenCentral() // Central Portal publishing; G1 publishes nothing
-    signAllPublications()   // applies to publication tasks only; the keys are never in the build or in CI
+    publishToMavenCentral() // Central Portal publishing; releases run outside this build (see the header)
+    signAllPublications() // applies to publication tasks only; the keys are never in the build or in CI
     coordinates(publicationGroup, publicationArtifact, publicationVersion)
 
     pom {
@@ -83,7 +89,7 @@ pluginManager.withPlugin("java-platform") {
 }
 
 // A project of no recognised kind would be auto-configured by vanniktech with whatever it detects. Fail instead:
-// a new module kind adds a withPlugin branch above (architecture 8.3, "Add a module kind").
+// a new module kind adds a withPlugin branch above.
 afterEvaluate {
     val kinds = listOf("org.jetbrains.kotlin.multiplatform", "org.jetbrains.kotlin.jvm", "java-platform")
     if (kinds.none(pluginManager::hasPlugin)) {

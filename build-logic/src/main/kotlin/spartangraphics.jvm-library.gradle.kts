@@ -1,6 +1,8 @@
 // Convention: a published Kotlin/JVM library module (java-library + Kotlin JVM).
 // A module applies this id and declares only its POM text and its inter-module `api` edges.
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.SpartanBuild
 import com.spartanlabs.graphics.build.applyFloor
 import com.spartanlabs.graphics.build.applyJvmShape
@@ -9,6 +11,7 @@ import com.spartanlabs.graphics.build.configureTestSets
 import com.spartanlabs.graphics.build.guardPublicApi
 import com.spartanlabs.graphics.build.kotlinFloor
 import com.spartanlabs.graphics.build.library
+//endregion
 
 plugins {
     `java-library` // the `api` configuration; infers org.gradle.jvm.version from the toolchain

@@ -1,13 +1,24 @@
 package com.spartanlabs.testing.integration.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.testing.support.RealBuildWorkspace
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.TaskOutcome
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import java.io.File
+//endregion
 
 /**
  * Set: integration. Guards: `-PtestSet` in both library conventions: an unknown set fails with the list of sets, no
@@ -129,6 +140,7 @@ class TestSetFilterTest {
 
         listOf(":graphics-desktop:test", ":graphics-core:jvmTest", ":graphics-core:jsNodeTest").forEach { path ->
             assertEquals("com.spartanlabs.testing.component.*", contract["$path.includePatterns"], "$path in $contract")
+            // jsNodeTest never runs here, so only this flag shows that an empty selection is green on js.
             assertEquals("false", contract["$path.failOnNoMatchingTests"], "$path in $contract")
         }
     }

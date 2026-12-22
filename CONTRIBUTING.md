@@ -88,18 +88,21 @@ user home. The wrapper pins Gradle 9.9.4.
 | Command | What it runs |
 | --- | --- |
 | `./gradlew build` | Compiles, runs every set of every module's tests, runs `checkKotlinAbi`, `verifyDokkaSourceSets` and `verifyBomCoverage`, and assembles. It does not run `build-logic`'s tests. |
-| `./gradlew check :build-logic:test -PtestSet=component,deterministic` | The pre-commit run ([the gating set](#the-gating-set-pre-commit-validation)). |
-| `./gradlew check -PtestSet=<set>[,<set>]` | Only the named sets, on every target. |
+| `./gradlew check :build-logic:test "-PtestSet=component,deterministic"` | The pre-commit run ([the gating set](#the-gating-set-pre-commit-validation)). |
+| `./gradlew check "-PtestSet=<set>[,<set>]"` | Only the named sets, on every target. |
 | `./gradlew :graphics-core:jvmTest -PtestSet=<set>` | One target's test task, filtered. The filter selects tests; it never skips a target's task. |
 | `./gradlew updateKotlinAbi` | Rewrites the API dumps ([Public API guard](#public-api-guard)). |
 | `./gradlew checkKotlinAbi` | Compares the public API with the dumps; part of `check`. |
-| `./gradlew :dokkaGeneratePublicationHtml` | The aggregated API site in `build/dokka/html/`. |
-| `./gradlew javadocJars` | Each library module's javadoc jar, built from Dokka. |
-| `./gradlew :build-logic:check` | `build-logic`'s in-process tests (the component and deterministic sets). |
-| `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest` | The heavy `build-logic` suites (the integration, e2e and nonfunctional sets): nested builds of a mutated copy of this one, and a Gradle 9.0.0 consumer. They take minutes, download a Gradle 9.0.0 distribution and are never served from the build cache. One class: `./gradlew :build-logic:integrationTest --tests "*AbiGuardTest"`. |
+| `./gradlew :dokkaGeneratePublicationHtml` | The aggregated API site in `build/dokka/html/`. A Dokka warning, such as a KDoc link to a name that does not exist, fails it. |
+| `./gradlew javadocJars` | Each library module's javadoc jar, built from Dokka; a Dokka warning fails it too. |
+| `./gradlew :build-logic:check` | The component and deterministic sets of `build-logic`'s tests. |
+| `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest` | The heavy `build-logic` suites (the integration, e2e and nonfunctional sets): nested builds of a mutated copy of this one, and a Gradle 9.0.0 consumer. They take minutes, download a Gradle 9.0.0 distribution and are never served from the build cache. On Windows a deep checkout path can take the nested builds over the path length limit; `"-Pspartangraphics.testkitRoot=<short absolute path>"` moves their workspaces and the TestKit home there from `build-logic/build/testkit/`. One class: `./gradlew :build-logic:integrationTest --tests "*AbiGuardTest"`. |
 | `./gradlew kotlinUpgradeYarnLock` | After a Kotlin Gradle plugin bump: regenerates `kotlin-js-store/yarn.lock`, which is committed. |
 
 An included build's tasks run only when named, which is why `:build-logic:check` is separate from `build`.
+
+Windows PowerShell breaks an unquoted `-P` argument that has a comma or a dot in it. Keep the quotes the commands above
+have; they work in every shell.
 
 ## Test sets
 
@@ -129,7 +132,7 @@ this property.
 The gating set is a process, not a package: gating checks are temporary, so there is no `gating` package and
 `-PtestSet=gating` fails with a message that points here. Before a pull request is marked ready:
 
-1. Run `./gradlew check :build-logic:test -PtestSet=component,deterministic`. It holds the real-build guards. After a
+1. Run `./gradlew check :build-logic:test "-PtestSet=component,deterministic"`. It holds the real-build guards. After a
    change to `build-logic/`, the root `settings.gradle.kts` or `build.gradle.kts`, `gradle/libs.versions.toml` or a
    module's build script, also run
    `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest`.
@@ -195,7 +198,7 @@ skips a job. Every job runs on Temurin JDK 21, and no job holds a registry crede
 
 | Job (required check) | Runs | What it runs |
 | --- | --- | --- |
-| `Build (windows-latest)` | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact. It runs every test that opens no GL context. |
+| `Build (windows-latest)` | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact. It runs every test of the modules that opens no GL context, and the component and deterministic sets of `build-logic`'s tests. |
 | `Compile (ubuntu-latest)` | `ubuntu-latest` | `./gradlew assemble testClasses jvmTestClasses jsTestClasses` |
 | `Compile (macos-latest)` | `macos-latest` | the same compile tasks |
 | `build-logic (TestKit)` | `windows-latest` | the three heavy `build-logic` suites with `--continue --no-build-cache` |

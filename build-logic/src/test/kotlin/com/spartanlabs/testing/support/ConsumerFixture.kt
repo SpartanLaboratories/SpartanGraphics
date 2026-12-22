@@ -1,6 +1,9 @@
 package com.spartanlabs.testing.support
 
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
+//endregion
 
 /**
  * A generated consumer build that includes a [RealBuildWorkspace] the way a game build does: `includeBuild(...)` under
@@ -24,14 +27,18 @@ internal class ConsumerFixture private constructor(
     /**
      * (Re)writes `build.gradle.kts` of the consumer. With [jvmTarget] other than 21 the Java and Kotlin targets are
      * pinned to it, so a [jvmTarget] of 17 makes the consumer ask for Java 17 artifacts.
+     *
+     * @param jvmTarget the Java feature release the consumer compiles for.
      */
     fun writeBuild(jvmTarget: Int = 21) {
         val pinnedTarget = if (jvmTarget == 21) "" else
+            //language=kotlin
             """
             |java { sourceCompatibility = JavaVersion.VERSION_$jvmTarget; targetCompatibility = JavaVersion.VERSION_$jvmTarget }
             |kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_$jvmTarget) } }
             |""".trimMargin()
         File(dir, "build.gradle.kts").writeText(
+            //language=kotlin
             """
             |plugins {
             |    `java-library`
@@ -50,6 +57,7 @@ internal class ConsumerFixture private constructor(
         dir.mkdirs()
         File(dir, "gradle.properties").writeText("org.gradle.jvmargs=$daemonJvmArgs\n")
         File(dir, "settings.gradle.kts").writeText(
+            //language=kotlin
             """
             |plugins { id("org.gradle.toolchains.foojay-resolver-convention") version "$foojayVersion" }
             |rootProject.name = "consumer"
@@ -62,12 +70,16 @@ internal class ConsumerFixture private constructor(
     }
 
     companion object {
+        // The plugin's line in the workspace's settings.gradle.kts; group 1 is its version.
+        //language=RegExp
         private val FOOJAY = Regex("""id\("org\.gradle\.toolchains\.foojay-resolver-convention"\) version "([^"]+)"""")
 
         /**
          * Deletes the consumer's `build` directory, then writes `settings.gradle.kts`, `build.gradle.kts`,
-         * `gradle.properties` and one source file into [dir].
+         * `gradle.properties` and one source file into [dir]. Blocks the calling thread until every file is written.
          *
+         * @param workspace the copy of the real build the consumer includes.
+         * @param dir the consumer's project directory; created when it does not exist.
          * @return the fixture, or a failure naming the missing foojay version, `version=` or `org.gradle.jvmargs=`
          * line, or the `build` directory it could not delete.
          */

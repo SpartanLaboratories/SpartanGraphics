@@ -1,12 +1,19 @@
 package com.spartanlabs.testing.deterministic.graphics.build
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.SpartanBuild
 import com.spartanlabs.graphics.build.parseTestSets
 import com.spartanlabs.graphics.build.testSetFilterPattern
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+//endregion
 
 /**
  * Set: deterministic. Guards: the fixed list of selectable test sets, the parsing of `-PtestSet` (`parseTestSets`) and

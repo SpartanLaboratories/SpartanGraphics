@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 0 # the whole history: the three-dot git diff below needs the merge base
       # git diff runs in a plain assignment, not inside a condition (where -e does not stop the script), so a failing
       # git diff (an unreachable base commit, no merge base) fails this step before it writes an output, and the four
       # jobs run. An empty file list is no evidence of a documentation-only change, so it reports relevant=true.

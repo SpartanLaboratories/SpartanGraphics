@@ -1,4 +1,10 @@
+// graphics-bom: the bill of materials of the family, a java-platform with no code. It keeps every artifact of this
+// repository on one version in a consumer's dependency graph.
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlabs.graphics.build.VerifyBomCoverage
+//endregion
 
 plugins {
     // Constraints only. allowDependencies() is deliberately not called, so a dependency added here by
@@ -12,8 +18,8 @@ plugins {
 // Every artifact this repository publishes, by module kind, and nothing else (no tests, samples or tooling).
 // Adding a module to settings.gradle.kts means adding it to one of these lists; verifyBomCoverage (below)
 // fails `check` when a list and the module scripts on disk disagree.
-val kmpModules = listOf("graphics-core")     // publications: <name> (root), <name>-jvm, <name>-js
-val jvmModules = listOf("graphics-desktop")  // publication:  <name>
+val kmpModules = listOf("graphics-core") // publications: <name> (root), <name>-jvm, <name>-js
+val jvmModules = listOf("graphics-desktop") // publication: <name>
 
 // The BOM project's own group and version. gradle.properties assigns the same values to every project, so
 // they equal each module's. Read here, not inside a block, where `group` and `name` mean something else.
