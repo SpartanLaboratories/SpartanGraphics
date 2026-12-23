@@ -110,18 +110,18 @@ criterion.
   no tags yet).
 - R14. GitHub Actions on Temurin JDK 21: `Build (windows-latest)` runs the full build and every
   non-GL test; `Compile (ubuntu-latest)` and `Compile (macos-latest)` compile; `build-logic
-  (TestKit)` on `windows-latest` runs the nested suites. All four are required checks. A pull
-  request that changes only documentation (files under `docs/` and Markdown files) skips the four
-  jobs, which then report success; any other change runs all four. Actions are pinned by major
-  tag. There is no release workflow.
-- R15. `main` is protected by classic branch protection: the four job names as required checks
-  bound to the GitHub Actions app, `strict`, a pull request with 0 approvals, conversations
-  resolved, force pushes and deletion blocked, administrators included. Beside it: merge commits
-  only, head branches deleted on merge, merge-commit title and body from the pull request, and a
-  read-only default workflow token. The repository settings and the protection are applied by
-  written procedures that read every write back from GitHub before the next step: the settings
-  after the G1 pull request's first green run and before its merge, the protection after the
-  merge.
+  (TestKit)` on `windows-latest` runs the nested suites. All but `Compile (macos-latest)` are
+  required checks. A pull request that changes only documentation (files under `docs/` and Markdown
+  files) skips the four jobs, which then report success; any other change runs all four. Actions
+  are pinned by major tag. There is no release workflow.
+- R15. `main` is protected by classic branch protection: `Build (windows-latest)`,
+  `Compile (ubuntu-latest)` and `build-logic (TestKit)` as required checks bound to the GitHub
+  Actions app, `strict`, a pull request with 0 approvals, conversations resolved, force pushes and
+  deletion blocked, administrators included. Beside it: merge commits only, head branches deleted on
+  merge, merge-commit title and body from the pull request, and a read-only default workflow token.
+  The repository settings and the protection are applied by written procedures that read every write
+  back from GitHub before the next step: the settings after the G1 pull request's first green run
+  and before its merge, the protection after the merge.
 
 **Repository files**
 
@@ -452,8 +452,8 @@ belongs in this build.
 ### S10. CI workflow
 
 - **Responsibility:** runs every guard of the build on every pull request that changes more than
-  documentation and on every push to `main`, under four literal job names that are also the
-  required checks.
+  documentation and on every push to `main`, under four literal job names. Three of them are also
+  the required checks; `Compile (macos-latest)` is not one.
 - **Placement:** `.github/workflows/ci.yml`.
 - **Owns:** a change detection job, `Detect build-relevant changes`, which is not a required
   check: on a pull request that changes only files under `docs/` and Markdown files it reports
@@ -494,20 +494,21 @@ belongs in this build.
   pull requests merge" true in GitHub's settings, binding the only maintainer too.
 - **Placement:** GitHub repository state, not files. Its procedure, payloads and rollback live in
   the unit plan and in `CONTRIBUTING.md`; the payload file itself is scratch.
-- **Owns:** classic branch protection on `main` by one idempotent `PUT
-  …/branches/main/protection` with the payload of `ci-release-and-branch-protection.md` §6.4.2
-  (four checks with `app_id: 15368`, `strict`, 0 approvals with stale-review dismissal,
-  conversation resolution, no force push, no deletion, linear history off, `enforce_admins:
-  true`); the repository settings `PATCH` (`allow_squash_merge=false`, `allow_rebase_merge=false`,
-  `delete_branch_on_merge=true`, `merge_commit_title=PR_TITLE`, `merge_commit_message=PR_BODY`) and
-  the workflow-token `PUT` (`default_workflow_permissions=read`); the order of operations
-  (§6.7 there): first green run creates the check names, settings before the merge, protection
-  after the merge within seven days of a green run, then a proof pull request with a refused
-  administrator merge and a rejected direct push. Each is a written procedure with its inputs and
-  the checks it must pass, and every write is read back from GitHub before the next step. The
-  proof pull request records the protection as applied in `final-implementation.md`. Beside them:
-  the escape hatch (`DELETE`/`POST …/enforce_admins`) and the later changes (one approval when a
-  second maintainer joins; replacing the check list when a job is renamed).
+- **Owns:** classic branch protection on `main` by one idempotent `PUT …/branches/main/protection`
+  with the payload of `ci-release-and-branch-protection.md` §6.4.2 (without its
+  `Compile (macos-latest)` entry: three checks with `app_id: 15368`, `strict`, 0 approvals with
+  stale-review dismissal, conversation resolution, no force push, no deletion, linear history off,
+  `enforce_admins: true`); the repository settings `PATCH` (`allow_squash_merge=false`,
+  `allow_rebase_merge=false`, `delete_branch_on_merge=true`, `merge_commit_title=PR_TITLE`,
+  `merge_commit_message=PR_BODY`) and the workflow-token `PUT`
+  (`default_workflow_permissions=read`); the order of operations (§6.7 there): first green run
+  creates the check names, settings before the merge, protection after the merge within seven days
+  of a green run, then a proof pull request with a refused administrator merge and a rejected direct
+  push. Each is a written procedure with its inputs and the checks it must pass, and every write is
+  read back from GitHub before the next step. The proof pull request records the protection as
+  applied in `final-implementation.md`. Beside them: the escape hatch
+  (`DELETE`/`POST …/enforce_admins`) and the later changes (one approval when a second maintainer
+  joins; replacing the check list when a job is renamed).
 - **Does not own:** the job names (S10 owns them; renaming one is a change to both).
 
 ### S13. Repository documentation
@@ -617,7 +618,7 @@ flowchart LR
   ci -->|gradlew :build-logic:integrationTest e2eTest nonfunctionalTest| tests
   rel -->|a version bump of version=| props
   rel -.->|relies on the CI gate on main| ci
-  gov -->|required checks = job names| ci
+  gov -->|required checks = three of the job names| ci
 
   client -->|includeBuild ../SpartanGraphics<br/>substitution by group:name| def
   ui -->|includeBuild, later| def
@@ -643,7 +644,7 @@ declared Gradle dependency (the classloader, the file scan, the copy of the buil
 | S8 → S1, S2, S7 | TestKit | a copy of the real build, mutated and restored | shared state (copy) | never `withPluginClasspath()`; nested runs name tasks and never run `check` or the `js` test task; `--no-build-cache` |
 | S10 → build | workflow steps | Gradle invocations by task name | call | task names are part of the CI contract: `build`, `:build-logic:check`, `:dokkaGeneratePublicationHtml`, `javadocJars`, `assemble testClasses jvmTestClasses jsTestClasses`, the three nested suites |
 | S11 → S1 | the release | `version=` from `gradle.properties`; the CHANGELOG | shared state | a change of that one line reaching `main` is a version bump, and every version bump is released; G1 changes it not |
-| S12 → S10 | protection | the four job `name` strings | shared state | rename a job only together with the protection's check list |
+| S12 → S10 | protection | the `name` strings of the three required jobs | shared state | rename a required job only together with the protection's check list |
 | consumers → S1 | `includeBuild("../SpartanGraphics")` | project substitution by `group:name` | composite | consumers depend on root coordinates; per-target coordinates are never substituted (KT-56161); the including build runs this build on **its** Gradle and compiles `build-logic` with **its** embedded Kotlin, which is why the floor is Gradle 9.0.0; the runtime flags in this build's `gradle.properties` do not apply to the consumer's invocation |
 
 ---
@@ -735,7 +736,7 @@ S8. Each surface below is open or closed as stated.
 | The BOM lists `kmpModules`, `jvmModules` | `graphics-bom/build.gradle.kts`, `verifyBomCoverage` | open: one entry per module | the lists | guarded by `check` |
 | The Dokka aggregate list `dokka(project(...))` | root build | open: one entry per library module, never the BOM | the list | guarded by `DokkaSourceSetGuardTest`'s `--dry-run` assertion |
 | The root hoist `plugins {}` block | root build | open: one line per plugin any module uses | the aliases | without the Kotlin aliases configuration fails in vanniktech's own check; without them and vanniktech's, `verifyDokkaSourceSets` fails; without Dokka's line the root script does not compile; `DokkaSourceSetGuardTest`'s two negative controls pin the first two |
-| The four CI job names | `ci.yml`, the protection | closed set of four until a stage adds a job (the Linux GL job later) | — | a change is a change to the protection's check list in the same step |
+| The four CI job names | `ci.yml`, the protection | closed set of four until a stage adds a job (the Linux GL job later); three of them are required checks | — | a change of a required one is a change to the protection's check list in the same step |
 | The published coordinates `io.github.spartanlaboratories:<folder>` and the shared version | consumers, the BOM, the composite substitution | closed by R2 and R3 | the version, in `gradle.properties` | Stable: the roadmap's one-version rule (§6) |
 | The composite-consumer floor (Gradle 9.0.0, JDK 17 or newer) | the game client, SpartanUI | — | — | stated in `CONTRIBUTING.md`; moves only when a plugin bump forces it, and the e2e test `CompositeConsumerFloorTest` is what fails first |
 
@@ -835,6 +836,7 @@ only installs the guard (S3) that makes every change to it visible.
 | A permanent CI job assembling `build-logic` on Gradle 9.0.0 | the e2e consumer test proves strictly more (substitution, the stdlib pin, the JVM-attribute failure) in the suite rather than the workflow | the heavy suite moving off the pull-request path |
 | A matrix for the compile jobs | required-check names with expressions are not proven; the Linux job diverges when it hosts GL tests | nothing |
 | One aggregate "CI passed" required check | hides which guarantee failed; an `always()` subtlety | the job count growing past what a protection list reads well with |
+| `Compile (macos-latest)` as a fourth required check | GitHub had a macOS machine for one of the first three runs, after a wait of 10 minutes, and cancels a job after 15; a required check that gets no machine blocks every pull request that changes code, and the job compiles the same tasks as the Ubuntu one | GitHub having macOS machines reliably, or a job that proves something only macOS can |
 | Workflow-level path filters | a filtered workflow leaves the required checks pending | nothing; the job-internal documentation-only skip on every job (S10) gives the same saving with the checks still reporting |
 | Running all four jobs on documentation-only pull requests | minutes of Windows and TestKit time on a change no job can fail on; a skipped job still reports its required check | a documentation file becoming a build or test input (the detection then counts it as code) |
 | A release workflow on pushed `v` tags creating the GitHub release | the release from the merged default branch creates the tag and the GitHub release itself, so a tag-triggered workflow would race it for the same release, and the tag style is not settled until G7 | a release that must be gated on a CI run of the tagged commit |
@@ -862,7 +864,7 @@ responsibility and a seam the next unit's plan can be written against.
 | U2 | `build-logic-conventions` | `build-logic/` settings and build (`kotlin-dsl`, catalog import, plugin-marker dependencies); the `pluginManagement { includeBuild("build-logic") }` block at the top of the root `settings.gradle.kts`, added with the directory it names; the three convention plugins; `Catalog.kt`, `SpartanBuild.kt`, `Floor.kt`, `PublicApi.kt`, `TestSets.kt`, `Docs.kt` with `VerifyDokkaSourceSets`, `VerifyBomCoverage.kt` with `bomCoverageProblems` | S2, S3, S4 (module part), S5, S6 (task part), S9 | U1 (catalog aliases, hoist) | 2nd |
 | U3 | `modules-and-bom` | `graphics-core/`, `graphics-desktop/`, `graphics-bom/` build scripts and POM text, each added through the "add a module" path of §8.3: its `include(...)` entry in `settings.gradle.kts`, its BOM list entry, and, for the two library modules, its `dokka(project(...))` entry in the root build; the three zero-byte dumps written by `updateKotlinAbi`; empty source trees; `kotlin-js-store/yarn.lock`; the three module READMEs | S6 (project part), S7 | U1 (settings, root build, catalog), U2 (convention ids, `VerifyBomCoverage`) | 3rd |
 | U4 | `build-logic-tests` | The seventeen test classes, `RealBuildWorkspace`, `ConsumerFixture`, `ModuleMetadata`, the probe scripts; the test-task wiring in `build-logic/build.gradle.kts` (`test` with the heavy sets excluded, `integrationTest`, `e2eTest`, `nonfunctionalTest`, `doNotCacheIf`, `upToDateWhen { false }`); the gating manual checks M1 to M10, whose outcomes go in the gating record. Built in two parts: U4a (the in-process tests and the test-task wiring) and U4b (the TestKit suites) | S8 | U2, U3 (the real build it copies; task and helper names) | 4th |
-| U5 | `ci-and-release` | `.github/workflows/ci.yml`: the change detection job and the four required jobs, with the documentation-only skip; no release workflow (S11 needs none) | S10 | U2, U4 (task names), U3 (module task names such as `jsTestClasses`) | 5th |
+| U5 | `ci-and-release` | `.github/workflows/ci.yml`: the change detection job and the four jobs, three of them required, with the documentation-only skip; no release workflow (S11 needs none) | S10 | U2, U4 (task names), U3 (module task names such as `jsTestClasses`) | 5th |
 | U6 | `repository-docs-and-rules` | Root `README.md`, `CONTRIBUTING.md` (with its pointer to the organisation's coding rules), `CHANGELOG.md` | S13 | U1–U5 for the commands, names and floor it documents | 6th |
 | U7 | `main-protection` | The written procedures for the GitHub settings: read the first run's check names, apply the repository settings before the merge, apply the protection after it within seven days of a green run, prove it in a proof pull request, each write read back from GitHub before the next step; the escape-hatch and later-change commands, whose text `CONTRIBUTING.md` (U6) carries | S12 | U5 (the four job names), the G1 pull request's first green run | 7th, around the merge: the repository settings after the pull request's first green run and before the merge, the protection after the merge |
 
@@ -889,7 +891,7 @@ U7 is a procedure around the merge, not a build stage.
 | U3 | Modules and the BOM | The three modules, their empty API dumps and the BOM build green through the add-a-module path. | work | |
 | U4a | Build-logic tests: in-process tests and test wiring | The component and deterministic classes run in :build-logic:test, and the heavy test tasks are wired off check. | work | |
 | U4b | Build-logic tests: TestKit suites | The integration, e2e and nonfunctional suites run against a copy of the real build. | work | |
-| U5 | CI workflow | The CI workflow runs the four required jobs with the documentation-only skip. | work | |
+| U5 | CI workflow | The CI workflow runs the four jobs with the documentation-only skip. | work | |
 | U6 | Repository documents | The README, CONTRIBUTING and CHANGELOG document the build as built. | work | |
 
 Each stage leaves the build green before the next starts:
@@ -918,10 +920,10 @@ Each stage leaves the build green before the next starts:
   four checks are green and U7's Procedure 1 (the repository settings) is verified.
 - No version moves (`0.1.0-SNAPSHOT` stays), nothing is published, and the CHANGELOG entry goes
   under `## [Unreleased]`.
-- After the merge, the only change is U7's proof pull request: a documentation pull request with
-  `Refs #3` that closes nothing and records the protection as applied in
-  `final-implementation.md`. The as-built reconciliation of the documents lands with the main
-  pull request.
+- After the merge, the only change is U7's proof pull request: it has `Refs #3`, closes nothing and
+  records the protection as applied in `final-implementation.md`. It also brings the documents and
+  the comments of `ci.yml` to three required checks. The rest of the as-built reconciliation of the
+  documents lands with the main pull request.
 - Deviations are recorded in `final-implementation.md`.
 
 One pull request fits the work:

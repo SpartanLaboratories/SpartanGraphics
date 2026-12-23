@@ -78,7 +78,7 @@ requires a change in another repository.
 | U4a, U4b | `build-logic/src/test/**` (17 classes, the harness, two probes); the test block of `build-logic/build.gradle.kts` |
 | U5 | `.github/workflows/ci.yml` |
 | U6 | root `README.md` (rewritten), `CONTRIBUTING.md`, `CHANGELOG.md` |
-| U7 | no file; GitHub settings only, and the protection record its proof pull request adds to `final-implementation.md` |
+| U7 | GitHub settings; and, in the pull request after the merge, the record of the protection in `final-implementation.md` and three required checks instead of four in `CONTRIBUTING.md`, the comments of `ci.yml` and the documents of this folder |
 
 There are no call sites: the repository holds no Kotlin source before or after G1.
 
@@ -89,14 +89,20 @@ There are no call sites: the repository holds no Kotlin source before or after G
   G1's carries its gating record.
 - **Workflow token:** read-only by default. The CI workflow declares `permissions:`; a future workflow
   that forgets to fails visibly instead of holding a write token.
-- **Protection of `main`:** four required checks bound to the GitHub Actions app, `strict`, a pull
-  request with 0 approvals, conversations resolved, no force push or deletion, administrators included.
+- **Protection of `main`:** three required checks bound to the GitHub Actions app
+  (`Build (windows-latest)`, `Compile (ubuntu-latest)`, `build-logic (TestKit)`), `strict`, a pull
+  request with 0 approvals, conversations resolved, no force push or deletion, administrators
+  included.
+  - `Compile (macos-latest)` runs and does not block: GitHub does not always have a macOS machine
+    free ([`final-implementation.md`](final-implementation.md#u7-repository-settings-and-protection)
+    §2, U7). A pull request can therefore merge although it does not compile on macOS.
   - A later pull request that changes only documentation (files under `docs/` and Markdown files) has
     its four jobs skipped, and they report success; every other pull request runs all four jobs, the
     `windows-latest` TestKit job among them.
   - No one can push to `main` or merge past a pending check without the escape hatch in
     `CONTRIBUTING.md`, "CI and branch protection".
-  - Renaming or adding a CI job is a change to the protection's check list in the same pull request.
+  - Renaming or adding a required CI job is a change to the protection's check list in the same pull
+    request.
 
 ### 3.3 Consumers
 
@@ -190,31 +196,41 @@ Settled on the local runs. Each holds, so no fallback is taken:
 - U5's W3 and W4: `gradlew` is committed `100755` and LF (B2, B3), and the root runs
   `:build-logic:check` and the three heavy test tasks by path.
 
-Waiting for CI's first runs, the pull request's and the first `push` run on `main`
-(`plan-ci-and-release.md` §7.1):
+Settled on CI's first runs, the pull request's and the first `push` run on `main`
+([`final-implementation.md`](final-implementation.md#44-the-runs-on-github) §4.4):
 
-- A6, the TestKit job's duration (item 4);
-- A9 on the compile jobs (item 5; fallback U5 §6.5);
-- W1, `./gradlew` in PowerShell on `windows-latest`; W2, the cache key of the two Windows jobs, on
-  the first `push` run on `main` (item 7); W6, the line ends of the Windows checkout; W7, the length
-  of the TestKit and `node_modules` paths on the runner.
+- A6, the TestKit job's duration: about 8 minutes, within the 15 that would move the heavy suite;
+- A9 on the compile jobs: neither sets up Node.js, so the task list stays;
+- W1: `./gradlew` runs in PowerShell on `windows-latest`;
+- W2: the two Windows jobs compute the same cache key, and neither saves an entry, for another
+  reason: the Gradle daemon still holds its lock files
+  ([#15](https://github.com/SpartanLaboratories/SpartanGraphics/issues/15)). What the shared key
+  does shows once that is fixed;
+- W7: the TestKit suites and `kotlinNpmInstall` pass on the runner's checkout path;
+- W6, the line ends of the Windows checkout, was not read; nothing depends on it.
 
-Waiting for the procedures around the merge:
+Settled by the procedures around the merge:
 
-- A7, the protection payload (U7 §6.5, Procedure 2).
+- A7, the protection payload: GitHub takes `checks` with an explicit `app_id` and no `contexts`.
 
 ### 6.2 After the merge
 
-- U7's Procedure 2 applies the protection, and its proof pull request, a documentation pull request
-  with `Refs #3` that closes nothing, records the protection as applied and the outcomes of P1 to P4 in
-  `final-implementation.md` (U7 §6.6, §6.7). The `FROM-CACHE` reading on a run with a restored cache
-  (U5 §7.1 item 6) is recorded there too.
+- The protection is applied, and the pull request that proves it, with `Refs #3`, closes nothing and
+  records it in
+  [`final-implementation.md`](final-implementation.md#45-the-settings-and-the-protection-of-main)
+  §4.5.
+- Open, to be read when it occurs:
+  - the four jobs skipped on a documentation-only pull request, with the required checks reporting
+    success (U5 §7.1 item 9), on the first pull request that changes only documentation;
+  - no `:build-logic` test task `FROM-CACHE` in a Windows job that restored its cache (U5 §7.1 item
+    6), once [#15](https://github.com/SpartanLaboratories/SpartanGraphics/issues/15) is fixed.
 
 ### 6.3 Later
 
 | When | Follow-up |
 | --- | --- |
 | Every wrapper or plugin bump | M6 (`./gradlew build --warning-mode all --no-configuration-cache --rerun-tasks`); the message fragments U4's tests assert, the hoist's two measured failures among them (architecture A1: vanniktech's "not able to access Kotlin plugin classes" and Dokka's warning, pinned by `DokkaSourceSetGuardTest` and `ConfigurationCacheTest`, re-measured with M1 when either changes); `kotlinUpgradeYarnLock` on a Kotlin Gradle plugin bump |
+| When GitHub has macOS machines reliably again, or a job proves something only macOS can | `Compile (macos-latest)` becomes a required check (`CONTRIBUTING.md`, "Later changes") |
 | If the TestKit job exceeds about 15 minutes | the heavy suite moves off the pull-request path |
 | GeneralTools' multiplatform build | `-PtestSet` in place of `-PtestLevel`, so one property selects sets across a composite of both builds |
 | First uat test | whether `check` runs `testing.uat` or a separate pre-release task does (MyGameTools #133 proposes the latter for its own build) |
@@ -239,6 +255,9 @@ What the build leaves open.
 - The multiplatform consumer `README.md` documents (`graphics-core` declared in `commonMain` with an
   explicit version) has no test. `CompositeConsumerFloorTest` builds the JVM consumer `README.md`
   documents: the BOM platform and `graphics-desktop`.
+- No required check proves that the build compiles on macOS; `Compile (macos-latest)` shows it when
+  GitHub has a machine. When it has none, GitHub marks the whole run as failed, so the CI badge of
+  `README.md` reads "failing" although every required check on `main` is green.
 - The escape hatch (removing and restoring administrator enforcement, `DELETE` then
   `POST .../protection/enforce_admins`) is not exercised against the live repository; its commands are
   taken from GitHub's REST reference and are documented in `CONTRIBUTING.md`.

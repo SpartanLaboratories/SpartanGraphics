@@ -6,14 +6,16 @@ skeleton": what was built, every deviation from the plans in this folder, the ac
 [`architecture.md`](architecture.md) §1 and the measurements behind it. What the change does to its surroundings, the
 outcome of the plans' assumptions, the follow-ups and the known gaps are in [`consequences.md`](consequences.md).
 
-- **Status:** stages U1 to U6 are built. U7, the repository settings and the protection of `main`, is a procedure
-  around the merge; it and the checks that read the pull request's CI runs follow
-  ([`consequences.md`](consequences.md#61-settled-by-g1s-own-first-runs) §6.1 and §6.2).
+- **Status:** stages U1 to U6 are built and on `main`. U7 is applied: the repository settings before the merge, the
+  protection of `main` after it (§4.5).
 - **Branch and commits:** `feature/3-g1-build-skeleton`, cut from `main` at `6c71ecb`. The code-landing commit is
   `4915039`: the skeleton, `3e134bd`, with a merge of `main` at `d90f9e4`, which changes no file of the build. After it
   36 files change in their comments and KDoc, their import groups and their wrapping, and three lines of code change:
   the two `failOnWarning` settings (U1, U2) and the order of the heavy test suites (U4a), all in §2. The three
   repository documents change with them (U6).
+- **The merge:** pull request [#14](https://github.com/SpartanLaboratories/SpartanGraphics/pull/14), merged on
+  2026-12-23 as `15d77ee`. What the runs on GitHub and the settings around the merge showed (§4.4, §4.5) reaches this
+  record through the pull request that follows it.
 - **Host of the measurements:** Windows 11, the JDK 21 toolchain and the Gradle 9.9.4 wrapper, on 2026-12-22 unless a
   measurement gives another date.
 - **Versions moved:** none. `version=0.1.0-SNAPSHOT` stays, and nothing is released.
@@ -289,7 +291,7 @@ the runs of §4.1, and `:build-logic:check` and `assemble testClasses jvmTestCla
 
 ### U6 Repository documents
 
-Two. The first is in layout only, under the 120-column rule of "All stages". `README.md`, `CONTRIBUTING.md` and
+Three. The first is in layout only, under the 120-column rule of "All stages". `README.md`, `CONTRIBUTING.md` and
 `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation,
 with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split
 across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the "Build
@@ -328,13 +330,37 @@ The second is in what the documents say:
 - `CHANGELOG.md` (§5.3): the Dokka entry under `## [Unreleased]` also says that a Dokka warning, such as a KDoc link to
   a name that does not exist, fails the documentation build.
 
+The third came after the merge: `CONTRIBUTING.md`, "CI and branch protection", names three required checks instead of
+four and says why `Compile (macos-latest)` is not one (U7). §5.2 of the plan is brought to the same text.
+
+### U7 Repository settings and protection
+
+Five. The payloads, the order of the writes and every read-back are otherwise those of `plan-main-protection.md` §6.
+
+- **Three required checks instead of four.** `Compile (macos-latest)` runs on every pull request that changes code and
+  is not required. In the first three runs GitHub had a macOS machine once, after a wait of 10 minutes, and cancelled
+  the job twice after 15 minutes without a machine. Other repositories report the same since about late October 2026
+  ([1](https://github.com/orgs/community/discussions/211885), [2](https://github.com/orgs/community/discussions/212069),
+  [3](https://github.com/orgs/community/discussions/214701)). As a required check it would block every pull request that
+  changes code until a machine is free, and today it compiles the same tasks as `Compile (ubuntu-latest)`. The payload
+  of Procedure 2 is the planned one without that entry, and the plans of this folder are brought to three checks.
+- **The protection followed a run on `main` that was not green as a whole** (§6.4, §6.5). Its one job without a success
+  was `Compile (macos-latest)`, for lack of a machine; the three required checks were green.
+- **The subject and the body of the merge commit** (§6.3). GitHub adds the pull request's number to the title,
+  `build: add the G1 build skeleton (#14)`, and wraps the body at 72 columns, which splits the rows of its tables over
+  several lines. The text is otherwise the description's; the tables read well on the pull request itself.
+- **The proof pull request changes more than this record** (§6.6): the documents and the comments of `ci.yml` that named
+  four required checks. A change of `ci.yml` counts as a change of code, so all its jobs run. The skip of a
+  documentation-only pull request (`plan-ci-and-release.md` §7.1 item 9) is therefore not shown by it.
+- **Where the outcomes are** (§6.7). The first runs, the settings before and after, and the check names are in the
+  description of pull request #14. This record has them in §4.4 and §4.5, added after the merge and not before it.
+
 ---
 
 ## 3. Acceptance
 
-The requirements of [`architecture.md`](architecture.md) §1, each with its outcome on this host. A criterion that reads
-the pull request's CI runs or the procedures of U7 waits for them
-([`consequences.md`](consequences.md#61-settled-by-g1s-own-first-runs) §6.1 and §6.2).
+The requirements of [`architecture.md`](architecture.md) §1, each with its outcome on this host and, where it
+reads them, in the runs on GitHub (§4.4) and the settings of U7 (§4.5).
 
 | Requirement | Outcome |
 | --- | --- |
@@ -342,17 +368,17 @@ the pull request's CI runs or the procedures of U7 waits for them
 | R2, identity and substitution | Met. A consumer's `includeBuild` substitutes `io.github.spartanlaboratories:graphics-desktop`, and with it `graphics-core` and `graphics-bom`, by projects of the included build, with no substitution rule: `CompositeConsumerFloorTest`, and the game client in M3 and M4 (§4.3). |
 | R3, one version | Met. `version=0.1.0-SNAPSHOT` is set in `gradle.properties` and in no build script; `PublishedMetadataTest` reads it there and requires every constraint of the BOM at it. |
 | R4, nothing of later stages | Met. No dependency, plugin or module brings LWJGL, GeneralTools, kotlinx.coroutines or `graphics-gl`. Outside `docs/`, LWJGL, GeneralTools and `graphics-gl` are named only in prose: the READMEs of the two library modules, the CHANGELOG and the published description of `graphics-desktop`; kotlinx.coroutines is not named. |
-| R5, the wrapper | Met on this host: the build runs on Gradle 9.9.4, and B1, B4 and B5 hold (§4.3). CI's wrapper validation waits for the pull request (`plan-ci-and-release.md` §7.1 item 7). |
+| R5, the wrapper | Met. The build runs on Gradle 9.9.4, B1, B4 and B5 hold (§4.3), and every job of CI that builds validates the wrapper (§4.4). |
 | R6, the catalog and `build-logic` | Met. Every version, library and plugin entry of `gradle/libs.versions.toml` is used. The one plugin or library version the build names outside it is the foojay resolver's in `settings.gradle.kts`, since settings plugins cannot read a catalog; the consumer that `CompositeConsumerFloorTest` writes names its own floor versions. The root classpath carries the catalog's plugin versions (B6), and `build-logic` holds the three convention plugins. |
 | R7, the floor | Met. `PublishedMetadataTest` requires `org.gradle.jvm.version` 21 and `kotlin-stdlib` `requires 2.2.0` on every JVM variant of both library modules; `CompilerContractTest` requires the 2.2 language and API versions on every compile task and JVM 21 bytecode from a 21 toolchain. |
 | R8, the composite floor | Met. `CONTRIBUTING.md` states Gradle 9.0.0 under "Floor", `CompositeConsumerFloorTest` builds a Kotlin 2.1.20 consumer on Gradle 9.0.0 that includes a copy of this build, and `build-logic` assembles on Gradle 9.0.0 (M2). |
 | R9, the public-API guard | Met. `ExplicitApiTest` fails a declaration with no visibility modifier in both library modules. `AbiGuardTest` finds the ABI check of both under `check`, and none of the BOM; it fails an unrecorded public declaration and accepts a dump with CRLF line ends. The three dumps are committed at 0 bytes (C2), and the BOM has no `api` directory (`RepositoryContractTest`). In a clone with `core.autocrlf=true`, `updateKotlinAbi check` leaves the tree clean (M8). |
-| R10, Dokka | Met on this host. The javadoc jars are built from `dokkaGeneratePublicationHtml`; a module with no source passes the guard, and a module whose Dokka cannot see the Kotlin plugin fails it (`DokkaSourceSetGuardTest`, `ConfigurationCacheTest`); the root aggregates one site with Dokka's default theme and the footer (M9). No GitHub Pages site exists. CI's build of the site waits for the pull request (item 8). |
+| R10, Dokka | Met. The javadoc jars are built from `dokkaGeneratePublicationHtml`; a module with no source passes the guard, and a module whose Dokka cannot see the Kotlin plugin fails it (`DokkaSourceSetGuardTest`, `ConfigurationCacheTest`); the root aggregates one site with Dokka's default theme and the footer (M9). No GitHub Pages site exists. CI builds the site and uploads it as `api-docs-html` (§4.4). |
 | R11, the test sets | Met. `-PtestSet` takes the six set names and filters every test task, and with no set selected every set runs (`TestSetsTest`, `ConfigureTestSetsTest`, `TestSetFilterTest`); no source set holds a `testing.gating` package (`RepositoryContractTest`). The conventions declare the test dependencies, so the probes run with none added (T10). |
 | R12, the tested build logic | Met. 115 tests in the five sets (§1). No test task of `build-logic` is loaded from the build cache: in the clone of M8, which shared the local build cache, 19 tasks were loaded from it, none of them a test task, and `:build-logic:test` ran. |
 | R13, publishing | Met for G1. `spartangraphics.publishing` applies vanniktech 0.37.0 (B6), the `graphics-desktop` POM names `graphics-core-jvm` and imports the BOM (`PublishedMetadataTest`), `ci.yml` publishes nothing, and the version does not move. The first release is G7's. |
-| R14, CI | Waits for the pull request's runs: `plan-ci-and-release.md` §7.1 items 3 to 10, and item 1, which the first run's own parse decides, since no workflow linter or YAML parser is installed on this host. Items 2 and 12 hold (§4.3). |
-| R15, the protection and the settings | Waits for U7: the settings after the pull request's first green run and before the merge, the protection after it. |
+| R14, CI | Met, with one observation open. GitHub parses `ci.yml` and runs its five jobs under the planned names, each within its time limit when it has a machine (§4.4); items 2 and 12 of `plan-ci-and-release.md` §7.1 hold (§4.3). Item 9, the four jobs skipped on a documentation-only pull request, is seen on the first such pull request; the detection's own script gives the right answer for it (item 12). |
+| R15, the protection and the settings | Met, with three required checks (§2, U7). Every setting and every field of the protection reads back from GitHub as written (§4.5). |
 | R16, the repository files | Met. The files of U1, U3 and U6 exist, and no `.aiassistant/`, `dependabot.yml` or `CODEOWNERS` is in the tree. |
 
 ---
@@ -412,8 +438,49 @@ In a copy of the build outside the checkout, with a KDoc link to a name that doe
 | C2, C6 | The dumps and the Yarn lock on the committed tree | The three dumps are blob `e69de29`, 0 bytes. `kotlin-js-store/yarn.lock` is stored with LF line ends (`i/lf`, `eol: lf`); the build on Windows writes it with CRLF (`w/crlf`), and `git status` reports no change |
 | C10, Dokka's source sets | `verifyDokkaSourceSets` of both library modules at `--info` | `Dokka documents [commonMain, jsMain, jvmMain, webMain] in :graphics-core` and `[main] in :graphics-desktop`, with no Dokka warning |
 | D1, the documented commands | Every command `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` gave at `4915039`, in the clone of M8, from Git Bash; then the arguments of every command the documents give, as Windows PowerShell 5.1 passes them on | Each as the documents describe; every argument arrives whole, with the quotes the documents now have (§2, U6). `-Pspartangraphics.testkitRoot`, documented since, moved the nested builds of three integration-set classes and of `nonfunctionalTest` to a short path, where they passed |
-| D3, the links | Every link of the three documents | Each resolves, except the CI workflow page and the badge, which exist once `ci.yml` is on `main` |
+| D3, the links | Every link of the three documents | Each resolves; the CI workflow page and the badge since `ci.yml` is on `main` (2026-12-23) |
 | D10, the rendering | `README.md` and `CONTRIBUTING.md` in a Markdown preview: tables, nested fences and the badge | As intended (2026-12-22, 02:15Z) |
 | D11, the protection commands | The eight `gh api` commands of `CONTRIBUTING.md`, the escape hatch and the later changes, read against GitHub's REST reference for branch protection, API version 2026-03-10 | The same paths, methods and fields |
 | `plan-ci-and-release.md` §7.1 item 2 | The tasks of the three Gradle command lines of `ci.yml`, run for real (§2, U5); `grep -hE '^    name: ' .github/workflows/ci.yml`; `git ls-files -s gradlew` | Every task name resolves; the four required job names and `Detect build-relevant changes`; `100755` |
 | `plan-ci-and-release.md` §7.1 item 12 | The `diff` step's script, cut from the built `ci.yml`, run with bash as item 12 gives it, with `HEAD` at `4915039` (18:56Z) | The five outcomes item 12 gives: `exit=128 []` after git's `fatal:` line for the unreachable base; `relevant=true` for the empty diff, the missing base and `6706d9b`; `relevant=false` for the change under `docs/` alone. The same five held at `6c71ecb` (2026-11-23, 01:49Z) |
+
+### 4.4 The runs on GitHub
+
+Three runs of `ci.yml`, each on a change that builds, so the change detection reports `relevant=true` and every job
+runs. Every check is reported by GitHub Actions (app 15368), under the `name:` its job has in `ci.yml`.
+
+| Check | [`d1e726d`](https://github.com/SpartanLaboratories/SpartanGraphics/actions/runs/51153474621), pull request, 2026-12-22 19:48Z | [`4595088`](https://github.com/SpartanLaboratories/SpartanGraphics/actions/runs/51222986629), pull request, 2026-12-23 01:55Z | [`15d77ee`](https://github.com/SpartanLaboratories/SpartanGraphics/actions/runs/51227780751), `main`, 2026-12-23 02:24Z |
+| --- | --- | --- | --- |
+| `Detect build-relevant changes` | 5 s | 5 s | 3 s |
+| `Build (windows-latest)` | 3 min 15 s | 2 min 14 s | 3 min 35 s |
+| `Compile (ubuntu-latest)` | 1 min 53 s | 1 min 52 s | 1 min 59 s |
+| `Compile (macos-latest)` | no machine: cancelled after 15 min | 2 min 8 s, after a wait of 10 min | no machine: cancelled after 15 min |
+| `build-logic (TestKit)` | 8 min 14 s | 7 min 54 s, on its second attempt | 7 min 58 s |
+
+A time without a remark is that of a success. The first attempt of `build-logic (TestKit)` on `4595088` ended after
+32 s, before any test, because the download of Gradle timed out.
+
+- **Node.js on the compile jobs** (A9): neither runs `kotlinNodeJsSetup` or `kotlinNpmInstall`. `Build` runs both.
+- **The build cache:** no task of `:build-logic` is `FROM-CACHE` in any run. The only tasks that are, three Dokka
+  javadoc jars in `Build`, come from the same run.
+- **The wrapper:** `setup-gradle` validates it in every job that builds.
+- **Deprecations:** none in any run.
+- **The documentation artifact:** `api-docs-html` is 494163 bytes; the one of `4595088` was downloaded, and its
+  `index.html` is not empty.
+- **The Gradle cache:** a pull request only reads it. On `main`, `Compile (ubuntu-latest)` saved its entry. The two
+  Windows jobs did not: the Gradle daemon still held its lock files when the cache was packed
+  ([#15](https://github.com/SpartanLaboratories/SpartanGraphics/issues/15)).
+- **The read-only token:** the run on `main` is the first under it, and no job failed for a missing permission.
+
+### 4.5 The settings and the protection of `main`
+
+| Step | Outcome, read from GitHub |
+| --- | --- |
+| Before (§6.1.1) | Merge, squash and rebase merges allowed; branches kept after a merge; `MERGE_MESSAGE` and `PR_TITLE`; auto-merge off; the workflow token can write; `main` not protected; no ruleset |
+| Procedure 1 (§6.2), 2026-12-23 02:22Z | `{"allow_auto_merge":false,"allow_merge_commit":true,"allow_rebase_merge":false,"allow_squash_merge":false,"delete_branch_on_merge":true,"merge_commit_message":"PR_BODY","merge_commit_title":"PR_TITLE"}` and `{"default_workflow_permissions":"read","can_approve_pull_request_reviews":false}` |
+| The merge (§6.3), 02:24:46Z | `15d77ee`, with two parents; #3 closed; the head branch answers `404 Branch not found` |
+| The run on `main` (§6.4), 02:24Z to 02:40Z | The three required checks green; `Compile (macos-latest)` cancelled (§4.4) |
+| Procedure 2 (§6.5), 13:11Z | `{"allow_deletions":false,"allow_force_pushes":false,"approvals":0,"block_creations":false,"checks":[{"app_id":15368,"context":"Build (windows-latest)"},{"app_id":15368,"context":"Compile (ubuntu-latest)"},{"app_id":15368,"context":"build-logic (TestKit)"}],"code_owner_reviews":false,"conversation_resolution":true,"dismiss_stale_reviews":true,"enforce_admins":true,"last_push_approval":false,"linear_history":false,"lock_branch":false,"restrictions":null,"strict":true}`. GitHub took the payload with `checks` and no `contexts` (A7), so the fallback body was not used |
+
+Procedure 3 (§6.6) runs on the pull request that adds this section; its outcomes follow here before that pull request
+merges.

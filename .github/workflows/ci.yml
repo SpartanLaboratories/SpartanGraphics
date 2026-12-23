@@ -1,15 +1,16 @@
 name: CI
 
-# Every job `name:` below except `Detect build-relevant changes` is a REQUIRED STATUS CHECK of main's branch
-# protection (CONTRIBUTING.md, "CI and branch protection"). Rename or add a job only together with the protection's
-# check list, in the same step; a renamed job leaves the old name "Expected - waiting for status" forever.
+# Every job `name:` below except `Detect build-relevant changes` and `Compile (macos-latest)` is a REQUIRED STATUS
+# CHECK of main's branch protection (CONTRIBUTING.md, "CI and branch protection"). Rename or add a required job only
+# together with the protection's check list, in the same step; a renamed job leaves the old name "Expected - waiting
+# for status" forever.
 #
 # Why no `paths:` / `branches:` filter on pull_request: a workflow that is skipped by a filter leaves its required
 # checks pending and blocks the merge. Documentation-only pull requests are skipped inside the workflow instead: the
 # `changes` job reports relevant=false when a pull request changes only files under docs/ and Markdown files, and
-# each of the four required jobs then skips itself (a skipped job reports success, so its required check still
-# reports). Any other change runs all four jobs. Only an explicit `false` skips, so a failed or cancelled detection
-# runs everything. See docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md, section 6.4.
+# each of the four jobs then skips itself (a skipped job reports success, so a required check still reports). Any
+# other change runs all four jobs. Only an explicit `false` skips, so a failed or cancelled detection runs
+# everything. See docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md, section 6.4.
 
 on:
   push:
@@ -143,6 +144,7 @@ jobs:
       - name: Compile
         run: ./gradlew assemble testClasses jvmTestClasses jsTestClasses
 
+  # Not a required check: a pull request shows its result, and can merge without it.
   compile-macos:
     name: Compile (macos-latest)
     needs: changes

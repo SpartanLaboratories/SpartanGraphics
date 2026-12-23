@@ -7,8 +7,8 @@
   Detail source: [`research/ci-release-and-branch-protection.md`](research/ci-release-and-branch-protection.md)
   §6.1–§6.3, §6.6, §6.8, F1–F16.
 - **Branch:** `feature/3-g1-build-skeleton`, cut from `main` @ `6c71ecb` (shared by U1–U6; one pull request closing #3).
-- **What this plans:** `.github/workflows/ci.yml` (a change-detection job and the four required jobs), the manual checks that prove it,
-  and the seams it has with the other six units. Releases need no workflow in this repository (§5.2).
+- **What this plans:** `.github/workflows/ci.yml` (a change-detection job and four jobs, three of them required checks), the manual checks
+  that prove it, and the seams it has with the other six units. Releases need no workflow in this repository (§5.2).
 - **Status:** planning only; nothing is built or run.
 - **Target:** G1, version `0.1.0-SNAPSHOT`; nothing is released or published by this unit.
 
@@ -18,9 +18,9 @@
 
 ### 1.1 Requirements (architecture R14, R15's check names, S10)
 
-- R-a. `ci.yml` runs on every pull request and every push to `main`. Four plain jobs have the `name:` strings that are the required
-  checks: `Build (windows-latest)`, `Compile (ubuntu-latest)`, `Compile (macos-latest)`, `build-logic (TestKit)`. A fifth job,
-  `Detect build-relevant changes`, is not a required check and its name is none of the four.
+- R-a. `ci.yml` runs on every pull request and every push to `main`. Four plain jobs have fixed `name:` strings: `Build (windows-latest)`,
+  `Compile (ubuntu-latest)`, `Compile (macos-latest)`, `build-logic (TestKit)`. All but `Compile (macos-latest)` are required checks. A
+  fifth job, `Detect build-relevant changes`, is not a required check and its name is none of the four.
 - R-b. `Build (windows-latest)` runs `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`
   and uploads `build/dokka/html` as a workflow artifact. `windows-latest` is the one runner that runs every non-GL test (none exist in G1).
 - R-c. The two compile jobs run `./gradlew assemble testClasses jvmTestClasses jsTestClasses` after a check that `gradlew` is committed
@@ -34,19 +34,19 @@
   value per workflow equals `SpartanBuild.JVM_LEVEL`.
 - R-f. Triggers: `pull_request` (no branch or path filter), `push` to `main`, `workflow_dispatch`. Concurrency group `ci-${{ github.ref }}`
   cancels only pull-request runs. Workflow-level `permissions: contents: read`.
-- R-g. A pull request that changes only files under `docs/` and Markdown files skips the four required jobs from inside the workflow
-  (§6.4); a skipped job reports success, so the four required checks still report. Any other change, and a pull request whose diff
+- R-g. A pull request that changes only files under `docs/` and Markdown files skips the four jobs from inside the workflow
+  (§6.4); a skipped job reports success, so the three required checks still report. Any other change, and a pull request whose diff
   lists no file, runs all four. A failed or cancelled change detection never skips a job.
 - R-h. Releases need no workflow here: every version bump is released automatically from the merged default branch with
   `publishAndReleaseToMavenCentral`, then tagged in the repository's existing style and given a GitHub release from the CHANGELOG.
   Signing keys and Central Portal credentials never enter CI. G1 moves no version and releases nothing; the first release is G7's
-  `0.1.0`, whose tag style is settled then (the repository has no tags yet). The CI gate on `main` (the four required checks, §6.1) is
+  `0.1.0`, whose tag style is settled then (the repository has no tags yet). The CI gate on `main` (the three required checks, §6.1) is
   what a release relies on.
 - R-i. The job names of `ci.yml` are unique across the repository's workflows, which hold no other workflow in G1.
 
 ### 1.2 Non-goals
 
-- No branch protection, no repository settings: those are U7's procedures, which consume the four names above.
+- No branch protection, no repository settings: those are U7's procedures, which consume the names above.
 - No `dependabot.yml`, no `CODEOWNERS`, no build scans, no Develocity, no SHA-pinning requirement or pin-bump procedure, no workflow-level
   `paths:` or `branches:` filter, no `merge_group` trigger, no `schedule`.
 - No release workflow, no tag trigger, no publishing and no GitHub-release creation from this repository's workflows (§5.2).
@@ -136,11 +136,11 @@ flowchart LR
     chg -->|needs| cm
     chg -->|needs| t
   end
-  ci -->|four required job names| prot[U7: required checks]
+  ci -->|three required job names| prot[U7: required checks]
 ```
 
-The four required jobs depend only on `changes`; there is no `needs:` between them: each is its own required check and a failure in one
-does not hide the others. They are **plain jobs, not a matrix**: a required-check name is the job's `name:`, a literal is the safest
+The four jobs depend only on `changes`; there is no `needs:` between them: each is its own check and a failure in one does not hide the
+others. They are **plain jobs, not a matrix**: a required-check name is the job's `name:`, a literal is the safest
 binding, and the two compile jobs will diverge (the Linux job later hosts the GL tests, and `Compile (<os>)` then differs in steps and
 name). Job `name:` is independent of `runs-on:`, so a `-latest` label that moves can be pinned (for example `runs-on: windows-2025`)
 without renaming the check.
@@ -148,7 +148,7 @@ without renaming the check.
 **Why there is no path filter.** A workflow skipped by `paths:`/`branches:` leaves its required checks "Pending" and blocks the merge
 (F2). Documentation pull requests are frequent here (every plan is committed), so the workflow always starts and each of the four jobs
 skips itself with a job condition inside it (§6.4): a pull request that changes only files under `docs/` and Markdown files skips the four
-jobs, and a skipped job reports success, so the four required checks still report. Any other change runs all four. Only an explicit
+jobs, and a skipped job reports success, so the three required checks still report. Any other change runs all four. Only an explicit
 `relevant == 'false'` skips, so a failed or cancelled detection runs everything.
 
 **Why `push: branches: [main]` exists.** `setup-gradle` writes the cache only from `main`; pull-request runs read what the last `main` run
@@ -186,16 +186,17 @@ One new file. Nothing existing changes.
 ```yaml
 name: CI
 
-# Every job `name:` below except `Detect build-relevant changes` is a REQUIRED STATUS CHECK of main's branch
-# protection (CONTRIBUTING.md, "CI and branch protection"). Rename or add a job only together with the protection's
-# check list, in the same step; a renamed job leaves the old name "Expected - waiting for status" forever.
+# Every job `name:` below except `Detect build-relevant changes` and `Compile (macos-latest)` is a REQUIRED STATUS
+# CHECK of main's branch protection (CONTRIBUTING.md, "CI and branch protection"). Rename or add a required job only
+# together with the protection's check list, in the same step; a renamed job leaves the old name "Expected - waiting
+# for status" forever.
 #
 # Why no `paths:` / `branches:` filter on pull_request: a workflow that is skipped by a filter leaves its required
 # checks pending and blocks the merge. Documentation-only pull requests are skipped inside the workflow instead: the
 # `changes` job reports relevant=false when a pull request changes only files under docs/ and Markdown files, and
-# each of the four required jobs then skips itself (a skipped job reports success, so its required check still
-# reports). Any other change runs all four jobs. Only an explicit `false` skips, so a failed or cancelled detection
-# runs everything. See docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md, section 6.4.
+# each of the four jobs then skips itself (a skipped job reports success, so a required check still reports). Any
+# other change runs all four jobs. Only an explicit `false` skips, so a failed or cancelled detection runs
+# everything. See docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md, section 6.4.
 
 on:
   push:
@@ -329,6 +330,7 @@ jobs:
       - name: Compile
         run: ./gradlew assemble testClasses jvmTestClasses jsTestClasses
 
+  # Not a required check: a pull request shows its result, and can merge without it.
   compile-macos:
     name: Compile (macos-latest)
     needs: changes
@@ -392,7 +394,7 @@ Details the text above fixes:
 - `${{ env.JAVA_VERSION }}` in `with:` reads the workflow-level `env`; it is the only place the workflow names the JDK level.
 - `actions/checkout` takes no `persist-credentials` override, and no `fetch-depth` override except in `changes`, which diffs against the
   pull request's base commit and so needs history; nothing in the build reads history and none of these jobs pushes.
-- The `changes` job runs no Java and no Gradle; `ubuntu-latest` runs it in seconds. Its name and id are none of the four required names.
+- The `changes` job runs no Java and no Gradle; `ubuntu-latest` runs it in seconds. Its name and id are none of the four jobs' names.
 - The `diff` step runs under `shell: bash`, which GitHub runs as `bash --noprofile --norc -eo pipefail {0}` (the default on Linux is
   `bash -e {0}`; the script needs bash for `<<<` either way). Under `-e` a command substitution that fails in a plain assignment stops
   the script, while a command that fails inside an `if` or `||` condition only makes the condition false. The file list is therefore
@@ -412,7 +414,7 @@ This repository gets no `release.yml`, no tag trigger and no workflow that publi
 automatically from the merged default branch with `publishAndReleaseToMavenCentral`, then tagged in the repository's existing style and
 given a GitHub release from the CHANGELOG. Signing keys and Central Portal credentials never enter CI. G1 moves no version and releases
 nothing; the first release is G7's `0.1.0`, whose tag style is settled then (the repository has no tags yet). The CI gate on `main` (the
-four required checks of §6.1, plus the `push` run on `main`) is what a release relies on, which is why every one of them must stay
+three required checks of §6.1, plus the `push` run on `main`) is what a release relies on, which is why every one of them must stay
 required.
 
 ---
@@ -421,18 +423,19 @@ required.
 
 ### 6.1 Provided to U7 `main-protection` and U6
 
-Job names, character for character (the required checks; each is the `name:` string and nothing else):
+Job names, character for character (each is the `name:` string and nothing else):
 
 | Workflow | Job id | `name:` | Required check |
 | --- | --- | --- | --- |
 | `ci.yml` | `build` | `Build (windows-latest)` | yes |
 | `ci.yml` | `compile-ubuntu` | `Compile (ubuntu-latest)` | yes |
-| `ci.yml` | `compile-macos` | `Compile (macos-latest)` | yes |
+| `ci.yml` | `compile-macos` | `Compile (macos-latest)` | no |
 | `ci.yml` | `build-logic-testkit` | `build-logic (TestKit)` | yes |
 | `ci.yml` | `changes` | `Detect build-relevant changes` | no |
 
-Only the first four are required checks; the `changes` job's name is none of them and it appears in the checks list of every run. The
-workflow `name:` value (`CI`) is not part of any check name. The GitHub Actions app id for the check binding is 15368 (U7's payload).
+The two jobs that are not required checks appear in the checks list of every run as well. `Compile (macos-latest)` was planned as a
+required check and is not one, because GitHub does not always have a macOS machine free (`final-implementation.md` §2, U7). The workflow
+`name:` value (`CI`) is not part of any check name. The GitHub Actions app id for the check binding is 15368 (U7's payload).
 
 ### 6.2 Consumed from U1–U4
 
@@ -447,12 +450,12 @@ The task names are part of the CI contract; renaming one is a change to `ci.yml`
 
 ### 6.3 What U6 `repository-docs-and-rules` documents
 
-- **README / CONTRIBUTING, CI overview:** the four jobs and what each proves (Windows: every non-GL test, ABI check, Dokka site,
-  javadoc jars, build-logic unit sets; Ubuntu and macOS: compile only; TestKit: the nested suites); that they are required checks on every
-  pull request; where the Dokka site artifact is found (`api-docs-html`, 14 days); that `workflow_dispatch` runs do not satisfy a required
-  check; that a rename of a job is a change to the protection's check list in the same step.
+- **README / CONTRIBUTING, CI overview:** the four jobs and what each proves (Windows: every non-GL test, ABI check, Dokka site, javadoc
+  jars, build-logic unit sets; Ubuntu and macOS: compile only; TestKit: the nested suites); that all but the macOS one are required checks
+  on every pull request; where the Dokka site artifact is found (`api-docs-html`, 14 days); that `workflow_dispatch` runs do not satisfy a
+  required check; that a rename of a job is a change to the protection's check list in the same step.
 - **The documentation-only skip (§6.4):** a pull request that changes only files under `docs/` and Markdown files skips the four jobs and
-  the four required checks still report; any other change runs all four; the `Detect build-relevant changes` job is not a required check.
+  the three required checks still report; any other change runs all four; the `Detect build-relevant changes` job is not a required check.
 - **What a release relies on:** the CI gate on `main` (§5.2); the release text itself is U6's.
 - **The escape hatch:** the `enforce_admins` `DELETE`/`POST` pair (from U7's procedure).
 - **The instruction to add each new target's `<target>TestClasses` to the compile jobs** (also a comment in `ci.yml`).
@@ -466,16 +469,16 @@ The task names are part of the CI contract; renaming one is a change to `ci.yml`
 one) and writes `relevant=false` only when the list holds at least one file and every one of them is under `docs/` or ends in `.md`;
 otherwise it writes `relevant=true`. An empty list is no evidence of a documentation-only change, so it gives `relevant=true`. The list
 is taken in a plain assignment, never inside a condition, so a `git diff` that fails (a base commit the clone cannot reach, no merge
-base) fails the step before it writes any output (§5.1). Each of the four required jobs carries:
+base) fails the step before it writes any output (§5.1). Each of the four jobs carries:
 
 ```yaml
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.relevant != 'false' }}
 ```
 
-| Change | `relevant` | The four required jobs |
+| Change | `relevant` | The four jobs |
 | --- | --- | --- |
-| a pull request changing only files under `docs/` and Markdown files | `false` | skipped; each reports success, so the four required checks still report |
+| a pull request changing only files under `docs/` and Markdown files | `false` | skipped; each reports success, so the three required checks still report |
 | a pull request changing any other file (including `.github/` files and any non-Markdown file outside `docs/`) | `true` | all four run |
 | a pull request whose diff against its base lists no file | `true` | all four run |
 | a push to `main` or a manual run (no base commit) | `true` | all four run |
@@ -512,16 +515,15 @@ is committed, the rest read the pull request's runs.
    YAML parser, and rely on GitHub's own parse on the first run: an invalid workflow shows as an annotated failure on the pull request.
    Record which was used.
 2. **Task names resolve.** From the finished tree, run the exact Gradle command lines as dry runs, to prove task selection (W4) before CI
-   does:
-   `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --dry-run`,
+   does: `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --dry-run`,
    `./gradlew assemble testClasses jvmTestClasses jsTestClasses --dry-run`,
-   `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest --dry-run`.
-   Also the job-name strings are as §6.1 (`grep -hE '^    name: ' .github/workflows/ci.yml` prints the four required names and
-   `Detect build-relevant changes`). After the change set is committed, `git ls-files -s gradlew` shows `100755`.
-3. **The check names.** On the first pull-request run, the checks list shows exactly `Build (windows-latest)`,
-   `Compile (ubuntu-latest)`, `Compile (macos-latest)` and `build-logic (TestKit)` plus `Detect build-relevant changes`, no more
-   (`gh api repos/SpartanLaboratories/SpartanGraphics/commits/<head-sha>/check-runs --jq '.check_runs[].name'` is a GET). Compare the four
-   with U7's list character for character; the fifth is not on it.
+   `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest --dry-run`. Also the job-name strings are
+   as §6.1 (`grep -hE '^    name: ' .github/workflows/ci.yml` prints the names of the four jobs and `Detect build-relevant changes`).
+   After the change set is committed, `git ls-files -s gradlew` shows `100755`.
+3. **The check names.** On the first pull-request run, the checks list shows exactly `Build (windows-latest)`, `Compile (ubuntu-latest)`,
+   `Compile (macos-latest)` and `build-logic (TestKit)` plus `Detect build-relevant changes`, no more
+   (`gh api repos/SpartanLaboratories/SpartanGraphics/commits/<head-sha>/check-runs --jq '.check_runs[].name'` is a GET). Compare the
+   three required ones with U7's list character for character; the macOS job and the detection are not on it.
 4. **Durations recorded.** The wall-clock time of each job on the first green run, and the cold/warm difference on the second. The
    TestKit duration is compared with the 15-minute threshold of A6. Within it, the job stays as written. Beyond it, the documentation-only
    skip already in place does not shorten a code pull request; the relief is moving the heavy suite off the pull-request path (a follow-up,
@@ -536,10 +538,10 @@ is committed, the rest read the pull request's runs.
    saved (and W2's duplicate-key warning, if any).
 8. **Artifacts.** `api-docs-html` is downloadable and its `index.html` is non-empty; on a deliberately failing run (optional), the report
    artifacts upload.
-9. **The documentation-only skip (§6.4).** The first pull-request run changes code and shows all four required jobs running. A pull
-   request that changes only files under `docs/` and Markdown files (U7's proof pull request, when it carries documentation) shows
-   `Detect build-relevant changes` green and the four required jobs skipped, with the four required checks reporting success so the merge
-   is not blocked.
+9. **The documentation-only skip (§6.4).** The first pull-request run changes code and shows all four jobs running. The first pull
+   request that changes only files under `docs/` and Markdown files shows `Detect build-relevant changes` green and the four jobs skipped,
+   with the three required checks reporting success so the merge is not blocked. U7's proof pull request is not that one: it changes
+   comments of `ci.yml`, so its jobs run.
 10. **Cancellation.** A second push to the pull-request branch while the first run is in progress shows the first run as cancelled; a
     `push` run on `main` is never cancelled by a later one. Record when observed (not forced).
 11. **Optional negative control.** A throwaway pull request that commits `gradlew` as `100644` shows both compile jobs failing in seconds with the
@@ -662,11 +664,12 @@ is repository-internal.
 
 **Provides**
 
-- To **U7 `main-protection`:** the four required-check names, exactly `Build (windows-latest)`, `Compile (ubuntu-latest)`,
-  `Compile (macos-latest)`, `build-logic (TestKit)` (§6.1); the fact that they are created by the first pull-request run (so the protection
-  is applied after it, and the repository settings before the merge); the fifth check run, `Detect build-relevant changes`, which appears
-  in every run's checks list, is never a required check and is none of the four names; the documentation-only skip (§6.4): on a
-  documentation-only pull request the four required checks report success although the jobs are skipped.
+- To **U7 `main-protection`:** the three required-check names, exactly `Build (windows-latest)`, `Compile (ubuntu-latest)`,
+  `build-logic (TestKit)`, and the name of the job that is not required, `Compile (macos-latest)` (§6.1); the fact that they are created
+  by the first pull-request run (so the protection is applied after it, and the repository settings before the merge); the fifth check
+  run, `Detect build-relevant changes`, which appears in every run's checks list, is never a required check and is none of the four names;
+  the documentation-only skip (§6.4): on a documentation-only pull request the three required checks report success although the jobs are
+  skipped.
 - To **U6 `repository-docs-and-rules`:** the CI overview, the documentation-only skip (§6.4), the task list, the artifact names, the
   rename rule, the compile-job target-list rule, and what a release relies on, the CI gate on `main` (§5.2, §6.3).
 
@@ -692,8 +695,7 @@ Order of work:
    the same step).
 3. U7's procedures follow: the repository settings before the merge (U7 §6.2), the protection after it (U7 §6.5).
 4. After the merge: the `main` push run's outcomes (items 6-7) are recorded in `final-implementation.md` through U7's proof pull request
-   (U7 §6.7); item 9 is observed on U7's proof
-   pull request.
+   (U7 §6.7); item 9 is observed on the first pull request that changes only documentation.
 
 Follow-ups deliberately left:
 

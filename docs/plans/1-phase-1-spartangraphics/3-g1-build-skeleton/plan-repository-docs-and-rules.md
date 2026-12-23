@@ -148,10 +148,11 @@ flowchart LR
   the protection the file describes a state that is about to be true; the protection is applied
   within seven days of a green run (architecture §10.2, R15). The documentation states the settings
   and each procedure as state and steps, each write with its read-back. The proof pull request (P1
-  to P4) records the protection as applied and changes none of this unit's files.
+  to P4) records the protection as applied; of this unit's files it changes `CONTRIBUTING.md`, which
+  then names three required checks instead of four.
 - **Continuous integration** is documented as it is built: all four jobs skip themselves on a pull
-  request that changes only documentation, and report success, so the four required checks still
-  report.
+  request that changes only documentation, and report success, so the three required checks still
+  report. `Compile (macos-latest)` is named as the one job that is not required, with the reason.
 - **Pinned actions** are documented as major tags (`actions/checkout@v7` and so on), bumped by
   editing the tag by hand. The SHA-bump recipe of `ci-release-and-branch-protection.md` §6.9 is not
   carried over, because the architecture pins by major tag.
@@ -465,27 +466,30 @@ A new Kotlin Multiplatform target is added in the KMP convention, and also needs
 `.github/workflows/ci.yml` runs on every pull request and every push to `main`, and can be started by hand (a run started
 by hand satisfies no required check). It has no workflow-level path filter, because a filtered workflow would leave a
 required check pending; each job decides for itself instead. A pull request that changes only documentation (files under
-`docs/` and Markdown files) has all four jobs skipped, and a skipped job reports success, so the four required checks still
+`docs/` and Markdown files) has all four jobs skipped, and a skipped job reports success, so the required checks still
 report. Any other change runs all four jobs. A change detection that fails or is cancelled never skips a job. Every job runs
 on Temurin JDK 21, and no job holds a registry credential.
 
-| Job (required check) | Runs | What it runs |
-| --- | --- | --- |
-| `Build (windows-latest)` | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact. It runs every test that opens no GL context. |
-| `Compile (ubuntu-latest)` | `ubuntu-latest` | `./gradlew assemble testClasses jvmTestClasses jsTestClasses` |
-| `Compile (macos-latest)` | `macos-latest` | the same compile tasks |
-| `build-logic (TestKit)` | `windows-latest` | the three heavy `build-logic` suites with `--continue --no-build-cache` |
+| Job | Required | Runs on | What it runs |
+| --- | --- | --- | --- |
+| `Build (windows-latest)` | yes | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact. It runs every test that opens no GL context. |
+| `Compile (ubuntu-latest)` | yes | `ubuntu-latest` | `./gradlew assemble testClasses jvmTestClasses jsTestClasses` |
+| `Compile (macos-latest)` | no | `macos-latest` | the same compile tasks |
+| `build-logic (TestKit)` | yes | `windows-latest` | the three heavy `build-logic` suites with `--continue --no-build-cache` |
+
+`Compile (macos-latest)` does not block a merge, because GitHub does not always have a macOS machine free: it cancels a
+job that has waited 15 minutes for one. Read its result before you merge; when it failed on the code, fix it first.
 
 Actions are pinned by major tag (`actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6`,
 `actions/upload-artifact@v7`). Nothing bumps them automatically; read a new major's release notes, then edit the tag.
 
 `main` is protected by classic branch protection, administrators included: changes arrive by pull request (no approval is
-required while there is one maintainer, and conversations must be resolved), the four jobs above must pass, the branch must
-be up to date, and force pushes and deletion are blocked. The repository allows merge commits only, deletes head branches on
+required while there is one maintainer, and conversations must be resolved), the three required jobs must pass, the branch
+must be up to date, and force pushes and deletion are blocked. The repository allows merge commits only, deletes head branches on
 merge, takes the merge commit's title and body from the pull request (so the title must be a valid Conventional Commit), and
 gives workflows a read-only token by default; each workflow declares the permissions it needs.
 
-A job's `name` is the required check's name. Rename a job only together with the protection's check list.
+A required job's `name` is the name of its check. Rename one only together with the protection's check list.
 
 **Escape hatch.** Because administrators are included, a pull request stuck on a check that cannot pass (a renamed job, a
 runner outage) blocks the only maintainer. Input: the pull request number `<pr>`. Stop applying the rule to administrators,
@@ -510,10 +514,11 @@ Note the override in the pull request. Prefer fixing the check.
   gh api repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_pull_request_reviews --jq .required_approving_review_count   # 1
   ```
 
-- **A job is renamed or added.** Input: the full new set of job names. The job's first run on its pull request creates the
-  new name. In that pull request, after that run and before the merge, replace the list of required checks with the full
-  new set (the old name removed, the new job added; the GitHub Actions app id is 15368), read it back, then merge. A name
-  that stays on the list without reporting blocks every pull request.
+- **A required job is renamed or added.** Input: the full new set of required job names. The job's first run on its pull
+  request creates the new name. In that pull request, after that run and before the merge, replace the list of required
+  checks with the full new set (the old name removed, the new job added; the GitHub Actions app id is 15368), read it back,
+  then merge. A name that stays on the list without reporting blocks every pull request. The same write makes
+  `Compile (macos-latest)` a required check, or takes a check off the list.
 
   ```sh
   # required-checks.json: {"strict": true, "checks": [{"context": "<job name>", "app_id": 15368}, ...]}
@@ -656,7 +661,7 @@ the architecture changes.
 | Dump paths `graphics-core/api/graphics-core.api`, `graphics-core/api/graphics-core.klib.api`, `graphics-desktop/api/graphics-desktop.api` | CONTRIBUTING | U3 (written by `updateKotlinAbi`) |
 | `kmpModules` / `jvmModules` in `graphics-bom/build.gradle.kts`; `dokka(project(":<module>"))` in the root; `include(...)` in settings | CONTRIBUTING "Adding a module" | U3 (exercises the six steps), U1, U2 |
 | Docs output `build/dokka/html/` | README, CONTRIBUTING | U1 root `dokka {}` |
-| The four job names; their task lists and flags; triggers; JDK 21; action majors `checkout@v7`, `setup-java@v6`, `setup-gradle@v6`, `upload-artifact@v7`; no workflow-level path filter; all four jobs skip themselves on a pull request that changes only documentation (files under `docs/` and Markdown files), and a failed or cancelled change detection never skips a job | CONTRIBUTING CI | U5 `ci.yml`; U7 binds the protection to the names |
+| The four job names; their task lists and flags; triggers; JDK 21; action majors `checkout@v7`, `setup-java@v6`, `setup-gradle@v6`, `upload-artifact@v7`; no workflow-level path filter; all four jobs skip themselves on a pull request that changes only documentation (files under `docs/` and Markdown files), and a failed or cancelled change detection never skips a job | CONTRIBUTING CI | U5 `ci.yml`; U7 binds the protection to the three required names |
 | Release: automatic from the merged default branch with `publishAndReleaseToMavenCentral`, tagged, GitHub release from the CHANGELOG; signing keys and Central Portal credentials never in CI; no release workflow; the first release is G7's `0.1.0` | README, CONTRIBUTING Releasing, CHANGELOG | architecture R13, R14; U2 `spartangraphics.publishing`; U5 (no credential in `ci.yml`); G7 |
 | Protection settings, repository settings, the escape hatch, the later changes, GitHub Actions app id 15368 | CONTRIBUTING CI | U7 (applies and proves them; its procedures read each write back); the text is this unit's |
 | Commit scopes | CONTRIBUTING | this unit |
