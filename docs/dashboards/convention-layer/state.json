@@ -1,0 +1,8 @@
+{
+  "slug": "convention-layer",
+  "version": null,
+  "asIs": {"ref": "feature/3-g1-build-skeleton", "sha": "4915039", "date": "2026-12-22T16:59:12Z"},
+  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "4915039"},
+  "written": {"sha": "4915039"},
+  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:38:38Z", "inside": [{"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Applies, in graphics-core"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Applies, in graphics-desktop"}, {"slug": "build-definition", "element": "sg.definition", "status": "built", "rel": "Includes the build of"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests a copy of"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Apply a library convention of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "aa4fb16", "found": []}, {"repo": "OrganizationPage", "sha": "1c05739", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Changes a shared value in"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+}

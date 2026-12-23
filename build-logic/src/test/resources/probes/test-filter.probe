@@ -1,0 +1,12 @@
+// Integration-set probe, appended inside RealBuildWorkspace.mutating { }. Reads project state at execution time, so it
+// is incompatible with the configuration cache.
+tasks.register("printFilterContract") {
+    notCompatibleWithConfigurationCache("reads project state at execution time")
+    doLast {
+        // Realises every test task, jsNodeTest included, without running it (so without Node.js).
+        project.tasks.withType(org.gradle.api.tasks.testing.AbstractTestTask::class.java).forEach { test ->
+            println("CONTRACT ${test.path}.includePatterns=" + test.filter.includePatterns.sorted().joinToString("|"))
+            println("CONTRACT ${test.path}.failOnNoMatchingTests=" + test.filter.isFailOnNoMatchingTests)
+        }
+    }
+}

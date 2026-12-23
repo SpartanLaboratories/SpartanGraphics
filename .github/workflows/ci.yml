@@ -1,0 +1,201 @@
+name: CI
+
+# Every job `name:` below except `Detect build-relevant changes` is a REQUIRED STATUS CHECK of main's branch
+# protection (CONTRIBUTING.md, "CI and branch protection"). Rename or add a job only together with the protection's
+# check list, in the same step; a renamed job leaves the old name "Expected - waiting for status" forever.
+#
+# Why no `paths:` / `branches:` filter on pull_request: a workflow that is skipped by a filter leaves its required
+# checks pending and blocks the merge. Documentation-only pull requests are skipped inside the workflow instead: the
+# `changes` job reports relevant=false when a pull request changes only files under docs/ and Markdown files, and
+# each of the four required jobs then skips itself (a skipped job reports success, so its required check still
+# reports). Any other change runs all four jobs. Only an explicit `false` skips, so a failed or cancelled detection
+# runs everything. See docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md, section 6.4.
+
+on:
+  push:
+    # Also the only place the Gradle cache is written (setup-gradle writes from the default branch only).
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # manual convenience only: its runs satisfy no required check
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Cancel superseded pull-request runs; never cancel a push to main (that run is the cache writer).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # Keep equal to SpartanBuild.JVM_LEVEL in build-logic; a mismatch makes the toolchain provision a JDK
+  # instead of failing.
+  JAVA_VERSION: "21"
+
+jobs:
+  # Not a required check. Reports relevant=false only for a pull request that changes at least one file and nothing
+  # but files under docs/ and Markdown files. A push, a manual run, an empty diff or any other change reports
+  # relevant=true. A failed detection reports nothing, which runs the four jobs too.
+  changes:
+    name: Detect build-relevant changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      relevant: ${{ steps.diff.outputs.relevant }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the whole history: the three-dot git diff below needs the merge base
+      # git diff runs in a plain assignment, not inside a condition (where -e does not stop the script), so a failing
+      # git diff (an unreachable base commit, no merge base) fails this step before it writes an output, and the four
+      # jobs run. An empty file list is no evidence of a documentation-only change, so it reports relevant=true.
+      - id: diff
+        shell: bash # bash --noprofile --norc -eo pipefail {0}: the script relies on -e and on bash's <<<
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }} # empty outside pull requests: then everything is relevant
+        run: |
+          relevant=true
+          if [ -n "$BASE" ]; then
+            changed="$(git diff --name-only --no-renames "$BASE"...HEAD)"
+            if [ -n "$changed" ]; then
+              relevant=false
+              while IFS= read -r file; do
+                case "$file" in
+                  docs/* | *.md) ;;
+                  *) relevant=true ;;
+                esac
+              done <<< "$changed"
+            fi
+          fi
+          echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
+
+  # Plain jobs, not a matrix: a required-check name is the job's `name:`, so each name is a literal, and the Linux
+  # job will later diverge (it hosts the GL tests). Each of the four skips itself only on an explicit
+  # relevant == 'false'; `!cancelled()` lets it run even when `changes` failed (a failed `needs` job would otherwise
+  # skip it without a blocking status).
+  build:
+    name: Build (windows-latest)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.relevant != 'false' }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          # The MIT-licensed provider on the standard Actions cache. The default provider is proprietary and needs
+          # acceptance of Gradle's terms of use. setup-gradle also validates the wrapper jar and distribution
+          # checksum.
+          cache-provider: basic
+      # Default shell here is PowerShell, which runs ./gradlew as is. Every test of every set on every target runs
+      # through `build` (`check` includes checkKotlinAbi, verifyDokkaSourceSets, verifyBomCoverage); --continue
+      # reports ABI, test and Dokka failures together.
+      - name: Build, check the API dumps, build the API docs
+        run: ./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace
+      - name: Upload the rendered API docs
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-docs-html
+          path: build/dokka/html
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload reports of a failed build
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-reports
+          path: |
+            build/reports/
+            graphics-*/build/reports/
+            build-logic/build/reports/
+          if-no-files-found: ignore
+
+  compile-ubuntu:
+    name: Compile (ubuntu-latest)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.relevant != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # A file added from Windows is committed 100644 and then fails here with "Permission denied". Fail in seconds,
+      # naming the repair.
+      - name: Check that the wrapper script is executable
+        run: |
+          if [ ! -x ./gradlew ]; then
+            echo "::error file=gradlew::gradlew is not executable in git." \
+              "Run 'git update-index --chmod=+x gradlew' and commit."
+            exit 1
+          fi
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      # Main and test sources of every module and target, plus the jars. Not `check`/`build`: those run the
+      # Node-backed js test task, the ABI check and the Dokka guard, which the Windows job owns. Add each new
+      # target's `<target>TestClasses` here.
+      - name: Compile
+        run: ./gradlew assemble testClasses jvmTestClasses jsTestClasses
+
+  compile-macos:
+    name: Compile (macos-latest)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.relevant != 'false' }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the wrapper script is executable
+        run: |
+          if [ ! -x ./gradlew ]; then
+            echo "::error file=gradlew::gradlew is not executable in git." \
+              "Run 'git update-index --chmod=+x gradlew' and commit."
+            exit 1
+          fi
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Compile
+        run: ./gradlew assemble testClasses jvmTestClasses jsTestClasses
+
+  build-logic-testkit:
+    name: build-logic (TestKit)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.relevant != 'false' }}
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      # The runner sets CI=true, which makes the nested builds share this runner's Gradle user home (locally they
+      # keep TestKit's isolated home). Do not set CI here.
+      # --no-build-cache: the nested suites drive builds that are not declared task inputs, so a cached result would
+      # prove nothing.
+      # --continue: one run reports every failing suite.
+      - name: Nested build-logic suites
+        run: >-
+          ./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest
+          --continue --no-build-cache --stacktrace
+      - name: Upload reports of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logic-testkit-reports
+          path: build-logic/build/reports/tests/
+          if-no-files-found: ignore

@@ -1,0 +1,31 @@
+# The one place a version is written, except the foojay resolver, a settings plugin that cannot read this file
+# (it is literal in settings.gradle.kts). The root build and build-logic read the same [plugins] aliases, so
+# the two cannot load different plugin versions. kotlin("test") has no entry: its version follows the Kotlin plugin.
+
+[versions]
+kotlin             = "2.4.21"   # the compiler and the Kotlin Gradle plugin
+kotlin-floor       = "2.2.0"    # consumer floor: the stdlib pin; language and API version 2.2 are derived from it
+dokka              = "2.3.1"
+vanniktech-publish = "0.37.0"
+kotlin-logging     = "8.0.7"
+slf4j              = "2.0.20"
+logback            = "1.6.8"    # the JVM test backend
+junit              = "5.14.4"   # junit-bom; the newest 5.x release, the line kotlin-test-junit5 2.4.21 is tested
+                                # against
+mockk              = "1.14.12"
+
+[libraries]
+kotlin-stdlib-floor     = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin-floor" }
+kotlin-logging          = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
+slf4j-api               = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+logback-classic         = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+junit-bom               = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter           = { module = "org.junit.jupiter:junit-jupiter" }                # version from junit-bom
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }     # version from junit-bom
+mockk                   = { module = "io.mockk:mockk", version.ref = "mockk" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-jvm           = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+dokka                = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+vanniktech-publish   = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-publish" }
