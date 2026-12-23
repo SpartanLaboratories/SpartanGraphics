@@ -1,5 +1,5 @@
 // ci-workflow — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -8,19 +8,20 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         contributor = person "Contributor" "Builds, tests and changes the repository with the Gradle wrapper."
         github = softwareSystem "GitHub" "Starts the workflow, holds its cache and artifacts, and shows its checks." "External"
         sg = softwareSystem "SpartanGraphics" "The repository as a software system: its Gradle build and the libraries it builds." {
-            ci = container "ci-workflow" "Runs every guard of the build on each pull request that changes more than documentation, and on every push to main, under four fixed job names." "GitHub Actions" {
-                changes = component "Detect build-relevant changes" "Says that nothing build-relevant changed only when a pull request touches nothing but files under docs/ and Markdown files. Not one of the four checks." "GitHub Actions job" "Public"
+            ci = container "ci-workflow" "Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main." "GitHub Actions" {
+                changes = component "Detect build-relevant changes" "Says that nothing build-relevant changed only when a pull request touches nothing but files under docs/ and Markdown files. It builds nothing and is not a required check." "GitHub Actions job" "Public"
                 settings = component "workflow settings" "Permissions, concurrency and the JDK version every job uses. A push to main is never cancelled: it writes the Gradle cache." "workflow keys" "Internal"
-                build = component "Build (windows-latest)" "Runs every check of every module, renders the documentation and uploads the site." "GitHub Actions job" "Public"
-                testkit = component "build-logic (TestKit)" "Runs the integration, end-to-end and nonfunctional suites of build-logic on Windows." "GitHub Actions job" "Public"
-                ubuntu = component "Compile (ubuntu-latest)" "Checks that gradlew is executable, then compiles everything on Linux." "GitHub Actions job" "Public"
-                macos = component "Compile (macos-latest)" "Checks that gradlew is executable, then compiles everything on macOS." "GitHub Actions job" "Public"
+                build = component "Build (windows-latest)" "Runs every check of every module, renders the documentation and uploads the site. A required check of main." "GitHub Actions job" "Public"
+                testkit = component "build-logic (TestKit)" "Runs the integration, end-to-end and nonfunctional suites of build-logic on Windows. A required check of main." "GitHub Actions job" "Public"
+                ubuntu = component "Compile (ubuntu-latest)" "Checks that gradlew is executable, then compiles everything on Linux. A required check of main." "GitHub Actions job" "Public"
+                macos = component "Compile (macos-latest)" "Checks that gradlew is executable, then compiles everything on macOS. Not a required check: GitHub does not always have a macOS machine free, and cancels a job that has waited 15 minutes for one." "GitHub Actions job" "Public"
             }
             definition = container "build-definition" "The settings, root script, catalog, properties and wrapper: what the build is made of." "Gradle 9.9.4 · Kotlin DSL"
             apiGuard = container "public-api-guard" "Strict explicit API and the committed API dumps, checked by check." "Kotlin Gradle plugin ABI validation"
             docs = container "documentation-pipeline" "Dokka on each library module, the aggregated API site and the guard against an empty one." "Dokka 2.3.1"
             suite = container "build-logic-test-suite" "The tests of the build logic, most of them nested Gradle builds of a copy of this build." "JUnit 5 · Gradle TestKit"
             bom = container "bill-of-materials" "graphics-bom: keeps every published artifact on one version, and fails check when a module is missing." "java-platform"
+            governance = container "repository-governance" "GitHub's settings: how main is protected, and how a pull request merges." "GitHub branch protection"
             repoDocs = container "repository-docs-and-rules" "README, CONTRIBUTING, CHANGELOG and the repository's file rules." "Markdown · dotfiles"
         }
         contributor -> github "Opens a pull request on"
@@ -40,6 +41,9 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.ci.ubuntu -> sg.definition "Runs the wrapper of"
         sg.ci.macos -> sg.definition "Runs the wrapper of"
         sg.repoDocs -> sg.ci.build "Documents, with the other jobs"
+        sg.governance -> sg.ci.build "Requires before a merge"
+        sg.governance -> sg.ci.testkit "Requires before a merge"
+        sg.governance -> sg.ci.ubuntu "Requires before a merge"
     }
 
     views {
@@ -51,7 +55,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.ci "Components" "ci-workflow as built at 4915039." {
+        component sg.ci "Components" "ci-workflow as built at 79bdeef." {
             include *
             autoLayout tb
         }

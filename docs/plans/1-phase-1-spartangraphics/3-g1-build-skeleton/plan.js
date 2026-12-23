@@ -21,7 +21,837 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "765bf15",
     "date": "2026-10-20"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "15d77ee66e4487c54fd925a19132aad865ab1485",
+    "merge": "15d77ee66e4487c54fd925a19132aad865ab1485",
+    "pr": 14,
+    "date": "2026-12-23",
+    "at": "2026-12-23T02:24:46Z",
+    "footprint": {
+      "computed": {
+        "base": "d90f9e4",
+        "merge": "15d77ee",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 113,
+        "add": 67808,
+        "del": 25,
+        "byKind": {
+          "code": {
+            "files": 1,
+            "add": 571,
+            "del": 0
+          },
+          "tests": {
+            "files": 22,
+            "add": 3152,
+            "del": 0
+          },
+          "dump": {
+            "files": 3,
+            "add": 0,
+            "del": 0
+          },
+          "build": {
+            "files": 27,
+            "add": 1868,
+            "del": 22
+          },
+          "documents": {
+            "files": 17,
+            "add": 9564,
+            "del": 3
+          },
+          "boards": {
+            "files": 43,
+            "add": 52653,
+            "del": 0
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 54,
+          "add": 61618,
+          "del": 2,
+          "kinds": {
+            "documents": 8967,
+            "boards": 52653
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 17,
+              "add": 31611,
+              "del": 2,
+              "kinds": {
+                "documents": 8967,
+                "boards": 22646
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/1-phase-1-spartangraphics/",
+                  "files": 14,
+                  "add": 28488,
+                  "del": 2,
+                  "kinds": {
+                    "documents": 8967,
+                    "boards": 19523
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/",
+                      "files": 14,
+                      "add": 28488,
+                      "del": 2,
+                      "kinds": {
+                        "documents": 8967,
+                        "boards": 19523
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 37,
+              "add": 30007,
+              "del": 0,
+              "kinds": {
+                "boards": 30007
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/build-definition/",
+                  "files": 3,
+                  "add": 2461,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2461
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/build-logic-test-suite/",
+                  "files": 3,
+                  "add": 2458,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2458
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/convention-layer/",
+                  "files": 3,
+                  "add": 2458,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2458
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ci-workflow/",
+                  "files": 3,
+                  "add": 2443,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2443
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-docs-and-rules/",
+                  "files": 3,
+                  "add": 2441,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2441
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/documentation-pipeline/",
+                  "files": 3,
+                  "add": 2440,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2440
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/publishing/",
+                  "files": 3,
+                  "add": 2437,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2437
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/bill-of-materials/",
+                  "files": 3,
+                  "add": 2431,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2431
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/public-api-guard/",
+                  "files": 3,
+                  "add": 2430,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2430
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/library-module-skeletons/",
+                  "files": 3,
+                  "add": 2424,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2424
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-set-selection/",
+                  "files": 3,
+                  "add": 2418,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 2418
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 34,
+          "add": 4105,
+          "del": 0,
+          "kinds": {
+            "tests": 3152,
+            "build": 953
+          },
+          "system": null,
+          "systems": 7,
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 32,
+              "add": 3974,
+              "del": 0,
+              "kinds": {
+                "tests": 3152,
+                "build": 822
+              },
+              "system": null,
+              "systems": 7,
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 22,
+                  "add": 3152,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 3152
+                  },
+                  "system": "build-logic-test-suite",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 20,
+                      "add": 3117,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 3117
+                      },
+                      "system": "build-logic-test-suite"
+                    },
+                    {
+                      "path": "build-logic/src/test/resources/",
+                      "files": 2,
+                      "add": 35,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 35
+                      },
+                      "system": "build-logic-test-suite"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 10,
+                  "add": 822,
+                  "del": 0,
+                  "kinds": {
+                    "build": 822
+                  },
+                  "system": null,
+                  "systems": 6,
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 10,
+                      "add": 822,
+                      "del": 0,
+                      "kinds": {
+                        "build": 822
+                      },
+                      "system": null,
+                      "systems": 6
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "kotlin-js-store/",
+          "files": 1,
+          "add": 571,
+          "del": 0,
+          "kinds": {
+            "code": 571
+          },
+          "system": "library-module-skeletons"
+        },
+        {
+          "path": ".github/",
+          "files": 1,
+          "add": 201,
+          "del": 0,
+          "kinds": {
+            "build": 201
+          },
+          "system": "ci-workflow",
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 1,
+              "add": 201,
+              "del": 0,
+              "kinds": {
+                "build": 201
+              },
+              "system": "ci-workflow"
+            }
+          ]
+        },
+        {
+          "path": "graphics-bom/",
+          "files": 2,
+          "add": 122,
+          "del": 0,
+          "kinds": {
+            "build": 63,
+            "documents": 59
+          },
+          "system": "bill-of-materials"
+        },
+        {
+          "path": "graphics-core/",
+          "files": 4,
+          "add": 62,
+          "del": 0,
+          "kinds": {
+            "dump": 0,
+            "build": 16,
+            "documents": 46
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "graphics-core/api/",
+              "files": 2,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": "public-api-guard"
+            }
+          ]
+        },
+        {
+          "path": "graphics-desktop/",
+          "files": 3,
+          "add": 61,
+          "del": 0,
+          "kinds": {
+            "dump": 0,
+            "build": 20,
+            "documents": 41
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "graphics-desktop/api/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "dump": 0
+              },
+              "system": "public-api-guard"
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 3,
+          "add": 41,
+          "del": 0,
+          "kinds": {
+            "build": 41
+          },
+          "system": "build-definition",
+          "children": [
+            {
+              "path": "gradle/wrapper/",
+              "files": 2,
+              "add": 10,
+              "del": 0,
+              "kinds": {
+                "build": 10
+              },
+              "system": "build-definition"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
+          "add": 10272,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan.js",
+          "add": 4627,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan.json",
+          "add": 4624,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 3058,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/build-definition/index.html",
+          "add": 2363,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/build-logic-test-suite/index.html",
+          "add": 2362,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/convention-layer/index.html",
+          "add": 2360,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ci-workflow/index.html",
+          "add": 2355,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/documentation-pipeline/index.html",
+          "add": 2353,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-docs-and-rules/index.html",
+          "add": 2350,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing/index.html",
+          "add": 2348,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/bill-of-materials/index.html",
+          "add": 2344,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/public-api-guard/index.html",
+          "add": 2343,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/library-module-skeletons/index.html",
+          "add": 2342,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-set-selection/index.html",
+          "add": 2337,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 2296,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-build-logic-tests.md",
+          "add": 1796,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-build-logic-conventions.md",
+          "add": 1373,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md",
+          "add": 1000,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-modules-and-bom.md",
+          "add": 930,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-repository-docs-and-rules.md",
+          "add": 867,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-build-definition.md",
+          "add": 803,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-main-protection.md",
+          "add": 782,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md",
+          "add": 718,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/RealBuildWorkspace.kt",
+          "add": 585,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "kotlin-js-store/yarn.lock",
+          "add": 571,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "library-module-skeletons"
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/final-implementation.md",
+          "add": 419,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 415,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 412,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 306,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "repository-docs-and-rules"
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/consequences.md",
+          "add": 250,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "gradlew",
+          "add": 248,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/PublishedMetadataTest.kt",
+          "add": 235,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/RepositoryContractTest.kt",
+          "add": 226,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/graphics/build/BomCoverageProblemsTest.kt",
+          "add": 221,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/DokkaSourceSetGuardTest.kt",
+          "add": 208,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "add": 201,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "ci-workflow"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt",
+          "add": 180,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "bill-of-materials"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/AbiGuardTest.kt",
+          "add": 174,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/TestSetFilterTest.kt",
+          "add": 159,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/graphics/build/CompositeConsumerFloorTest.kt",
+          "add": 146,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/graphics/build/ConfigurationCacheTest.kt",
+          "add": 142,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/VerifyBomCoverageTest.kt",
+          "add": 127,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/ModuleMetadata.kt",
+          "add": 123,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 117,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "convention-layer"
+        },
+        {
+          "path": "gradlew.bat",
+          "add": 112,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/component/graphics/build/CatalogTest.kt",
+          "add": 109,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/BomCoverageGuardTest.kt",
+          "add": 102,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "README.md",
+          "add": 100,
+          "del": 1,
+          "bin": false,
+          "kind": "documents",
+          "system": "repository-docs-and-rules"
+        }
+      ],
+      "rest": {
+        "files": 63,
+        "add": 2783,
+        "del": 24
+      }
+    }
+  },
   "systems": [
     {
       "slug": "build-definition",
@@ -116,8 +946,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "name": "S12 Repository governance",
       "slot": 11,
       "top": "GitHub",
-      "status": "planned",
-      "page": null
+      "status": "built",
+      "page": "docs/dashboards/repository-governance/index.html"
     },
     {
       "slug": "repository-docs-and-rules",
@@ -130,8 +960,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "wip": {
     "step": "document",
-    "since": "2026-12-22T16:56:58Z",
-    "updated": "2026-12-22T19:43:45Z",
+    "since": "2026-12-23T13:35:25Z",
+    "updated": "2026-12-23T13:35:25Z",
     "detail": "Document: 7 of 7 stages done; every stage done.",
     "steps": [
       "sizing",
@@ -234,7 +1064,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     "landing": null,
     "event": {
       "name": "document",
-      "at": "2026-12-22T19:43:45Z",
+      "at": "2026-12-23T13:35:25Z",
       "note": "7 of 7 stages done"
     },
     "waits": [
@@ -1262,6 +2092,127 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-22T16:56:58Z",
+          "ended": "2026-12-22T19:48:13Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T19:43:45Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T17:05:32Z",
+                "finished": "2026-12-22T17:19:31Z",
+                "report": "The first documentation check found 72 points, most of them missing or inaccurate comments. They are being fixed, and Dokka will fail on warnings from now on. The logo and the stylesheet of the API site stay with #12. The game client builds with this library on Gradle 9.0.0 and on Gradle 9.9.4."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T17:19:31Z",
+                "finished": "2026-12-22T18:10:02Z",
+                "report": "The comments are corrected in 36 files after two documentation checks. The build and the API documentation finish without a warning, and a broken link in a comment now fails the documentation build. All 115 tests pass on the final text. The plan is being brought in line with what was built."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T18:10:02Z",
+                "report": "The comments are corrected in 36 files after two documentation checks. The build and the API documentation finish without a warning, and a broken link in a comment now fails the documentation build. All 115 tests pass on the final text. The plan is being brought in line with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T18:10:02Z",
+                "finished": "2026-12-22T19:17:21Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T19:17:21Z",
+                "finished": "2026-12-22T19:22:08Z",
+                "report": "A Dokka warning now fails the documentation build, and the nonfunctional tests wait for the integration tests in every run. All 115 tests pass with both. The README, the contributing guide and the changelog say so, and their commands now also work in Windows PowerShell."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T19:23:03Z",
+                "finished": "2026-12-22T19:39:16Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T19:39:16Z",
+                "finished": "2026-12-22T19:43:45Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-22T19:48:13Z",
+          "ended": "2026-12-22T19:48:27Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-22T19:48:13Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        },
+        {
+          "since": "2026-12-23T02:04:46Z",
+          "ended": "2026-12-23T02:25:36Z",
+          "endedBy": "landed",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-23T02:04:46Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-22T19:48:27Z",
+          "ended": "2026-12-23T02:04:46Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-22T19:48:27Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        },
+        {
+          "since": "2026-12-23T02:25:36Z",
+          "ended": "2026-12-23T13:35:25Z",
+          "endedBy": "document",
+          "to": "document",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-23T02:25:36Z"
+          },
+          "detail": "Landed in PR #14."
+        }
       ]
     },
     "outages": [
@@ -1645,6 +2596,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-11-22",
       "ref": "architecture.md",
       "note": "the architecture and its seven unit plans, brought up to Gradle 9.9.2, Dokka 2.3.0 and the current library releases, with test sets named by set, no release workflow and no copy of the coding rules"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-23",
+      "ref": "PR #14",
+      "note": "merged as 15d77ee"
     }
   ],
   "trail": [
@@ -1680,7 +2638,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     {
       "date": "2026-10-25",
       "label": "Architecture §13, Consideration 1 resolved as (a): the research lands first as its own documentation pull request (Refs #3), and the feature branch starts from the updated `main`",
-      "ref": "architecture.md#13-considerations"
+      "ref": "architecture.md#12-considerations"
     },
     {
       "date": "2026-10-25",
@@ -1949,6 +2907,32 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-22",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Landed in PR #14, merge 15d77ee",
+      "ref": "PR #14"
+    },
+    {
+      "date": "2026-12-23",
+      "column": "built",
+      "label": "Document: every stage done"
     }
   ],
   "rows": [
@@ -1970,118 +2954,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "research/README.md §Summary, Build structure; Toolchain, versions and the consumer floor",
         "link": "research/README.md#build-structure-build-logic-the-catalog-and-plugin-loading"
       },
-      "asBuilt": {
-        "state": "deviated",
-        "statements": [
-          {
-            "text": "The wrapper was generated for Gradle 9.9.4, in place of 9.9.2, the `-bin` distribution, with its published checksum; the properties file holds the 9.9.4 checksum and the wrapper jar matches the published wrapper checksum.",
-            "state": "deviated",
-            "ref": "final-implementation.md#u1-build-definition",
-            "excerpt": {
-              "ref": "final-implementation.md#u1-build-definition",
-              "heading": "U1 Build definition",
-              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
-              "hash": "d226b0463c52"
-            }
-          },
-          {
-            "text": "Gradle 9.9.4 showed no incompatibility, so the 9.7.1 fallback was not taken; with Dokka 2.3.1 the build prints no deprecation.",
-            "state": "amended",
-            "ref": "final-implementation.md#u1-build-definition",
-            "excerpt": {
-              "ref": "final-implementation.md#u1-build-definition",
-              "heading": "U1 Build definition",
-              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
-              "hash": "d226b0463c52"
-            }
-          },
-          {
-            "text": "`gradle/libs.versions.toml` holds the build's versions as the plan writes it, Dokka at 2.3.1.",
-            "state": "amended",
-            "ref": "final-implementation.md#u1-build-definition",
-            "excerpt": {
-              "ref": "final-implementation.md#u1-build-definition",
-              "heading": "U1 Build definition",
-              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
-              "hash": "d226b0463c52"
-            }
-          },
-          {
-            "text": "The root `build.gradle.kts` holds the plugin hoist and the Dokka aggregate block, which also sets `failOnWarning`, so a Dokka warning of the aggregate task fails the site's build; the root classpath holds Kotlin 2.4.21, Dokka 2.3.1 and the publish plugin 0.37.0.",
-            "state": "amended",
-            "ref": "final-implementation.md#u1-build-definition",
-            "excerpt": {
-              "ref": "final-implementation.md#u1-build-definition",
-              "heading": "U1 Build definition",
-              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
-              "hash": "d226b0463c52"
-            }
-          },
-          {
-            "text": "The replacement `.gitignore` was written as the plan gives it.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u1-build-definition",
-            "excerpt": {
-              "ref": "final-implementation.md#u1-build-definition",
-              "heading": "U1 Build definition",
-              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
-              "hash": "d226b0463c52"
-            }
-          },
-          {
-            "text": "`.gitattributes` and `.editorconfig` were written as the plan gives them; on the committed tree `gradlew` has mode 100755 and LF line ends, and `gradlew.bat` is checked out with CRLF.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u1-build-definition",
-            "excerpt": {
-              "ref": "final-implementation.md#u1-build-definition",
-              "heading": "U1 Build definition",
-              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
-              "hash": "d226b0463c52"
-            }
-          }
-        ],
-        "files": [
-          "gradle/wrapper/gradle-wrapper.properties",
-          "gradle/wrapper/gradle-wrapper.jar",
-          "gradlew",
-          "gradlew.bat",
-          "settings.gradle.kts",
-          "gradle.properties",
-          "gradle/libs.versions.toml",
-          "build.gradle.kts",
-          ".gitignore",
-          ".gitattributes",
-          ".editorconfig"
-        ],
-        "verified": "The module-less build runs `help`, `tasks`, `build`, `check` and `:dokkaGeneratePublicationHtml` green and reuses its configuration cache; the Dokka aggregate writes an empty site with no module, and Isolated Projects report no problem. On the finished build, `build --warning-mode all` prints no deprecation, and the aggregate site builds with no Dokka warning.",
-        "link": "final-implementation.md#u1-build-definition",
-        "changes": [
-          {
-            "what": "The stage's files are laid out at the 120 columns `.editorconfig` sets, Kotlin in the official code style: a plan line longer than that is wrapped, and the TOML catalog wraps only a comment; the generated `gradlew` and `gradlew.bat` stay as generated.",
-            "why": "Layout only, under the 120-column rule every built file follows; every value is the one the plan gives.",
-            "when": "all stages",
-            "link": "final-implementation.md#all-stages"
-          },
-          {
-            "what": "The wrapper moves from Gradle 9.9.2 to 9.9.4, and the catalog from Dokka 2.3.0 to 2.3.1.",
-            "why": "Two Gradle advisories of 2026-12-10 affect 9.9.2, one of them critical, for precompiled script plugins with third-party jars on their classpath, which `build-logic` has; 9.9.4 fixes both. Dokka 2.3.0 bundles a Jackson version CVE-2026-110879 affects, which 2.3.1 fixes; 2.3.1 also drops the `Configuration.setVisible` deprecation 2.3.0 printed.",
-            "when": "Correction of Quality Review 1",
-            "link": "plan-build-definition.md#31-the-gradle-wrapper"
-          },
-          {
-            "what": "The root `dokka {}` block sets `failOnWarning` on every Dokka publication, where the plan gives the block without it.",
-            "why": "The organisation's rule for Dokka and project sites asks it of the root aggregate and of every module: without it a broken KDoc link is only a warning and the build passes. The research left the setting at its default for G1, whose modules have nothing to document yet.",
-            "when": "Document",
-            "link": "final-implementation.md#u1-build-definition"
-          },
-          {
-            "what": "The comments and KDoc of the root `build.gradle.kts` read differently from the plan's file blocks; one comment there is worded anew.",
-            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
-            "when": "Document",
-            "link": "final-implementation.md#all-stages"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2091,8 +2963,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan-build-definition.md#31-the-gradle-wrapper",
               "heading": "3.1 The Gradle wrapper",
-              "paragraph": "The wrapper pins Gradle 9.9.2, the `-bin` distribution, with its published checksum.",
-              "hash": "41b370c8ec0a"
+              "paragraph": "The wrapper pins Gradle 9.9.4, the `-bin` distribution, with its published checksum.",
+              "hash": "0542fe416f0b"
             }
           },
           {
@@ -2101,8 +2973,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan-build-definition.md#31-the-gradle-wrapper",
               "heading": "3.1 The Gradle wrapper",
-              "paragraph": "The wrapper pins Gradle 9.9.2, the `-bin` distribution, with its published checksum.",
-              "hash": "41b370c8ec0a"
+              "paragraph": "The wrapper pins Gradle 9.9.4, the `-bin` distribution, with its published checksum.",
+              "hash": "0542fe416f0b"
             }
           },
           {
@@ -2243,7 +3115,119 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "Nothing: it is neither inside the range nor fixed.",
           "source": "architecture.md §9"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "deviated",
+        "statements": [
+          {
+            "text": "The wrapper was generated for Gradle 9.9.4, in place of 9.9.2, the `-bin` distribution, with its published checksum; the properties file holds the 9.9.4 checksum and the wrapper jar matches the published wrapper checksum.",
+            "state": "deviated",
+            "ref": "final-implementation.md#u1-build-definition",
+            "excerpt": {
+              "ref": "final-implementation.md#u1-build-definition",
+              "heading": "U1 Build definition",
+              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
+              "hash": "d226b0463c52"
+            }
+          },
+          {
+            "text": "Gradle 9.9.4 showed no incompatibility, so the 9.7.1 fallback was not taken; with Dokka 2.3.1 the build prints no deprecation.",
+            "state": "amended",
+            "ref": "final-implementation.md#u1-build-definition",
+            "excerpt": {
+              "ref": "final-implementation.md#u1-build-definition",
+              "heading": "U1 Build definition",
+              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
+              "hash": "d226b0463c52"
+            }
+          },
+          {
+            "text": "`gradle/libs.versions.toml` holds the build's versions as the plan writes it, Dokka at 2.3.1.",
+            "state": "amended",
+            "ref": "final-implementation.md#u1-build-definition",
+            "excerpt": {
+              "ref": "final-implementation.md#u1-build-definition",
+              "heading": "U1 Build definition",
+              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
+              "hash": "d226b0463c52"
+            }
+          },
+          {
+            "text": "The root `build.gradle.kts` holds the plugin hoist and the Dokka aggregate block, which also sets `failOnWarning`, so a Dokka warning of the aggregate task fails the site's build; the root classpath holds Kotlin 2.4.21, Dokka 2.3.1 and the publish plugin 0.37.0.",
+            "state": "amended",
+            "ref": "final-implementation.md#u1-build-definition",
+            "excerpt": {
+              "ref": "final-implementation.md#u1-build-definition",
+              "heading": "U1 Build definition",
+              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
+              "hash": "d226b0463c52"
+            }
+          },
+          {
+            "text": "The replacement `.gitignore` was written as the plan gives it.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u1-build-definition",
+            "excerpt": {
+              "ref": "final-implementation.md#u1-build-definition",
+              "heading": "U1 Build definition",
+              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
+              "hash": "d226b0463c52"
+            }
+          },
+          {
+            "text": "`.gitattributes` and `.editorconfig` were written as the plan gives them; on the committed tree `gradlew` has mode 100755 and LF line ends, and `gradlew.bat` is checked out with CRLF.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u1-build-definition",
+            "excerpt": {
+              "ref": "final-implementation.md#u1-build-definition",
+              "heading": "U1 Build definition",
+              "paragraph": "One. The `dokka {}` block of the root `build.gradle.kts` sets `dokkaPublications.configureEach { failOnWarning.set(true) }` after `moduleName`, where `plan-build-definition.md` §3.5 gives the block without it. The organisation's rule for Dokka and project sites (R-104) asks every Dokka configuration, the root aggregate and each module, to set it, since without it a broken KDoc link is only a warning and the build passes. On the root it covers the warnings of the aggregate task itself; a broken link in a module's KDoc fails through the module's own setting (U2), as §4.2 measures. The research …",
+              "hash": "d226b0463c52"
+            }
+          }
+        ],
+        "files": [
+          "gradle/wrapper/gradle-wrapper.properties",
+          "gradle/wrapper/gradle-wrapper.jar",
+          "gradlew",
+          "gradlew.bat",
+          "settings.gradle.kts",
+          "gradle.properties",
+          "gradle/libs.versions.toml",
+          "build.gradle.kts",
+          ".gitignore",
+          ".gitattributes",
+          ".editorconfig"
+        ],
+        "verified": "The module-less build runs `help`, `tasks`, `build`, `check` and `:dokkaGeneratePublicationHtml` green and reuses its configuration cache; the Dokka aggregate writes an empty site with no module, and Isolated Projects report no problem. On the finished build, `build --warning-mode all` prints no deprecation, and the aggregate site builds with no Dokka warning.",
+        "link": "final-implementation.md#u1-build-definition",
+        "changes": [
+          {
+            "what": "The stage's files are laid out at the 120 columns `.editorconfig` sets, Kotlin in the official code style: a plan line longer than that is wrapped, and the TOML catalog wraps only a comment; the generated `gradlew` and `gradlew.bat` stay as generated.",
+            "why": "Layout only, under the 120-column rule every built file follows; every value is the one the plan gives.",
+            "when": "all stages",
+            "link": "final-implementation.md#all-stages"
+          },
+          {
+            "what": "The wrapper moves from Gradle 9.9.2 to 9.9.4, and the catalog from Dokka 2.3.0 to 2.3.1.",
+            "why": "Two Gradle advisories of 2026-12-10 affect 9.9.2, one of them critical, for precompiled script plugins with third-party jars on their classpath, which `build-logic` has; 9.9.4 fixes both. Dokka 2.3.0 bundles a Jackson version CVE-2026-110879 affects, which 2.3.1 fixes; 2.3.1 also drops the `Configuration.setVisible` deprecation 2.3.0 printed.",
+            "when": "Correction of Quality Review 1",
+            "link": "plan-build-definition.md#31-the-gradle-wrapper"
+          },
+          {
+            "what": "The root `dokka {}` block sets `failOnWarning` on every Dokka publication, where the plan gives the block without it.",
+            "why": "The organisation's rule for Dokka and project sites asks it of the root aggregate and of every module: without it a broken KDoc link is only a warning and the build passes. The research left the setting at its default for G1, whose modules have nothing to document yet.",
+            "when": "Document",
+            "link": "final-implementation.md#u1-build-definition"
+          },
+          {
+            "what": "The comments and KDoc of the root `build.gradle.kts` read differently from the plan's file blocks; one comment there is worded anew.",
+            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
+            "when": "Document",
+            "link": "final-implementation.md#all-stages"
+          }
+        ]
+      }
     },
     {
       "id": "build-logic-conventions",
@@ -2261,136 +3245,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "research/README.md §Summary, Toolchain, versions and the consumer floor; Strict explicit API and ABI validation; Dokka",
         "link": "research/README.md#strict-explicit-api-and-abi-validation"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "The `build-logic` included build, attached through `pluginManagement` in the root settings, generates exactly three plugin descriptors: `spartangraphics.kmp-library`, `spartangraphics.jvm-library` and `spartangraphics.publishing`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          },
-          {
-            "text": "`Catalog.kt` holds the catalog lookups as the plan writes it, and the code compiled as written.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          },
-          {
-            "text": "The consumer-floor helper was written as the plan gives it; `build-logic` also assembles on Gradle 9.0.0.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          },
-          {
-            "text": "The public-API guard helper was written as the plan gives it, for both library kinds; it first runs on modules in U3.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          },
-          {
-            "text": "The test-set selection was written as the plan gives it, its `gating` message pointing to `CONTRIBUTING.md`; its classes are tested in U4.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          },
-          {
-            "text": "The Dokka wiring and `verifyDokkaSourceSets` were written as the plan gives them, with one setting more: `configureDokka()` sets `failOnWarning` in every library module, so a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks.",
-            "state": "amended",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          },
-          {
-            "text": "`verifyBomCoverage` reads both comment forms in one left-to-right pass, so a `/*` inside a line comment opens no block that could hide a script's code; it first checked a BOM in U3.",
-            "state": "amended",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          },
-          {
-            "text": "The publishing convention was written as the plan gives it, selecting the artifact shape by module kind; its POMs are read after U3.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-            "excerpt": {
-              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
-              "heading": "U2 Convention layer and build helpers",
-              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
-              "hash": "c4fbdb53965f"
-            }
-          }
-        ],
-        "files": [
-          "build-logic/settings.gradle.kts",
-          "build-logic/build.gradle.kts",
-          "build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts",
-          "build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts",
-          "build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts",
-          "build-logic/src/main/kotlin/com/spartanlabs/graphics/build/",
-          "settings.gradle.kts"
-        ],
-        "verified": "`:build-logic:check`, as an included build and standalone, is green under `--warning-mode all` with no warning from `build-logic`; `build-logic` assembles on Gradle 9.0.0; `help` reuses the configuration cache on its second run; build output stays ignored. In a copy of the build, a broken KDoc link in `graphics-desktop` fails the module's own documentation task and the aggregate run through the module's setting, and passes both without it.",
-        "link": "final-implementation.md#u2-convention-layer-and-build-helpers",
-        "changes": [
-          {
-            "what": "The stage's files are laid out at the 120 columns `.editorconfig` sets, Kotlin in the official code style: a plan line longer than that is wrapped, call arguments one per line with a trailing comma, long call chains broken before a `.`, concatenations at `+`, comments and KDoc at word boundaries.",
-            "why": "Layout only, under the 120-column rule every built file follows; every joined string and value is the one the plan gives.",
-            "when": "all stages",
-            "link": "final-implementation.md#all-stages"
-          },
-          {
-            "what": "`VerifyBomCoverage` strips line and block comments in one left-to-right pass, the comment that opens first winning, where it stripped block comments before line comments.",
-            "why": "Quality Review 1 found that with block comments stripped first, a `/*` inside a `//` comment opened a block that could swallow code, so a module missing from the BOM could pass.",
-            "when": "Correction of Quality Review 1",
-            "link": "plan-build-logic-conventions.md#59-verifybomcoveragekt"
-          },
-          {
-            "what": "`configureDokka()` in `Docs.kt` sets `failOnWarning` on every library module's Dokka publications, where the plan gives the function without it and leaves the setting to G2.",
-            "why": "The organisation's rule for Dokka and project sites asks it of the root aggregate and of every module: without it a broken KDoc link is only a warning and the build passes. The research left the setting at its default for G1, whose modules have nothing to document yet.",
-            "when": "Document",
-            "link": "final-implementation.md#u2-convention-layer-and-build-helpers"
-          },
-          {
-            "what": "The comments and KDoc of `build-logic/build.gradle.kts`, the three convention scripts and the seven helper files read differently from the plan's file blocks; KDoc names its `@param`, `@return` and `@throws`, and imports stand in the organisation's import groups inside `//region` markers.",
-            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
-            "when": "Document",
-            "link": "final-implementation.md#all-stages"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2587,7 +3441,137 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "Nothing.",
           "source": "architecture.md §9"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "The `build-logic` included build, attached through `pluginManagement` in the root settings, generates exactly three plugin descriptors: `spartangraphics.kmp-library`, `spartangraphics.jvm-library` and `spartangraphics.publishing`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          },
+          {
+            "text": "`Catalog.kt` holds the catalog lookups as the plan writes it, and the code compiled as written.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          },
+          {
+            "text": "The consumer-floor helper was written as the plan gives it; `build-logic` also assembles on Gradle 9.0.0.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          },
+          {
+            "text": "The public-API guard helper was written as the plan gives it, for both library kinds; it first runs on modules in U3.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          },
+          {
+            "text": "The test-set selection was written as the plan gives it, its `gating` message pointing to `CONTRIBUTING.md`; its classes are tested in U4.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          },
+          {
+            "text": "The Dokka wiring and `verifyDokkaSourceSets` were written as the plan gives them, with one setting more: `configureDokka()` sets `failOnWarning` in every library module, so a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks.",
+            "state": "amended",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          },
+          {
+            "text": "`verifyBomCoverage` reads both comment forms in one left-to-right pass, so a `/*` inside a line comment opens no block that could hide a script's code; it first checked a BOM in U3.",
+            "state": "amended",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          },
+          {
+            "text": "The publishing convention was written as the plan gives it, selecting the artifact shape by module kind; its POMs are read after U3.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+            "excerpt": {
+              "ref": "final-implementation.md#u2-convention-layer-and-build-helpers",
+              "heading": "U2 Convention layer and build helpers",
+              "paragraph": "One. `configureDokka()` in `Docs.kt` sets `dokka.dokkaPublications.configureEach { failOnWarning.set(true) }` in every library module, and its KDoc says that a Dokka warning, such as a KDoc link to a name that does not exist, fails both of the module's HTML tasks. `plan-build-logic-conventions.md` §5.8 gives the function without it, and §12 item 3 leaves `failOnWarning` to G2. The reason, and the research the setting departs from, are those of U1. With the setting, a broken link in a module's KDoc fails the module's `dokkaGeneratePublicationHtml`, and in the aggregate run its …",
+              "hash": "c4fbdb53965f"
+            }
+          }
+        ],
+        "files": [
+          "build-logic/settings.gradle.kts",
+          "build-logic/build.gradle.kts",
+          "build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts",
+          "build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts",
+          "build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts",
+          "build-logic/src/main/kotlin/com/spartanlabs/graphics/build/",
+          "settings.gradle.kts"
+        ],
+        "verified": "`:build-logic:check`, as an included build and standalone, is green under `--warning-mode all` with no warning from `build-logic`; `build-logic` assembles on Gradle 9.0.0; `help` reuses the configuration cache on its second run; build output stays ignored. In a copy of the build, a broken KDoc link in `graphics-desktop` fails the module's own documentation task and the aggregate run through the module's setting, and passes both without it.",
+        "link": "final-implementation.md#u2-convention-layer-and-build-helpers",
+        "changes": [
+          {
+            "what": "The stage's files are laid out at the 120 columns `.editorconfig` sets, Kotlin in the official code style: a plan line longer than that is wrapped, call arguments one per line with a trailing comma, long call chains broken before a `.`, concatenations at `+`, comments and KDoc at word boundaries.",
+            "why": "Layout only, under the 120-column rule every built file follows; every joined string and value is the one the plan gives.",
+            "when": "all stages",
+            "link": "final-implementation.md#all-stages"
+          },
+          {
+            "what": "`VerifyBomCoverage` strips line and block comments in one left-to-right pass, the comment that opens first winning, where it stripped block comments before line comments.",
+            "why": "Quality Review 1 found that with block comments stripped first, a `/*` inside a `//` comment opened a block that could swallow code, so a module missing from the BOM could pass.",
+            "when": "Correction of Quality Review 1",
+            "link": "plan-build-logic-conventions.md#59-verifybomcoveragekt"
+          },
+          {
+            "what": "`configureDokka()` in `Docs.kt` sets `failOnWarning` on every library module's Dokka publications, where the plan gives the function without it and leaves the setting to G2.",
+            "why": "The organisation's rule for Dokka and project sites asks it of the root aggregate and of every module: without it a broken KDoc link is only a warning and the build passes. The research left the setting at its default for G1, whose modules have nothing to document yet.",
+            "when": "Document",
+            "link": "final-implementation.md#u2-convention-layer-and-build-helpers"
+          },
+          {
+            "what": "The comments and KDoc of `build-logic/build.gradle.kts`, the three convention scripts and the seven helper files read differently from the plan's file blocks; KDoc names its `@param`, `@return` and `@throws`, and imports stand in the organisation's import groups inside `//region` markers.",
+            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
+            "when": "Document",
+            "link": "final-implementation.md#all-stages"
+          }
+        ]
+      }
     },
     {
       "id": "modules-and-bom",
@@ -2605,107 +3589,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "research/README.md §Summary, `graphics-bom`",
         "link": "research/README.md#graphics-bom"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`graphics-core` was built as a Kotlin Multiplatform module and `graphics-desktop` as a JVM module, each with the script the plan gives it; Dokka documents `graphics-core`'s `commonMain`, `jsMain` and `jvmMain`, and also `webMain`, the shared source set the Kotlin Gradle plugin's default hierarchy adds above `jsMain`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u3-modules-and-the-bom",
-            "excerpt": {
-              "ref": "final-implementation.md#u3-modules-and-the-bom",
-              "heading": "U3 Modules and the BOM",
-              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
-              "hash": "06cc5335de32"
-            }
-          },
-          {
-            "text": "The three module scripts hold the content the plan gives them.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u3-modules-and-the-bom",
-            "excerpt": {
-              "ref": "final-implementation.md#u3-modules-and-the-bom",
-              "heading": "U3 Modules and the BOM",
-              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
-              "hash": "06cc5335de32"
-            }
-          },
-          {
-            "text": "`graphics-bom` publishes four plain constraints at `0.1.0-SNAPSHOT`, and every library variant carries the BOM as a platform, the JVM 21 attribute and `kotlin-stdlib` 2.2.0.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u3-modules-and-the-bom",
-            "excerpt": {
-              "ref": "final-implementation.md#u3-modules-and-the-bom",
-              "heading": "U3 Modules and the BOM",
-              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
-              "hash": "06cc5335de32"
-            }
-          },
-          {
-            "text": "Each module was added with its `include(...)` entry, its BOM list entry and, for the two library modules, its root Dokka entry; the three negative controls fail as planned.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u3-modules-and-the-bom",
-            "excerpt": {
-              "ref": "final-implementation.md#u3-modules-and-the-bom",
-              "heading": "U3 Modules and the BOM",
-              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
-              "hash": "06cc5335de32"
-            }
-          },
-          {
-            "text": "`updateKotlinAbi` wrote the three dumps at 0 bytes; they are committed with the change set.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u3-modules-and-the-bom",
-            "excerpt": {
-              "ref": "final-implementation.md#u3-modules-and-the-bom",
-              "heading": "U3 Modules and the BOM",
-              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
-              "hash": "06cc5335de32"
-            }
-          },
-          {
-            "text": "The first build wrote `kotlin-js-store/yarn.lock`; it is committed with the change set.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u3-modules-and-the-bom",
-            "excerpt": {
-              "ref": "final-implementation.md#u3-modules-and-the-bom",
-              "heading": "U3 Modules and the BOM",
-              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
-              "hash": "06cc5335de32"
-            }
-          }
-        ],
-        "files": [
-          "graphics-core/build.gradle.kts",
-          "graphics-desktop/build.gradle.kts",
-          "graphics-bom/build.gradle.kts",
-          "graphics-core/README.md",
-          "graphics-desktop/README.md",
-          "graphics-bom/README.md",
-          "graphics-core/api/graphics-core.api",
-          "graphics-core/api/graphics-core.klib.api",
-          "graphics-desktop/api/graphics-desktop.api",
-          "kotlin-js-store/yarn.lock",
-          "settings.gradle.kts",
-          "build.gradle.kts"
-        ],
-        "verified": "`./gradlew build` is green twice with the configuration cache reused, and the pre-commit run `./gradlew check :build-logic:test -PtestSet=component,deterministic` is green; in a fresh clone of the change-set commit `updateKotlinAbi check` leaves the tree clean (C14), and a copy of the game client builds with this build included, on its own Gradle 9.0.0 wrapper and on this build's 9.9.4 (C15).",
-        "link": "final-implementation.md#u3-modules-and-the-bom",
-        "changes": [
-          {
-            "what": "The stage's files are laid out at the 120 columns `.editorconfig` sets, Kotlin in the official code style: a plan line longer than that is wrapped; the Markdown table rows of the module READMEs stay longer.",
-            "why": "Layout only, under the 120-column rule every built file follows; every value and text is the one the plan gives.",
-            "when": "all stages",
-            "link": "final-implementation.md#all-stages"
-          },
-          {
-            "what": "The comments and KDoc of the three module build scripts read differently from the plan's file blocks; each script opens with a comment that says what it builds.",
-            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
-            "when": "Document",
-            "link": "final-implementation.md#all-stages"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2887,7 +3770,108 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "Assumption A2 failing: it is the fallback.",
           "source": "architecture.md §9"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`graphics-core` was built as a Kotlin Multiplatform module and `graphics-desktop` as a JVM module, each with the script the plan gives it; Dokka documents `graphics-core`'s `commonMain`, `jsMain` and `jvmMain`, and also `webMain`, the shared source set the Kotlin Gradle plugin's default hierarchy adds above `jsMain`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u3-modules-and-the-bom",
+            "excerpt": {
+              "ref": "final-implementation.md#u3-modules-and-the-bom",
+              "heading": "U3 Modules and the BOM",
+              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
+              "hash": "06cc5335de32"
+            }
+          },
+          {
+            "text": "The three module scripts hold the content the plan gives them.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u3-modules-and-the-bom",
+            "excerpt": {
+              "ref": "final-implementation.md#u3-modules-and-the-bom",
+              "heading": "U3 Modules and the BOM",
+              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
+              "hash": "06cc5335de32"
+            }
+          },
+          {
+            "text": "`graphics-bom` publishes four plain constraints at `0.1.0-SNAPSHOT`, and every library variant carries the BOM as a platform, the JVM 21 attribute and `kotlin-stdlib` 2.2.0.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u3-modules-and-the-bom",
+            "excerpt": {
+              "ref": "final-implementation.md#u3-modules-and-the-bom",
+              "heading": "U3 Modules and the BOM",
+              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
+              "hash": "06cc5335de32"
+            }
+          },
+          {
+            "text": "Each module was added with its `include(...)` entry, its BOM list entry and, for the two library modules, its root Dokka entry; the three negative controls fail as planned.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u3-modules-and-the-bom",
+            "excerpt": {
+              "ref": "final-implementation.md#u3-modules-and-the-bom",
+              "heading": "U3 Modules and the BOM",
+              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
+              "hash": "06cc5335de32"
+            }
+          },
+          {
+            "text": "`updateKotlinAbi` wrote the three dumps at 0 bytes; they are committed with the change set.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u3-modules-and-the-bom",
+            "excerpt": {
+              "ref": "final-implementation.md#u3-modules-and-the-bom",
+              "heading": "U3 Modules and the BOM",
+              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
+              "hash": "06cc5335de32"
+            }
+          },
+          {
+            "text": "The first build wrote `kotlin-js-store/yarn.lock`; it is committed with the change set.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u3-modules-and-the-bom",
+            "excerpt": {
+              "ref": "final-implementation.md#u3-modules-and-the-bom",
+              "heading": "U3 Modules and the BOM",
+              "paragraph": "None in the files. The three module scripts and READMEs, the `include(...)` line in `settings.gradle.kts` and the root `dependencies {}` block hold the content `plan-modules-and-bom.md` §5 gives them; `updateKotlinAbi` wrote the three dumps at 0 bytes (blob `e69de29`), and the first build wrote `kotlin-js-store/yarn.lock`.",
+              "hash": "06cc5335de32"
+            }
+          }
+        ],
+        "files": [
+          "graphics-core/build.gradle.kts",
+          "graphics-desktop/build.gradle.kts",
+          "graphics-bom/build.gradle.kts",
+          "graphics-core/README.md",
+          "graphics-desktop/README.md",
+          "graphics-bom/README.md",
+          "graphics-core/api/graphics-core.api",
+          "graphics-core/api/graphics-core.klib.api",
+          "graphics-desktop/api/graphics-desktop.api",
+          "kotlin-js-store/yarn.lock",
+          "settings.gradle.kts",
+          "build.gradle.kts"
+        ],
+        "verified": "`./gradlew build` is green twice with the configuration cache reused, and the pre-commit run `./gradlew check :build-logic:test -PtestSet=component,deterministic` is green; in a fresh clone of the change-set commit `updateKotlinAbi check` leaves the tree clean (C14), and a copy of the game client builds with this build included, on its own Gradle 9.0.0 wrapper and on this build's 9.9.4 (C15).",
+        "link": "final-implementation.md#u3-modules-and-the-bom",
+        "changes": [
+          {
+            "what": "The stage's files are laid out at the 120 columns `.editorconfig` sets, Kotlin in the official code style: a plan line longer than that is wrapped; the Markdown table rows of the module READMEs stay longer.",
+            "why": "Layout only, under the 120-column rule every built file follows; every value and text is the one the plan gives.",
+            "when": "all stages",
+            "link": "final-implementation.md#all-stages"
+          },
+          {
+            "what": "The comments and KDoc of the three module build scripts read differently from the plan's file blocks; each script opens with a comment that says what it builds.",
+            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
+            "when": "Document",
+            "link": "final-implementation.md#all-stages"
+          }
+        ]
+      }
     },
     {
       "id": "build-logic-tests",
@@ -2905,6 +3889,185 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "research/README.md §Summary, Testing the build logic",
         "link": "research/README.md#testing-the-build-logic"
       },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "Seventeen test classes cover the build logic across the component, integration, deterministic, e2e and nonfunctional sets.",
+            "ref": "plan-build-logic-tests.md#51-shape",
+            "excerpt": {
+              "ref": "plan-build-logic-tests.md#51-shape",
+              "heading": "5.1 Shape",
+              "paragraph": "Tasks (names are part of the CI contract):",
+              "hash": "8f965c4a3997"
+            }
+          },
+          {
+            "text": "The integration suites run TestKit builds of a mutated copy of the real build, restored after each mutation.",
+            "ref": "plan-build-logic-tests.md#52-the-copy-of-the-real-build-and-its-rules",
+            "excerpt": {
+              "ref": "plan-build-logic-tests.md#52-the-copy-of-the-real-build-and-its-rules",
+              "heading": "5.2 The copy of the real build and its rules",
+              "paragraph": "`RealBuildWorkspace` keeps one copy of the real build under the TestKit root and runs every nested build in it. The copy contains exactly: `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, `.gitattributes`, `build-logic/settings.gradle.kts`, `build-logic/build.gradle.kts`, `build-logic/src/main/**`, `graphics-*/` and `kotlin-js-store/`. It omits `build-logic/src/test`, `docs`, `.git`, `.idea` and the wrapper (TestKit supplies the distribution). The copy therefore runs the same `settings.gradle.kts`, catalog, hoist and convention scripts a consumer …",
+              "hash": "527b2a6b6146"
+            }
+          },
+          {
+            "text": "The heavy suites are separate test tasks off check and are never served from the build cache.",
+            "ref": "plan-build-logic-tests.md#61-build-logicbuildgradlekts-modified-the-block-is-appended-after-u2s-main-part",
+            "excerpt": {
+              "ref": "plan-build-logic-tests.md#61-build-logicbuildgradlekts-modified-the-block-is-appended-after-u2s-main-part",
+              "heading": "6.1 `build-logic/build.gradle.kts` (modified: the block is appended after U2's main part)",
+              "paragraph": "Constraints on the block: it uses only Gradle API that exists in Gradle 9.0.0, because the file is evaluated by a composite consumer's Gradle in `CompositeConsumerFloorTest`; it is appended after U2's `plugin(...)` helper and adds no `import` (U2's part has none), so `java.time.Duration` and the logging enum are fully qualified; it declares only the names `testRepoRoot`, `testKitRootPath` and `heavyTestSets`, so it cannot collide with U2's `plugin(...)` helper.",
+              "hash": "2871f34867ef"
+            }
+          },
+          {
+            "text": "An e2e test proves the Gradle 9.0.0 composite-consumer floor with a Kotlin 2.1.20 consumer.",
+            "ref": "plan-build-logic-tests.md#65-e2e-comspartanlabstestinge2egraphicsbuild",
+            "excerpt": {
+              "ref": "plan-build-logic-tests.md#65-e2e-comspartanlabstestinge2egraphicsbuild",
+              "heading": "6.5 e2e: `com.spartanlabs.testing.e2e.graphics.build`",
+              "paragraph": "",
+              "hash": "c8977af1b824"
+            }
+          },
+          {
+            "text": "The manual checks M1 to M10 are gating checks whose outcomes go in the gating record.",
+            "ref": "plan-build-logic-tests.md#8-the-gating-set-the-pre-commit-run-and-the-manual-checks-m1-to-m10",
+            "excerpt": {
+              "ref": "plan-build-logic-tests.md#8-the-gating-set-the-pre-commit-run-and-the-manual-checks-m1-to-m10",
+              "heading": "8. The gating set: the pre-commit run and the manual checks M1 to M10",
+              "paragraph": "The gating set is a process. At the end of each of this unit's stages (U4a and U4b), and at every later change to `build-logic`, run `./gradlew check :build-logic:test -PtestSet=component,deterministic`. On a cold machine `check` on `graphics-core` also runs the `js` test task's Node.js and Yarn setup once (not a nested-build cost). After a change to `build-logic/`, the root `settings.gradle.kts` or `build.gradle.kts`, `gradle/libs.versions.toml` or a module's build script, the three heavy tasks run too: `./gradlew :build-logic:integrationTest :build-logic:e2eTest …",
+              "hash": "38166c01e5c0"
+            }
+          },
+          {
+            "text": "The suite is built in two stages: U4a with the in-process tests and the wiring, U4b with the TestKit suites.",
+            "ref": "plan-build-logic-tests.md#13-sequencing-and-follow-ups",
+            "excerpt": {
+              "ref": "plan-build-logic-tests.md#13-sequencing-and-follow-ups",
+              "heading": "13. Sequencing and follow-ups",
+              "paragraph": "The unit is built as two stages, U4a and U4b, in the order of the series U1, U2, U3, U4a, U4b, U5, U6; each leaves the build green before the next starts (architecture §10.2).",
+              "hash": "014b46ab572a"
+            }
+          }
+        ],
+        "defense": "TestKit on a mutated copy of the real build tests the files that ship and loads each plugin as the build does, so the hoist's negative control can fail; fixtures on an injected plugin classpath load everything from one classloader and could never show it. Keeping the heavy suites off `check` spares every `./gradlew build` minutes of nested builds, and the e2e consumer proves the Gradle 9.0.0 floor inside the suite, more than a CI job assembling `build-logic` would.",
+        "steps": [
+          {
+            "id": "§13 step 1a",
+            "what": "Append the test block to `build-logic/build.gradle.kts`: `test` without the heavy sets, the three heavy tasks off `check`, none of them cached (§6.1).",
+            "files": [
+              "build-logic/build.gradle.kts"
+            ],
+            "check": "Check 3 of §9.1: `:build-logic:test` reports caching disabled, and a second `:build-logic:integrationTest` is not up to date.",
+            "link": "plan-build-logic-tests.md#61-build-logicbuildgradlekts-modified-the-block-is-appended-after-u2s-main-part"
+          },
+          {
+            "id": "§13 step 1b",
+            "what": "Write and run the seven in-process classes of the component and deterministic sets, which completes stage U4a (§6.7, §6.8).",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/component/graphics/build/",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/graphics/build/"
+            ],
+            "check": "The pre-commit run `./gradlew check :build-logic:test -PtestSet=component,deterministic` is green.",
+            "link": "plan-build-logic-tests.md#67-deterministic-comspartanlabstestingdeterministicgraphicsbuild"
+          },
+          {
+            "id": "§13 steps 2 and 3",
+            "what": "Run M1 and M2 first, then write the harness, the probes, `RepositoryContractTest` and the seven integration-set TestKit classes (§6.2 to §6.4).",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/support/",
+              "build-logic/src/test/resources/probes/",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/"
+            ],
+            "check": "`:build-logic:integrationTest` is green locally.",
+            "link": "plan-build-logic-tests.md#63-shared-support-build-logicsrctestkotlincomspartanlabstestingsupport"
+          },
+          {
+            "id": "§13 step 4",
+            "what": "Write `CompositeConsumerFloorTest` and `ConfigurationCacheTest` (§6.5, §6.6).",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/graphics/build/",
+              "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/graphics/build/"
+            ],
+            "check": "`:build-logic:e2eTest` and `:build-logic:nonfunctionalTest` are green once each.",
+            "link": "plan-build-logic-tests.md#65-e2e-comspartanlabstestinge2egraphicsbuild"
+          },
+          {
+            "id": "§13 step 5",
+            "what": "Break each of the nine guards once in the working tree and revert it, which completes stage U4b (§9.1).",
+            "files": [],
+            "check": "Each break turns its test red, and the outcomes go in the gating record.",
+            "link": "plan-build-logic-tests.md#91-the-gating-set-for-this-unit"
+          },
+          {
+            "id": "§13 step 6",
+            "what": "Run M3 to M6 and M8 to M10 against the finished change set, M3, M4 and M8 after the change-set commit (§8).",
+            "files": [],
+            "check": "One line each in the gating record; M7 is deferred to G2.",
+            "link": "plan-build-logic-tests.md#8-the-gating-set-the-pre-commit-run-and-the-manual-checks-m1-to-m10"
+          }
+        ],
+        "tests": [
+          "component — `ConfigureTestSetsTest`, `VerifyDokkaSourceSetsTest`, `VerifyBomCoverageTest` and `CatalogTest`, in `:build-logic:test`",
+          "deterministic — `TestSetsTest`, `BomCoverageProblemsTest` and `KotlinFloorTest`, in `:build-logic:test`",
+          "integration — `RepositoryContractTest` in process and seven TestKit classes with 25 nested runs, in `:build-logic:integrationTest`",
+          "e2e — `CompositeConsumerFloorTest`, a Kotlin 2.1.20 consumer on Gradle 9.0.0, in `:build-logic:e2eTest`",
+          "nonfunctional — `ConfigurationCacheTest`, store and reuse, in `:build-logic:nonfunctionalTest`",
+          "gating — the pre-commit run, the nine deliberate breaks and M1 to M10",
+          "uat — none: G1 ships no public API"
+        ],
+        "risks": [
+          "If M1 does not reproduce the empty site with a `pluginManagement` build-logic, the hoist stays and the negative control is dropped from the two tests that use it.",
+          "The TestKit job's 33 nested invocations may run past about 15 minutes on Windows; the first pull-request run measures it, and batching assertions is the first lever.",
+          "If `build-logic` does not run under Gradle 9.0.0 through a composite, the floor becomes the wrapper line and the test moves with it.",
+          "A failed restore could corrupt the shared workspace; a tainted flag, a full snapshot and a restore in `finally` guard it."
+        ],
+        "source": "plan-build-logic-tests.md §5, §6, §8 to §10, §13",
+        "link": "plan-build-logic-tests.md#5-design"
+      },
+      "options": [
+        {
+          "id": "testkit-mutated-copy",
+          "name": "TestKit on a mutated copy of the real build, off check",
+          "verdict": "accepted",
+          "link": "architecture.md#9-alternatives-considered",
+          "summary": "TestKit builds of a copy of the real build, each mutation restored after it, run by three test tasks off `check` and never served from the build cache.",
+          "source": "architecture.md §5 (S8), §9"
+        },
+        {
+          "id": "with-plugin-classpath",
+          "name": "TestKit fixtures with withPluginClasspath()",
+          "why": "Every injected plugin loads from one classloader, so the hoist's negative control could never fail.",
+          "verdict": "declined",
+          "link": "architecture.md#9-alternatives-considered",
+          "summary": "TestKit fixtures with the plugins injected through `withPluginClasspath()`.",
+          "wins": "Nothing.",
+          "source": "architecture.md §9"
+        },
+        {
+          "id": "testkit-on-check",
+          "name": "TestKit suites on check",
+          "why": "Minutes of nested builds on every ./gradlew build.",
+          "verdict": "declined",
+          "link": "architecture.md#9-alternatives-considered",
+          "summary": "The TestKit suites run as part of `check`.",
+          "wins": "Nothing.",
+          "source": "architecture.md §9"
+        },
+        {
+          "id": "gradle-9-0-0-ci-job",
+          "name": "A permanent CI job assembling build-logic on Gradle 9.0.0",
+          "why": "The e2e consumer test proves strictly more inside the suite.",
+          "verdict": "declined",
+          "link": "architecture.md#9-alternatives-considered",
+          "summary": "A CI job that assembles `build-logic` on Gradle 9.0.0.",
+          "wins": "The heavy suite moving off the pull-request path.",
+          "source": "architecture.md §9"
+        }
+      ],
       "asBuilt": {
         "state": "amended",
         "summary": null,
@@ -3104,186 +4267,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           }
         ],
         "tests": "17 classes, 115 tests, all green on the final text: component 12 and deterministic 31 in `:build-logic:test`; integration 61, e2e 6 and nonfunctional 5 in the heavy tasks."
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "Seventeen test classes cover the build logic across the component, integration, deterministic, e2e and nonfunctional sets.",
-            "ref": "plan-build-logic-tests.md#51-shape",
-            "excerpt": {
-              "ref": "plan-build-logic-tests.md#51-shape",
-              "heading": "5.1 Shape",
-              "paragraph": "Tasks (names are part of the CI contract):",
-              "hash": "8f965c4a3997"
-            }
-          },
-          {
-            "text": "The integration suites run TestKit builds of a mutated copy of the real build, restored after each mutation.",
-            "ref": "plan-build-logic-tests.md#52-the-copy-of-the-real-build-and-its-rules",
-            "excerpt": {
-              "ref": "plan-build-logic-tests.md#52-the-copy-of-the-real-build-and-its-rules",
-              "heading": "5.2 The copy of the real build and its rules",
-              "paragraph": "`RealBuildWorkspace` keeps one copy of the real build under the TestKit root and runs every nested build in it. The copy contains exactly: `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, `.gitattributes`, `build-logic/settings.gradle.kts`, `build-logic/build.gradle.kts`, `build-logic/src/main/**`, `graphics-*/` and `kotlin-js-store/`. It omits `build-logic/src/test`, `docs`, `.git`, `.idea` and the wrapper (TestKit supplies the distribution). The copy therefore runs the same `settings.gradle.kts`, catalog, hoist and convention scripts a consumer …",
-              "hash": "527b2a6b6146"
-            }
-          },
-          {
-            "text": "The heavy suites are separate test tasks off check and are never served from the build cache.",
-            "ref": "plan-build-logic-tests.md#61-build-logicbuildgradlekts-modified-the-block-is-appended-after-u2s-main-part",
-            "excerpt": {
-              "ref": "plan-build-logic-tests.md#61-build-logicbuildgradlekts-modified-the-block-is-appended-after-u2s-main-part",
-              "heading": "6.1 `build-logic/build.gradle.kts` (modified: the block is appended after U2's main part)",
-              "paragraph": "Constraints on the block: it uses only Gradle API that exists in Gradle 9.0.0, because the file is evaluated by a composite consumer's Gradle in `CompositeConsumerFloorTest`; it is appended after U2's `plugin(...)` helper and adds no `import` (U2's part has none), so `java.time.Duration` and the logging enum are fully qualified; it declares only the names `testRepoRoot`, `testKitRootPath` and `heavyTestSets`, so it cannot collide with U2's `plugin(...)` helper.",
-              "hash": "2871f34867ef"
-            }
-          },
-          {
-            "text": "An e2e test proves the Gradle 9.0.0 composite-consumer floor with a Kotlin 2.1.20 consumer.",
-            "ref": "plan-build-logic-tests.md#65-e2e-comspartanlabstestinge2egraphicsbuild",
-            "excerpt": {
-              "ref": "plan-build-logic-tests.md#65-e2e-comspartanlabstestinge2egraphicsbuild",
-              "heading": "6.5 e2e: `com.spartanlabs.testing.e2e.graphics.build`",
-              "paragraph": "",
-              "hash": "c8977af1b824"
-            }
-          },
-          {
-            "text": "The manual checks M1 to M10 are gating checks whose outcomes go in the gating record.",
-            "ref": "plan-build-logic-tests.md#8-the-gating-set-the-pre-commit-run-and-the-manual-checks-m1-to-m10",
-            "excerpt": {
-              "ref": "plan-build-logic-tests.md#8-the-gating-set-the-pre-commit-run-and-the-manual-checks-m1-to-m10",
-              "heading": "8. The gating set: the pre-commit run and the manual checks M1 to M10",
-              "paragraph": "The gating set is a process. At the end of each of this unit's stages (U4a and U4b), and at every later change to `build-logic`, run `./gradlew check :build-logic:test -PtestSet=component,deterministic`. On a cold machine `check` on `graphics-core` also runs the `js` test task's Node.js and Yarn setup once (not a nested-build cost). After a change to `build-logic/`, the root `settings.gradle.kts` or `build.gradle.kts`, `gradle/libs.versions.toml` or a module's build script, the three heavy tasks run too: `./gradlew :build-logic:integrationTest :build-logic:e2eTest …",
-              "hash": "38166c01e5c0"
-            }
-          },
-          {
-            "text": "The suite is built in two stages: U4a with the in-process tests and the wiring, U4b with the TestKit suites.",
-            "ref": "plan-build-logic-tests.md#13-sequencing-and-follow-ups",
-            "excerpt": {
-              "ref": "plan-build-logic-tests.md#13-sequencing-and-follow-ups",
-              "heading": "13. Sequencing and follow-ups",
-              "paragraph": "The unit is built as two stages, U4a and U4b, in the order of the series U1, U2, U3, U4a, U4b, U5, U6; each leaves the build green before the next starts (architecture §10.2).",
-              "hash": "014b46ab572a"
-            }
-          }
-        ],
-        "defense": "TestKit on a mutated copy of the real build tests the files that ship and loads each plugin as the build does, so the hoist's negative control can fail; fixtures on an injected plugin classpath load everything from one classloader and could never show it. Keeping the heavy suites off `check` spares every `./gradlew build` minutes of nested builds, and the e2e consumer proves the Gradle 9.0.0 floor inside the suite, more than a CI job assembling `build-logic` would.",
-        "steps": [
-          {
-            "id": "§13 step 1a",
-            "what": "Append the test block to `build-logic/build.gradle.kts`: `test` without the heavy sets, the three heavy tasks off `check`, none of them cached (§6.1).",
-            "files": [
-              "build-logic/build.gradle.kts"
-            ],
-            "check": "Check 3 of §9.1: `:build-logic:test` reports caching disabled, and a second `:build-logic:integrationTest` is not up to date.",
-            "link": "plan-build-logic-tests.md#61-build-logicbuildgradlekts-modified-the-block-is-appended-after-u2s-main-part"
-          },
-          {
-            "id": "§13 step 1b",
-            "what": "Write and run the seven in-process classes of the component and deterministic sets, which completes stage U4a (§6.7, §6.8).",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/component/graphics/build/",
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/graphics/build/"
-            ],
-            "check": "The pre-commit run `./gradlew check :build-logic:test -PtestSet=component,deterministic` is green.",
-            "link": "plan-build-logic-tests.md#67-deterministic-comspartanlabstestingdeterministicgraphicsbuild"
-          },
-          {
-            "id": "§13 steps 2 and 3",
-            "what": "Run M1 and M2 first, then write the harness, the probes, `RepositoryContractTest` and the seven integration-set TestKit classes (§6.2 to §6.4).",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/support/",
-              "build-logic/src/test/resources/probes/",
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/"
-            ],
-            "check": "`:build-logic:integrationTest` is green locally.",
-            "link": "plan-build-logic-tests.md#63-shared-support-build-logicsrctestkotlincomspartanlabstestingsupport"
-          },
-          {
-            "id": "§13 step 4",
-            "what": "Write `CompositeConsumerFloorTest` and `ConfigurationCacheTest` (§6.5, §6.6).",
-            "files": [
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/graphics/build/",
-              "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/graphics/build/"
-            ],
-            "check": "`:build-logic:e2eTest` and `:build-logic:nonfunctionalTest` are green once each.",
-            "link": "plan-build-logic-tests.md#65-e2e-comspartanlabstestinge2egraphicsbuild"
-          },
-          {
-            "id": "§13 step 5",
-            "what": "Break each of the nine guards once in the working tree and revert it, which completes stage U4b (§9.1).",
-            "files": [],
-            "check": "Each break turns its test red, and the outcomes go in the gating record.",
-            "link": "plan-build-logic-tests.md#91-the-gating-set-for-this-unit"
-          },
-          {
-            "id": "§13 step 6",
-            "what": "Run M3 to M6 and M8 to M10 against the finished change set, M3, M4 and M8 after the change-set commit (§8).",
-            "files": [],
-            "check": "One line each in the gating record; M7 is deferred to G2.",
-            "link": "plan-build-logic-tests.md#8-the-gating-set-the-pre-commit-run-and-the-manual-checks-m1-to-m10"
-          }
-        ],
-        "tests": [
-          "component — `ConfigureTestSetsTest`, `VerifyDokkaSourceSetsTest`, `VerifyBomCoverageTest` and `CatalogTest`, in `:build-logic:test`",
-          "deterministic — `TestSetsTest`, `BomCoverageProblemsTest` and `KotlinFloorTest`, in `:build-logic:test`",
-          "integration — `RepositoryContractTest` in process and seven TestKit classes with 25 nested runs, in `:build-logic:integrationTest`",
-          "e2e — `CompositeConsumerFloorTest`, a Kotlin 2.1.20 consumer on Gradle 9.0.0, in `:build-logic:e2eTest`",
-          "nonfunctional — `ConfigurationCacheTest`, store and reuse, in `:build-logic:nonfunctionalTest`",
-          "gating — the pre-commit run, the nine deliberate breaks and M1 to M10",
-          "uat — none: G1 ships no public API"
-        ],
-        "risks": [
-          "If M1 does not reproduce the empty site with a `pluginManagement` build-logic, the hoist stays and the negative control is dropped from the two tests that use it.",
-          "The TestKit job's 33 nested invocations may run past about 15 minutes on Windows; the first pull-request run measures it, and batching assertions is the first lever.",
-          "If `build-logic` does not run under Gradle 9.0.0 through a composite, the floor becomes the wrapper line and the test moves with it.",
-          "A failed restore could corrupt the shared workspace; a tainted flag, a full snapshot and a restore in `finally` guard it."
-        ],
-        "source": "plan-build-logic-tests.md §5, §6, §8 to §10, §13",
-        "link": "plan-build-logic-tests.md#5-design"
-      },
-      "options": [
-        {
-          "id": "testkit-mutated-copy",
-          "name": "TestKit on a mutated copy of the real build, off check",
-          "verdict": "accepted",
-          "link": "architecture.md#9-alternatives-considered",
-          "summary": "TestKit builds of a copy of the real build, each mutation restored after it, run by three test tasks off `check` and never served from the build cache.",
-          "source": "architecture.md §5 (S8), §9"
-        },
-        {
-          "id": "with-plugin-classpath",
-          "name": "TestKit fixtures with withPluginClasspath()",
-          "why": "Every injected plugin loads from one classloader, so the hoist's negative control could never fail.",
-          "verdict": "declined",
-          "link": "architecture.md#9-alternatives-considered",
-          "summary": "TestKit fixtures with the plugins injected through `withPluginClasspath()`.",
-          "wins": "Nothing.",
-          "source": "architecture.md §9"
-        },
-        {
-          "id": "testkit-on-check",
-          "name": "TestKit suites on check",
-          "why": "Minutes of nested builds on every ./gradlew build.",
-          "verdict": "declined",
-          "link": "architecture.md#9-alternatives-considered",
-          "summary": "The TestKit suites run as part of `check`.",
-          "wins": "Nothing.",
-          "source": "architecture.md §9"
-        },
-        {
-          "id": "gradle-9-0-0-ci-job",
-          "name": "A permanent CI job assembling build-logic on Gradle 9.0.0",
-          "why": "The e2e consumer test proves strictly more inside the suite.",
-          "verdict": "declined",
-          "link": "architecture.md#9-alternatives-considered",
-          "summary": "A CI job that assembles `build-logic` on Gradle 9.0.0.",
-          "wins": "The heavy suite moving off the pull-request path.",
-          "source": "architecture.md §9"
-        }
-      ]
+      }
     },
     {
       "id": "ci-and-release",
@@ -3302,91 +4286,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "source": "research/README.md §Summary, CI, the release workflow and the protection of `main`",
         "link": "research/README.md#ci-the-release-workflow-and-the-protection-of-main"
       },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`.github/workflows/ci.yml` holds the change-detection job and the four required jobs, `Build (windows-latest)`, `Compile (ubuntu-latest)`, `Compile (macos-latest)` and `build-logic (TestKit)`, whose names match the protection's four check names exactly.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u5-ci-workflow",
-            "excerpt": {
-              "ref": "final-implementation.md#u5-ci-workflow",
-              "heading": "U5 CI workflow",
-              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
-              "hash": "a49eaa3ac84c"
-            }
-          },
-          {
-            "text": "Each of the four jobs carries the documentation-only condition as the plan writes it; that it skips on a documentation-only pull request is seen on the first pull request after the commit.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u5-ci-workflow",
-            "excerpt": {
-              "ref": "final-implementation.md#u5-ci-workflow",
-              "heading": "U5 CI workflow",
-              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
-              "hash": "a49eaa3ac84c"
-            }
-          },
-          {
-            "text": "The detection step holds the plan's content: it takes the file list in a plain assignment, so a failing `git diff` fails the step before it writes an output and the four jobs run, and an empty list reports `relevant=true`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u5-ci-workflow",
-            "excerpt": {
-              "ref": "final-implementation.md#u5-ci-workflow",
-              "heading": "U5 CI workflow",
-              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
-              "hash": "a49eaa3ac84c"
-            }
-          },
-          {
-            "text": "The actions are pinned by major tag, as the plan gives them.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u5-ci-workflow",
-            "excerpt": {
-              "ref": "final-implementation.md#u5-ci-workflow",
-              "heading": "U5 CI workflow",
-              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
-              "hash": "a49eaa3ac84c"
-            }
-          },
-          {
-            "text": "The repository has no release workflow.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u5-ci-workflow",
-            "excerpt": {
-              "ref": "final-implementation.md#u5-ci-workflow",
-              "heading": "U5 CI workflow",
-              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
-              "hash": "a49eaa3ac84c"
-            }
-          }
-        ],
-        "files": [
-          ".github/workflows/ci.yml"
-        ],
-        "verified": "Its job names match the protection's four check names, every task of its three Gradle command lines ran green locally, and the change-detection script gives the five outcomes the plan lists; the workflow's own parse and every check that reads a CI run wait for the pull request.",
-        "link": "final-implementation.md#u5-ci-workflow",
-        "changes": [
-          {
-            "what": "`.github/workflows/ci.yml` is laid out at the 120 columns `.editorconfig` sets: a plan line longer than that is wrapped.",
-            "why": "Layout only, under the 120-column rule every built file follows; every value is the one the plan gives.",
-            "when": "all stages",
-            "link": "final-implementation.md#all-stages"
-          },
-          {
-            "what": "The three Gradle command lines of `ci.yml` were checked by running their tasks for real, where the plan asks for dry runs.",
-            "why": "A real run resolves the same task names and also runs the tasks.",
-            "when": "Document",
-            "link": "final-implementation.md#u5-ci-workflow"
-          },
-          {
-            "what": "The comments and KDoc of `.github/workflows/ci.yml` read differently from the plan's file blocks; one comment is added, on why the checkout fetches the whole history.",
-            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
-            "when": "Document",
-            "link": "final-implementation.md#all-stages"
-          }
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -3397,7 +4296,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-ci-and-release.md#51-githubworkflowsciyml-new",
               "heading": "5.1 `.github/workflows/ci.yml` (new)",
               "paragraph": "Details the text above fixes:",
-              "hash": "8a31be312e29"
+              "hash": "50c86738403f"
             }
           },
           {
@@ -3407,7 +4306,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-ci-and-release.md#64-the-documentation-only-skip",
               "heading": "6.4 The documentation-only skip",
               "paragraph": "`changes` (`Detect build-relevant changes`, §5.1) lists the files a pull request changes (`git diff --name-only --no-renames \"$BASE\"...HEAD`, with `BASE` the pull request's base commit; `--no-renames` lists a moved file under its old path as well as its new one) and writes `relevant=false` only when the list holds at least one file and every one of them is under `docs/` or ends in `.md`; otherwise it writes `relevant=true`. An empty list is no evidence of a documentation-only change, so it gives `relevant=true`. The list is taken in a plain assignment, never inside a condition, so a `git …",
-              "hash": "f321612dee20"
+              "hash": "ef9ccacefdff"
             }
           },
           {
@@ -3417,7 +4316,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-ci-and-release.md#64-the-documentation-only-skip",
               "heading": "6.4 The documentation-only skip",
               "paragraph": "`changes` (`Detect build-relevant changes`, §5.1) lists the files a pull request changes (`git diff --name-only --no-renames \"$BASE\"...HEAD`, with `BASE` the pull request's base commit; `--no-renames` lists a moved file under its old path as well as its new one) and writes `relevant=false` only when the list holds at least one file and every one of them is under `docs/` or ends in `.md`; otherwise it writes `relevant=true`. An empty list is no evidence of a documentation-only change, so it gives `relevant=true`. The list is taken in a plain assignment, never inside a condition, so a `git …",
-              "hash": "f321612dee20"
+              "hash": "ef9ccacefdff"
             }
           },
           {
@@ -3427,7 +4326,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-ci-and-release.md#51-githubworkflowsciyml-new",
               "heading": "5.1 `.github/workflows/ci.yml` (new)",
               "paragraph": "Details the text above fixes:",
-              "hash": "8a31be312e29"
+              "hash": "50c86738403f"
             }
           },
           {
@@ -3436,8 +4335,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan-ci-and-release.md#52-no-release-workflow",
               "heading": "5.2 No release workflow",
-              "paragraph": "This repository gets no `release.yml`, no tag trigger and no workflow that publishes or creates a release. Every version bump is released automatically from the merged default branch with `publishAndReleaseToMavenCentral`, then tagged in the repository's existing style and given a GitHub release from the CHANGELOG. Signing keys and Central Portal credentials never enter CI. G1 moves no version and releases nothing; the first release is G7's `0.1.0`, whose tag style is settled then (the repository has no tags yet). The CI gate on `main` (the four required checks of §6.1, plus the `push` run on …",
-              "hash": "024158836e47"
+              "paragraph": "This repository gets no `release.yml`, no tag trigger and no workflow that publishes or creates a release. Every version bump is released automatically from the merged default branch with `publishAndReleaseToMavenCentral`, then tagged in the repository's existing style and given a GitHub release from the CHANGELOG. Signing keys and Central Portal credentials never enter CI. G1 moves no version and releases nothing; the first release is G7's `0.1.0`, whose tag style is settled then (the repository has no tags yet). The CI gate on `main` (the three required checks of §6.1, plus the `push` run …",
+              "hash": "cf96d4bdc8f9"
             }
           }
         ],
@@ -3537,7 +4436,92 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "A `dependabot.yml`, or a job holding a write token that runs an action.",
           "source": "architecture.md §9"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`.github/workflows/ci.yml` holds the change-detection job and the four required jobs, `Build (windows-latest)`, `Compile (ubuntu-latest)`, `Compile (macos-latest)` and `build-logic (TestKit)`, whose names match the protection's four check names exactly.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u5-ci-workflow",
+            "excerpt": {
+              "ref": "final-implementation.md#u5-ci-workflow",
+              "heading": "U5 CI workflow",
+              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
+              "hash": "a49eaa3ac84c"
+            }
+          },
+          {
+            "text": "Each of the four jobs carries the documentation-only condition as the plan writes it; that it skips on a documentation-only pull request is seen on the first pull request after the commit.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u5-ci-workflow",
+            "excerpt": {
+              "ref": "final-implementation.md#u5-ci-workflow",
+              "heading": "U5 CI workflow",
+              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
+              "hash": "a49eaa3ac84c"
+            }
+          },
+          {
+            "text": "The detection step holds the plan's content: it takes the file list in a plain assignment, so a failing `git diff` fails the step before it writes an output and the four jobs run, and an empty list reports `relevant=true`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u5-ci-workflow",
+            "excerpt": {
+              "ref": "final-implementation.md#u5-ci-workflow",
+              "heading": "U5 CI workflow",
+              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
+              "hash": "a49eaa3ac84c"
+            }
+          },
+          {
+            "text": "The actions are pinned by major tag, as the plan gives them.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u5-ci-workflow",
+            "excerpt": {
+              "ref": "final-implementation.md#u5-ci-workflow",
+              "heading": "U5 CI workflow",
+              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
+              "hash": "a49eaa3ac84c"
+            }
+          },
+          {
+            "text": "The repository has no release workflow.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u5-ci-workflow",
+            "excerpt": {
+              "ref": "final-implementation.md#u5-ci-workflow",
+              "heading": "U5 CI workflow",
+              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
+              "hash": "a49eaa3ac84c"
+            }
+          }
+        ],
+        "files": [
+          ".github/workflows/ci.yml"
+        ],
+        "verified": "Its job names match the protection's four check names, every task of its three Gradle command lines ran green locally, and the change-detection script gives the five outcomes the plan lists; the workflow's own parse and every check that reads a CI run wait for the pull request.",
+        "link": "final-implementation.md#u5-ci-workflow",
+        "changes": [
+          {
+            "what": "`.github/workflows/ci.yml` is laid out at the 120 columns `.editorconfig` sets: a plan line longer than that is wrapped.",
+            "why": "Layout only, under the 120-column rule every built file follows; every value is the one the plan gives.",
+            "when": "all stages",
+            "link": "final-implementation.md#all-stages"
+          },
+          {
+            "what": "The three Gradle command lines of `ci.yml` were checked by running their tasks for real, where the plan asks for dry runs.",
+            "why": "A real run resolves the same task names and also runs the tasks.",
+            "when": "Document",
+            "link": "final-implementation.md#u5-ci-workflow"
+          },
+          {
+            "what": "The comments and KDoc of `.github/workflows/ci.yml` read differently from the plan's file blocks; one comment is added, on why the checkout fetches the whole history.",
+            "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
+            "when": "Document",
+            "link": "final-implementation.md#all-stages"
+          }
+        ]
+      }
     },
     {
       "id": "repository-docs-and-rules",
@@ -3554,127 +4538,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "research/README.md §What G1 builds",
         "link": "research/README.md#what-g1-builds"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`README.md` describes the library, its three modules and their coordinates, how to build and test it on the Gradle 9.9.4 wrapper, and its use from another build, in the plan's text re-wrapped at 120 columns, two comments in its code blocks included, with the pre-commit command's `-PtestSet` argument in quotes.",
-            "state": "amended",
-            "ref": "final-implementation.md#u6-repository-documents",
-            "excerpt": {
-              "ref": "final-implementation.md#u6-repository-documents",
-              "heading": "U6 Repository documents",
-              "paragraph": "Two. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
-              "hash": "680802ef44e0"
-            }
-          },
-          {
-            "text": "`CONTRIBUTING.md` supplements the organisation's contributing guide with this repository's own facts, the Gradle 9.9.4 wrapper among them, and links back to it, in the plan's text re-wrapped at 120 columns, with a few rows of its command and CI tables saying more; its table rows and the four `gh api` command lines under \"Later changes\" stay longer.",
-            "state": "amended",
-            "ref": "final-implementation.md#u6-repository-documents",
-            "excerpt": {
-              "ref": "final-implementation.md#u6-repository-documents",
-              "heading": "U6 Repository documents",
-              "paragraph": "Two. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
-              "hash": "680802ef44e0"
-            }
-          },
-          {
-            "text": "The Coding rules section links the organisation's Policy and Design Manifesto and states only this repository's facts; the repository holds no `.aiassistant/` folder.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u6-repository-documents",
-            "excerpt": {
-              "ref": "final-implementation.md#u6-repository-documents",
-              "heading": "U6 Repository documents",
-              "paragraph": "Two. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
-              "hash": "680802ef44e0"
-            }
-          },
-          {
-            "text": "The Test sets section defines the six set packages, the gating set as the pre-commit run and the selective uat set.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u6-repository-documents",
-            "excerpt": {
-              "ref": "final-implementation.md#u6-repository-documents",
-              "heading": "U6 Repository documents",
-              "paragraph": "Two. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
-              "hash": "680802ef44e0"
-            }
-          },
-          {
-            "text": "The Releasing section describes the automatic release from the merged default branch with `publishAndReleaseToMavenCentral`, a task that exists in all three modules.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u6-repository-documents",
-            "excerpt": {
-              "ref": "final-implementation.md#u6-repository-documents",
-              "heading": "U6 Repository documents",
-              "paragraph": "Two. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
-              "hash": "680802ef44e0"
-            }
-          },
-          {
-            "text": "`CHANGELOG.md` records the build skeleton, with its Gradle 9.9.4 wrapper, under `[Unreleased]`, in the plan's text re-wrapped at 120 columns; its Dokka entry also says that a Dokka warning fails the documentation build.",
-            "state": "amended",
-            "ref": "final-implementation.md#u6-repository-documents",
-            "excerpt": {
-              "ref": "final-implementation.md#u6-repository-documents",
-              "heading": "U6 Repository documents",
-              "paragraph": "Two. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
-              "hash": "680802ef44e0"
-            }
-          },
-          {
-            "text": "The CHANGELOG's version-scheme sentence links the organisation's Versioning page.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u6-repository-documents",
-            "excerpt": {
-              "ref": "final-implementation.md#u6-repository-documents",
-              "heading": "U6 Repository documents",
-              "paragraph": "Two. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
-              "hash": "680802ef44e0"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the plan's text re-wrapped at 120 columns, with two comments in `README.md`'s code blocks continued on a second line; table rows, the README's CI badge line and the four `gh api` command lines under \"Later changes\" stay longer.",
-            "why": "Layout only, under the 120-column rule every built file follows; no link text or code span is split, the badge line would break if wrapped, and each `gh api` command stays on one line so that it runs in Git Bash and in PowerShell alike.",
-            "when": "stage U6",
-            "link": "final-implementation.md#u6-repository-documents"
-          },
-          {
-            "what": "`README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` name the wrapper's Gradle 9.9.4.",
-            "why": "The plan's text for them follows the wrapper, which moved from 9.9.2 to 9.9.4 for the two Gradle advisories of 2026-12-10 that affect 9.9.2.",
-            "when": "Correction of Quality Review 1",
-            "link": "plan-repository-docs-and-rules.md#51-readmemd-replaced"
-          },
-          {
-            "what": "`README.md` and `CONTRIBUTING.md` put every `-PtestSet` argument that names more than one set in quotes, and `CONTRIBUTING.md` says why.",
-            "why": "Windows PowerShell breaks an unquoted `-P` argument that has a comma or a dot in it, so the documented command stopped before Gradle started; the quotes work in Git Bash as well.",
-            "when": "Document",
-            "link": "final-implementation.md#u6-repository-documents"
-          },
-          {
-            "what": "`CONTRIBUTING.md`'s command and CI tables say more than the plan's: a Dokka warning fails the two documentation commands, a deep checkout path on Windows can be moved with `-Pspartangraphics.testkitRoot`, `:build-logic:check` runs the component and deterministic sets, and the Windows build job runs those sets of `build-logic` and not its heavy suites.",
-            "why": "Each row states what the build does: the Dokka setting came with the documentation step, the path property was asked for by the test plan and given by no document, and two of the plan's rows did not match the tasks.",
-            "when": "Document",
-            "link": "final-implementation.md#u6-repository-documents"
-          },
-          {
-            "what": "`CHANGELOG.md`'s Dokka entry also says that a Dokka warning, such as a KDoc link to a name that does not exist, fails the documentation build.",
-            "why": "It follows from `failOnWarning`, set on the aggregate and on every library module.",
-            "when": "Document",
-            "link": "final-implementation.md#u6-repository-documents"
-          }
-        ],
-        "files": [
-          "README.md",
-          "CONTRIBUTING.md",
-          "CHANGELOG.md"
-        ],
-        "verified": "Every link resolves but the CI workflow page and its badge, which exist once `ci.yml` is on `main`, the names the documents state match the build files, and `publishAndReleaseToMavenCentral` exists in all three modules; in a clean clone every command the three documents give does what they describe, and the committed files have LF line ends.",
-        "link": "final-implementation.md#u6-repository-documents"
       },
       "verdict": {
         "kind": "build",
@@ -3696,7 +4559,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-repository-docs-and-rules.md#52-contributingmd-new",
               "heading": "5.2 `CONTRIBUTING.md` (new)",
               "paragraph": "",
-              "hash": "719650405188"
+              "hash": "34a504c7587b"
             }
           },
           {
@@ -3706,7 +4569,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-repository-docs-and-rules.md#52-contributingmd-new",
               "heading": "5.2 `CONTRIBUTING.md` (new)",
               "paragraph": "",
-              "hash": "719650405188"
+              "hash": "34a504c7587b"
             }
           },
           {
@@ -3716,7 +4579,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-repository-docs-and-rules.md#52-contributingmd-new",
               "heading": "5.2 `CONTRIBUTING.md` (new)",
               "paragraph": "",
-              "hash": "719650405188"
+              "hash": "34a504c7587b"
             }
           },
           {
@@ -3726,7 +4589,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-repository-docs-and-rules.md#52-contributingmd-new",
               "heading": "5.2 `CONTRIBUTING.md` (new)",
               "paragraph": "",
-              "hash": "719650405188"
+              "hash": "34a504c7587b"
             }
           },
           {
@@ -3820,7 +4683,128 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "Nothing.",
           "source": "architecture.md §9"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`README.md` describes the library, its three modules and their coordinates, how to build and test it on the Gradle 9.9.4 wrapper, and its use from another build, in the plan's text re-wrapped at 120 columns, two comments in its code blocks included, with the pre-commit command's `-PtestSet` argument in quotes.",
+            "state": "amended",
+            "ref": "final-implementation.md#u6-repository-documents",
+            "excerpt": {
+              "ref": "final-implementation.md#u6-repository-documents",
+              "heading": "U6 Repository documents",
+              "paragraph": "Three. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
+              "hash": "9be23b9ef9d2"
+            }
+          },
+          {
+            "text": "`CONTRIBUTING.md` supplements the organisation's contributing guide with this repository's own facts, the Gradle 9.9.4 wrapper among them, and links back to it, in the plan's text re-wrapped at 120 columns, with a few rows of its command and CI tables saying more; its table rows and the four `gh api` command lines under \"Later changes\" stay longer.",
+            "state": "amended",
+            "ref": "final-implementation.md#u6-repository-documents",
+            "excerpt": {
+              "ref": "final-implementation.md#u6-repository-documents",
+              "heading": "U6 Repository documents",
+              "paragraph": "Three. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
+              "hash": "9be23b9ef9d2"
+            }
+          },
+          {
+            "text": "The Coding rules section links the organisation's Policy and Design Manifesto and states only this repository's facts; the repository holds no `.aiassistant/` folder.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u6-repository-documents",
+            "excerpt": {
+              "ref": "final-implementation.md#u6-repository-documents",
+              "heading": "U6 Repository documents",
+              "paragraph": "Three. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
+              "hash": "9be23b9ef9d2"
+            }
+          },
+          {
+            "text": "The Test sets section defines the six set packages, the gating set as the pre-commit run and the selective uat set.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u6-repository-documents",
+            "excerpt": {
+              "ref": "final-implementation.md#u6-repository-documents",
+              "heading": "U6 Repository documents",
+              "paragraph": "Three. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
+              "hash": "9be23b9ef9d2"
+            }
+          },
+          {
+            "text": "The Releasing section describes the automatic release from the merged default branch with `publishAndReleaseToMavenCentral`, a task that exists in all three modules.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u6-repository-documents",
+            "excerpt": {
+              "ref": "final-implementation.md#u6-repository-documents",
+              "heading": "U6 Repository documents",
+              "paragraph": "Three. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
+              "hash": "9be23b9ef9d2"
+            }
+          },
+          {
+            "text": "`CHANGELOG.md` records the build skeleton, with its Gradle 9.9.4 wrapper, under `[Unreleased]`, in the plan's text re-wrapped at 120 columns; its Dokka entry also says that a Dokka warning fails the documentation build.",
+            "state": "amended",
+            "ref": "final-implementation.md#u6-repository-documents",
+            "excerpt": {
+              "ref": "final-implementation.md#u6-repository-documents",
+              "heading": "U6 Repository documents",
+              "paragraph": "Three. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
+              "hash": "9be23b9ef9d2"
+            }
+          },
+          {
+            "text": "The CHANGELOG's version-scheme sentence links the organisation's Versioning page.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#u6-repository-documents",
+            "excerpt": {
+              "ref": "final-implementation.md#u6-repository-documents",
+              "heading": "U6 Repository documents",
+              "paragraph": "Three. The first is in layout only, under the 120-column rule of \"All stages\". `README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the text `plan-repository-docs-and-rules.md` §5.1 to §5.3 gives them, but for the second deviation, with each paragraph and list item that held a longer line re-wrapped at 120 columns; no link text or code span is split across lines. Inside code blocks, two comments of `README.md` are wrapped: the `updateKotlinAbi` comment of the \"Build and test\" block continues on a second comment line, which opens with its own `#` aligned under the first, and the comment that …",
+              "hash": "9be23b9ef9d2"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` hold the plan's text re-wrapped at 120 columns, with two comments in `README.md`'s code blocks continued on a second line; table rows, the README's CI badge line and the four `gh api` command lines under \"Later changes\" stay longer.",
+            "why": "Layout only, under the 120-column rule every built file follows; no link text or code span is split, the badge line would break if wrapped, and each `gh api` command stays on one line so that it runs in Git Bash and in PowerShell alike.",
+            "when": "stage U6",
+            "link": "final-implementation.md#u6-repository-documents"
+          },
+          {
+            "what": "`README.md`, `CONTRIBUTING.md` and `CHANGELOG.md` name the wrapper's Gradle 9.9.4.",
+            "why": "The plan's text for them follows the wrapper, which moved from 9.9.2 to 9.9.4 for the two Gradle advisories of 2026-12-10 that affect 9.9.2.",
+            "when": "Correction of Quality Review 1",
+            "link": "plan-repository-docs-and-rules.md#51-readmemd-replaced"
+          },
+          {
+            "what": "`README.md` and `CONTRIBUTING.md` put every `-PtestSet` argument that names more than one set in quotes, and `CONTRIBUTING.md` says why.",
+            "why": "Windows PowerShell breaks an unquoted `-P` argument that has a comma or a dot in it, so the documented command stopped before Gradle started; the quotes work in Git Bash as well.",
+            "when": "Document",
+            "link": "final-implementation.md#u6-repository-documents"
+          },
+          {
+            "what": "`CONTRIBUTING.md`'s command and CI tables say more than the plan's: a Dokka warning fails the two documentation commands, a deep checkout path on Windows can be moved with `-Pspartangraphics.testkitRoot`, `:build-logic:check` runs the component and deterministic sets, and the Windows build job runs those sets of `build-logic` and not its heavy suites.",
+            "why": "Each row states what the build does: the Dokka setting came with the documentation step, the path property was asked for by the test plan and given by no document, and two of the plan's rows did not match the tasks.",
+            "when": "Document",
+            "link": "final-implementation.md#u6-repository-documents"
+          },
+          {
+            "what": "`CHANGELOG.md`'s Dokka entry also says that a Dokka warning, such as a KDoc link to a name that does not exist, fails the documentation build.",
+            "why": "It follows from `failOnWarning`, set on the aggregate and on every library module.",
+            "when": "Document",
+            "link": "final-implementation.md#u6-repository-documents"
+          }
+        ],
+        "files": [
+          "README.md",
+          "CONTRIBUTING.md",
+          "CHANGELOG.md"
+        ],
+        "verified": "Every link resolves but the CI workflow page and its badge, which exist once `ci.yml` is on `main`, the names the documents state match the build files, and `publishAndReleaseToMavenCentral` exists in all three modules; in a clean clone every command the three documents give does what they describe, and the committed files have LF line ends.",
+        "link": "final-implementation.md#u6-repository-documents"
+      }
     },
     {
       "id": "main-protection",
@@ -3837,9 +4821,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "research/README.md §Verification results",
         "link": "research/README.md#verification-results"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "verdict": {
         "kind": "build",
@@ -3871,7 +4852,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-main-protection.md#65-procedure-2-protection-of-main-after-the-merge",
               "heading": "6.5 Procedure 2: protection of `main`, after the merge",
               "paragraph": "Input: the payload file `<scratch>/protection-main.json`, outside the repository, with exactly this content:",
-              "hash": "f4c4595c1f21"
+              "hash": "e2e16732121f"
             }
           },
           {
@@ -3881,7 +4862,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan-main-protection.md#66-procedure-3-the-proof",
               "heading": "6.6 Procedure 3: the proof",
               "paragraph": "Inputs: Procedure 2's read-back; the proof pull request `<proof>`.",
-              "hash": "270ed9a53b4e"
+              "hash": "52b24e286f87"
             }
           }
         ],
@@ -3976,12 +4957,16 @@ window.dashboardLive&&window.dashboardLive("plan",
           "wins": "The job count growing past what a protection list reads well with.",
           "source": "architecture.md §9"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "partially-built",
+        "summary": "Built: the repository settings, applied and read back before the merge. Pull requests merge with a merge commit only, titled and described from the pull request; head branches are deleted on merge; the default workflow token is read-only. Left: the protection of `main` with its four required checks, which follows a green CI run on `main`, and the documentation pull request that proves it."
+      }
     }
   ],
   "impact": {
     "basis": "plan",
-    "summary": "G1 publishes nothing and moves no version: `0.1.0-SNAPSHOT` stays, and the first release is G7's `0.1.0`. It fixes the coordinates, the published shape and the automatic release that release will use, lets composite consumers include the build from Gradle 9.0.0 on JDK 17, and puts every later change to `main` behind four required checks.",
+    "summary": "G1 publishes nothing and moves no version: `0.1.0-SNAPSHOT` stays, and the first release is G7's `0.1.0`. It fixes the coordinates, the published shape and the automatic release that release will use, and lets composite consumers include the build from Gradle 9.0.0 on JDK 17. Once the protection of `main` is applied, every later change to it passes four required checks.",
     "none": null,
     "release": {
       "bump": "none",
@@ -3996,7 +4981,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": "build-definition",
         "effect": "additive",
         "compat": "notable",
-        "summary": "They can include this build from Gradle 9.0.0 or newer on JDK 17 or newer and depend on its root coordinates; `-PtestSet` given in their invocations reaches this build's test tasks.",
+        "summary": "They can include this build from Gradle 9.0.0 or newer on JDK 17 or newer and depend on its root coordinates; `-PtestSet` given in their invocations reaches this build's test tasks. The game client builds with it included on Gradle 9.0.0 and on Gradle 9.9.4.",
         "link": "consequences.md#33-consumers"
       },
       {
@@ -4013,7 +4998,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "system": "repository-governance",
         "effect": "behaviour",
-        "summary": "Every change reaches `main` through a pull request with four green required checks, merged with a merge commit, administrators included; a pull request that changes only documentation skips the four jobs, which still report success.",
+        "summary": "Pull requests merge with a merge commit only, their branches are deleted on merge, and workflows hold a read-only token by default. Once the protection of `main` is applied, every change reaches it through a pull request with four green required checks, administrators included; a pull request that changes only documentation skips the four jobs, which still report success.",
         "link": "consequences.md#32-github-state-u7"
       },
       {
@@ -4021,7 +5006,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "system": "library-module-skeletons",
         "effect": "additive",
-        "summary": "They add modules through the guarded add-a-module path, fill the empty API dumps from G2, add each new CI job to the protection's check list in the same step, and make the first version bump, and so the first automatic release, at G7.",
+        "summary": "They add modules through the guarded add-a-module path, fill the empty API dumps from G2, add each new CI job to the protection's check list in the same step, and make the first version bump, and so the first automatic release, at G7. From their first declarations a Dokka warning, such as a KDoc link to a name that does not exist, fails the documentation build.",
         "link": "consequences.md#4-sibling-units-the-later-stages-of-phase-1"
       },
       {
@@ -4053,7 +5038,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "Contributors and the maintainer",
         "system": "repository-governance",
         "need": "required",
-        "summary": "Change `main` only through a pull request whose four checks pass; renaming or adding a CI job changes the protection's check list in the same pull request.",
+        "summary": "Once the protection of `main` is applied, change it only through a pull request whose four checks pass; renaming or adding a CI job changes the protection's check list in the same pull request.",
         "link": "consequences.md#32-github-state-u7"
       },
       {
@@ -4078,7 +5063,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": "test-set-selection",
         "change": "added",
         "tier": null,
-        "summary": "Selects test sets by package on every test task, with six persistent set names; `gating` is rejected with a pointer to `CONTRIBUTING.md`.",
+        "summary": "Selects test sets by package on every test task, with six persistent set names; `gating` is rejected with a pointer to `CONTRIBUTING.md`. An argument that names more than one set is written in quotes, which Windows PowerShell needs.",
         "link": "architecture.md#82-public-surfaces-of-the-build-and-their-stability"
       },
       {
@@ -4100,7 +5085,76 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "d90f9e4",
+        "merge": "15d77ee",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "graphics-core/api/graphics-core.api",
+          "module": "graphics-core",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "graphics-desktop/api/graphics-desktop.api",
+          "module": "graphics-desktop",
+          "changed": false,
+          "before": null,
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    },
+    "changes": [
+      {
+        "what": "A Dokka warning fails the documentation build from G1 on, in the root aggregate and in every library module.",
+        "why": "The plan left the setting to G2. The organisation's rule for Dokka asks every configuration to set it, since without it a broken KDoc link is only a warning and the build passes.",
+        "when": "Document",
+        "entry": "downstream.3",
+        "system": "documentation-pipeline",
+        "ref": "final-implementation.md#u2-convention-layer-and-build-helpers"
+      },
+      {
+        "what": "A `-PtestSet` argument that names more than one set is documented in quotes.",
+        "why": "Windows PowerShell breaks an unquoted `-P` argument that has a comma or a dot in it, and with the comma the command stops before Gradle starts. The quotes work in Git Bash as well.",
+        "when": "Document",
+        "entry": "api.1",
+        "system": "test-set-selection",
+        "ref": "final-implementation.md#u6-repository-documents"
+      }
+    ]
   },
   "roadmap": {
     "issue": 1,
@@ -4255,6 +5309,10 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "what": "File paths in the units' evidence and verdict statements are set as code; no word of theirs changed.",
         "when": "Document, 2026-12-22"
+      },
+      {
+        "what": "The link of the trail entry on Consideration 1 opens `architecture.md` §12, Considerations: the section was §13 when the entry was written and has been renumbered since. The entry keeps its words.",
+        "when": "after the merge, 2026-12-23"
       }
     ]
   },
@@ -4272,6 +5330,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "build-logic-test-suite": "../../../dashboards/build-logic-test-suite/index.html",
       "publishing": "../../../dashboards/publishing/index.html",
       "ci-workflow": "../../../dashboards/ci-workflow/index.html",
+      "repository-governance": "../../../dashboards/repository-governance/index.html",
       "repository-docs-and-rules": "../../../dashboards/repository-docs-and-rules/index.html"
     }
   },

@@ -335,7 +335,7 @@ four and says why `Compile (macos-latest)` is not one (U7). §5.2 of the plan is
 
 ### U7 Repository settings and protection
 
-Five. The payloads, the order of the writes and every read-back are otherwise those of `plan-main-protection.md` §6.
+Six. The payloads, the order of the writes and every read-back are otherwise those of `plan-main-protection.md` §6.
 
 - **Three required checks instead of four.** `Compile (macos-latest)` runs on every pull request that changes code and
   is not required. In the first three runs GitHub had a macOS machine once, after a wait of 10 minutes, and cancelled
@@ -352,6 +352,9 @@ Five. The payloads, the order of the writes and every read-back are otherwise th
 - **The proof pull request changes more than this record** (§6.6): the documents and the comments of `ci.yml` that named
   four required checks. A change of `ci.yml` counts as a change of code, so all its jobs run. The skip of a
   documentation-only pull request (`plan-ci-and-release.md` §7.1 item 9) is therefore not shown by it.
+- **GitHub refused the direct push for the checks alone** (§6.6, P3). The plan expected a line that says changes must be
+  made through a pull request as well. The answer names only the required checks (§4.5), so the test shows that they
+  bind on a direct push, and does not show the pull-request rule by itself. That rule is read back as set.
 - **Where the outcomes are** (§6.7). The first runs, the settings before and after, and the check names are in the
   description of pull request #14. This record has them in §4.4 and §4.5, added after the merge and not before it.
 
@@ -482,5 +485,14 @@ A time without a remark is that of a success. The first attempt of `build-logic 
 | The run on `main` (§6.4), 02:24Z to 02:40Z | The three required checks green; `Compile (macos-latest)` cancelled (§4.4) |
 | Procedure 2 (§6.5), 13:11Z | `{"allow_deletions":false,"allow_force_pushes":false,"approvals":0,"block_creations":false,"checks":[{"app_id":15368,"context":"Build (windows-latest)"},{"app_id":15368,"context":"Compile (ubuntu-latest)"},{"app_id":15368,"context":"build-logic (TestKit)"}],"code_owner_reviews":false,"conversation_resolution":true,"dismiss_stale_reviews":true,"enforce_admins":true,"last_push_approval":false,"linear_history":false,"lock_branch":false,"restrictions":null,"strict":true}`. GitHub took the payload with `checks` and no `contexts` (A7), so the fallback body was not used |
 
-Procedure 3 (§6.6) runs on the pull request that adds this section; its outcomes follow here before that pull request
-merges.
+**The proof** (Procedure 3, §6.6) ran on pull request
+[#16](https://github.com/SpartanLaboratories/SpartanGraphics/pull/16), which adds this section, at its first commit
+`79bdeef`, from 13:23Z to 13:25Z on 2026-12-23, while its checks ran:
+
+| Test | Outcome |
+| --- | --- |
+| P1, the required checks | `gh pr checks 16 --required` lists `Build (windows-latest)`, `Compile (ubuntu-latest)` and `build-logic (TestKit)`, and nothing else; `Compile (macos-latest)` runs beside them. The merge state is `BLOCKED` |
+| P2, an administrator merge | Refused with two required checks pending: `GraphQL: 2 of 3 required status checks are in progress. (mergePullRequest)`. The pull request stays open |
+| P3, a direct push to `main` | Refused: `remote: error: GH006: Protected branch update failed for refs/heads/main.`, then `remote: - 2 of 3 required status checks are in progress.` and `! [remote rejected] HEAD -> main (protected branch hook declined)`. The head of `main` stays `15d77ee` |
+
+The last test, that a pull request with green checks merges, is the merge of that pull request itself.

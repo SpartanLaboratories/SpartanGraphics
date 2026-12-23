@@ -1,5 +1,5 @@
 // spartangraphics — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -13,15 +13,15 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             definition = container "build-definition" "Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script." "Gradle 9.9.4 · Kotlin DSL"
             conventions = container "convention-layer" "Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place." "Gradle included build · Kotlin DSL plugins"
             apiGuard = container "public-api-guard" "Makes every public declaration deliberate and every public-API change visible as a reviewed diff." "Kotlin Gradle plugin ABI validation"
-            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing." "Dokka 2.3.1"
+            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1"
             testSets = container "test-set-selection" "Lets one Gradle property, -PtestSet, select test sets by package on every test task of every target, and refuses a request it does not know." "Kotlin helper of build-logic"
             bom = container "bill-of-materials" "graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list." "java-platform · Gradle"
             modules = container "library-module-skeletons" "The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet." "Kotlin Multiplatform · Kotlin/JVM"
             suite = container "build-logic-test-suite" "Proves what the build promises, in the test set that matches each behaviour's risk, mostly by running real Gradle builds on a copy of this one, and never from the build cache." "JUnit 5 · Gradle TestKit"
             publishing = container "publishing" "Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind." "vanniktech Maven publish 0.37.0"
-            ci = container "ci-workflow" "Runs every guard of the build on each pull request that changes more than documentation, and on every push to main, under four fixed job names." "GitHub Actions"
+            ci = container "ci-workflow" "Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main." "GitHub Actions"
             release = container "release-workflow" "Turns each version bump on main into a Maven Central release, a tag and a GitHub release, outside CI. There is no workflow and nothing has been released." "Gradle · GitHub releases" "Planned"
-            governance = container "repository-governance" "GitHub's settings for the repository: changes reach main by pull request with four green checks, administrators included. The settings are not in place yet." "GitHub branch protection" "Planned"
+            governance = container "repository-governance" "GitHub's settings for the repository: changes reach main by pull request, with three required checks green and administrators included, and merge with a merge commit only." "GitHub branch protection"
             repoDocs = container "repository-docs-and-rules" "Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine." "Markdown · dotfiles"
         }
         contributor -> sg.definition "Runs ./gradlew"
@@ -43,7 +43,9 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.definition -> central "Resolves dependencies from"
         sg.release -> sg.publishing "Would run its publish tasks (planned)"
         sg.release -> central "Would release to (planned)"
-        sg.governance -> sg.ci "Would require the four checks of (planned)"
+        sg.governance -> sg.ci "Requires three checks of"
+        github -> sg.governance "Enforces"
+        sg.repoDocs -> sg.governance "Explains"
         contributor -> github "Opens pull requests on"
     }
 
@@ -64,6 +66,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             sg.conventions -> sg.apiGuard "the API check"
             sg.publishing -> sg.docs "the documentation guard"
             sg.ci -> sg.suite "the nested suites"
+            github -> sg.governance "a merge waits for the required checks"
             autoLayout lr
         }
         styles {

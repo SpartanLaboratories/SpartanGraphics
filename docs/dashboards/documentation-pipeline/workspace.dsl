@@ -1,5 +1,5 @@
 // documentation-pipeline — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -9,13 +9,13 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         reader = person "API reader" "Reads the rendered API."
         github = softwareSystem "GitHub" "Holds the source the links point at, and a CI run's uploaded site." "External"
         sg = softwareSystem "SpartanGraphics" "The repository as a software system: its Gradle build and the libraries it builds." {
-            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing." "Dokka 2.3.1" {
-                configure = component "configureDokka()" "Applies Dokka with no version and sets the JDK level, source links to the main branch, the footer, the guard and javadocJars. Called for a module that has a Kotlin plugin, never for the BOM." "Kotlin function" "Public"
-                html = component "dokkaGeneratePublicationHtml" "Renders the module's site. Its output is what goes into each javadoc jar." "Dokka task" "Public"
+            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1" {
+                configure = component "configureDokka()" "Applies Dokka with no version and sets the JDK level, source links to the main branch, the footer, the guard and javadocJars, and makes a Dokka warning a failure. Called for a module that has a Kotlin plugin, never for the BOM." "Kotlin function" "Public"
+                html = component "dokkaGeneratePublicationHtml" "Renders the module's site. Its output is what goes into each javadoc jar. A Dokka warning fails it." "Dokka task" "Public"
                 jars = component "javadocJars" "A lifecycle task over vanniktech's javadoc-jar tasks, found lazily." "Gradle task" "Public"
                 verify = component "VerifyDokkaSourceSets" "Fails when no Dokka source set would be documented. A module whose source sets hold no source yet passes." "Gradle task class" "Public"
                 message = component "noDokkaSourceSetsMessage" "The failure's text: Dokka could not load the Kotlin plugin, and the plugins belong in the root script's plugins block." "Kotlin function" "Internal"
-                aggregate = component "dokka { } and dokka(project(…))" "The aggregate: its module list, name and footer. A module left out of the list fails no check task; a build-logic test finds it." "Dokka DSL" "Public"
+                aggregate = component "dokka { } and dokka(project(…))" "The aggregate: its module list, name and footer, with a Dokka warning made a failure here too. A module left out of the list fails no check task; a build-logic test finds it." "Dokka DSL" "Public"
                 site = component "build/dokka/html" "One site over both modules, rendered by the root's dokkaGeneratePublicationHtml. It is a build output, deployed nowhere." "HTML" "Internal"
             }
             definition = container "build-definition" "The settings, root script, catalog, properties and wrapper: what the build is made of." "Gradle 9.9.4 · Kotlin DSL"
@@ -54,7 +54,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.docs "Components" "documentation-pipeline as built at 4915039." {
+        component sg.docs "Components" "documentation-pipeline as built at 79bdeef." {
             include *
             autoLayout tb
         }

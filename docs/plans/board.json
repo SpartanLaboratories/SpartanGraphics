@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanGraphics",
-  "generated": "2026-12-22T19:39:20Z",
-  "asOf": "2026-12-22",
+  "generated": "2026-12-23T13:33:04Z",
+  "asOf": "2026-12-23",
   "tree": {
     "ref": "main",
-    "sha": "4915039"
+    "sha": "79bdeef"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -18,6 +18,14 @@
       "top": "build-definition",
       "status": "built",
       "board": "docs/dashboards/build-definition/index.html"
+    },
+    {
+      "slug": "ci-workflow",
+      "name": "ci-workflow",
+      "slot": 9,
+      "top": "ci-workflow",
+      "status": "built",
+      "board": "docs/dashboards/ci-workflow/index.html"
     },
     {
       "slug": "documentation-pipeline",
@@ -40,7 +48,8 @@
     {
       "issue": 3,
       "title": "G1: Build skeleton",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-10-20",
       "parent": 1,
       "waitsOn": [],
@@ -49,27 +58,27 @@
           "issue": 34,
           "repo": "SpartanLaboratories/.dashboards",
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 9,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         },
         {
           "issue": 4,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
       "folder": "1-phase-1-spartangraphics/3-g1-build-skeleton/",
       "branch": "feature/3-g1-build-skeleton",
       "system": "build-definition",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-22T16:56:58Z",
-      "updated": "2026-12-22T19:39:16Z",
+      "step": "merge",
+      "detail": "Landed in PR #14.",
+      "since": "2026-12-23T02:25:36Z",
+      "updated": "2026-12-23T02:25:36Z",
       "qa": [
         {
           "pass": 1,
@@ -135,7 +144,7 @@
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
+        "state": "partial",
         "landed": null,
         "total": null
       },
@@ -295,16 +304,52 @@
             "from": "2026-12-22T16:18:45Z",
             "to": "2026-12-22T16:56:58Z",
             "ms": 2293000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T16:56:58Z",
+            "to": "2026-12-22T19:48:13Z",
+            "ms": 10275000
+          },
+          {
+            "step": "landing",
+            "label": "Landing · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T19:48:13Z",
+            "to": "2026-12-22T19:48:27Z",
+            "ms": 14000
+          },
+          {
+            "step": "merge",
+            "label": "Merge · visit 1",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T19:48:27Z",
+            "to": "2026-12-23T02:04:46Z",
+            "ms": 22579000
+          },
+          {
+            "step": "landing",
+            "label": "Landing · visit 2",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-23T02:04:46Z",
+            "to": "2026-12-23T02:25:36Z",
+            "ms": 1250000
           }
         ],
-        "activeMs": 33276000,
+        "activeMs": 67394000,
         "untimed": 3,
         "rows": 7,
         "asBuilt": {
           "deviated": 1,
           "amended": 3,
           "as-planned": 2,
-          "pending": 1
+          "partially-built": 1
         },
         "qa": [
           {
@@ -342,7 +387,7 @@
           }
         ],
         "sized": null,
-        "merged": null
+        "merged": "2026-12-23T02:24:46Z"
       },
       "group": "1",
       "order": 1
@@ -358,7 +403,8 @@
         {
           "issue": 3,
           "title": "G1: Build skeleton",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 4,
@@ -401,6 +447,13 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 15,
+      "title": "CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files",
+      "labels": [],
+      "created": "2026-12-23",
+      "system": "ci-workflow"
+    },
     {
       "issue": 12,
       "title": "Adopt the organization's Dokka and project site standard",

@@ -258,6 +258,10 @@ What the build leaves open.
 - No required check proves that the build compiles on macOS; `Compile (macos-latest)` shows it when
   GitHub has a machine. When it has none, GitHub marks the whole run as failed, so the CI badge of
   `README.md` reads "failing" although every required check on `main` is green.
+- The rule that changes to `main` arrive by pull request is set and read back, but no test has shown it
+  refusing a push on its own: the direct push that was tried was refused for its pending checks
+  ([`final-implementation.md`](final-implementation.md#45-the-settings-and-the-protection-of-main)
+  §4.5).
 - The escape hatch (removing and restoring administrator enforcement, `DELETE` then
   `POST .../protection/enforce_admins`) is not exercised against the live repository; its commands are
   taken from GitHub's REST reference and are documented in `CONTRIBUTING.md`.

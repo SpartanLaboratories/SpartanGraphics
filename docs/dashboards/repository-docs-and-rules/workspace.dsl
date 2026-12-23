@@ -1,5 +1,5 @@
 // repository-docs-and-rules — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -15,7 +15,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
                 contributing = component "CONTRIBUTING.md" "This repository's own facts, beside the organization's baseline and coding rules it links to." "Markdown" "Public"
                 build = component "build and test" "What to run, when, and what the six selectable sets and the gating set are." "Markdown section" "Internal"
                 extend = component "extend" "Every place a new module is written in, and how the API dumps are updated." "Markdown section" "Internal"
-                ship = component "CI, protection and releases" "The jobs and their names, the protection of main as it is to be set, and how a version bump is released." "Markdown section" "Internal"
+                ship = component "CI, protection and releases" "The jobs and which of them are required, how main is protected and the way out of a stuck check, and how a version bump is released." "Markdown section" "Internal"
                 attributes = component ".gitattributes" "Line endings in every checkout, with rules of their own for gradlew, the API dumps and the Yarn lock." "Git attributes" "Public"
                 editor = component ".editorconfig" "Shared editor defaults. The API dumps and the Yarn lock are left exactly as their tools wrote them." "EditorConfig" "Public"
                 ignore = component ".gitignore" "Keeps build output out of Git, and keeps the wrapper jar and source folders named build in." "Git ignore rules" "Public"
@@ -24,6 +24,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             definition = container "build-definition" "The settings, root script, catalog, properties and wrapper: what the build is made of." "Gradle 9.9.4 · Kotlin DSL"
             apiGuard = container "public-api-guard" "Strict explicit API and the committed API dumps, checked by check." "Kotlin Gradle plugin ABI validation"
             ci = container "ci-workflow" "The GitHub Actions workflow that runs the build's guards." "GitHub Actions"
+            governance = container "repository-governance" "GitHub's settings: how main is protected, and how a pull request merges." "GitHub branch protection"
             testSets = container "test-set-selection" "-PtestSet selects test sets by package on every test task." "Kotlin helper"
             suite = container "build-logic-test-suite" "The tests of the build logic, most of them nested Gradle builds of a copy of this build." "JUnit 5 · Gradle TestKit"
         }
@@ -38,6 +39,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.repoDocs.changelog -> org "Follows the versioning scheme of"
         sg.repoDocs.ship -> sg.repoDocs.changelog "Has a release take its notes from"
         sg.repoDocs.ship -> sg.ci "Names the jobs of"
+        sg.repoDocs.ship -> sg.governance "Documents, with how to change it"
         sg.repoDocs.build -> sg.testSets "Documents"
         sg.repoDocs.extend -> sg.definition "Says where a module is listed in"
         sg.testSets -> sg.repoDocs.build "Points to, when gating is asked for"
@@ -56,7 +58,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.repoDocs "Components" "repository-docs-and-rules as built at 4915039." {
+        component sg.repoDocs "Components" "repository-docs-and-rules as built at 79bdeef." {
             include *
             autoLayout tb
         }
