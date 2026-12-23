@@ -907,8 +907,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <p class="lede">From source to a release, and the one version line every artifact shares.</p>
     <div class="lgrid">
       <div class="card"><h3>Source to release <small>the path every module takes</small></h3>
-        <ol class="steps"><li class="ph1">configure: the module applies its convention</li><li class="ph1">compile, with every public declaration written out</li><li class="ph2">tests, by set</li><li class="ph2">checks: API dumps, BOM coverage, documentation</li><li class="ph2">CI: the four jobs on the pull request</li><li class="ph3 planned" data-part="sys:release-workflow">sign, publish, tag and release</li></ol>
-        <div class="callout"><b>Built as far as CI.</b> Nothing has been published, tagged or released.</div></div>
+        <ol class="steps"><li class="ph1">configure: the module applies its convention</li><li class="ph1">compile, with every public declaration written out</li><li class="ph2">tests, by set</li><li class="ph2">checks: API dumps, BOM coverage, documentation</li><li class="ph2">CI: the four jobs on the pull request</li><li class="ph2">merge: the three required checks are green</li><li class="ph3 planned" data-part="sys:release-workflow">sign, publish, tag and release</li></ol>
+        <div class="callout"><b>Built as far as the merge.</b> Nothing has been published, tagged or released.</div></div>
       <div class="card ph3"><h3>Version line <small>one for every artifact</small></h3>
         <table class="tbl"><thead><tr><th>System</th><th>Version</th><th>Moves by</th></tr></thead><tbody>
           <tr><td><span class="sw" data-sys="library-module-skeletons"></span>graphics-core, graphics-desktop</td><td><code>0.1.0-SNAPSHOT</code></td><td>the <code>version=</code> line of <code>gradle.properties</code></td></tr>
@@ -935,15 +935,15 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="build-definition"></span>build-definition</th><td>Every fault is a build failure at configuration, with Gradle's message</td></tr>
         <tr><th><span class="sw" data-sys="convention-layer"></span>convention-layer</th><td>A bad catalog entry is a <code>GradleException</code> naming the file, table and alias</td></tr>
         <tr><th><span class="sw" data-sys="public-api-guard"></span>public-api-guard</th><td>An unrecorded public-API change fails <code>check</code>; an unwritten visibility fails the compile</td></tr>
-        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>Nothing to document is a build failure that names the module, the cause and the repair</td></tr>
+        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>Nothing to document is a build failure that names the module, the cause and the repair; a Dokka warning fails the documentation build</td></tr>
         <tr><th><span class="sw" data-sys="test-set-selection"></span>test-set-selection</th><td>An unknown set fails the build with one message naming it and the six known sets</td></tr>
         <tr><th><span class="sw" data-sys="bill-of-materials"></span>bill-of-materials</th><td>A missing, stale or misplaced module fails <code>check</code>, one line per problem with its repair</td></tr>
         <tr><th><span class="sw" data-sys="library-module-skeletons"></span>library-module-skeletons</th><td><span class="gap">Nothing to state yet: the modules hold no code</span></td></tr>
         <tr><th><span class="sw" data-sys="build-logic-test-suite"></span>build-logic-test-suite</th><td>A failing test fails its task; CI runs the three nested suites with <code>--continue</code>, so one run reports all of them</td></tr>
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td>A project of no known kind fails after evaluation, naming the three kinds</td></tr>
-        <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td>A failing job fails its check; <code>--continue</code> reports every failure of a run together</td></tr>
+        <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td>A failing job fails its check, and three of the four hold a merge back; <code>--continue</code> reports every failure of a run together</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:repository-governance"><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>planned — nothing built yet</td></tr>
+        <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>GitHub refuses the push or the merge and says what it still waits for</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td>A wrong line ending or a missing rule is found by <code>RepositoryContractTest</code>; nothing checks the documents' text</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Extension points</h3>
@@ -959,7 +959,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td>One <code>withPlugin</code> branch per module kind: a new kind adds one</td></tr>
         <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td>A new target adds its test-classes task to both compile jobs</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:repository-governance"><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>planned — nothing built yet</td></tr>
+        <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>The list of required checks: one write to GitHub with the full new set</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td>Not code: it has no seam and no stability tier</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Test sets <small>17 classes</small></h3>
@@ -975,7 +975,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td colspan="7">no test class</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td colspan="7">planned — no tests yet</td></tr>
-        <tr data-part="sys:repository-governance"><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td colspan="7">planned — no tests yet</td></tr>
+        <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td colspan="7">no test class</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td colspan="7">no test class</td></tr>
       </tbody></table></div></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
@@ -991,7 +991,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td>Every artifact carries the version <code>0.1.0-SNAPSHOT</code>; nothing is published yet</td></tr>
         <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td>Actions are pinned by major version: checkout 7, setup-java 6, setup-gradle 6, upload-artifact 7</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:repository-governance"><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>planned — nothing built yet</td></tr>
+        <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>It names three jobs of the CI workflow: a renamed job changes both places</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td>The changelog follows Keep a Changelog 1.1.0 and the organization's versioning scheme; no version is released yet</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
@@ -1007,7 +1007,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td>The convention configures only the project it is applied to</td></tr>
         <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td>One run per branch at a time; only pull-request runs are cancelled</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:repository-governance"><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>planned — nothing built yet</td></tr>
+        <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>Nothing runs, so nothing is shared</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td>Nothing runs, so nothing is shared</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>Resources to close</h3>
@@ -1023,7 +1023,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td>Nothing to close</td></tr>
         <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td>Every job has a time limit: 5, 20, 30 or 40 minutes</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:repository-governance"><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>planned — nothing built yet</td></tr>
+        <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>Nothing to close; an administrator exempted for a stuck check must be included again</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td>Nothing to close</td></tr>
       </tbody></table></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
@@ -1039,7 +1039,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td>It adds no dependency; it decides what the published metadata says of the libraries' own</td></tr>
         <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td>Nothing: the workflow publishes no artifact to a repository</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td>planned — nothing built yet</td></tr>
-        <tr data-part="sys:repository-governance"><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>planned — nothing built yet</td></tr>
+        <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>Nothing: no artifact holds a setting</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td>Nothing: no artifact holds these files</td></tr>
       </tbody></table></div>
   </div>
@@ -1048,11 +1048,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>2 items · 2026-12-22</small></h3>
+    <div class="card"><h3>Roadmap <small>2 items · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="7"><span data-unit="current">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="7"><span data-unit="done">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge" data-sys="repository-governance">repository-governance</span><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge" data-sys="repository-governance">repository-governance</span><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">G2: Basic types and the camera</a></span><span class="tags"><span class="badge" data-sys="library-module-skeletons">library-module-skeletons</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">G3: Shapes, layers and the draw model</a></span><span class="tags"><span class="badge" data-sys="library-module-skeletons">library-module-skeletons</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">G4: Input and the platform contracts</a></span><span class="tags"><span class="badge" data-sys="library-module-skeletons">library-module-skeletons</span><span class="badge" data-sys="bill-of-materials">bill-of-materials</span><span class="badge">open</span></span></li>
@@ -1060,16 +1060,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">G6: Audio (audio-core and audio-desktop)</a></span><span class="tags"><span class="badge" data-sys="library-module-skeletons">library-module-skeletons</span><span class="badge" data-sys="bill-of-materials">bill-of-materials</span><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/9" target="_blank" rel="noopener">#9</a><span><a data-board="9">G7: Release 0.1.0</a></span><span class="tags"><span class="badge" data-sys="release-workflow">release-workflow</span><span class="badge" data-sys="publishing">publishing</span><span class="badge">open</span></span></li>
           </ul>
-          <p class="more">#3 built every built system; only the governance settings are still to come from it.</p></li>
+          <p class="more">#3 built every built system.</p></li>
         <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/2" target="_blank" rel="noopener">#2</a><span><a data-board="2">Phase 2: Real fonts, text input and the audio engine (tracking)</a> <small>tracking issue</small></span><span class="tags"><span class="badge">open</span></span></div>
           <p class="more">No issue is under it yet.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>2 open · 2026-12-23</small></h3>
       <ul class="issues">
         <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Adopt the organization's Dokka and project site standard</a></span><span class="tags"><span class="badge" data-sys="documentation-pipeline">documentation-pipeline</span><span class="badge" data-sys="ci-workflow">ci-workflow</span><span class="badge">open</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/15" target="_blank" rel="noopener">#15</a><span><a data-board="15">CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files</a></span><span class="tags"><span class="badge" data-sys="ci-workflow">ci-workflow</span><span class="badge">open</span></span></li>
       </ul></div>
     <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md" target="_blank" rel="noopener">README</a> — the modules and how to use them</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — building, testing, adding a module</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md" target="_blank" rel="noopener">vision and roadmap</a> — what the libraries will hold, and in which order</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — the thirteen systems of the build, the two planned ones included</li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="3">#3</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
+      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md" target="_blank" rel="noopener">README</a> — the modules and how to use them</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — building, testing, adding a module</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md" target="_blank" rel="noopener">vision and roadmap</a> — what the libraries will hold, and in which order</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — the thirteen systems of the build, the planned one included</li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="3">#3</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
   </div>
 </section>
 
@@ -1080,22 +1081,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/SpartanGraphics",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "systems": [
-    {"slug":"spartangraphics","name":"SpartanGraphics","kind":"repo","parent":null,"status":"built","function":"The Kotlin graphics libraries for the desktop and the web, still without source, and the Gradle build that configures, checks, documents and will publish them.","paths":["."],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"index.html","dsl":"workspace.dsl"},
+    {"slug":"spartangraphics","name":"SpartanGraphics","kind":"repo","parent":null,"status":"built","function":"The Kotlin graphics libraries for the desktop and the web, still without source, and the Gradle build that configures, checks, documents and will publish them.","paths":["."],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"index.html","dsl":"workspace.dsl"},
     {"slug":"build-definition","name":"build-definition","kind":"system","parent":"spartangraphics","status":"built","function":"Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script.","paths":["settings.gradle.kts","build.gradle.kts","gradle.properties","gradle/libs.versions.toml","gradle/wrapper/"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"build-definition/index.html","dsl":"build-definition/workspace.dsl"},
     {"slug":"convention-layer","name":"convention-layer","kind":"system","parent":"spartangraphics","status":"built","function":"Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place.","paths":["build-logic/settings.gradle.kts","build-logic/build.gradle.kts","build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts","build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Catalog.kt","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Floor.kt","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"convention-layer/index.html","dsl":"convention-layer/workspace.dsl"},
     {"slug":"public-api-guard","name":"public-api-guard","kind":"system","parent":"spartangraphics","status":"built","function":"Makes every public declaration deliberate and every public-API change visible as a reviewed diff.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt","graphics-core/api/","graphics-desktop/api/"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"public-api-guard/index.html","dsl":"public-api-guard/workspace.dsl"},
-    {"slug":"documentation-pipeline","name":"documentation-pipeline","kind":"system","parent":"spartangraphics","status":"built","function":"Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"documentation-pipeline/index.html","dsl":"documentation-pipeline/workspace.dsl"},
+    {"slug":"documentation-pipeline","name":"documentation-pipeline","kind":"system","parent":"spartangraphics","status":"built","function":"Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"documentation-pipeline/index.html","dsl":"documentation-pipeline/workspace.dsl"},
     {"slug":"test-set-selection","name":"test-set-selection","kind":"system","parent":"spartangraphics","status":"built","function":"Lets one Gradle property, -PtestSet, select test sets by package on every test task of every target, and refuses a request it does not know.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"test-set-selection/index.html","dsl":"test-set-selection/workspace.dsl"},
     {"slug":"bill-of-materials","name":"bill-of-materials","kind":"system","parent":"spartangraphics","status":"built","function":"graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list.","paths":["graphics-bom/","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt"],"version":"0.1.0-SNAPSHOT","published":null,"unreleased":true,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"bill-of-materials/index.html","dsl":"bill-of-materials/workspace.dsl"},
     {"slug":"library-module-skeletons","name":"library-module-skeletons","kind":"system","parent":"spartangraphics","status":"built","function":"The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet.","paths":["graphics-core/","graphics-desktop/","kotlin-js-store/yarn.lock"],"version":"0.1.0-SNAPSHOT","published":null,"unreleased":true,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"library-module-skeletons/index.html","dsl":"library-module-skeletons/workspace.dsl"},
     {"slug":"build-logic-test-suite","name":"build-logic-test-suite","kind":"system","parent":"convention-layer","status":"built","function":"Proves what the build promises, in the test set that matches each behaviour's risk, mostly by running real Gradle builds on a copy of this one, and never from the build cache.","paths":["build-logic/src/test/"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"build-logic-test-suite/index.html","dsl":"build-logic-test-suite/workspace.dsl"},
     {"slug":"publishing","name":"publishing","kind":"system","parent":"spartangraphics","status":"built","function":"Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind.","paths":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"publishing/index.html","dsl":"publishing/workspace.dsl"},
-    {"slug":"ci-workflow","name":"ci-workflow","kind":"system","parent":"spartangraphics","status":"built","function":"Runs every guard of the build on each pull request that changes more than documentation, and on every push to main, under four fixed job names.","paths":[".github/workflows/ci.yml"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"ci-workflow/index.html","dsl":"ci-workflow/workspace.dsl"},
+    {"slug":"ci-workflow","name":"ci-workflow","kind":"system","parent":"spartangraphics","status":"built","function":"Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main.","paths":[".github/workflows/ci.yml"],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"ci-workflow/index.html","dsl":"ci-workflow/workspace.dsl"},
     {"slug":"release-workflow","name":"release-workflow","kind":"system","parent":"spartangraphics","status":"planned","function":"Turns each version bump on main into a Maven Central release, a tag and a GitHub release, outside CI. There is no workflow and nothing has been released.","paths":[],"version":null,"plannedBy":{"issue":9,"architecture":"docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md"},"c4":{"workspace.dsl":"sg.release"}},
-    {"slug":"repository-governance","name":"repository-governance","kind":"system","parent":"spartangraphics","status":"planned","function":"GitHub's settings for the repository: changes reach main by pull request with four green checks, administrators included. The settings are not in place yet.","paths":[],"version":null,"plannedBy":{"issue":3,"architecture":"docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md"},"c4":{"workspace.dsl":"sg.governance"}},
-    {"slug":"repository-docs-and-rules","name":"repository-docs-and-rules","kind":"system","parent":"spartangraphics","status":"built","function":"Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine.","paths":["README.md","CONTRIBUTING.md","CHANGELOG.md",".gitattributes",".editorconfig",".gitignore"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"repository-docs-and-rules/index.html","dsl":"repository-docs-and-rules/workspace.dsl"}
+    {"slug":"repository-governance","name":"repository-governance","kind":"system","parent":"spartangraphics","status":"built","function":"GitHub's settings for the repository: changes reach main by pull request, with three required checks green and administrators included, and merge with a merge commit only.","paths":[],"version":null,"asIs": {"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"}, "lastAmended": {"issue": 3, "sha": "79bdeef"},"board":"repository-governance/index.html","dsl":"repository-governance/workspace.dsl"},
+    {"slug":"repository-docs-and-rules","name":"repository-docs-and-rules","kind":"system","parent":"spartangraphics","status":"built","function":"Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine.","paths":["README.md","CONTRIBUTING.md","CHANGELOG.md",".gitattributes",".editorconfig",".gitignore"],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"repository-docs-and-rules/index.html","dsl":"repository-docs-and-rules/workspace.dsl"}
   ]
 }
 </script>
@@ -1106,17 +1107,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "spartangraphics",
   "version": null,
-  "asIs": {"ref": "feature/3-g1-build-skeleton", "sha": "4915039", "date": "2026-12-22T16:59:12Z"},
-  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "4915039"},
-  "written": {"sha": "4915039"},
-  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:38:38Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
+  "asIs": {"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},
+  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "79bdeef"},
+  "written": {"sha": "79bdeef"},
+  "consumers": {"computed": {"sha": "79bdeef", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T13:29:19Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // spartangraphics — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -1130,15 +1131,15 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             definition = container "build-definition" "Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script." "Gradle 9.9.4 · Kotlin DSL"
             conventions = container "convention-layer" "Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place." "Gradle included build · Kotlin DSL plugins"
             apiGuard = container "public-api-guard" "Makes every public declaration deliberate and every public-API change visible as a reviewed diff." "Kotlin Gradle plugin ABI validation"
-            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing." "Dokka 2.3.1"
+            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1"
             testSets = container "test-set-selection" "Lets one Gradle property, -PtestSet, select test sets by package on every test task of every target, and refuses a request it does not know." "Kotlin helper of build-logic"
             bom = container "bill-of-materials" "graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list." "java-platform · Gradle"
             modules = container "library-module-skeletons" "The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet." "Kotlin Multiplatform · Kotlin/JVM"
             suite = container "build-logic-test-suite" "Proves what the build promises, in the test set that matches each behaviour's risk, mostly by running real Gradle builds on a copy of this one, and never from the build cache." "JUnit 5 · Gradle TestKit"
             publishing = container "publishing" "Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind." "vanniktech Maven publish 0.37.0"
-            ci = container "ci-workflow" "Runs every guard of the build on each pull request that changes more than documentation, and on every push to main, under four fixed job names." "GitHub Actions"
+            ci = container "ci-workflow" "Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main." "GitHub Actions"
             release = container "release-workflow" "Turns each version bump on main into a Maven Central release, a tag and a GitHub release, outside CI. There is no workflow and nothing has been released." "Gradle · GitHub releases" "Planned"
-            governance = container "repository-governance" "GitHub's settings for the repository: changes reach main by pull request with four green checks, administrators included. The settings are not in place yet." "GitHub branch protection" "Planned"
+            governance = container "repository-governance" "GitHub's settings for the repository: changes reach main by pull request, with three required checks green and administrators included, and merge with a merge commit only." "GitHub branch protection"
             repoDocs = container "repository-docs-and-rules" "Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine." "Markdown · dotfiles"
         }
         contributor -> sg.definition "Runs ./gradlew"
@@ -1160,7 +1161,9 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.definition -> central "Resolves dependencies from"
         sg.release -> sg.publishing "Would run its publish tasks (planned)"
         sg.release -> central "Would release to (planned)"
-        sg.governance -> sg.ci "Would require the four checks of (planned)"
+        sg.governance -> sg.ci "Requires three checks of"
+        github -> sg.governance "Enforces"
+        sg.repoDocs -> sg.governance "Explains"
         contributor -> github "Opens pull requests on"
     }
 
@@ -1181,6 +1184,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             sg.conventions -> sg.apiGuard "the API check"
             sg.publishing -> sg.docs "the documentation guard"
             sg.ci -> sg.suite "the nested suites"
+            github -> sg.governance "a merge waits for the required checks"
             autoLayout lr
         }
         styles {
@@ -1468,12 +1472,12 @@ const MODEL = {
   structure:{
     height:530,
     lanes:[],
-    notes:[{"x":280,"y":424,"lines":["The arrow from build-logic-test-suite stands for all it tests: the conventions, the guards, the BOM,","the documentation, the test sets and the published metadata.","Dashed boxes and arrows are planned: no file, setting or release of theirs exists yet."]}],
+    notes:[{"x":280,"y":424,"lines":["The arrow from build-logic-test-suite stands for all it tests: the conventions, the guards, the BOM,","the documentation, the test sets and the published metadata.","The dashed box and arrow are planned: nothing has been released yet."]}],
     nodes:[
       {"id":"repoDocs","sys":"repository-docs-and-rules","x":20,"y":50,"w":200,"h":56,"t":"repository-docs-and-rules","s":"documents, line endings, formatting","d":{"role":"Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine."}},
       {"id":"definition","sys":"build-definition","x":280,"y":50,"w":200,"h":56,"t":"build-definition","s":"settings, catalog, version, wrapper","d":{"role":"Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script."}},
-      {"id":"ci","sys":"ci-workflow","x":540,"y":50,"w":200,"h":56,"t":"ci-workflow","s":"every guard, on a pull request","d":{"role":"Runs every guard of the build on each pull request that changes more than documentation, and on every push to main, under four fixed job names."}},
-      {"id":"governance","sys":"repository-governance","x":800,"y":50,"w":200,"h":56,"t":"repository-governance","s":"planned · settings not in place","d":{"role":"GitHub's settings for the repository: changes reach main by pull request with four green checks, administrators included. The settings are not in place yet."}},
+      {"id":"ci","sys":"ci-workflow","x":540,"y":50,"w":200,"h":56,"t":"ci-workflow","s":"every guard, on a pull request","d":{"role":"Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main."}},
+      {"id":"governance","sys":"repository-governance","x":800,"y":50,"w":200,"h":56,"t":"repository-governance","s":"main protected, merge commits only","d":{"role":"GitHub's settings for the repository: changes reach main by pull request, with three required checks green and administrators included, and merge with a merge commit only."}},
       {"id":"testSets","sys":"test-set-selection","x":20,"y":170,"w":200,"h":56,"t":"test-set-selection","s":"-PtestSet, by package","d":{"role":"Lets one Gradle property, -PtestSet, select test sets by package on every test task of every target, and refuses a request it does not know."}},
       {"id":"conventions","sys":"convention-layer","x":280,"y":170,"w":200,"h":56,"t":"convention-layer","s":"configures each library module","d":{"role":"Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place."}},
       {"id":"publishing","sys":"publishing","x":540,"y":170,"w":200,"h":56,"t":"publishing","s":"coordinates, POM, signing, shape","d":{"role":"Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind."}},
@@ -1481,7 +1485,7 @@ const MODEL = {
       {"id":"apiGuard","sys":"public-api-guard","x":20,"y":290,"w":200,"h":56,"t":"public-api-guard","s":"explicit API and committed dumps","d":{"role":"Makes every public declaration deliberate and every public-API change visible as a reviewed diff."}},
       {"id":"modules","sys":"library-module-skeletons","x":280,"y":290,"w":200,"h":56,"t":"library-module-skeletons","s":"core and desktop, no source yet","d":{"role":"The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet."}},
       {"id":"bom","sys":"bill-of-materials","x":540,"y":290,"w":200,"h":56,"t":"bill-of-materials","s":"one version for every artifact","d":{"role":"graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list."}},
-      {"id":"docs","sys":"documentation-pipeline","x":800,"y":290,"w":200,"h":56,"t":"documentation-pipeline","s":"Dokka jars and one API site","d":{"role":"Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing."}},
+      {"id":"docs","sys":"documentation-pipeline","x":800,"y":290,"w":200,"h":56,"t":"documentation-pipeline","s":"Dokka jars and one API site","d":{"role":"Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning."}},
       {"id":"suite","sys":"build-logic-test-suite","x":20,"y":410,"w":200,"h":56,"t":"build-logic-test-suite","s":"17 classes, mostly nested builds","d":{"role":"Proves what the build promises, in the test set that matches each behaviour's risk, mostly by running real Gradle builds on a copy of this one, and never from the build cache."}}
     ],
     deps:[["repoDocs","definition","explains"],["ci","definition","runs"],["governance","ci","requires"],["definition","conventions","includes"],["conventions","testSets","calls"],["conventions","publishing","applies"],["conventions","apiGuard","calls"],["release","publishing","runs"],["modules","conventions","apply"],["modules","bom","platform"],["bom","publishing","applies"],["publishing","docs","calls"],["suite","apiGuard","tests"]]
@@ -1516,8 +1520,8 @@ const MODEL = {
       {"f":5,"t":5,"l":"compile, test, check","n":"Nothing to compile yet: the API, BOM and Dokka guards run all the same.","self":true},
       {"f":2,"t":6,"l":"the three nested suites","n":"In a job of their own, with no build cache."},
       {"f":6,"t":4,"l":"build changed copies of it","n":"Each guard is shown to fail when it should."},
-      {"f":2,"t":1,"l":"four results","n":"One per job, under its fixed name.","ret":true},
-      {"f":1,"t":0,"l":"green, or what failed","n":"No setting requires the checks before a merge yet.","ret":true}
+      {"f":2,"t":1,"l":"four results","n":"One per job, under its name.","ret":true},
+      {"f":1,"t":0,"l":"green, or what failed","n":"A merge waits for three of them; the macOS compile does not hold it back.","ret":true}
     ]
   }
 };

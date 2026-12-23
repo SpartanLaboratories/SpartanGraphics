@@ -12,9 +12,13 @@
 - **What it plans:** the written procedures that align the repository's merge settings and workflow-token default before
   the G1 merge, protect `main` after it, administrators included, and prove the protection, each write verified by a read
   of GitHub.
-- **Status:** planning only. Nothing has been applied to the repository.
-- **Target:** the repository state in which `main` accepts changes only through pull requests whose four CI checks pass.
-  No release version is involved (`0.1.0-SNAPSHOT`).
+- **Status:** applied on 2026-12-23, Procedure 1 before the merge and Procedure 2 after it. The outcomes are in
+  [`final-implementation.md`](final-implementation.md) §4.4 and §4.5.
+- **Changed after the merge (2026-12-23):** three checks are required, not four. `Compile (macos-latest)` runs on every pull
+  request that changes code and does not block it, because GitHub does not always have a macOS machine free. §1, §2 and
+  §6.5 to §11 describe three required checks. §6.1 to §6.4 ran before the change and describe all four jobs, as they ran.
+- **Target:** the repository state in which `main` accepts changes only through pull requests whose three required CI
+  checks pass. No release version is involved (`0.1.0-SNAPSHOT`).
 
 ---
 
@@ -26,12 +30,13 @@ escape hatch and later changes, which U6 documents in `CONTRIBUTING.md`.
 
 **Non-goals.**
 
-- No source, build or workflow file. The payload file is scratch, outside the repository, and never committed.
+- No source or build file, and of the workflow only comments, in the proof pull request. The payload file is scratch,
+  outside the repository, and never committed.
 - No repository ruleset. Classic branch protection is the one mechanism; the two are not layered.
 - No `sha_pinning_required`. With it, "all actions must be pinned to a full-length commit SHA", GitHub's own actions
   included, so every `uses:` line of `ci.yml` (pinned by major tag) would be rejected.
 - No auto-merge change: `allow_auto_merge` stays `false`, `allow_update_branch` stays `false`.
-- No workflow, build or documentation change (U1 to U6 own those).
+- No other workflow, build or documentation change (U1 to U6 own those).
 - No change to the organisation's settings or to any sibling repository.
 - No required-approval count above 0 (one maintainer; the change for a second maintainer is documented, not applied).
 - No exercise of the escape hatch against the live repository.
@@ -41,16 +46,16 @@ escape hatch and later changes, which U6 documents in `CONTRIBUTING.md`.
 Restated from R15 (architecture §1) and S12:
 
 1. `main` is protected by classic branch protection with exactly: required status checks `Build (windows-latest)`,
-   `Compile (ubuntu-latest)`, `Compile (macos-latest)`, `build-logic (TestKit)`, each bound to the GitHub Actions app
-   (`app_id` 15368); `strict: true`; a pull request required with 0 approvals and stale-review dismissal; conversations
-   resolved; force pushes and deletion blocked; linear history off; **administrators included**.
+   `Compile (ubuntu-latest)`, `build-logic (TestKit)`, each bound to the GitHub Actions app (`app_id` 15368); `strict: true`;
+   a pull request required with 0 approvals and stale-review dismissal; conversations resolved; force pushes and deletion
+   blocked; linear history off; **administrators included**.
 2. Beside it: merge commits only, head branches deleted on merge, merge-commit title from the pull request's title and
    body from its description, and a read-only default workflow token.
 3. Every write is verified by reading GitHub back, and the next step runs only after the read-back shows the written
    value. Reads (`GET`) change nothing.
 4. Nothing irreversible precedes a green run: settings follow the G1 pull request's first green run and precede its merge;
    the protection follows the merge and a second green run.
-5. The protection is proven once, in a documentation pull request: it shows the four checks as required and blocks until
+5. The protection is proven once, in a small pull request: it shows the three checks as required and blocks until
    they pass, an administrator merge is refused while they are pending, a direct push of a new commit to `main` is
    rejected, and the pull request merges with a merge commit once the checks are green.
 
@@ -91,7 +96,7 @@ needs the `admin:org` scope, which the current `gh` login lacks. An organisation
   unique across workflows.
 - Workflows skipped by path or branch filtering leave required checks pending; `ci.yml` has no such filter. Its four jobs
   skip themselves, inside the job, on a pull request that changes only documentation; a skipped job reports success, so the
-  four required checks still report (U5).
+  required checks still report (U5).
 - `app_id` 15368 is the GitHub Actions app; omitting `app_id` selects the app that "recently provided" the check, or any
   app if none did.
 - A required check "must have completed successfully in the chosen repository during the past seven days".
@@ -116,7 +121,7 @@ needs the `admin:org` scope, which the current `gh` login lacks. An organisation
 | The `GET .../branches/main/protection` response carries `required_status_checks.checks[].app_id`, `enforce_admins.enabled`, `required_linear_history.enabled`, `allow_force_pushes.enabled`, `allow_deletions.enabled`, `block_creations.enabled`, `lock_branch.enabled`, `required_conversation_resolution.enabled` and `required_pull_request_reviews.*`, and no `restrictions` key | The projection in §6.5 returns `null` for a missing field; the full response is read instead and compared with the payload field by field |
 | None of the writes has been run against this repository: the payloads, the read-back shapes and the refusal messages are from GitHub's documentation and the research's reads | A read-back that differs from the expected value stops the procedure and the stated rollback applies (§5.2); each write carries its fallback and rollback |
 | The wording GitHub and `gh` print on a refused `--admin` merge (beyond the refusal) and on the rejected push (beyond `GH006`) is not known | P2 and P3 are judged on the refusal and on the `GH006` line only |
-| After the proof pull request opens, its four jobs stay pending long enough to run P1 and P2 (a job that skips itself on a documentation-only change still needs a runner) | P2 cannot be observed on that pull request: the outcome is recorded as not observed, and Procedure 2's read-back (`enforce_admins: true`) stands as the evidence for administrator enforcement |
+| After the proof pull request opens, its required checks stay pending long enough to run P1 and P2 (it changes comments of `ci.yml`, so its jobs run in full) | P2 cannot be observed on that pull request: the outcome is recorded as not observed, and Procedure 2's read-back (`enforce_admins: true`) stands as the evidence for administrator enforcement |
 
 ## 5. Design
 
@@ -421,7 +426,6 @@ workflow is fixed. A re-run to hide flakiness is not a fix: a flaky run is recor
     "checks": [
       { "context": "Build (windows-latest)", "app_id": 15368 },
       { "context": "Compile (ubuntu-latest)", "app_id": 15368 },
-      { "context": "Compile (macos-latest)", "app_id": 15368 },
       { "context": "build-logic (TestKit)", "app_id": 15368 }
     ]
   },
@@ -444,16 +448,16 @@ workflow is fixed. A re-run to hide flakiness is not a fix: a flaky run is recor
 
 **Checks before it runs:**
 
-- §6.4 is green, and a green run of each of the four checks completed no more than **seven days** ago (the app binding
-  resolves against checks that ran in that window). If more than seven days passed, re-run first: `gh run rerun <run-of-§6.4>`
-  (all jobs), wait for green, and continue. Nothing else is needed.
-- The payload file exists, and its four `context` values equal the four names of §6.1.2 character for character.
+- §6.4 is green in each of the three required checks, and a green run of each completed no more than **seven days** ago (the
+  app binding resolves against checks that ran in that window). If more than seven days passed, re-run first:
+  `gh run rerun <run-of-§6.4>` (all jobs), wait for green, and continue. Nothing else is needed.
+- The payload file exists, and its three `context` values equal the three required names of §6.1.2 character for character.
 
 Setting by setting:
 
 | Field | Value | Reason |
 | --- | --- | --- |
-| `checks[].context` | the four names of §6.1.2 | the job `name:` values; no other workflow has a job of those names |
+| `checks[].context` | the names of §6.1.2 without `Compile (macos-latest)` | the job `name:` values; no other workflow has a job of those names |
 | `checks[].app_id` | 15368 | without it any person with write access could post a commit status of that name and satisfy the rule |
 | `strict` | `true` | baseline "Branch must be up to date" |
 | `enforce_admins` | `true` | with one maintainer, who is the administrator, an exempt administrator leaves "never receives direct commits" unenforced; the rule must bind the person who pushes |
@@ -482,8 +486,8 @@ Expected: every field of the payload, as:
 
 ```
 {"allow_deletions":false,"allow_force_pushes":false,"approvals":0,"block_creations":false,
- "checks":[{"app_id":15368,"context":"Build (windows-latest)"},{"app_id":15368,"context":"Compile (macos-latest)"},
-           {"app_id":15368,"context":"Compile (ubuntu-latest)"},{"app_id":15368,"context":"build-logic (TestKit)"}],
+ "checks":[{"app_id":15368,"context":"Build (windows-latest)"},{"app_id":15368,"context":"Compile (ubuntu-latest)"},
+           {"app_id":15368,"context":"build-logic (TestKit)"}],
  "code_owner_reviews":false,"conversation_resolution":true,"dismiss_stale_reviews":true,"enforce_admins":true,
  "last_push_approval":false,"linear_history":false,"lock_branch":false,"restrictions":null,"strict":true}
 ```
@@ -497,7 +501,7 @@ Procedure 3 does not run on a protection that did not read back as expected.
 
 | Response | Cause and action |
 | --- | --- |
-| `422` complaining that `contexts` is required (the OpenAPI schema lists it beside `strict`; go-github says only one of `contexts`/`checks` may be populated) | **fallback body**: add `"contexts": []` to `required_status_checks` in the payload file and apply the same write. Read the full response: the four checks must still appear in `checks`; the read-back above follows as usual |
+| `422` complaining that `contexts` is required (the OpenAPI schema lists it beside `strict`; go-github says only one of `contexts`/`checks` may be populated) | **fallback body**: add `"contexts": []` to `required_status_checks` in the payload file and apply the same write. Read the full response: the three checks must still appear in `checks`; the read-back above follows as usual |
 | `422` rejecting an `app_id` | a check did not report in the past seven days: re-run (the re-run of the checks above) and apply again. As a last resort, with a recorded reason, `app_id` may be omitted (the API then resolves the recent app); the read-back must still show 15368 |
 | `403` | admin or scope missing (as for B) |
 | `404` | wrong repository or branch: the `main` branch must exist; check the request URL |
@@ -510,16 +514,18 @@ The payload file is deleted afterwards (`<scratch>` is outside the repository; n
 
 **Inputs:** Procedure 2's read-back; the proof pull request `<proof>`.
 
-The **proof pull request** is a small documentation pull request with `Refs #3` that closes nothing. It is opened from a
-branch off the updated `main`, named by the baseline's `docs/<slug>` prefix. Its change records the protection as applied in
-the issue folder's `final-implementation.md`: the merge read-back of §6.3, the `push` run of §6.4, Procedure 2's read-back
-(and the fallback body, if one was used), and, once observed, the outcomes of P1 to P3. The as-built reconciliation of the
-documents is not in this pull request: it lands with the G1 pull request.
+The **proof pull request** is a small pull request with `Refs #3` that closes nothing: documents, and comments of `ci.yml`.
+It is opened from a branch off the updated `main`, named by the baseline's `docs/<slug>` prefix. Its change records the
+protection as applied in the issue folder's `final-implementation.md`: the merge read-back of §6.3, the `push` run of §6.4,
+Procedure 2's read-back (and the fallback body, if one was used), and, once observed, the outcomes of P1 to P3. It also
+brings the documents and the comments of `ci.yml` to three required checks; the rest of the as-built reconciliation of the
+documents landed with the G1 pull request. The comments of `ci.yml` count as a change of code, so its jobs run in full and P1
+and P2 have minutes.
 
 **Checks before it runs:** Procedure 2's read-back showed every field of the payload; the proof pull request changes
-documentation only and its four checks are pending.
+documents and comments only, and its three required checks are pending.
 
-**P1. The pull request shows the four checks as required and blocks until they pass.** Right after the pull request is
+**P1. The pull request shows the three checks as required and blocks until they pass.** Right after the pull request is
 opened, while the jobs run:
 
 ```
@@ -527,8 +533,8 @@ gh pr checks <proof> --required
 gh pr view <proof> --json mergeStateStatus,mergeable --jq '{mergeStateStatus, mergeable}'
 ```
 
-Expected: `--required` lists exactly the four names of §6.1.2; `mergeStateStatus` is `BLOCKED`. In the web merge box each of the
-four reads "Required".
+Expected: `--required` lists exactly the three names of §6.5; `mergeStateStatus` is `BLOCKED`. In the web merge box each of
+the three reads "Required", and `Compile (macos-latest)` does not.
 
 **P2. An administrator merge is refused while the checks are pending.** While the checks of P1 are still pending:
 
@@ -557,13 +563,13 @@ on `main` (force pushes are blocked, so it cannot be removed; it is a documentat
 Procedure 2's read-back is repeated.
 
 **Record.** The outcomes of P1 to P3 (the `GH006` line verbatim) are added to the proof pull request's change to
-`final-implementation.md`; the new push restarts its four checks.
+`final-implementation.md`; the new push restarts its checks.
 
-**P4. The happy path.** The proof pull request merges with a merge commit once its four checks are green. This is the first
-merge under the protection and shows that a green pull request is mergeable by the administrator. If `main` moved first,
-`strict` requires an update: `gh pr update-branch <proof> --rebase`, then wait for green. P4's outcome is the merge itself,
-read afterwards from `main` (`GET commits/main`: two parents, the proof pull request's title as subject); it is not written
-into the file, because the file is part of what merges.
+**P4. The happy path.** The proof pull request merges with a merge commit once its three required checks are green. This is
+the first merge under the protection and shows that a green pull request is mergeable by the administrator. If `main` moved
+first, `strict` requires an update: `gh pr update-branch <proof> --rebase`, then wait for green. P4's outcome is the merge
+itself, read afterwards from `main` (`GET commits/main`: two parents, the proof pull request's title as subject); it is not
+written into the file, because the file is part of what merges.
 
 The proof deliberately does not exercise force-push blocking, deletion blocking or conversation resolution: they are read
 back in Procedure 2 and are not repeated, because testing them is destructive or needs a second account.
@@ -584,12 +590,12 @@ Nothing is added to the merged G1 pull request: its description is the merge-com
 
 - **The four job names, character for character**, as the `name:` of the four jobs of `ci.yml` (architecture S10):
   `Build (windows-latest)`, `Compile (ubuntu-latest)`, `Compile (macos-latest)`, `build-logic (TestKit)`. This plan's payload
-  and read-back repeat them; if U5 changes a name before the merge, the payload of Procedure 2 and the expected outputs of
-  §6.1.2, §6.4 and §6.5 change in the same change set.
+  and read-back repeat all but the macOS one; if U5 changes a name before the merge, the payload of Procedure 2 and the
+  expected outputs of §6.1.2, §6.4 and §6.5 change in the same change set.
 - **No workflow-level `paths:` or `branches:` filter on `pull_request`**, so all four jobs report on every pull request
   (otherwise a required check stays pending, architecture §8.3 "Later CI jobs"). The documentation-only skip is inside the
-  jobs: a skipped job reports success, so a documentation pull request (the proof pull request) still shows four reporting
-  checks; a failed or cancelled change detection never skips a job.
+  jobs: a skipped job reports success, so a documentation-only pull request still shows its required checks
+  reporting; a failed or cancelled change detection never skips a job.
 - **`ci.yml` is the only workflow**, so no other workflow's job name can equal a CI name.
 - **`ci.yml` triggers**: `pull_request`, `push` to `main` (the second green run), `workflow_dispatch` (satisfies no required
   check; used for nothing here).
@@ -606,10 +612,10 @@ Nothing is added to the merged G1 pull request: its description is the merge-com
 
 | Situation | What the document says |
 | --- | --- |
-| What is protected | `main` is protected by classic branch protection: four required checks (the four names), up to date with `main`, a pull request with 0 approvals and conversation resolution, no force push or deletion, merge commits only, **administrators included** |
+| What is protected | `main` is protected by classic branch protection: three required checks (all jobs but `Compile (macos-latest)`, with the reason), up to date with `main`, a pull request with 0 approvals and conversation resolution, no force push or deletion, merge commits only, **administrators included** |
 | Escape hatch (a required check cannot pass: runner outage, a name that no longer reports) | Input: the pull request number `<pr>`. `gh api --method DELETE repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/enforce_admins`, read back `gh api repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/enforce_admins --jq .enabled` (`false`); merge the pull request as administrator (`gh pr merge <pr> --merge --admin`, or "Merge without waiting for requirements"); then restore at once: `gh api --method POST repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/enforce_admins`, read back the same `GET` (`true`). Note the override in the pull request. Prefer fixing the check |
 | A second maintainer joins | `gh api --method PATCH repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_pull_request_reviews -F required_approving_review_count=1 -F dismiss_stale_reviews=true` (the baseline requires the second approval at that point), read back `gh api repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_pull_request_reviews --jq .required_approving_review_count` (`1`) |
-| A job is renamed or added | Input: the full new set of job names. The job's first run on its pull request creates the new name. In that pull request, after that run and before the merge, replace the list (the new set, the old name removed, a new job added): `gh api --method PATCH repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_status_checks --input <file>` with a body `{"strict": true, "checks": [{"context": "<name>", "app_id": 15368}, ...]}` listing all required names; read back `gh api repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_status_checks --jq '[.checks[].context]'` (exactly the new set). Merge afterwards. Do this in the same step as the workflow change: a stale name stays "Expected" and blocks every pull request |
+| A required job is renamed or added | Input: the full new set of required job names. The job's first run on its pull request creates the new name. In that pull request, after that run and before the merge, replace the list (the new set, the old name removed, a new job added): `gh api --method PATCH repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_status_checks --input <file>` with a body `{"strict": true, "checks": [{"context": "<name>", "app_id": 15368}, ...]}` listing all required names; read back `gh api repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_status_checks --jq '[.checks[].context]'` (exactly the new set). Merge afterwards. Do this in the same step as the workflow change: a stale name stays "Expected" and blocks every pull request |
 | Remove the protection entirely | `gh api --method DELETE repos/SpartanLaboratories/SpartanGraphics/branches/main/protection` |
 | The seven-day rule | A required check must have completed successfully in the repository within the past seven days when it is added to the list; re-run CI first if it has not |
 | Not to set | "Require linear history" (forbids merge commits), SHA-pinning enforcement (rejects the actions pinned by major tag) |
@@ -646,12 +652,13 @@ read back, merge, second green run, protection applied, protection read back, ea
    already puts the application after two green runs). The `PUT` is atomic and idempotent, so a rejected request leaves no
    partial rule.
 2. **A renamed or added job leaving a required check pending.** A renamed job reports a new name; the old name stays
-   "Expected" and, with administrators included, even the maintainer cannot merge. The rule: change the check list in the same
-   step as the workflow (§7.2 "A job is renamed or added"). A list entry for a name that has never run is the same deadlock.
-   The fallback is the escape hatch.
-3. **Administrator enforcement blocking an emergency** (a runner outage on `macos-latest`, a check that cannot pass). The
-   cost is accepted; the recovery is two API calls (§7.2 "Escape hatch"), and the open window is the time between `DELETE` and
-   `POST`. The escape hatch is not exercised against the live repository.
+   "Expected" and, with administrators included, even the maintainer cannot merge. The rule: change the check list in the
+   same step as the workflow (§7.2 "A required job is renamed or added"). A list entry for a name that has never run is the
+   same deadlock. The fallback is the escape hatch.
+3. **Administrator enforcement blocking an emergency** (a runner outage, a check that cannot pass). For `macos-latest` it
+   happened before the protection existed, which is why that check is not required. The cost is accepted; the recovery is two
+   API calls (§7.2 "Escape hatch"), and the open window is the time between `DELETE` and `POST`. The escape hatch is not
+   exercised against the live repository.
 4. **The seven-day rule.** The rule concerns the moment a check is chosen as required: it must have completed successfully in
    the repository within seven days. Between the first green run and the application of the protection fewer than seven days
    must pass; the `push` run (§6.4) restarts the clock. If the application slips, the checks are re-run first (§6.5). After
@@ -661,11 +668,11 @@ read back, merge, second green run, protection applied, protection read back, ea
    which carries the gating record, is the merge-commit body. This is intended (and it carries `Closes #3`); a long body is
    the cost. Post-merge outcomes are recorded in `final-implementation.md` through the proof pull request, so they do not
    diverge from the commit.
-6. **Documentation pull requests and the four required checks.** `ci.yml` has no path filter (a filtered workflow leaves
-   required checks pending). Instead each of its four jobs skips itself, inside the job, on a pull request that changes only
-   documentation, and a skipped job reports success, so every later documentation pull request, the proof pull request
-   included, still shows the four required checks. Any other change runs all four jobs. The consequence for the proof is the
-   short pending window (§4, last row): P1 and P2 are run right after the pull request opens.
+6. **Documentation pull requests and the required checks.** `ci.yml` has no path filter (a filtered workflow leaves required
+   checks pending). Instead each of its four jobs skips itself, inside the job, on a pull request that changes only
+   documentation, and a skipped job reports success, so every later documentation pull request still shows the three required
+   checks. Any other change runs all four jobs. On a documentation-only pull request the checks are pending for seconds; the
+   proof pull request also changes comments of `ci.yml`, so P1 and P2 have minutes (§4, last row).
 7. **Earlier pull requests ran before any setting.** The research reached `main` through its own documentation pull request
    #11 (`Refs #3`), merged while `main` was unprotected, no `ci.yml` existed, and none of B, C or the protection applied; its
    branch was deleted on merge. The G1 pull request carries no research commits, and every
@@ -683,7 +690,7 @@ read back, merge, second green run, protection applied, protection read back, ea
     "Update with rebase" is `gh pr update-branch <pr> --rebase` or the web control. Each update restarts the four jobs.
 11. **The proof leaves a trace.** P3 on a failed protection would land a documentation commit on `main`, and P2 on a failed
     enforcement would merge the proof pull request early. Both are limited to a trivial change because the proof pull request
-    changes documentation only.
+    changes documents and comments only.
 12. **Cross-repository impact:** none. No sibling repository is changed or read for this unit, and no setting outside
     `SpartanLaboratories/SpartanGraphics` is touched.
 13. **Breaking changes:** none; no consumer exists and nothing is published.
@@ -696,11 +703,11 @@ Documentation levels (R-11): this unit touches level 3 only.
 
 - **Levels 1 and 2:** nothing. No KDoc, no line comment and no Dokka output change (the unit has no file of that kind).
 - **Level 3:** `CONTRIBUTING.md`'s "CI and branch protection" text (U6) and the issue folder's `final-implementation.md`.
-  - `CONTRIBUTING.md` must say, and only this (§7.2): that `main` is protected and how; the four check names and that
-    renaming or adding a job is a change to the protection's check list in the same step; the escape hatch (remove and
-    restore admin enforcement); the one-approval change for a second maintainer; replacing the check list; removing the
-    protection; the seven-day rule; that linear history and SHA-pinning enforcement stay off and why; that merge commits are
-    the only method, branches are deleted on merge and the default workflow token is read-only.
+  - `CONTRIBUTING.md` must say, and only this (§7.2): that `main` is protected and how; the job names, which of them are
+    required checks, and that renaming or adding a required job is a change to the protection's check list in the same step;
+    the escape hatch (remove and restore admin enforcement); the one-approval change for a second maintainer; replacing the
+    check list; removing the protection; the seven-day rule; that linear history and SHA-pinning enforcement stay off and
+    why; that merge commits are the only method, branches are deleted on merge and the default workflow token is read-only.
   - `final-implementation.md` receives the recorded outcomes of §6.7 and every deviation from these procedures with its
     reasoning, appended when it happens. Deviations are recorded in `final-implementation.md`.
   - README: the root `README.md` is not changed by this unit (no command, module, dependency or build step changes); the
@@ -737,9 +744,9 @@ proof pull request):
 | U7-4 | Write B took effect | `GET` repository (§6.2) | `merge_commit` only, branch deletion on, `PR_TITLE`/`PR_BODY` | the gating record |
 | U7-5 | Write C took effect | `GET` workflow permissions (§6.2) | `read`, `can_approve_pull_request_reviews:false` | the gating record |
 | U7-6 | The merge used the baseline's shape | `GET commits/main`, branch `404` (§6.3) | two parents; subject = PR title; head branch deleted | `final-implementation.md` through the proof pull request |
-| U7-7 | The second green run | `gh run list`, `check-runs` on `main` (§6.4) | `success`; four names; `app` 15368 | `final-implementation.md` through the proof pull request |
-| U7-8 | The protection as applied | projected `GET` (§6.5) | the object of §6.5, with `enforce_admins:true`, `strict:true`, four checks bound to 15368 | `final-implementation.md` through the proof pull request |
-| U7-9 | P1: required checks block a pull request | `gh pr checks --required`, `mergeStateStatus` (§6.6) | four required names; `BLOCKED` while pending | `final-implementation.md` through the proof pull request |
+| U7-7 | The second green run | `gh run list`, `check-runs` on `main` (§6.4) | each required check `success`; four names; `app` 15368 | `final-implementation.md` through the proof pull request |
+| U7-8 | The protection as applied | projected `GET` (§6.5) | the object of §6.5, with `enforce_admins:true`, `strict:true`, three checks bound to 15368 | `final-implementation.md` through the proof pull request |
+| U7-9 | P1: required checks block a pull request | `gh pr checks --required`, `mergeStateStatus` (§6.6) | three required names; `BLOCKED` while pending | `final-implementation.md` through the proof pull request |
 | U7-10 | P2: administrators are included | `gh pr merge --admin` (§6.6) | refused; the pull request stays `OPEN` | `final-implementation.md` through the proof pull request |
 | U7-11 | P3: a direct push is rejected | `git push origin HEAD:main` (§6.6) | `GH006: Protected branch update failed`; head of `main` unchanged | `final-implementation.md` through the proof pull request |
 | U7-12 | P4: a green pull request merges | the proof pull request's merge (§6.6) | merged with a merge commit | read from `main`'s history |
@@ -759,8 +766,8 @@ writes.
 - The procedures create no commit and no branch. They bracket the merge of the single pull request that closes #3: Procedure 1
   before it, Procedure 2 after it.
 - The pull request is opened and merged by the landing, with a merge commit.
-- The proof pull request (§6.6) is the only change after the merge: a small documentation pull request with `Refs #3` that
-  closes nothing.
+- The proof pull request (§6.6) is the only change after the merge: a small pull request of documents and comments, with
+  `Refs #3`, that closes nothing.
 - No version bump; nothing is published.
 - Deviations are recorded in `final-implementation.md`.
 
@@ -772,6 +779,7 @@ writes.
 - **Follow-ups, not in this unit:**
   - When a stage adds a CI job (the Linux GL job of G5, the nightly emulator of Phase 3), the job is added to the protection's
     check list in the same step (§7.2).
+  - When GitHub has macOS machines reliably again, `Compile (macos-latest)` can become a required check with the same write.
   - When a second maintainer joins: the one-approval `PATCH` (§7.2) and a reconsideration of `enforce_admins`.
   - A `compileAll` lifecycle task that would let the compile jobs name one task (research §6.10, optional) would not change the
     check names.

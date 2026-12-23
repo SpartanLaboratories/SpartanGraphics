@@ -666,7 +666,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <header>
   <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › ci-workflow</div>
   <h1>ci-workflow</h1>
-  <p class="function">Runs every guard of the build on each pull request that changes more than documentation, and on every push to <code>main</code>, under four fixed job names.</p>
+  <p class="function">Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to <code>main</code>. Three of the jobs are required checks of <code>main</code>.</p>
   <div class="chips">
     <span class="chip" id="chip-version" hidden></span>
     <span class="chip"><span class="ck">platform</span> <b>GitHub Actions · Temurin JDK 21</b></span>
@@ -679,11 +679,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="kpis" aria-label="Key figures">
   <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s"><code>.github/workflows/ci.yml</code></div></div>
-  <div class="kpi-tile"><div class="l">Jobs</div><div class="v">5</div><div class="s">one detection job and four that check the build</div></div>
+  <div class="kpi-tile"><div class="l">Jobs</div><div class="v">5</div><div class="s">one detection job and four that check the build, three of them required</div></div>
   <div class="kpi-tile"><div class="l">Systems</div><div class="v">3</div><div class="s">Windows, Ubuntu and macOS runners</div></div>
   <div class="kpi-tile"><div class="l">Triggers</div><div class="v">3</div><div class="s">pull request, push to <code>main</code>, by hand</div></div>
   <div class="kpi-tile"><div class="l">Artifacts</div><div class="v">1</div><div class="s">the rendered API site, kept 14 days</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">3</div><div class="s">touching this system · 2026-12-22</div></div>
+  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">3</div><div class="s">touching this system · 2026-12-23</div></div>
 </section>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -731,10 +731,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       </div>
       <div class="tside"><h3>compile only</h3>
         <div class="thread client" data-t="Compile (ubuntu-latest)" tabindex="0" role="button"><span class="n">Compile (ubuntu-latest) <span class="k">job</span></span><span class="pill cond">if relevant</span><span class="r">compiles on Linux</span></div>
-        <div class="thread client" data-t="Compile (macos-latest)" tabindex="0" role="button"><span class="n">Compile (macos-latest) <span class="k">job</span></span><span class="pill cond">if relevant</span><span class="r">compiles on macOS</span></div>
+        <div class="thread client" data-t="Compile (macos-latest)" tabindex="0" role="button"><span class="n">Compile (macos-latest) <span class="k">job</span></span><span class="pill cond">if relevant</span><span class="r">compiles on macOS; not required for a merge</span></div>
       </div>
     </div>
-    <div class="legend"><span><i class="bw"></i>detection</span><span><i class="bs"></i>build and test</span><span><i class="bc"></i>compile only</span><span><span class="pill eager">at configuration</span>runs whenever Gradle configures the project</span><span><span class="pill cond">if …</span>only under the condition it names</span></div>
+    <div class="legend"><span><i class="bw"></i>detection</span><span><i class="bs"></i>build and test</span><span><i class="bc"></i>compile only</span><span><span class="pill eager">every run</span>runs on every trigger</span><span><span class="pill cond">if …</span>only under the condition it names</span></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
@@ -769,11 +769,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       <div class="card ph2"><h3>Each of the four jobs</h3>
         <ol class="steps"><li>check out, install Temurin JDK 21</li><li>set up Gradle with the basic cache; the wrapper jar is validated</li><li>one Gradle invocation</li></ol></div>
       <div class="card ph3"><h3>Result</h3>
-        <ol class="steps"><li>the API site is uploaded</li><li>a failed run uploads its reports</li><li>each job reports under its fixed name</li></ol></div>
+        <ol class="steps"><li>the API site is uploaded</li><li>a failed run uploads its reports</li><li>each job reports under its name</li><li>a merge waits for the three required checks</li></ol></div>
       <div class="card ph2"><h3>Rules</h3>
 
         <div class="callout"><b>No filter on pull requests.</b> A workflow a filter skips would leave its checks waiting forever.</div>
-        <div class="callout"><b>The four names are fixed.</b> They are written to become the required checks of <code>main</code>; a renamed job changes both places.</div>
+        <div class="callout"><b>Three jobs are required checks of <code>main</code></b>: Build, Compile on Ubuntu and TestKit. Their names stand in the protection of <code>main</code> too; a rename changes both places.</div>
+        <div class="callout"><b>Compile on macOS blocks no merge</b>, because GitHub does not always have a macOS machine free. Its result is there to be read before a merge.</div>
         <div class="callout"><b>The token only reads</b>, and no publishing credential enters CI.</div></div>
     </div>
     <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span><span><i class="ph3"></i>stop · teardown</span></div>
@@ -790,7 +791,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <h2>Guarantees</h2>
   <div class="guarantee-cards">
     <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>A failing job fails its check; <code>--continue</code> reports every failure of a run together</li></ul></div>
+      <ul><li>A failing job fails its check; <code>--continue</code> reports every failure of a run together</li><li>A failed or missing required check holds a merge back; a failed or cancelled macOS compile does not</li></ul></div>
     <div class="guarantee-card"><h3>Extension points</h3>
       <ul><li>A new target adds its test-classes task to both compile jobs</li><li>It has no public API, so no stability tier</li></ul></div>
     <div class="guarantee-card"><h3>Test sets <small>0 classes</small></h3>
@@ -800,7 +801,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <div class="guarantee-card"><h3>Thread safety</h3>
       <ul><li>One run per branch at a time; only pull-request runs are cancelled</li></ul></div>
     <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Every job has a time limit: 5, 20, 30 or 40 minutes</li></ul></div>
+      <ul><li>Every job has a time limit: 5, 20, 30 or 40 minutes</li><li><span class="gap">The two Windows jobs do not save their Gradle cache: the Gradle daemon still holds its lock files when the job ends</span></li></ul></div>
     <div class="guarantee-card"><h3>On your classpath</h3>
       <ul><li>Nothing: the workflow publishes no artifact to a repository</li></ul></div>
   </div>
@@ -809,23 +810,24 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="7"><span data-unit="current">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="7"><span data-unit="done">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">G5: The desktop backend (graphics-desktop)</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul>
           <p class="more">5 more of its issues touch other systems.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>2 open · 2026-12-23</small></h3>
       <ul class="issues">
         <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Adopt the organization's Dokka and project site standard</a></span><span class="tags"><span class="badge">open</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/15" target="_blank" rel="noopener">#15</a><span><a data-board="15">CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files</a></span><span class="tags"><span class="badge">open</span></span></li>
       </ul></div>
     <div class="card"><h3>Plans and documents</h3>
       <ul class="docs">
         <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — its section 5 describes this system</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — CI and the names of its checks</li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — CI, its required checks and the protection of <code>main</code></li>
         <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
         <li>Plans that shaped the system: <a data-issue="3">#3</a></li>
         <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
@@ -842,10 +844,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "ci-workflow",
   "version": null,
-  "asIs": {"ref": "feature/3-g1-build-skeleton", "sha": "4915039", "date": "2026-12-22T16:59:12Z"},
-  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "4915039"},
-  "written": {"sha": "4915039"},
-  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:38:39Z", "inside": [{"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Documents, with the other jobs"}, {"slug": "repository-governance", "element": "sg.governance", "status": "planned", "rel": "Would require the four checks of (planned)"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "aa4fb16", "found": []}, {"repo": "OrganizationPage", "sha": "1c05739", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},
+  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "79bdeef"},
+  "written": {"sha": "79bdeef"},
+  "consumers": {"computed": {"sha": "79bdeef", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T13:32:45Z", "inside": [{"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Documents, with the other jobs"}, {"slug": "repository-governance", "element": "sg.governance", "status": "built", "rel": "Requires before a merge"}, {"slug": "repository-governance", "element": "sg.governance", "status": "built", "rel": "Requires three checks of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "07b4680", "found": []}, {"repo": "OrganizationPage", "sha": "20e92e6", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
 }
 </script>
 
@@ -853,7 +855,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // ci-workflow — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -862,19 +864,20 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         contributor = person "Contributor" "Builds, tests and changes the repository with the Gradle wrapper."
         github = softwareSystem "GitHub" "Starts the workflow, holds its cache and artifacts, and shows its checks." "External"
         sg = softwareSystem "SpartanGraphics" "The repository as a software system: its Gradle build and the libraries it builds." {
-            ci = container "ci-workflow" "Runs every guard of the build on each pull request that changes more than documentation, and on every push to main, under four fixed job names." "GitHub Actions" {
-                changes = component "Detect build-relevant changes" "Says that nothing build-relevant changed only when a pull request touches nothing but files under docs/ and Markdown files. Not one of the four checks." "GitHub Actions job" "Public"
+            ci = container "ci-workflow" "Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main." "GitHub Actions" {
+                changes = component "Detect build-relevant changes" "Says that nothing build-relevant changed only when a pull request touches nothing but files under docs/ and Markdown files. It builds nothing and is not a required check." "GitHub Actions job" "Public"
                 settings = component "workflow settings" "Permissions, concurrency and the JDK version every job uses. A push to main is never cancelled: it writes the Gradle cache." "workflow keys" "Internal"
-                build = component "Build (windows-latest)" "Runs every check of every module, renders the documentation and uploads the site." "GitHub Actions job" "Public"
-                testkit = component "build-logic (TestKit)" "Runs the integration, end-to-end and nonfunctional suites of build-logic on Windows." "GitHub Actions job" "Public"
-                ubuntu = component "Compile (ubuntu-latest)" "Checks that gradlew is executable, then compiles everything on Linux." "GitHub Actions job" "Public"
-                macos = component "Compile (macos-latest)" "Checks that gradlew is executable, then compiles everything on macOS." "GitHub Actions job" "Public"
+                build = component "Build (windows-latest)" "Runs every check of every module, renders the documentation and uploads the site. A required check of main." "GitHub Actions job" "Public"
+                testkit = component "build-logic (TestKit)" "Runs the integration, end-to-end and nonfunctional suites of build-logic on Windows. A required check of main." "GitHub Actions job" "Public"
+                ubuntu = component "Compile (ubuntu-latest)" "Checks that gradlew is executable, then compiles everything on Linux. A required check of main." "GitHub Actions job" "Public"
+                macos = component "Compile (macos-latest)" "Checks that gradlew is executable, then compiles everything on macOS. Not a required check: GitHub does not always have a macOS machine free, and cancels a job that has waited 15 minutes for one." "GitHub Actions job" "Public"
             }
             definition = container "build-definition" "The settings, root script, catalog, properties and wrapper: what the build is made of." "Gradle 9.9.4 · Kotlin DSL"
             apiGuard = container "public-api-guard" "Strict explicit API and the committed API dumps, checked by check." "Kotlin Gradle plugin ABI validation"
             docs = container "documentation-pipeline" "Dokka on each library module, the aggregated API site and the guard against an empty one." "Dokka 2.3.1"
             suite = container "build-logic-test-suite" "The tests of the build logic, most of them nested Gradle builds of a copy of this build." "JUnit 5 · Gradle TestKit"
             bom = container "bill-of-materials" "graphics-bom: keeps every published artifact on one version, and fails check when a module is missing." "java-platform"
+            governance = container "repository-governance" "GitHub's settings: how main is protected, and how a pull request merges." "GitHub branch protection"
             repoDocs = container "repository-docs-and-rules" "README, CONTRIBUTING, CHANGELOG and the repository's file rules." "Markdown · dotfiles"
         }
         contributor -> github "Opens a pull request on"
@@ -894,6 +897,9 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.ci.ubuntu -> sg.definition "Runs the wrapper of"
         sg.ci.macos -> sg.definition "Runs the wrapper of"
         sg.repoDocs -> sg.ci.build "Documents, with the other jobs"
+        sg.governance -> sg.ci.build "Requires before a merge"
+        sg.governance -> sg.ci.testkit "Requires before a merge"
+        sg.governance -> sg.ci.ubuntu "Requires before a merge"
     }
 
     views {
@@ -905,7 +911,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.ci "Components" "ci-workflow as built at 4915039." {
+        component sg.ci "Components" "ci-workflow as built at 79bdeef." {
             include *
             autoLayout tb
         }
@@ -1024,12 +1030,12 @@ const MODEL = {
     lanes:[["FIRST",30,40,"start"],["BUILD AND TEST",350,40,"start"],["COMPILE ONLY",670,40,"start"]],
     notes:[],
     nodes:[
-      {"id":"changes","side":"wire","vis":"pub","x":30,"y":56,"w":300,"h":44,"t":"Detect build-relevant changes","s":"Ubuntu · 5 minutes at most","d":{"role":"Says that nothing build-relevant changed only when a pull request touches nothing but files under docs/ and Markdown files. Not one of the four checks.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Detect build-relevant changes"]}},
+      {"id":"changes","side":"wire","vis":"pub","x":30,"y":56,"w":300,"h":44,"t":"Detect build-relevant changes","s":"Ubuntu · 5 minutes at most","d":{"role":"Says that nothing build-relevant changed only when a pull request touches nothing but files under docs/ and Markdown files. It builds nothing and is not a required check.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Detect build-relevant changes"]}},
       {"id":"settings","side":"wire","vis":"int","x":30,"y":114,"w":300,"h":56,"t":"workflow settings","s":["read-only token · one run per branch","a newer pull-request run cancels the older"],"d":{"role":"Permissions, concurrency and the JDK version every job uses. A push to main is never cancelled: it writes the Gradle cache.","vis":"workflow level","files":[".github/workflows/ci.yml"]}},
-      {"id":"build","side":"server","vis":"pub","x":350,"y":56,"w":300,"h":56,"t":"Build (windows-latest)","s":["build · build-logic's check · API site","javadoc jars · 30 minutes at most"],"d":{"role":"Runs every check of every module, renders the documentation and uploads the site.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Build (windows-latest)"]}},
-      {"id":"testkit","side":"server","vis":"pub","x":350,"y":126,"w":300,"h":56,"t":"build-logic (TestKit)","s":["the three nested suites, no build cache","40 minutes at most"],"d":{"role":"Runs the integration, end-to-end and nonfunctional suites of build-logic on Windows.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["build-logic (TestKit)"]}},
-      {"id":"ubuntu","side":"client","vis":"pub","x":670,"y":56,"w":300,"h":44,"t":"Compile (ubuntu-latest)","s":"jars, main and test classes · 20 minutes","d":{"role":"Checks that gradlew is executable, then compiles everything on Linux.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Compile (ubuntu-latest)"]}},
-      {"id":"macos","side":"client","vis":"pub","x":670,"y":114,"w":300,"h":44,"t":"Compile (macos-latest)","s":"jars, main and test classes · 20 minutes","d":{"role":"Checks that gradlew is executable, then compiles everything on macOS.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Compile (macos-latest)"]}}
+      {"id":"build","side":"server","vis":"pub","x":350,"y":56,"w":300,"h":56,"t":"Build (windows-latest)","s":["build · build-logic's check · API site","javadoc jars · 30 minutes at most"],"d":{"role":"Runs every check of every module, renders the documentation and uploads the site. A required check of main.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Build (windows-latest)"]}},
+      {"id":"testkit","side":"server","vis":"pub","x":350,"y":126,"w":300,"h":56,"t":"build-logic (TestKit)","s":["the three nested suites, no build cache","40 minutes at most"],"d":{"role":"Runs the integration, end-to-end and nonfunctional suites of build-logic on Windows. A required check of main.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["build-logic (TestKit)"]}},
+      {"id":"ubuntu","side":"client","vis":"pub","x":670,"y":56,"w":300,"h":44,"t":"Compile (ubuntu-latest)","s":"jars, main and test classes · 20 minutes","d":{"role":"Checks that gradlew is executable, then compiles everything on Linux. A required check of main.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Compile (ubuntu-latest)"]}},
+      {"id":"macos","side":"client","vis":"pub","x":670,"y":114,"w":300,"h":56,"t":"Compile (macos-latest)","s":["jars, main and test classes · 20 minutes","not required for a merge"],"d":{"role":"Checks that gradlew is executable, then compiles everything on macOS. Not a required check: GitHub does not always have a macOS machine free, and cancels a job that has waited 15 minutes for one.","vis":"job","files":[".github/workflows/ci.yml"],"threads":["Compile (macos-latest)"]}}
     ]
   },
   threads:{
@@ -1037,7 +1043,7 @@ const MODEL = {
     "Build (windows-latest)":{"side":"server","kind":"job","daemon":false,"created":"after detection, unless it said that nothing relevant changed","runs":"One Gradle invocation with --continue, so it reports every failure together.","sends":[],"note":""},
     "build-logic (TestKit)":{"side":"server","kind":"job","daemon":false,"created":"after detection, unless it said that nothing relevant changed","runs":"Nested Gradle builds that share the runner's Gradle home.","sends":[],"note":""},
     "Compile (ubuntu-latest)":{"side":"client","kind":"job","daemon":false,"created":"after detection, unless it said that nothing relevant changed","runs":"Every module's jars and test classes; no test and no ABI check.","sends":[],"note":""},
-    "Compile (macos-latest)":{"side":"client","kind":"job","daemon":false,"created":"after detection, unless it said that nothing relevant changed","runs":"Every module's jars and test classes; no test and no ABI check.","sends":[],"note":""}
+    "Compile (macos-latest)":{"side":"client","kind":"job","daemon":false,"created":"after detection, unless it said that nothing relevant changed","runs":"Every module's jars and test classes; no test and no ABI check.","sends":[],"note":"Not required for a merge. GitHub cancels it when no macOS machine is free within 15 minutes."}
   },
   words:{sends:"Hands on"},
   flows:[
@@ -1060,10 +1066,10 @@ const MODEL = {
       {"f":1,"t":3,"l":"build","n":"Every check of every module."},
       {"f":1,"t":4,"l":"nested suites","n":"With no build cache."},
       {"f":1,"t":5,"l":"compile","n":"After checking that gradlew is executable."},
-      {"f":1,"t":6,"l":"compile","n":"The same on macOS."},
+      {"f":1,"t":6,"l":"compile","n":"The same on macOS, when GitHub has a machine."},
       {"f":3,"t":3,"l":"build, check, render","n":"One invocation with --continue.","self":true},
       {"f":3,"t":1,"l":"API site","n":"Uploaded, and kept for 14 days.","ret":true},
-      {"f":1,"t":0,"l":"four checks","n":"One result per job name.","ret":true}
+      {"f":1,"t":0,"l":"a result per job","n":"A merge waits for three of them; the macOS compile does not hold it back.","ret":true}
     ]
   }
 };

@@ -666,7 +666,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <header>
   <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › documentation-pipeline</div>
   <h1>documentation-pipeline</h1>
-  <p class="function">Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing.</p>
+  <p class="function">Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning.</p>
   <div class="chips">
     <span class="chip" id="chip-version" hidden></span>
     <span class="chip"><span class="ck">platform</span> <b>Dokka 2.3.1 · Gradle</b></span>
@@ -683,7 +683,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="kpi-tile"><div class="l">Outputs</div><div class="v">2 kinds</div><div class="s">a javadoc jar per publication, one aggregated site</div></div>
   <div class="kpi-tile"><div class="l">Guard task</div><div class="v">1 per module</div><div class="s"><code>verifyDokkaSourceSets</code>, on <code>check</code></div></div>
   <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">its work is Gradle tasks</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">4</div><div class="s">touching this system · 2026-12-22</div></div>
+  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">3</div><div class="s">touching this system · 2026-12-23</div></div>
 </section>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -763,12 +763,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     <p class="lede">From configuration to the two outputs, and the rules between them.</p>
     <div class="lgrid">
       <div class="card ph1"><h3>Setting a module up</h3>
-        <ol class="steps"><li>Dokka is applied, with no version</li><li>JDK level, source links and footer</li><li>the guard is registered and wired ahead</li><li><code>javadocJars</code> is registered</li></ol></div>
+        <ol class="steps"><li>Dokka is applied, with no version</li><li>JDK level, source links and footer</li><li>a Dokka warning is made a failure</li><li>the guard is registered and wired ahead</li><li><code>javadocJars</code> is registered</li></ol></div>
       <div class="card ph2"><h3>The two outputs</h3>
-        <ol class="steps"><li>the guard passes</li><li>the module's HTML is rendered</li><li>it is packed into each javadoc jar</li><li>the root joins both modules' pages into one site</li></ol></div>
+        <ol class="steps"><li>the guard passes</li><li>the module's HTML is rendered; a warning stops it</li><li>it is packed into each javadoc jar</li><li>the root joins both modules' pages into one site</li></ol></div>
       <div class="card ph2"><h3>Rules</h3>
 
         <div class="callout"><b>The jar takes the HTML publication</b>, not <code>dokkaGenerate</code>, which has no output and would give an empty jar.</div>
+        <div class="callout"><b>A Dokka warning fails the documentation build.</b> The setting, <code>failOnWarning</code>, stands on the root aggregate and on every library module: a module's own setting catches its broken KDoc links.</div>
+        <div class="callout"><b><code>check</code> renders nothing</b>, so such a warning shows when the site or a javadoc jar is built, which CI does.</div>
         <div class="callout"><b>The footer is written twice</b>: once for the site in the root script, once for the modules in <code>SpartanBuild</code>.</div>
         <div class="callout"><b>A renamed Dokka task fails the build</b>, because the guard looks its tasks up by name.</div></div>
     </div>
@@ -786,7 +788,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <h2>Guarantees</h2>
   <div class="guarantee-cards">
     <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>Nothing to document is a build failure that names the module, the cause and the repair</li></ul></div>
+      <ul><li>Nothing to document is a build failure that names the module, the cause and the repair</li><li>A Dokka warning, such as a KDoc link to a name that does not exist, fails the site and the javadoc jars</li></ul></div>
     <div class="guarantee-card"><h3>Extension points</h3>
       <ul><li>The root script's <code>dokka(project(…))</code> list: one line per library module</li><li><code>VerifyDokkaSourceSets</code> is public because Gradle needs it; it carries no stability tier</li></ul></div>
     <div class="guarantee-card"><h3>Test sets <small>2 classes</small></h3>
@@ -794,7 +796,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <span class="lbl">component</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
         <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
       </div>
-      <ul><li><code>VerifyDokkaSourceSetsTest</code> in-process, <code>DokkaSourceSetGuardTest</code> in nested builds</li></ul></div>
+      <ul><li><code>VerifyDokkaSourceSetsTest</code> in-process, <code>DokkaSourceSetGuardTest</code> in nested builds</li><li><span class="gap">No test holds the failure on a warning; it was tried by hand, with a broken KDoc link</span></li></ul></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <ul><li>Dokka 2.3.1 in its V2 mode; an upgrade that renames a task fails the build</li><li>The site is deployed nowhere yet</li></ul></div>
     <div class="guarantee-card"><h3>Thread safety</h3>
@@ -809,17 +811,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-23</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="7"><span data-unit="current">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="7"><span data-unit="done">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">open</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">closed</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">G4: Input and the platform contracts</a></span><span class="tags"><span class="badge">open</span></span></li>
             <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">G6: Audio (audio-core and audio-desktop)</a></span><span class="tags"><span class="badge">open</span></span></li>
           </ul>
           <p class="more">4 more of its issues touch other systems.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-22</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-23</small></h3>
       <ul class="issues">
         <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Adopt the organization's Dokka and project site standard</a></span><span class="tags"><span class="badge">open</span></span></li>
       </ul></div>
@@ -843,10 +845,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "documentation-pipeline",
   "version": null,
-  "asIs": {"ref": "feature/3-g1-build-skeleton", "sha": "4915039", "date": "2026-12-22T16:59:12Z"},
-  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "4915039"},
-  "written": {"sha": "4915039"},
-  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:38:38Z", "inside": [{"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls, for each Kotlin module kind"}, {"slug": "build-definition", "element": "sg.definition", "status": "built", "rel": "Holds, in the root script"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs javadocJars"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in-process and in nested builds"}, {"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls configureDokka()"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "aa4fb16", "found": []}, {"repo": "OrganizationPage", "sha": "1c05739", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"kind": "person", "name": "API reader", "rel": "Reads"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},
+  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "79bdeef"},
+  "written": {"sha": "79bdeef"},
+  "consumers": {"computed": {"sha": "79bdeef", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T13:29:19Z", "inside": [{"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls, for each Kotlin module kind"}, {"slug": "build-definition", "element": "sg.definition", "status": "built", "rel": "Holds, in the root script"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs javadocJars"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in-process and in nested builds"}, {"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls configureDokka()"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "a782ccc", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "07b4680", "found": []}, {"repo": "OrganizationPage", "sha": "20e92e6", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"kind": "person", "name": "API reader", "rel": "Reads"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
 }
 </script>
 
@@ -854,7 +856,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // documentation-pipeline — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -864,13 +866,13 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         reader = person "API reader" "Reads the rendered API."
         github = softwareSystem "GitHub" "Holds the source the links point at, and a CI run's uploaded site." "External"
         sg = softwareSystem "SpartanGraphics" "The repository as a software system: its Gradle build and the libraries it builds." {
-            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing." "Dokka 2.3.1" {
-                configure = component "configureDokka()" "Applies Dokka with no version and sets the JDK level, source links to the main branch, the footer, the guard and javadocJars. Called for a module that has a Kotlin plugin, never for the BOM." "Kotlin function" "Public"
-                html = component "dokkaGeneratePublicationHtml" "Renders the module's site. Its output is what goes into each javadoc jar." "Dokka task" "Public"
+            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1" {
+                configure = component "configureDokka()" "Applies Dokka with no version and sets the JDK level, source links to the main branch, the footer, the guard and javadocJars, and makes a Dokka warning a failure. Called for a module that has a Kotlin plugin, never for the BOM." "Kotlin function" "Public"
+                html = component "dokkaGeneratePublicationHtml" "Renders the module's site. Its output is what goes into each javadoc jar. A Dokka warning fails it." "Dokka task" "Public"
                 jars = component "javadocJars" "A lifecycle task over vanniktech's javadoc-jar tasks, found lazily." "Gradle task" "Public"
                 verify = component "VerifyDokkaSourceSets" "Fails when no Dokka source set would be documented. A module whose source sets hold no source yet passes." "Gradle task class" "Public"
                 message = component "noDokkaSourceSetsMessage" "The failure's text: Dokka could not load the Kotlin plugin, and the plugins belong in the root script's plugins block." "Kotlin function" "Internal"
-                aggregate = component "dokka { } and dokka(project(…))" "The aggregate: its module list, name and footer. A module left out of the list fails no check task; a build-logic test finds it." "Dokka DSL" "Public"
+                aggregate = component "dokka { } and dokka(project(…))" "The aggregate: its module list, name and footer, with a Dokka warning made a failure here too. A module left out of the list fails no check task; a build-logic test finds it." "Dokka DSL" "Public"
                 site = component "build/dokka/html" "One site over both modules, rendered by the root's dokkaGeneratePublicationHtml. It is a build output, deployed nowhere." "HTML" "Internal"
             }
             definition = container "build-definition" "The settings, root script, catalog, properties and wrapper: what the build is made of." "Gradle 9.9.4 · Kotlin DSL"
@@ -909,7 +911,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.docs "Components" "documentation-pipeline as built at 4915039." {
+        component sg.docs "Components" "documentation-pipeline as built at 79bdeef." {
             include *
             autoLayout tb
         }
@@ -1024,27 +1026,27 @@ const MODEL = {
     lanes:[["IN EACH LIBRARY MODULE",30,40,"start"],["GUARD",350,40,"start"],["IN THE ROOT PROJECT",670,40,"start"]],
     notes:[],
     nodes:[
-      {"id":"configure","side":"server","vis":"pub","x":30,"y":56,"w":300,"h":44,"t":"configureDokka()","s":"applies Dokka to a Kotlin module","d":{"role":"Applies Dokka with no version and sets the JDK level, source links to the main branch, the footer, the guard and javadocJars. Called for a module that has a Kotlin plugin, never for the BOM.","vis":"internal function","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"]}},
-      {"id":"html","side":"server","vis":"pub","x":30,"y":114,"w":300,"h":44,"t":"dokkaGeneratePublicationHtml","s":"a module's own HTML site","d":{"role":"Renders the module's site. Its output is what goes into each javadoc jar.","vis":"Dokka task","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],"threads":["Dokka generation"]}},
+      {"id":"configure","side":"server","vis":"pub","x":30,"y":56,"w":300,"h":44,"t":"configureDokka()","s":"applies Dokka to a Kotlin module","d":{"role":"Applies Dokka with no version and sets the JDK level, source links to the main branch, the footer, the guard and javadocJars, and makes a Dokka warning a failure. Called for a module that has a Kotlin plugin, never for the BOM.","vis":"internal function","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"]}},
+      {"id":"html","side":"server","vis":"pub","x":30,"y":114,"w":300,"h":44,"t":"dokkaGeneratePublicationHtml","s":"a module's own HTML site","d":{"role":"Renders the module's site. Its output is what goes into each javadoc jar. A Dokka warning, such as a KDoc link to a name that does not exist, fails it.","vis":"Dokka task","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],"threads":["Dokka generation"]}},
       {"id":"jars","side":"server","vis":"pub","x":30,"y":172,"w":300,"h":44,"t":"javadocJars","s":"builds every javadoc jar of the module","d":{"role":"A lifecycle task over vanniktech's javadoc-jar tasks, found lazily.","vis":"Gradle task","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"]}},
       {"id":"verify","side":"wire","vis":"pub","x":350,"y":56,"w":300,"h":44,"t":"VerifyDokkaSourceSets","s":"verifyDokkaSourceSets, on check","d":{"role":"Fails when no Dokka source set would be documented. A module whose source sets hold no source yet passes.","vis":"public abstract task class","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],"threads":["verifyDokkaSourceSets"]}},
       {"id":"message","side":"wire","vis":"int","x":350,"y":114,"w":300,"h":44,"t":"noDokkaSourceSetsMessage","s":"names the module, the cause and the repair","d":{"role":"The failure's text: Dokka could not load the Kotlin plugin, and the plugins belong in the root script's plugins block.","vis":"internal function","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"]}},
-      {"id":"aggregate","side":"client","vis":"pub","x":670,"y":56,"w":300,"h":44,"t":"dokka { } and dokka(project(…))","s":"two library modules, listed by hand","d":{"role":"The aggregate: its module list, name and footer. A module left out of the list fails no check task; a build-logic test finds it.","vis":"root script blocks","files":["build.gradle.kts"]}},
+      {"id":"aggregate","side":"client","vis":"pub","x":670,"y":56,"w":300,"h":44,"t":"dokka { } and dokka(project(…))","s":"two library modules, listed by hand","d":{"role":"The aggregate: its module list, name and footer, with a Dokka warning made a failure here too. A module left out of the list fails no check task; a build-logic test finds it.","vis":"root script blocks","files":["build.gradle.kts"]}},
       {"id":"site","side":"client","vis":"int","x":670,"y":114,"w":300,"h":44,"t":"build/dokka/html","s":"the aggregated API site","d":{"role":"One site over both modules, rendered by the root's dokkaGeneratePublicationHtml. It is a build output, deployed nowhere.","vis":"build output","files":["build.gradle.kts"]}}
     ]
   },
   threads:{
     "verifyDokkaSourceSets":{"side":"wire","kind":"Gradle task","daemon":false,"created":"with check, and before either Dokka HTML task","runs":"A check of the source-set names captured when the build was configured.","sends":[],"note":"On a run that reuses a configuration cache entry Dokka prints no warning, and this task is the only signal."},
-    "Dokka generation":{"side":"server","kind":"Gradle tasks","daemon":false,"created":"when a javadoc jar, a publication or the site is asked for","runs":"Dokka's rendering of one module.","sends":["the module's HTML, into its javadoc jars","the module's pages, to the root aggregate"],"note":""},
+    "Dokka generation":{"side":"server","kind":"Gradle tasks","daemon":false,"created":"when a javadoc jar, a publication or the site is asked for","runs":"Dokka's rendering of one module.","sends":["the module's HTML, into its javadoc jars","the module's pages, to the root aggregate"],"note":"A Dokka warning fails it."},
     ":dokkaGeneratePublicationHtml":{"side":"client","kind":"Gradle task","daemon":false,"created":"when a contributor or CI asks for it","runs":"The aggregation, after each module's guard and pages.","sends":[],"note":""}
   },
   words:{sends:"Hands on"},
   flows:[
-    {id:"main",label:"one module",kicker:"DECISION PATH",runsOn:"",foot:"configureDokka(), then verifyDokkaSourceSets, then the aggregate",
-     controls:[{"key":"kot","label":"Kotlin plugin","def":"y","options":[["y","yes"],["n","no, the BOM"]]},{"key":"set","label":"Source set found","def":"y","options":[["y","yes"],["n","no"]]},{"key":"lst","label":"Listed","def":"y","options":[["y","yes"],["n","no"]]}],
-     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["a published","module"]},"kot":{"c":1,"r":0,"k":"d","t":["has a Kotlin","plugin?"]},"kotX":{"c":1,"r":2,"k":"t","lvl":"NONE","status":"neutral","t":["no Dokka, no","javadoc jar"]},"set":{"c":2,"r":0,"k":"d","t":["a source set","to document?"]},"setX":{"c":2,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["verifyDokka-","SourceSets fails"]},"lst":{"c":3,"r":0,"k":"d","t":["listed in the","root script?"]},"lstX":{"c":3,"r":2,"k":"t","lvl":"TEST FAILS","status":"serious","t":["missing from","the site"]},"OK":{"c":4,"r":0,"k":"t","lvl":"PASSES","status":"good","t":["in its jar and","on the site"]}},
-     edges:[["IN","kot"],["kot","kotX","no"],["kot","set","yes"],["set","setX","no"],["set","lst","yes"],["lst","lstX","no"],["lst","OK","yes"]],
-     rules(s){ const go={"IN":"kot","kot":["kot",{"n":"kotX","y":"set"}],"set":["set",{"n":"setX","y":"lst"}],"lst":["lst",{"n":"lstX","y":"OK"}]}, out={"kotX":"The BOM holds no code, so it gets no Dokka and no javadoc jar.","setX":"Dokka could not load the Kotlin plugin. The message names the module and the repair.","lstX":"No check task finds it; DokkaSourceSetGuardTest in build-logic does.","OK":"The module's API is in its javadoc jars and in build/dokka/html."}, used=new Set(), path=["IN"]; let n="IN";
+    {id:"main",label:"one module",kicker:"DECISION PATH",runsOn:"",foot:"configureDokka(), then verifyDokkaSourceSets, then the rendering and the aggregate",
+     controls:[{"key":"kot","label":"Kotlin plugin","def":"y","options":[["y","yes"],["n","no, the BOM"]]},{"key":"set","label":"Source set found","def":"y","options":[["y","yes"],["n","no"]]},{"key":"wrn","label":"No warning","def":"y","options":[["y","yes"],["n","no"]]},{"key":"lst","label":"Listed","def":"y","options":[["y","yes"],["n","no"]]}],
+     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["a published","module"]},"kot":{"c":1,"r":0,"k":"d","t":["has a Kotlin","plugin?"]},"kotX":{"c":1,"r":2,"k":"t","lvl":"NONE","status":"neutral","t":["no Dokka, no","javadoc jar"]},"set":{"c":2,"r":0,"k":"d","t":["a source set","to document?"]},"setX":{"c":2,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["verifyDokka-","SourceSets fails"]},"wrn":{"c":3,"r":0,"k":"d","t":["rendered with","no warning?"]},"wrnX":{"c":3,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["the documentation","build fails"]},"lst":{"c":4,"r":0,"k":"d","t":["listed in the","root script?"]},"lstX":{"c":4,"r":2,"k":"t","lvl":"TEST FAILS","status":"serious","t":["missing from","the site"]},"OK":{"c":5,"r":0,"k":"t","lvl":"PASSES","status":"good","t":["in its jar and","on the site"]}},
+     edges:[["IN","kot"],["kot","kotX","no"],["kot","set","yes"],["set","setX","no"],["set","wrn","yes"],["wrn","wrnX","no"],["wrn","lst","yes"],["lst","lstX","no"],["lst","OK","yes"]],
+     rules(s){ const go={"IN":"kot","kot":["kot",{"n":"kotX","y":"set"}],"set":["set",{"n":"setX","y":"wrn"}],"wrn":["wrn",{"n":"wrnX","y":"lst"}],"lst":["lst",{"n":"lstX","y":"OK"}]}, out={"kotX":"The BOM holds no code, so it gets no Dokka and no javadoc jar.","setX":"Dokka could not load the Kotlin plugin. The message names the module and the repair.","wrnX":"A Dokka warning, such as a KDoc link to a name that does not exist, fails the module's rendering, and with it the site and the javadoc jars.","lstX":"No check task finds it; DokkaSourceSetGuardTest in build-logic does.","OK":"The module's API is in its javadoc jars and in build/dokka/html."}, used=new Set(), path=["IN"]; let n="IN";
        while(go[n]){ const g=go[n]; if(typeof g==="string") n=g; else { used.add(g[0]); n=g[1][s[g[0]]]; } path.push(n); }
        return {path,outcome:out[n],irrelevant:this.controls.map(c=>c.key).filter(k=>!used.has(k))}; }}
   ],
@@ -1057,7 +1059,7 @@ const MODEL = {
       {"f":1,"t":2,"l":"module pages","n":"The aggregate needs each listed module's pages."},
       {"f":1,"t":3,"l":"module pages","n":"The same for the desktop module."},
       {"f":2,"t":4,"l":"verifyDokkaSourceSets","n":"Runs before a module's pages are rendered, in both modules."},
-      {"f":2,"t":2,"l":"render","n":"With the module's own footer.","self":true},
+      {"f":2,"t":2,"l":"render","n":"With the module's own footer. A Dokka warning fails it.","self":true},
       {"f":2,"t":1,"l":"pages","n":"Empty of declarations while the module has no source.","ret":true},
       {"f":3,"t":1,"l":"pages","n":"The same for the desktop module.","ret":true},
       {"f":1,"t":5,"l":"one site","n":"Named SpartanGraphics, with links to the source on main."},

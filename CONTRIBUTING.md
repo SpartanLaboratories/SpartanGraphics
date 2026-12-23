@@ -192,27 +192,30 @@ in `graphics-bom/build.gradle.kts` for each Multiplatform module (the integratio
 `.github/workflows/ci.yml` runs on every pull request and every push to `main`, and can be started by hand (a run
 started by hand satisfies no required check). It has no workflow-level path filter, because a filtered workflow would
 leave a required check pending; each job decides for itself instead. A pull request that changes only documentation
-(files under `docs/` and Markdown files) has all four jobs skipped, and a skipped job reports success, so the four
-required checks still report. Any other change runs all four jobs. A change detection that fails or is cancelled never
-skips a job. Every job runs on Temurin JDK 21, and no job holds a registry credential.
+(files under `docs/` and Markdown files) has all four jobs skipped, and a skipped job reports success, so the required
+checks still report. Any other change runs all four jobs. A change detection that fails or is cancelled never skips a
+job. Every job runs on Temurin JDK 21, and no job holds a registry credential.
 
-| Job (required check) | Runs | What it runs |
-| --- | --- | --- |
-| `Build (windows-latest)` | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact. It runs every test of the modules that opens no GL context, and the component and deterministic sets of `build-logic`'s tests. |
-| `Compile (ubuntu-latest)` | `ubuntu-latest` | `./gradlew assemble testClasses jvmTestClasses jsTestClasses` |
-| `Compile (macos-latest)` | `macos-latest` | the same compile tasks |
-| `build-logic (TestKit)` | `windows-latest` | the three heavy `build-logic` suites with `--continue --no-build-cache` |
+| Job | Required | Runs on | What it runs |
+| --- | --- | --- | --- |
+| `Build (windows-latest)` | yes | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact. It runs every test of the modules that opens no GL context, and the component and deterministic sets of `build-logic`'s tests. |
+| `Compile (ubuntu-latest)` | yes | `ubuntu-latest` | `./gradlew assemble testClasses jvmTestClasses jsTestClasses` |
+| `Compile (macos-latest)` | no | `macos-latest` | the same compile tasks |
+| `build-logic (TestKit)` | yes | `windows-latest` | the three heavy `build-logic` suites with `--continue --no-build-cache` |
+
+`Compile (macos-latest)` does not block a merge, because GitHub does not always have a macOS machine free: it cancels a
+job that has waited 15 minutes for one. Read its result before you merge; when it failed on the code, fix it first.
 
 Actions are pinned by major tag (`actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6`,
 `actions/upload-artifact@v7`). Nothing bumps them automatically; read a new major's release notes, then edit the tag.
 
 `main` is protected by classic branch protection, administrators included: changes arrive by pull request (no approval
-is required while there is one maintainer, and conversations must be resolved), the four jobs above must pass, the
+is required while there is one maintainer, and conversations must be resolved), the three required jobs must pass, the
 branch must be up to date, and force pushes and deletion are blocked. The repository allows merge commits only, deletes
 head branches on merge, takes the merge commit's title and body from the pull request (so the title must be a valid
 Conventional Commit), and gives workflows a read-only token by default; each workflow declares the permissions it needs.
 
-A job's `name` is the required check's name. Rename a job only together with the protection's check list.
+A required job's `name` is the name of its check. Rename one only together with the protection's check list.
 
 **Escape hatch.** Because administrators are included, a pull request stuck on a check that cannot pass (a renamed job,
 a runner outage) blocks the only maintainer. Input: the pull request number `<pr>`. Stop applying the rule to
@@ -237,10 +240,11 @@ Note the override in the pull request. Prefer fixing the check.
   gh api repos/SpartanLaboratories/SpartanGraphics/branches/main/protection/required_pull_request_reviews --jq .required_approving_review_count   # 1
   ```
 
-- **A job is renamed or added.** Input: the full new set of job names. The job's first run on its pull request creates
-  the new name. In that pull request, after that run and before the merge, replace the list of required checks with the
-  full new set (the old name removed, the new job added; the GitHub Actions app id is 15368), read it back, then merge.
-  A name that stays on the list without reporting blocks every pull request.
+- **A required job is renamed or added.** Input: the full new set of required job names. The job's first run on its pull
+  request creates the new name. In that pull request, after that run and before the merge, replace the list of required
+  checks with the full new set (the old name removed, the new job added; the GitHub Actions app id is 15368), read it
+  back, then merge. A name that stays on the list without reporting blocks every pull request. The same write makes
+  `Compile (macos-latest)` a required check, or takes a check off the list.
 
   ```sh
   # required-checks.json: {"strict": true, "checks": [{"context": "<job name>", "app_id": 15368}, ...]}
