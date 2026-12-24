@@ -14,6 +14,7 @@ supplements it with what is specific to this repository and does not restate or 
 - [Public API guard](#public-api-guard)
 - [Adding a module](#adding-a-module)
 - [CI and branch protection](#ci-and-branch-protection)
+- [Project site](#project-site)
 - [Versioning](#versioning)
 - [Using this build from another build](#using-this-build-from-another-build)
 - [Releasing](#releasing)
@@ -51,7 +52,8 @@ SpartanGraphics/
 ├── gradle/libs.versions.toml every version the build uses (the foojay resolver's is in settings.gradle.kts)
 ├── gradle.properties         group, version and the build's runtime flags
 ├── graphics-core/ graphics-desktop/ graphics-bom/
-└── docs/                     roadmap and plans
+├── website/                  the project site's landing page (see its README.md)
+└── docs/                     roadmap and plans, the logo (brand/) and the API reference's stylesheet (dokka/)
 ```
 
 Folder name, Gradle project name and artifactId are the same string, under the group `io.github.spartanlaboratories`;
@@ -94,6 +96,7 @@ user home. The wrapper pins Gradle 9.9.4.
 | `./gradlew updateKotlinAbi` | Rewrites the API dumps ([Public API guard](#public-api-guard)). |
 | `./gradlew checkKotlinAbi` | Compares the public API with the dumps; part of `check`. |
 | `./gradlew :dokkaGeneratePublicationHtml` | The aggregated API site in `build/dokka/html/`. A Dokka warning, such as a KDoc link to a name that does not exist, fails it. |
+| `bash .github/scripts/assemble-site.sh` | The [project site](#project-site) in `build/site/`, from `website/`, `docs/brand/` and the API site the command above renders, so run that first. On Windows run it from Git Bash. To look at the site, serve the folder with any static file server, for example `python -m http.server 8000 --directory build/site`. |
 | `./gradlew javadocJars` | Each library module's javadoc jar, built from Dokka; a Dokka warning fails it too. |
 | `./gradlew :build-logic:check` | The component and deterministic sets of `build-logic`'s tests. |
 | `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest` | The heavy `build-logic` suites (the integration, e2e and nonfunctional sets): nested builds of a mutated copy of this one, and a Gradle 9.0.0 consumer. They take minutes, download a Gradle 9.0.0 distribution and are never served from the build cache. On Windows a deep checkout path can take the nested builds over the path length limit; `"-Pspartangraphics.testkitRoot=<short absolute path>"` moves their workspaces and the TestKit home there from `build-logic/build/testkit/`. One class: `./gradlew :build-logic:integrationTest --tests "*AbiGuardTest"`. |
@@ -135,7 +138,15 @@ The gating set is a process, not a package: gating checks are temporary, so ther
 1. Run `./gradlew check :build-logic:test "-PtestSet=component,deterministic"`. It holds the real-build guards. After a
    change to `build-logic/`, the root `settings.gradle.kts` or `build.gradle.kts`, `gradle/libs.versions.toml` or a
    module's build script, also run
-   `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest`.
+   `./gradlew :build-logic:integrationTest :build-logic:e2eTest :build-logic:nonfunctionalTest`. After a change to
+   `website/`, `docs/brand/`, `docs/dokka/`, `.github/workflows/` or `.github/scripts/`, run the checks of the
+   [project site](#project-site), which read files and start no nested build:
+
+   ```sh
+   ./gradlew :build-logic:integrationTest --tests "*ProjectSiteLinksTest" --tests "*PagesWorkflowTest" --tests "*RepositoryContractTest"
+   ./gradlew :build-logic:nonfunctionalTest --tests "*ProjectSitePagesTest"
+   ```
+
 2. Run the manual checks that the plan being delivered lists; plans are beside their architecture under `docs/plans/`.
 3. Record the outcomes in the pull request's description under a "Gating record" heading: the command and its result,
    then each manual check with its outcome.
@@ -176,12 +187,13 @@ When `check` fails with `<<<ABI has changed>>>`:
 4. Add it to `kmpModules` or `jvmModules` in `graphics-bom/build.gradle.kts`.
 5. Add `dokka(project(":<module>"))` to the root `build.gradle.kts`. Never add the BOM.
 6. Run `./gradlew updateKotlinAbi`, review and commit the dumps.
+7. Give the module a card on the landing page, in the section "Modules" of `website/index.html`.
 
 A forgotten step fails a check: step 4 fails `verifyBomCoverage` (in `check`), step 6 fails `checkKotlinAbi`, and steps
 2 and 5 fail the `build-logic` integration suite, which the `build-logic (TestKit)` job runs on every pull request that
 changes more than documentation; run `./gradlew :build-logic:integrationTest` locally to see them before pushing. No
-check reads the module's `README.md`. A module that must not be published does not fit these steps: both library
-conventions apply publishing, and no convention for unpublished modules exists yet.
+check reads the module's `README.md` or looks for its card. A module that must not be published does not fit these
+steps: both library conventions apply publishing, and no convention for unpublished modules exists yet.
 
 A new Kotlin Multiplatform target is added in the KMP convention, and also needs a string constraint `<module>-<target>`
 in `graphics-bom/build.gradle.kts` for each Multiplatform module (the integration suite fails until it is there) and its
@@ -192,13 +204,14 @@ in `graphics-bom/build.gradle.kts` for each Multiplatform module (the integratio
 `.github/workflows/ci.yml` runs on every pull request and every push to `main`, and can be started by hand (a run
 started by hand satisfies no required check). It has no workflow-level path filter, because a filtered workflow would
 leave a required check pending; each job decides for itself instead. A pull request that changes only documentation
-(files under `docs/` and Markdown files) has all four jobs skipped, and a skipped job reports success, so the required
-checks still report. Any other change runs all four jobs. A change detection that fails or is cancelled never skips a
-job. Every job runs on Temurin JDK 21, and no job holds a registry credential.
+(Markdown files and files under `docs/`, except `docs/brand/` and `docs/dokka/`, whose logo and stylesheet the API
+reference and the project site are built from) has all four jobs skipped, and a skipped job reports success, so the
+required checks still report. Any other change runs all four jobs. A change detection that fails or is cancelled never
+skips a job. Every job runs on Temurin JDK 21, and no job holds a registry credential.
 
 | Job | Required | Runs on | What it runs |
 | --- | --- | --- | --- |
-| `Build (windows-latest)` | yes | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact. It runs every test of the modules that opens no GL context, and the component and deterministic sets of `build-logic`'s tests. |
+| `Build (windows-latest)` | yes | `windows-latest` | `./gradlew build :build-logic:check :dokkaGeneratePublicationHtml javadocJars --continue --stacktrace`, then uploads `build/dokka/html` as an artifact and assembles the [project site](#project-site) from it, as the deployment does. It runs every test of the modules that opens no GL context, and the component and deterministic sets of `build-logic`'s tests. |
 | `Compile (ubuntu-latest)` | yes | `ubuntu-latest` | `./gradlew assemble testClasses jvmTestClasses jsTestClasses` |
 | `Compile (macos-latest)` | no | `macos-latest` | the same compile tasks |
 | `build-logic (TestKit)` | yes | `windows-latest` | the three heavy `build-logic` suites with `--continue --no-build-cache` |
@@ -206,8 +219,12 @@ job. Every job runs on Temurin JDK 21, and no job holds a registry credential.
 `Compile (macos-latest)` does not block a merge, because GitHub does not always have a macOS machine free: it cancels a
 job that has waited 15 minutes for one. Read its result before you merge; when it failed on the code, fix it first.
 
+A second workflow, `.github/workflows/pages.yml`, publishes the [project site](#project-site). It runs after a merge, so
+it is no required check.
+
 Actions are pinned by major tag (`actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6`,
-`actions/upload-artifact@v7`). Nothing bumps them automatically; read a new major's release notes, then edit the tag.
+`actions/upload-artifact@v7`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`). Nothing bumps them
+automatically; read a new major's release notes, then edit the tag in each workflow that has it.
 
 `main` is protected by classic branch protection, administrators included: changes arrive by pull request (no approval
 is required while there is one maintainer, and conversations must be resolved), the three required jobs must pass, the
@@ -259,6 +276,34 @@ Note the override in the pull request. Prefer fixing the check.
 - **Not to set:** "Require linear history" (it forbids the merge commits the organisation's merge strategy requires) and
   SHA-pinning enforcement for actions (it rejects the actions pinned by major tag).
 
+## Project site
+
+`.github/workflows/pages.yml` publishes the site at <https://spartanlaboratories.github.io/SpartanGraphics/> on each
+push to `main`: `website/` at its root and the API reference under `/api/`. The page itself, what on it goes out of date
+and its checks are described in [`website/README.md`](website/README.md).
+
+`.github/scripts/assemble-site.sh` puts the site together. `Build (windows-latest)` runs the same script on every pull
+request that changes more than documentation, so a site that cannot be assembled stops the merge. Only the deploy job
+can deploy, and it runs for `main` alone. Started by hand on another branch
+(`gh workflow run pages.yml --ref <branch>`), the workflow builds that branch's site on Linux and publishes nothing.
+
+**The setting.** GitHub Pages is a repository setting outside this tree; its source has to be "GitHub Actions". Read it
+with:
+
+```sh
+gh api repos/SpartanLaboratories/SpartanGraphics/pages --jq .build_type   # workflow
+```
+
+**When a deployment fails.** `main`, its required checks and the site published before stay as they are (before the
+first success the address answers 404), and nothing retries by itself. Start a new run rather than re-running the old
+one: a new run builds the ref as it is now, the old one publishes the old commit.
+
+| What fails | What it means | What to do |
+| --- | --- | --- |
+| "Render the API reference" or "Assemble the project site" in `Build site` | The reference does not render on Linux, or a page the message names is missing. | After a download fault, `gh workflow run pages.yml --ref main`. Otherwise fix it by a pull request; `gh workflow run pages.yml --ref <branch>` tries the fix on Linux first. |
+| `Deploy to GitHub Pages`, with "Ensure GitHub Pages has been enabled" | Pages is off. | An administrator turns it on with `gh api -X POST repos/SpartanLaboratories/SpartanGraphics/pages -f build_type=workflow` and reads it back as above. Then `gh workflow run pages.yml --ref main`. |
+| `Deploy to GitHub Pages`, refused by the environment's protection rules | `main` is not allowed to deploy. | `gh api repos/SpartanLaboratories/SpartanGraphics/environments/github-pages/deployment-branch-policies` must list `main`; the rule is a repository setting. Then `gh workflow run pages.yml --ref main`. |
+
 ## Versioning
 
 The scheme and the bump table are on the organisation's
@@ -308,3 +353,5 @@ In this repository:
 - Signing keys and Central Portal credentials never enter CI; the signing key and the Portal token stay on the
   publishing machine.
 - G1 releases nothing. The first release is `0.1.0`, whose tag style is settled then (the repository has no tags yet).
+  It replaces the landing page's pre-release wording, which `website/README.md` lists, and adds this library's card to
+  the organization's page, whose source is [OrganizationPage](https://github.com/SpartanLaboratories/OrganizationPage).

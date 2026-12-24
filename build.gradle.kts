@@ -23,7 +23,8 @@ dependencies {
     // The aggregate site's module list is hand-written: one line per library module, i.e. per project that
     // applies a Kotlin plugin. Never add graphics-bom: it has no Kotlin plugin, so Dokka would register no
     // source set for it. A forgotten line fails no `check` task; the --dry-run assertion of build-logic's
-    // Dokka guard test does.
+    // Dokka guard test does. .github/scripts/assemble-site.sh reads these lines by pattern, so they stay one per line
+    // as written.
     dokka(project(":graphics-core"))
     dokka(project(":graphics-desktop"))
 }
@@ -34,9 +35,11 @@ dokka {
     dokkaPublications.configureEach { failOnWarning.set(true) }
 
     pluginsConfiguration.html {
-        // Dokka's default theme, with only a footer. This block styles the aggregate's pages; each module renders its
-        // own pages with its own HTML configuration, so the same text is set per module in build-logic's Docs.kt
-        // (SpartanBuild.DOKKA_FOOTER). It is the one string this build states twice.
+        // This block styles the aggregate's pages. Each module renders its own pages with its own HTML configuration,
+        // so the stylesheet, the logo and the footer are set again in build-logic's Docs.kt, from SpartanBuild's
+        // constants (DOKKA_STYLESHEET_PATH, BRAND_LOGO_PATH, DOKKA_FOOTER). Change each together with its twin.
+        customStyleSheets.from(file("docs/dokka/styles/dokka-styles.css"))
+        customAssets.from(file("docs/brand/spartan-laboratories-logo.png"))
         footerMessage = "© 2026 Spartan Laboratories"
     }
 }

@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanGraphics",
-  "generated": "2026-12-23T13:33:04Z",
-  "asOf": "2026-12-23",
+  "generated": "2026-12-24T05:08:03Z",
+  "asOf": "2026-12-24",
   "tree": {
     "ref": "main",
-    "sha": "79bdeef"
+    "sha": "85c8440"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -20,20 +20,20 @@
       "board": "docs/dashboards/build-definition/index.html"
     },
     {
-      "slug": "ci-workflow",
-      "name": "ci-workflow",
-      "slot": 9,
-      "top": "ci-workflow",
-      "status": "built",
-      "board": "docs/dashboards/ci-workflow/index.html"
-    },
-    {
       "slug": "documentation-pipeline",
       "name": "documentation-pipeline",
       "slot": 4,
       "top": "documentation-pipeline",
       "status": "built",
       "board": "docs/dashboards/documentation-pipeline/index.html"
+    },
+    {
+      "slug": "ci-workflow",
+      "name": "ci-workflow",
+      "slot": 9,
+      "top": "ci-workflow",
+      "status": "built",
+      "board": "docs/dashboards/ci-workflow/index.html"
     }
   ],
   "groups": [
@@ -41,6 +41,12 @@
       "key": "1",
       "issue": 1,
       "title": "Phase 1: SpartanGraphics (tracking)",
+      "board": null
+    },
+    {
+      "key": "other",
+      "issue": null,
+      "title": "Other runs, oldest first",
       "board": null
     }
   ],
@@ -73,12 +79,12 @@
       ],
       "board": "1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
       "folder": "1-phase-1-spartangraphics/3-g1-build-skeleton/",
-      "branch": "feature/3-g1-build-skeleton",
+      "branch": null,
       "system": "build-definition",
-      "step": "merge",
+      "step": "landed",
       "detail": "Landed in PR #14.",
-      "since": "2026-12-23T02:25:36Z",
-      "updated": "2026-12-23T02:25:36Z",
+      "since": "2026-12-23T13:50:55Z",
+      "updated": "2026-12-23T13:50:55Z",
       "qa": [
         {
           "pass": 1,
@@ -140,15 +146,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 14,
+        "merge": "15d77ee66e4487c54fd925a19132aad865ab1485",
+        "version": null,
+        "date": "2026-12-23"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "build-definition",
       "run": {
         "visits": [
@@ -307,7 +318,7 @@
           },
           {
             "step": "document",
-            "label": "Document",
+            "label": "Document · visit 1",
             "family": "landing",
             "shade": 0,
             "from": "2026-12-22T16:56:58Z",
@@ -340,16 +351,33 @@
             "from": "2026-12-23T02:04:46Z",
             "to": "2026-12-23T02:25:36Z",
             "ms": 1250000
+          },
+          {
+            "step": "merge",
+            "label": "Merge · visit 2",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-23T02:25:36Z",
+            "to": "2026-12-23T13:35:25Z",
+            "ms": 40189000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-23T13:35:25Z",
+            "to": "2026-12-23T13:50:55Z",
+            "ms": 930000
           }
         ],
-        "activeMs": 67394000,
+        "activeMs": 108513000,
         "untimed": 3,
         "rows": 7,
         "asBuilt": {
-          "deviated": 1,
-          "amended": 3,
-          "as-planned": 2,
-          "partially-built": 1
+          "deviated": 2,
+          "amended": 4,
+          "as-planned": 1
         },
         "qa": [
           {
@@ -391,6 +419,247 @@
       },
       "group": "1",
       "order": 1
+    },
+    {
+      "issue": 12,
+      "title": "Adopt the organization's Dokka and project site standard",
+      "state": "OPEN",
+      "created": "2026-11-08",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "12-dokka-and-project-site/dashboard.html",
+      "folder": "12-dokka-and-project-site/",
+      "branch": "feature/12-dokka-and-project-site",
+      "system": "documentation-pipeline",
+      "step": "document",
+      "detail": "README.md links the project site and its API reference and says that the reference is still empty; the Dokka command's comment says that each push to main publishes it. CHANGELOG.md lists the site, the logo and the stylesheet under Unreleased, and says that a change to docs/brand/ or docs/dokka/ does not count as documentation. All documents and boards are ready to commit.",
+      "since": "2026-12-24T03:37:02Z",
+      "updated": "2026-12-24T05:03:49Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T02:38:59Z",
+          "findings": {
+            "test": 5,
+            "code": 1
+          },
+          "severity": {
+            "minor": 4,
+            "other": 2
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "12-dokka-and-project-site/ca070e8d/tests/index.html",
+          "note": "33 of 33 tests pass in the four classes that exercise the change, and no defect was found in the site, the assembly script, the workflows or the theme. The 5 test findings are about what the new tests would miss: `PagesWorkflowTest` does not see a deploy permission written in quotes (`pages: \"write\"`), it accepts the deploy job's condition at any depth of the job, a step's included, and several of the link and page rules have no negative control. The 1 code finding: a comment in `ci.yml` calls its runs on `main` the only place the Gradle cache is written, which `pages.yml` now does too."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T03:14:40Z",
+          "findings": {
+            "test": 4,
+            "code": 2
+          },
+          "severity": {
+            "minor": 5,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "12-dokka-and-project-site/949b5d33/tests/index.html",
+          "note": "The six findings of the first review are closed: 36 of 36 tests pass in the four classes that exercise the change, and no defect was found in the site, the assembly script, the workflows or the theme. The 6 findings come to four things, as the 2 code findings are also among the 4 test findings. More than minor: `PagesWorkflowTest` has no negative control for where the deploy job ends. Minor: a second comment in `ci.yml` still calls its run the only writer of the Gradle cache; a comment in `pages.yml` says the site is assembled on every pull request, though one that changes only documentation skips it; and the as-built record says that every rule but one has a control."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T03:35:54Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 2,
+            "other": 0
+          },
+          "route": "on-the-spot",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "12-dokka-and-project-site/dda89436/tests/index.html",
+          "note": "The four points of the second review are closed: 36 of 36 tests pass in the four classes that exercise the change, the code has no findings, and no defect was found in behaviour. The 2 test findings are wording, both minor. In `ProjectSitePagesTest`, a test name and its KDoc promise a name for every image, where the rule rightly asks for an `alt` attribute, which may be empty. In `PagesWorkflowTest`, the KDoc says that no YAML parser is on the test classpath, where Gradle's own API jar holds an internal one.",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "documentation-pipeline",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T00:24:00Z",
+            "to": "2026-12-24T00:39:59Z",
+            "ms": 959000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-24T01:02:25Z",
+            "to": "2026-12-24T01:09:54Z",
+            "ms": 449000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-24T01:09:54Z",
+            "to": "2026-12-24T01:09:54Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T01:09:54Z",
+            "to": "2026-12-24T01:57:07Z",
+            "ms": 2833000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T01:57:07Z",
+            "to": "2026-12-24T01:58:27Z",
+            "ms": 80000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T01:58:27Z",
+            "to": "2026-12-24T02:17:19Z",
+            "ms": 1132000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:17:19Z",
+            "to": "2026-12-24T02:38:59Z",
+            "ms": 1300000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T02:38:59Z",
+            "to": "2026-12-24T02:52:06Z",
+            "ms": 787000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T02:52:06Z",
+            "to": "2026-12-24T03:14:40Z",
+            "ms": 1354000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T03:14:40Z",
+            "to": "2026-12-24T03:17:42Z",
+            "ms": 182000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T03:17:42Z",
+            "to": "2026-12-24T03:35:54Z",
+            "ms": 1092000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T03:35:54Z",
+            "to": "2026-12-24T03:37:02Z",
+            "ms": 68000
+          }
+        ],
+        "activeMs": 10236000,
+        "untimed": 1,
+        "rows": 5,
+        "asBuilt": {
+          "amended": 3,
+          "as-planned": 1,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T02:38:59Z",
+            "findings": {
+              "test": 5,
+              "code": 1
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T03:14:40Z",
+            "findings": {
+              "test": 4,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T03:35:54Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-24T00:24:00Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 0
     }
   ],
   "roadmap": [

@@ -7,8 +7,9 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 /**
  * Build policy that is not an artifact version: typed constants.
  *
- * Immutable. Every member is a parameter of the conventions, which read it only from here. [DOKKA_FOOTER] has a twin in
- * the root `build.gradle.kts` and [JVM_LEVEL] one in `.github/workflows/ci.yml`: change each with its twin.
+ * Immutable. Every member is a parameter of the conventions, which read it only from here. [DOKKA_FOOTER],
+ * [DOKKA_STYLESHEET_PATH] and [BRAND_LOGO_PATH] each have a twin in the root `build.gradle.kts`, and [JVM_LEVEL] has
+ * one in `.github/workflows/ci.yml` and one in `.github/workflows/pages.yml`: change each with its twins.
  */
 internal object SpartanBuild {
     /** JDK feature release of the toolchain and the bytecode level of every published module. */
@@ -34,4 +35,10 @@ internal object SpartanBuild {
 
     /** Footer of the module sites. Equals the footer string in the root `build.gradle.kts`. */
     const val DOKKA_FOOTER = "© 2026 Spartan Laboratories"
+
+    /** The Dokka stylesheet, relative to the repository root; its twin is in the root `build.gradle.kts`. */
+    const val DOKKA_STYLESHEET_PATH = "docs/dokka/styles/dokka-styles.css"
+
+    /** The logo Dokka copies, relative to the repository root; its twin is in the root `build.gradle.kts`. */
+    const val BRAND_LOGO_PATH = "docs/brand/spartan-laboratories-logo.png"
 }

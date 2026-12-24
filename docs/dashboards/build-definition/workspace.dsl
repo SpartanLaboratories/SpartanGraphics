@@ -1,5 +1,5 @@
 // build-definition — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -15,7 +15,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
                 includeLogic = component "pluginManagement" "Includes build-logic as a plugin build, so it supplies the convention plugins and offers no dependency substitution to a consumer's composite." "settings block" "Internal"
                 foojay = component "foojay resolver 1.0.0" "The toolchain resolver. Its version is the one written outside the catalog, because a settings plugin cannot read the catalog." "settings plugin" "Internal"
                 include = component "include(…)" "The project list. A folder's name is its Gradle project name and its artifact id." "settings statement" "Internal"
-                root = component "build.gradle.kts" "The root script. It loads the plugins every module uses and aggregates the modules' API documentation; it publishes nothing." "Gradle script" "Public"
+                root = component "build.gradle.kts" "The root script. It loads the plugins every module uses and aggregates the modules' API documentation into one reference, with its logo, stylesheet and footer; it publishes nothing." "Gradle script" "Public"
                 hoist = component "plugins { } hoist" "Loads the two Kotlin plugins, vanniktech and Dokka once into the root classpath, from the catalog aliases, so every project shares one copy of each. Dokka is applied, because the root is the aggregate." "plugins block" "Internal"
                 catalog = component "gradle/libs.versions.toml" "The one place a version is written, foojay's excepted. The root script and build-logic read the same aliases, so they cannot load different plugin versions." "version catalog" "Public"
                 floor = component "kotlin-floor = 2.2.0" "The consumer floor: the Kotlin standard library a consumer is asked for, and the source of the language and API level." "catalog version" "Internal"
@@ -28,7 +28,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             conventions = container "convention-layer" "The convention plugins and helpers that configure each library module." "precompiled script plugins · Kotlin"
             modules = container "library-module-skeletons" "graphics-core and graphics-desktop, with no Kotlin source yet." "Kotlin Multiplatform and Kotlin/JVM"
             bom = container "bill-of-materials" "graphics-bom: keeps every published artifact on one version, and fails check when a module is missing." "java-platform"
-            docs = container "documentation-pipeline" "Dokka on each library module, the aggregated API site and the guard against an empty one." "Dokka 2.3.1"
+            docs = container "documentation-pipeline" "Dokka on each library module, the API reference, the project site around it and the guard against an empty reference." "Dokka 2.3.1"
         }
         contributor -> sg.definition.wrapper "Runs ./gradlew"
         consumerBuild -> sg.definition.settings "Includes the build with its own Gradle, 9.0.0 or newer"
@@ -50,7 +50,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.definition.root -> sg.definition.hoist "Loads the plugins in"
         sg.definition.hoist -> sg.definition.catalog "Reads the four plugin aliases of"
         sg.conventions -> sg.definition.catalog "Reads the same aliases of"
-        sg.definition.root -> sg.docs "Lists the documented modules for"
+        sg.definition.root -> sg.docs "Lists the documented modules and sets the reference's theme for"
         sg.definition.settings -> central "Resolves dependencies from"
     }
 
@@ -63,7 +63,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.definition "Components" "build-definition as built at 4915039." {
+        component sg.definition "Components" "build-definition as built at 85c8440." {
             include *
             autoLayout tb
         }

@@ -363,6 +363,32 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .st-rows th,.st-rows td{text-align:left;font-weight:400;padding:3px 8px 3px 0;border-top:1px solid var(--line);vertical-align:top}
 .st-rows thead th{font:11px/1.4 var(--mono);color:var(--muted);border-top:0}
 .st-typechip{font:600 11px/1 var(--mono);color:var(--ink-2)}
+
+/* A Tab of the board's own (content.json, a Tab with a body): a map's boxes in their system's colour, what is outside the repository
+   neutral, a line's weight its scope; a table row about a system ruled in its colour; how far an input is checked, a status glyph before its word */
+.body-map{min-width:640px}
+.body-map .note{font-size:10.5px;fill:var(--ink-2)}
+.dnode{cursor:pointer}
+.dnode rect{fill:color-mix(in srgb,var(--c,var(--ink-2)) 12%,var(--surface));stroke:var(--c,var(--ink-2));stroke-width:1.5}
+.dnode.lib rect{fill:var(--surface-2);stroke:var(--muted)}
+.dnode.sel rect,.dnode:focus-visible rect{stroke-width:3}
+.dnode.planned{opacity:.6}.dnode.planned rect{stroke-dasharray:6 4}
+.dnode text{fill:var(--ink);font-family:var(--sans)}
+.dnode .t{font:700 11px var(--mono)}
+.dnode .s{font-size:9.5px;fill:var(--ink-2)}
+.ddep path{stroke:var(--ink-2);stroke-width:1.8;fill:none}
+.ddep.api path{stroke-width:2.6}.ddep.impl path{stroke-width:1.2}
+.ddep.planned{opacity:.6}.ddep.planned path{stroke-dasharray:6 4}
+.ddep text{font-size:9px;fill:var(--ink-2);font-family:var(--mono)}
+.ddep .lbg{fill:var(--surface);stroke:none}
+.legend i.lnapi,.legend i.lnimpl{width:18px;height:0;border:0;border-top:2.6px solid var(--ink-2);border-radius:0;background:none}
+.legend i.lnimpl{border-top-width:1.2px}
+.view[data-body] .tbl tr[data-sys]>:first-child{border-left:4px solid var(--c)}
+.view[data-body] .tbl tr.planned{opacity:.6}.view[data-body] .tbl tr.planned>*{border-top-style:dashed}
+.chk{font:10px/1 var(--mono);padding:3px 6px;border-radius:3px;border:1px solid var(--line);white-space:nowrap;display:inline-block;margin:1px 0}
+.chk.ok{border-left:3px solid var(--good)}.chk.gapc{border-left:3px solid var(--serious)}.chk.none{border-left:3px solid var(--critical)}
+.chk.ok::before{content:"✓"}.chk.gapc::before{content:"!!"}.chk.none::before{content:"✕"}
+.chk:not(:empty)::before{margin-right:4px}
 /* a type's group inside its supertype's, when the Systems tab is grouped by system type: indented and ruled at the left, kept narrow for a phone */
 #syscards .sysnest{margin-left:6px;padding-left:10px;border-left:2px solid var(--line)}
 /* the Systems tab's group by switch: in the topbar's Switch look, right of the tab's heading */
@@ -865,6 +891,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <div class="thread" data-sys="build-definition" data-t="Gradle daemon" tabindex="0" role="button"><span class="n">Gradle daemon <span class="k">process</span></span><span class="pill lazy">on demand</span><span class="r">configures every project and runs its tasks, projects in parallel</span></div>
         <div class="thread" data-sys="build-definition" data-t="Kotlin daemon" tabindex="0" role="button"><span class="n">Kotlin daemon <span class="k">process</span></span><span class="pill lazy">on demand</span><span class="r">compiles Kotlin</span></div>
       </div>
+      <div class="tside"><h3><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</h3>
+        <div class="thread" data-sys="documentation-pipeline" data-t="project site jobs" tabindex="0" role="button"><span class="n">project site jobs <span class="k">process</span></span><span class="pill cond">if on main</span><span class="r">build the project site and deploy it, after a merge</span></div>
+      </div>
       <div class="tside"><h3><span class="sw" data-sys="build-logic-test-suite"></span>build-logic-test-suite</h3>
         <div class="thread" data-sys="build-logic-test-suite" data-t="test JVM" tabindex="0" role="button"><span class="n">test JVM <span class="k">process</span></span><span class="pill lazy">on demand</span><span class="r">runs one test task's classes, one fork per task</span></div>
         <div class="thread" data-sys="build-logic-test-suite" data-t="nested Gradle daemon" tabindex="0" role="button"><span class="n">nested Gradle daemon <span class="k">process</span></span><span class="pill cond">if nested</span><span class="r">builds a copy of the repository</span></div>
@@ -909,13 +938,16 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       <div class="card"><h3>Source to release <small>the path every module takes</small></h3>
         <ol class="steps"><li class="ph1">configure: the module applies its convention</li><li class="ph1">compile, with every public declaration written out</li><li class="ph2">tests, by set</li><li class="ph2">checks: API dumps, BOM coverage, documentation</li><li class="ph2">CI: the four jobs on the pull request</li><li class="ph2">merge: the three required checks are green</li><li class="ph3 planned" data-part="sys:release-workflow">sign, publish, tag and release</li></ol>
         <div class="callout"><b>Built as far as the merge.</b> Nothing has been published, tagged or released.</div></div>
+      <div class="card"><h3>Source to project site <small>the landing page and the API reference</small></h3>
+        <ol class="steps"><li class="ph1">render the modules' API into one reference</li><li class="ph1">assemble it with the landing page and the logo</li><li class="ph2">CI: the same assembly on the pull request, in a required check</li><li class="ph2">merge</li><li class="ph3 planned" data-part="site">publish it on GitHub Pages, at every push to <code>main</code></li></ol>
+        <div class="callout"><b>Built as far as the merge.</b> The workflow that publishes the site is written; GitHub Pages is not turned on, and nothing has been deployed.</div></div>
       <div class="card ph3"><h3>Version line <small>one for every artifact</small></h3>
         <table class="tbl"><thead><tr><th>System</th><th>Version</th><th>Moves by</th></tr></thead><tbody>
           <tr><td><span class="sw" data-sys="library-module-skeletons"></span>graphics-core, graphics-desktop</td><td><code>0.1.0-SNAPSHOT</code></td><td>the <code>version=</code> line of <code>gradle.properties</code></td></tr>
           <tr><td><span class="sw" data-sys="bill-of-materials"></span>graphics-bom</td><td><code>0.1.0-SNAPSHOT</code></td><td>the same line</td></tr>
         </tbody></table></div>
       <div class="card ph1"><h3>A new module <small>where each system meets it</small></h3>
-        <ol class="steps"><li><span class="sw" data-sys="build-definition"></span>its name in <code>settings.gradle.kts</code></li><li><span class="sw" data-sys="convention-layer"></span>one library convention in its script</li><li><span class="sw" data-sys="bill-of-materials"></span>its line in the BOM's lists</li><li><span class="sw" data-sys="documentation-pipeline"></span>its line in the root script's documentation list</li><li><span class="sw" data-sys="public-api-guard"></span>its first API dumps, committed</li></ol></div>
+        <ol class="steps"><li><span class="sw" data-sys="build-definition"></span>its name in <code>settings.gradle.kts</code></li><li><span class="sw" data-sys="convention-layer"></span>one library convention in its script</li><li><span class="sw" data-sys="bill-of-materials"></span>its line in the BOM's lists</li><li><span class="sw" data-sys="documentation-pipeline"></span>its line in the root script's documentation list, and its card on the landing page</li><li><span class="sw" data-sys="public-api-guard"></span>its first API dumps, committed</li></ol></div>
     </div>
     <div class="legend"><span><i class="ph1"></i>build</span><span><i class="ph2"></i>verify</span><span><i class="ph3"></i>release</span><span><i class="pln"></i>planned, not built</span></div>
   </section>
@@ -935,7 +967,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="build-definition"></span>build-definition</th><td>Every fault is a build failure at configuration, with Gradle's message</td></tr>
         <tr><th><span class="sw" data-sys="convention-layer"></span>convention-layer</th><td>A bad catalog entry is a <code>GradleException</code> naming the file, table and alias</td></tr>
         <tr><th><span class="sw" data-sys="public-api-guard"></span>public-api-guard</th><td>An unrecorded public-API change fails <code>check</code>; an unwritten visibility fails the compile</td></tr>
-        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>Nothing to document is a build failure that names the module, the cause and the repair; a Dokka warning fails the documentation build</td></tr>
+        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>Nothing to document is a build failure that names the module, the cause and the repair; a Dokka warning fails the documentation build, and a project site that cannot be assembled the pull request's Windows build</td></tr>
         <tr><th><span class="sw" data-sys="test-set-selection"></span>test-set-selection</th><td>An unknown set fails the build with one message naming it and the six known sets</td></tr>
         <tr><th><span class="sw" data-sys="bill-of-materials"></span>bill-of-materials</th><td>A missing, stale or misplaced module fails <code>check</code>, one line per problem with its repair</td></tr>
         <tr><th><span class="sw" data-sys="library-module-skeletons"></span>library-module-skeletons</th><td><span class="gap">Nothing to state yet: the modules hold no code</span></td></tr>
@@ -962,18 +994,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td>The list of required checks: one write to GitHub with the full new set</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td>Not code: it has no seam and no stability tier</td></tr>
       </tbody></table></div>
-    <div class="guarantee-card"><h3>Test sets <small>17 classes</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>20 classes</small></h3>
       <div class="scroll"><table class="gtbl"><thead><tr><th>System</th><th class="n">gating</th><th class="n">component</th><th class="n">integration</th><th class="n">deterministic</th><th class="n">e2e</th><th class="n">nonfunctional</th><th class="n">uat</th></tr></thead><tbody>
         <tr><th><span class="sw" data-sys="build-definition"></span>build-definition</th><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="convention-layer"></span>convention-layer</th><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="public-api-guard"></span>public-api-guard</th><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
-        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td class="n">0</td><td class="n">1</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="test-set-selection"></span>test-set-selection</th><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="bill-of-materials"></span>bill-of-materials</th><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="library-module-skeletons"></span>library-module-skeletons</th><td colspan="7">no test class</td></tr>
-        <tr><th><span class="sw" data-sys="build-logic-test-suite"></span>build-logic-test-suite</th><td colspan="7">holds all 17 classes, each counted once, under the system it tests</td></tr>
+        <tr><th><span class="sw" data-sys="build-logic-test-suite"></span>build-logic-test-suite</th><td colspan="7">holds all 20 classes, each counted once, under the system it tests</td></tr>
         <tr><th><span class="sw" data-sys="publishing"></span>publishing</th><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
-        <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td colspan="7">no test class</td></tr>
+        <tr><th><span class="sw" data-sys="ci-workflow"></span>ci-workflow</th><td colspan="7">no test class of its own; <code>PagesWorkflowTest</code>, counted under documentation-pipeline, reads its file too</td></tr>
         <tr data-part="sys:release-workflow"><th><span class="sw" data-sys="release-workflow"></span>release-workflow</th><td colspan="7">planned — no tests yet</td></tr>
         <tr><th><span class="sw" data-sys="repository-governance"></span>repository-governance</th><td colspan="7">no test class</td></tr>
         <tr><th><span class="sw" data-sys="repository-docs-and-rules"></span>repository-docs-and-rules</th><td colspan="7">no test class</td></tr>
@@ -983,7 +1015,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="build-definition"></span>build-definition</th><td>Gradle 9.9.4 here; an including build needs Gradle 9.0.0 or newer on JDK 17 or newer</td></tr>
         <tr><th><span class="sw" data-sys="convention-layer"></span>convention-layer</th><td>A module's JVM consumers need Kotlin 2.1.20 or newer and JVM 21</td></tr>
         <tr><th><span class="sw" data-sys="public-api-guard"></span>public-api-guard</th><td>It shows every change of the JVM and js API; whether a change is allowed is the reviewer's judgement</td></tr>
-        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>Dokka 2.3.1 in its V2 mode; an upgrade that renames a task fails the build</td></tr>
+        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>Dokka 2.3.1 in its V2 mode; an upgrade that renames a task fails the build. The project site is published nowhere yet</td></tr>
         <tr><th><span class="sw" data-sys="test-set-selection"></span>test-set-selection</th><td>In a composite build the including build's <code>-PtestSet</code> reaches this build too, and an unknown set fails with this build's message</td></tr>
         <tr><th><span class="sw" data-sys="bill-of-materials"></span>bill-of-materials</th><td>Version <code>0.1.0-SNAPSHOT</code>, shared by every artifact; not published yet</td></tr>
         <tr><th><span class="sw" data-sys="library-module-skeletons"></span>library-module-skeletons</th><td>Version <code>0.1.0-SNAPSHOT</code>, one for both and the BOM; nothing is published</td></tr>
@@ -999,7 +1031,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="build-definition"></span>build-definition</th><td>Projects are built in parallel</td></tr>
         <tr><th><span class="sw" data-sys="convention-layer"></span>convention-layer</th><td><code>SpartanBuild</code> is immutable</td></tr>
         <tr><th><span class="sw" data-sys="public-api-guard"></span>public-api-guard</th><td>Each module's check reads only its own dumps, so modules run in parallel</td></tr>
-        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>The guard reads captured names only, so it is safe with the configuration cache</td></tr>
+        <tr><th><span class="sw" data-sys="documentation-pipeline"></span>documentation-pipeline</th><td>The guard reads captured names only, so it is safe with the configuration cache; one deployment of the site runs at a time</td></tr>
         <tr><th><span class="sw" data-sys="test-set-selection"></span>test-set-selection</th><td>The parser and the pattern are pure functions</td></tr>
         <tr><th><span class="sw" data-sys="bill-of-materials"></span>bill-of-materials</th><td>The comparison is a pure function; the task reads files only, never another project</td></tr>
         <tr><th><span class="sw" data-sys="library-module-skeletons"></span>library-module-skeletons</th><td><span class="gap">Nothing to state yet: the modules hold no code</span></td></tr>
@@ -1048,7 +1080,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>2 items · 2026-12-23</small></h3>
+    <div class="card"><h3>Roadmap <small>2 items · 2026-12-24</small></h3>
       <ol class="roadmap">
         <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="7"><span data-unit="done">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
           <ul class="issues">
@@ -1064,13 +1096,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/2" target="_blank" rel="noopener">#2</a><span><a data-board="2">Phase 2: Real fonts, text input and the audio engine (tracking)</a> <small>tracking issue</small></span><span class="tags"><span class="badge">open</span></span></div>
           <p class="more">No issue is under it yet.</p></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>2 open · 2026-12-23</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>2 open · 2026-12-24</small></h3>
       <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Adopt the organization's Dokka and project site standard</a></span><span class="tags"><span class="badge" data-sys="documentation-pipeline">documentation-pipeline</span><span class="badge" data-sys="ci-workflow">ci-workflow</span><span class="badge">open</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Adopt the organization's Dokka and project site standard</a></span><span class="tags"><span class="badge" data-sys="documentation-pipeline">documentation-pipeline</span><span class="badge" data-sys="ci-workflow">ci-workflow</span><span class="badge" data-sys="build-definition">build-definition</span><span class="badge" data-sys="convention-layer">convention-layer</span><span class="badge" data-sys="build-logic-test-suite">build-logic-test-suite</span><span class="badge" data-sys="repository-docs-and-rules">repository-docs-and-rules</span><span class="badge" data-sys="repository-governance">repository-governance</span><span class="badge">open</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/15" target="_blank" rel="noopener">#15</a><span><a data-board="15">CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files</a></span><span class="tags"><span class="badge" data-sys="ci-workflow">ci-workflow</span><span class="badge">open</span></span></li>
       </ul></div>
     <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md" target="_blank" rel="noopener">README</a> — the modules and how to use them</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — building, testing, adding a module</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md" target="_blank" rel="noopener">vision and roadmap</a> — what the libraries will hold, and in which order</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — the thirteen systems of the build, the planned one included</li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="3">#3</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
+      <ul class="docs"><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md" target="_blank" rel="noopener">README</a> — the modules and how to use them</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — building, testing, adding a module, the project site</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md" target="_blank" rel="noopener">vision and roadmap</a> — what the libraries will hold, and in which order</li><li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — the thirteen systems of the build, the planned one included</li><li><code>systems.json</code> — the registry this board is built from</li><li>Plans: <a data-issue="3">#3</a>, <a data-issue="12">#12</a></li><li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li></ul></div>
   </div>
 </section>
 
@@ -1081,22 +1113,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/SpartanGraphics",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "systems": [
-    {"slug":"spartangraphics","name":"SpartanGraphics","kind":"repo","parent":null,"status":"built","function":"The Kotlin graphics libraries for the desktop and the web, still without source, and the Gradle build that configures, checks, documents and will publish them.","paths":["."],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"index.html","dsl":"workspace.dsl"},
-    {"slug":"build-definition","name":"build-definition","kind":"system","parent":"spartangraphics","status":"built","function":"Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script.","paths":["settings.gradle.kts","build.gradle.kts","gradle.properties","gradle/libs.versions.toml","gradle/wrapper/"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"build-definition/index.html","dsl":"build-definition/workspace.dsl"},
-    {"slug":"convention-layer","name":"convention-layer","kind":"system","parent":"spartangraphics","status":"built","function":"Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place.","paths":["build-logic/settings.gradle.kts","build-logic/build.gradle.kts","build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts","build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Catalog.kt","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Floor.kt","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"convention-layer/index.html","dsl":"convention-layer/workspace.dsl"},
+    {"slug":"spartangraphics","name":"SpartanGraphics","kind":"repo","parent":null,"status":"built","function":"The Kotlin graphics libraries for the desktop and the web, still without source, and the Gradle build that configures, checks, documents and will publish them.","paths":["."],"version":null,"packageRegistry":{"kind":"maven-central","group":"io.github.spartanlaboratories"},"asIs":{"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},"lastAmended":{"issue": 12, "sha": "85c8440"},"board":"index.html","dsl":"workspace.dsl"},
+    {"slug":"build-definition","name":"build-definition","kind":"system","parent":"spartangraphics","status":"built","function":"Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script.","paths":["settings.gradle.kts","build.gradle.kts","gradle.properties","gradle/libs.versions.toml","gradle/wrapper/"],"version":null,"asIs":{"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},"lastAmended":{"issue": 12, "sha": "85c8440"},"board":"build-definition/index.html","dsl":"build-definition/workspace.dsl"},
+    {"slug":"convention-layer","name":"convention-layer","kind":"system","parent":"spartangraphics","status":"built","function":"Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place.","paths":["build-logic/settings.gradle.kts","build-logic/build.gradle.kts","build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts","build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Catalog.kt","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Floor.kt","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"],"version":null,"asIs":{"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},"lastAmended":{"issue": 12, "sha": "85c8440"},"board":"convention-layer/index.html","dsl":"convention-layer/workspace.dsl"},
     {"slug":"public-api-guard","name":"public-api-guard","kind":"system","parent":"spartangraphics","status":"built","function":"Makes every public declaration deliberate and every public-API change visible as a reviewed diff.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt","graphics-core/api/","graphics-desktop/api/"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"public-api-guard/index.html","dsl":"public-api-guard/workspace.dsl"},
-    {"slug":"documentation-pipeline","name":"documentation-pipeline","kind":"system","parent":"spartangraphics","status":"built","function":"Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"documentation-pipeline/index.html","dsl":"documentation-pipeline/workspace.dsl"},
+    {"slug":"documentation-pipeline","name":"documentation-pipeline","kind":"system","parent":"spartangraphics","status":"built","function":"Renders each library module's API with Dokka into its javadoc jars and one API reference, assembles the project site around that reference, and fails the build when Dokka would document nothing or gives a warning.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt",".github/scripts/assemble-site.sh",".github/workflows/pages.yml","website/","docs/brand/","docs/dokka/"],"version":null,"asIs":{"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},"lastAmended":{"issue": 12, "sha": "85c8440"},"board":"documentation-pipeline/index.html","dsl":"documentation-pipeline/workspace.dsl"},
     {"slug":"test-set-selection","name":"test-set-selection","kind":"system","parent":"spartangraphics","status":"built","function":"Lets one Gradle property, -PtestSet, select test sets by package on every test task of every target, and refuses a request it does not know.","paths":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"test-set-selection/index.html","dsl":"test-set-selection/workspace.dsl"},
     {"slug":"bill-of-materials","name":"bill-of-materials","kind":"system","parent":"spartangraphics","status":"built","function":"graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list.","paths":["graphics-bom/","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt"],"version":"0.1.0-SNAPSHOT","published":null,"unreleased":true,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"bill-of-materials/index.html","dsl":"bill-of-materials/workspace.dsl"},
     {"slug":"library-module-skeletons","name":"library-module-skeletons","kind":"system","parent":"spartangraphics","status":"built","function":"The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet.","paths":["graphics-core/","graphics-desktop/","kotlin-js-store/yarn.lock"],"version":"0.1.0-SNAPSHOT","published":null,"unreleased":true,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"library-module-skeletons/index.html","dsl":"library-module-skeletons/workspace.dsl"},
-    {"slug":"build-logic-test-suite","name":"build-logic-test-suite","kind":"system","parent":"convention-layer","status":"built","function":"Proves what the build promises, in the test set that matches each behaviour's risk, mostly by running real Gradle builds on a copy of this one, and never from the build cache.","paths":["build-logic/src/test/"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"build-logic-test-suite/index.html","dsl":"build-logic-test-suite/workspace.dsl"},
+    {"slug":"build-logic-test-suite","name":"build-logic-test-suite","kind":"system","parent":"convention-layer","status":"built","function":"Proves what the build promises, in the test set that matches each behaviour's risk, where it takes one by running real Gradle builds on a copy of this one, and never from the build cache.","paths":["build-logic/src/test/"],"version":null,"asIs":{"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},"lastAmended":{"issue": 12, "sha": "85c8440"},"board":"build-logic-test-suite/index.html","dsl":"build-logic-test-suite/workspace.dsl"},
     {"slug":"publishing","name":"publishing","kind":"system","parent":"spartangraphics","status":"built","function":"Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind.","paths":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"],"version":null,"asIs":{"ref":"feature/3-g1-build-skeleton","sha":"4915039","date":"2026-12-22T16:59:12Z"},"lastAmended":{"issue":3,"sha":"4915039"},"board":"publishing/index.html","dsl":"publishing/workspace.dsl"},
-    {"slug":"ci-workflow","name":"ci-workflow","kind":"system","parent":"spartangraphics","status":"built","function":"Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main.","paths":[".github/workflows/ci.yml"],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"ci-workflow/index.html","dsl":"ci-workflow/workspace.dsl"},
+    {"slug":"ci-workflow","name":"ci-workflow","kind":"system","parent":"spartangraphics","status":"built","function":"Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main.","paths":[".github/workflows/ci.yml"],"version":null,"asIs":{"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},"lastAmended":{"issue": 12, "sha": "85c8440"},"board":"ci-workflow/index.html","dsl":"ci-workflow/workspace.dsl"},
     {"slug":"release-workflow","name":"release-workflow","kind":"system","parent":"spartangraphics","status":"planned","function":"Turns each version bump on main into a Maven Central release, a tag and a GitHub release, outside CI. There is no workflow and nothing has been released.","paths":[],"version":null,"plannedBy":{"issue":9,"architecture":"docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md"},"c4":{"workspace.dsl":"sg.release"}},
-    {"slug":"repository-governance","name":"repository-governance","kind":"system","parent":"spartangraphics","status":"built","function":"GitHub's settings for the repository: changes reach main by pull request, with three required checks green and administrators included, and merge with a merge commit only.","paths":[],"version":null,"asIs": {"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"}, "lastAmended": {"issue": 3, "sha": "79bdeef"},"board":"repository-governance/index.html","dsl":"repository-governance/workspace.dsl"},
-    {"slug":"repository-docs-and-rules","name":"repository-docs-and-rules","kind":"system","parent":"spartangraphics","status":"built","function":"Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine.","paths":["README.md","CONTRIBUTING.md","CHANGELOG.md",".gitattributes",".editorconfig",".gitignore"],"version":null,"asIs":{"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},"lastAmended":{"issue": 3, "sha": "79bdeef"},"board":"repository-docs-and-rules/index.html","dsl":"repository-docs-and-rules/workspace.dsl"}
+    {"slug":"repository-governance","name":"repository-governance","kind":"system","parent":"spartangraphics","status":"built","function":"GitHub's settings for the repository: changes reach main by pull request, with three required checks green and administrators included, and merge with a merge commit only.","paths":[],"version":null,"asIs": {"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"}, "lastAmended": {"issue": 12, "sha": "85c8440"},"board":"repository-governance/index.html","dsl":"repository-governance/workspace.dsl"},
+    {"slug":"repository-docs-and-rules","name":"repository-docs-and-rules","kind":"system","parent":"spartangraphics","status":"built","function":"Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine.","paths":["README.md","CONTRIBUTING.md","CHANGELOG.md","website/README.md",".gitattributes",".editorconfig",".gitignore"],"version":null,"asIs":{"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},"lastAmended":{"issue": 12, "sha": "85c8440"},"board":"repository-docs-and-rules/index.html","dsl":"repository-docs-and-rules/workspace.dsl"}
   ]
 }
 </script>
@@ -1107,17 +1139,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "spartangraphics",
   "version": null,
-  "asIs": {"ref": "docs/main-protection", "sha": "79bdeef", "date": "2026-12-23T13:19:17Z"},
-  "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "79bdeef"},
-  "written": {"sha": "79bdeef"},
-  "consumers": {"computed": {"sha": "79bdeef", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-23T13:29:19Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
+  "asIs": {"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},
+  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "85c8440"},
+  "written": {"sha": "85c8440"},
+  "consumers": {"computed": {"sha": "85c8440", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:01:08Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // spartangraphics — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -1126,16 +1158,17 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         contributor = person "Contributor" "Builds, tests and changes the repository."
         consumer = person "Consumer" "A build that uses the libraries, today by including this one as a composite."
         github = softwareSystem "GitHub" "Hosts the repository, runs the workflow and shows its checks." "External"
+        site = softwareSystem "Project site" "The landing page and the API reference on GitHub Pages. Not published yet: GitHub Pages is not turned on for the repository, and nothing has been deployed." "External,Planned"
         central = softwareSystem "Maven Central" "Serves the build's dependencies; no artifact of this repository is on it yet." "External"
         sg = softwareSystem "SpartanGraphics" "The Kotlin graphics libraries for the desktop and the web, still without source, and the Gradle build that configures, checks, documents and will publish them." {
             definition = container "build-definition" "Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script." "Gradle 9.9.4 · Kotlin DSL"
             conventions = container "convention-layer" "Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place." "Gradle included build · Kotlin DSL plugins"
             apiGuard = container "public-api-guard" "Makes every public declaration deliberate and every public-API change visible as a reviewed diff." "Kotlin Gradle plugin ABI validation"
-            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1"
+            docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one API reference, assembles the project site around that reference, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1"
             testSets = container "test-set-selection" "Lets one Gradle property, -PtestSet, select test sets by package on every test task of every target, and refuses a request it does not know." "Kotlin helper of build-logic"
             bom = container "bill-of-materials" "graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list." "java-platform · Gradle"
             modules = container "library-module-skeletons" "The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet." "Kotlin Multiplatform · Kotlin/JVM"
-            suite = container "build-logic-test-suite" "Proves what the build promises, in the test set that matches each behaviour's risk, mostly by running real Gradle builds on a copy of this one, and never from the build cache." "JUnit 5 · Gradle TestKit"
+            suite = container "build-logic-test-suite" "Proves what the build promises, in the test set that matches each behaviour's risk, where it takes one by running real Gradle builds on a copy of this one, and never from the build cache." "JUnit 5 · Gradle TestKit"
             publishing = container "publishing" "Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind." "vanniktech Maven publish 0.37.0"
             ci = container "ci-workflow" "Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main." "GitHub Actions"
             release = container "release-workflow" "Turns each version bump on main into a Maven Central release, a tag and a GitHub release, outside CI. There is no workflow and nothing has been released." "Gradle · GitHub releases" "Planned"
@@ -1154,6 +1187,12 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.publishing -> sg.docs "Calls configureDokka()"
         sg.ci -> sg.definition "Runs the wrapper of"
         sg.ci -> sg.suite "Runs"
+        sg.ci -> sg.docs "Renders the reference and assembles the project site of"
+        sg.suite -> sg.docs "Tests"
+        sg.repoDocs -> sg.docs "Explains"
+        sg.docs -> site "Would deploy to (planned)"
+        consumer -> site "Would read (planned)"
+        github -> sg.docs "Starts the deployment of, on a push to main"
         sg.suite -> sg.conventions "Tests a copy of"
         sg.suite -> sg.apiGuard "Tests"
         sg.repoDocs -> sg.definition "Explains"
@@ -1183,6 +1222,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             sg.definition -> sg.conventions "compiles and applies"
             sg.conventions -> sg.apiGuard "the API check"
             sg.publishing -> sg.docs "the documentation guard"
+            sg.ci -> sg.docs "assembles the project site"
             sg.ci -> sg.suite "the nested suites"
             github -> sg.governance "a merge waits for the required checks"
             autoLayout lr
@@ -1211,6 +1251,200 @@ const utcIso=s=>{ const d=new Date(String(s).replace(" ","T")); return isNaN(d)?
 const LOCAL_FMT={day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"};
 const when=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleString(undefined,LOCAL_FMT))}</time>`:esc(s); };
 const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s); return u?`<time datetime="${u}" title="${u} (UTC)">${esc(new Date(u).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))}</time>`:esc(s); };
+/* ---------- The content of the board, as data (system/RULES.md §2, "The content of a board, as data") ----------
+   What draws a board from its content block, a verbatim copy of content.json: parts() gives the HTML of each place the template marks
+   <template data-content="…"></template>, the MODEL the renderers below read, and the board's links. It touches no document, so
+   system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
+   here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
+const boardContent=(()=>{
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
+/* ----- A marked text ----- */
+/* the named marks, each with the element that draws it; `dot` stands alone, every other holds words */
+const MARK={gap:["span","gap"],badge:["span","badge"],tier:["span","tier-badge"],archived:["span","archtag"],small:["small",""],kind:["span","k"],plain:["span",""],swatch:["span","sw"],"check-ok":["span","chk ok"],"check-gap":["span","chk gapc"],"check-none":["span","chk none"],planned:["span","badge planned"],dot:["span","dot"]};
+const MARKS=Object.keys(MARK);
+/* where a link leads: { to: "outside" | "at" | "file" | "board" | "issue" | "work-board", target } */
+function linkTarget(t){
+  if(/^(https?:\/\/|mailto:)\S+$/.test(t)) return {to:"outside",target:t};
+  const m=/^(at|file|board|issue|work-board):(.*)$/.exec(t);
+  if(!m) throw new Error(`a link leads to ${q(t)}, which is no address outside and none of at:, file:, board:, issue:, work-board:`);
+  const [,to,target]=m;
+  if(to==="work-board"){ if(target) throw new Error(`work-board: takes nothing after it, not ${q(target)}`); }
+  else if(to==="board"||to==="issue"){ if(!/^[1-9]\d*$/.test(target)) throw new Error(`${to}: takes an issue's number, not ${q(target)}`); }
+  else {
+    const p=target.split("#")[0];
+    if(!p||p.startsWith("/")||/[\s\\]/.test(p)||p.split("/").includes("..")) throw new Error(`${to}: takes a path from the repository's root, not ${q(target)}`);
+    if(to==="at"?/\.html$|\/$/.test(p):/^docs\/(dashboards\/(.*\/)?index|plans\/(.*\/)?(index|dashboard))\.html$/.test(p)) throw new Error(`${q(t)}: a board is named by its folder, at:<folder>, never by its HTML file`);
+  }
+  return {to,target};
+}
+/* the runs of a text: { text } | { code } | { bold: runs } | { stress: runs } | { words: runs, to, target } | { mark, words?: runs, part?, system? } */
+function parseText(s){
+  let i=0;
+  const fail=m=>{ throw new Error(`${m} (character ${i+1})`); };
+  const go=end=>{
+    const out=[]; let t="";
+    const flush=()=>{ if(t) out.push({text:t}); t=""; };
+    for(;;){
+      if(i>=s.length){ if(end) fail(`a mark is not closed: ${q(end)} is missing`); flush(); return out; }
+      if(end&&s.startsWith(end,i)){ flush(); i+=end.length; return out; }
+      const c=s[i];
+      if(c==="\\"){ if(!/[\\`*{}[\]|]/.test(s[i+1]||"")) fail("a backslash stands before no mark"); t+=s[i+1]; i+=2; }
+      else if(c==="`"){ const j=s.indexOf("`",i+1); if(j<0) fail("code is not closed"); if(j===i+1) fail("code holds nothing"); flush(); out.push({code:s.slice(i+1,j)}); i=j+1; }
+      else if(c==="*"){ flush(); const m=s.startsWith("**",i)?"**":"*"; i+=m.length; const words=go(m); if(!words.length) fail("bold or stress holds nothing"); out.push(m==="**"?{bold:words}:{stress:words}); }
+      else if(c==="["){
+        flush(); i++; const words=go("]"); if(!words.length) fail("a link holds no words"); if(s[i]!=="(") fail("a link's words are not followed by its address");
+        let d=1, j=i+1; for(;j<s.length&&d;j++) d+=s[j]==="("?1:s[j]===")"?-1:0;
+        if(d) fail("a link's address is not closed");
+        let at; try{ at=linkTarget(s.slice(i+1,j-1)); }catch(e){ fail(e.message); }
+        out.push({words,...at}); i=j;
+      } else if(c==="{"){
+        flush(); const m=/^\{([a-z-]+)((?: (?:part|system)=[^\s|{}]+)*)([|}])/.exec(s.slice(i));
+        if(!m||!MARKS.includes(m[1])) fail("a brace opens no mark of the set");
+        if((m[1]==="dot")!==(m[3]==="}")) fail(m[1]==="dot"?"{dot} holds no words":`{${m[1]}|…} holds words`);
+        const r={mark:m[1]}; m[2].trim().split(" ").filter(Boolean).forEach(a=>{ const [k,v]=a.split("="); if(has(r,k)) fail(`a mark names its ${k} twice`); r[k]=v; }); i+=m[0].length;
+        if(m[3]==="|") r.words=go("}");
+        out.push(r);
+      } else if(/[\]}|]/.test(c)) fail(`${q(c)} closes nothing: write it with a backslash`);
+      else { t+=c; i++; }
+    }
+  };
+  return go(null);
+}
+const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])).join("");
+const plainText=s=>wordsOf(parseText(s));
+/* ----- A decision path ----- */
+/* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
+const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
+/* ----- Links ----- */
+/* a path from the repository's root as an address from the folder `dir` in it, and a board, named by its folder, as its page's: an issue
+   board's is dashboard.html, any other's index.html */
+function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
+const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+
+/* the parts of the board of content C, standing in the folder `dir` of its repository */
+function parts(C,dir){
+  dir=dir==null?folderOf(C):dir;
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
+  const maps={};
+  /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
+  const runs=R=>R.map(r=>{
+    if(r.text!=null) return E(r.text);
+    if(r.code!=null) return `<code>${E(r.code)}</code>`;
+    if(r.bold) return `<b>${runs(r.bold)}</b>`;
+    if(r.stress) return `<i>${runs(r.stress)}</i>`;
+    if(r.mark){ const [t,c]=MARK[r.mark]; return `<${t}${cls(c)}${tied(r)}${r.system?` data-sys="${A(r.system)}"`:""}>${runs(r.words||[])}</${t}>`; }
+    const w=runs(r.words);
+    if(r.to==="board"||r.to==="issue") return `<a data-${r.to}="${A(r.target)}">${w}</a>`;
+    if(r.to==="work-board") return `<a data-workboard>${w}</a>`;
+    if(r.to==="outside") return `<a href="${A(r.target)}"${/^https?:/.test(r.target)?' target="_blank" rel="noopener"':""}>${w}</a>`;
+    return `<a href="${A(relative(dir,r.to==="at"?boardFile(r.target):r.target))}">${w}</a>`; }).join("");
+  const rich=s=>{ let R; try{ R=parseText(s); }catch(e){ return E(s); } return runs(R); };
+  const swatch=x=>x.system?`<span class="sw" data-sys="${A(x.system)}"></span>`:"";
+  const head=(t,x)=>`<${t}>${swatch(x)}${rich(x.title)}${x.sub!=null?` <small>${rich(x.sub)}</small>`:""}</${t}>`;
+  const lede=x=>`<p class="lede">${rich(x.lede)}</p>`;
+
+  /* ----- Blocks (a Card's body, a Tab's) ----- */
+  const row=r=>`<tr${cls(PH[r.phase],r.planned&&"planned")}${tied(r)}${r.of?` data-sys="${A(r.of)}"`:""}>${r.cells.map((c,i)=>{ const x=typeof c==="string"?{text:c}:c, t=x.head?"th":"td";
+    return `<${t}${cls(x.number&&"n")}${x.span?` colspan="${x.span}"`:""}${x.rows?` rowspan="${x.rows}"`:""}${x.oneLine?' style="white-space:nowrap"':""}>${i===0?swatch(r):""}${rich(x.text)}</${t}>`; }).join("")}</tr>`;
+  const TABLE={facts:"tbl",matrix:"matrix",systems:"gtbl"};
+  const table=b=>{ const h=`<table class="${TABLE[b.use]}">${b.columns?`<thead><tr>${b.columns.map(c=>`<th${cls(c.number&&"n")}>${rich(c.text)}</th>`).join("")}</tr></thead>`:""}<tbody>${b.rows.map(row).join("")}</tbody></table>`; return b.wide?`<div class="scroll">${h}</div>`:h; };
+  const bars=b=>{ const max=Math.max(...b.rows.map(r=>r.count))||1; return `<div class="bars" role="table" aria-label="${A(b.label)}">${b.rows.map(r=>`<span class="lbl">${rich(r.name)}</span><span class="trk"><span class="fil" style="width:${Math.round(1000*r.count/max)/10}%"></span></span><span class="val">${rich(r.text)}</span>`).join("")}</div>`; };
+  const chain=c=>`<span class="chainprog" data-landed="${c.landed}" data-total="${c.total}">${c.units.map(u=>`<span data-unit="${u.state}">${E(u.name)}</span>`).join("")}</span>`;
+  const issue=r=>{
+    if(r.issue==null) return (r.lead!=null?`<small>${rich(r.lead)}</small>`:"")+`<span>${rich(r.text)}</span>`;
+    const said=[r.board?`<a data-board="${r.issue}">${rich(r.title)}</a>`:rich(r.title),r.chain?chain(r.chain):"",r.note!=null?`<small>${rich(r.note)}</small>`:""].filter(Boolean).join(" ");
+    return `<a href="https://github.com/${A(r.repo)}/issues/${r.issue}" target="_blank" rel="noopener">#${r.issue}</a><span>${said}</span>`
+      +(r.badges?`<span class="tags">${r.badges.map(b=>`<span class="badge${b.kind?" "+b.kind:""}"${b.system?` data-sys="${A(b.system)}"`:""}>${rich(b.text)}</span>`).join("")}</span>`:""); };
+  /* an arrow's head, named for the drawing that holds it: two drawings of one board never share it, since one in a hidden Tab draws nothing */
+  const arrow=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>`;
+  const label=(n,c)=>`<text${cls(c)} x="${n.at.x}" y="${n.at.y}"${n.align?` text-anchor="${n.align}"`:""}>${rich(n.text)}</text>`;
+  /* a state machine: its states, then the moves between them, then its notes */
+  const states=(b,at)=>{ const id="arrow-"+at, p=x=>x.x+","+x.y, end=`marker-end="url(#${id})"`;
+    return `<svg class="states" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.states.map(s=>`<rect class="${PH[s.phase]}" x="${s.at.x}" y="${s.at.y}" width="${s.size.width}" height="${s.size.height}" rx="5"/><text x="${s.text.x}" y="${s.text.y}" text-anchor="middle">${rich(s.name)}</text>`).join("")
+      +b.moves.map(m=>{ const P=m.points; return (m.curve?`<path d="M${p(P[0])} C${P.slice(1).map(p).join(" ")}" ${end}/>`:m.path?`<path d="M${p(P[0])} L${p(P[1])}" ${end}/>`:`<line x1="${P[0].x}" y1="${P[0].y}" x2="${P[1].x}" y2="${P[1].y}" ${end}/>`)
+        +(m.text!=null?label({text:m.text,at:m.textAt,align:m.align},"lab"):""); }).join("")
+      +list(b.notes).map(n=>label(n,"lab")).join("")+`</svg>`; };
+  /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
+     scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
+  const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+    return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
+      +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
+        return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
+  const BLOCK={
+    text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
+    note:b=>`<div${cls("callout",PH[b.phase])}>${rich(b.text)}</div>`,
+    list:b=>`<ul>${b.items.map(x=>`<li${tied(x)}>${rich(x.text)}</li>`).join("")}</ul>`,
+    documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
+    steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
+    issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    table,bars,states,map};
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+
+  /* ----- Legends ----- */
+  const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
+  const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
+  /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+
+  /* ----- The Tabs ----- */
+  const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
+  const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
+  const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
+  const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
+  const slots={
+    header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
+    figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
+    "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
+    "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
+    "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+
+  /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
+  const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
+  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const model={sides:C.sides,
+    structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
+    c4:tab("c4").elements||{},threads:lines,
+    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    ...(C.words?{words:C.words}:{})};
+  const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
+  /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
+  const repoName=one&&K.repository?K.repository.split("/").pop():"";
+  return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
+    links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
+}
+return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+})();
+/* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
+   its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
+const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},model:{},maps:{},hints:{},links:{repository:"",source:"",boards:{},workBoard:null}}; if(!e) return none;
+  const P=boardContent.parts(JSON.parse(e.textContent)); document.title=P.title;
+  document.querySelectorAll("template[data-content]").forEach(t=>{ t.outerHTML=P.slots[t.dataset.content]||""; });
+  document.querySelectorAll(".view[role=tabpanel]").forEach(v=>{ if(!document.getElementById(v.getAttribute("aria-labelledby"))) v.hidden=true; });
+  return P; })();
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
@@ -1227,12 +1461,12 @@ const REG=JSON.parse(document.getElementById("systems").textContent);
 const REPO="https://github.com/"+REG.repo;
 /* Links to an issue and its board (GUIDANCE.md §5; system/RULES.md §6). BOARDS maps an issue's number to its issue board, relative
    to this board, for every issue the board names whose board is in the repository; it is filled from the folders on disk
-   when the board is written, on its one line, and check-board.js fails an entry whose file is not there. Where an issue's number and
+   when the board is written (content.json, links), and check-board.js fails an entry whose file is not there. Where an issue's number and
    its title appear together they are two links: the number opens the GitHub issue (pair(), or a plain href in hand-written HTML)
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"3":"../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html"};
+const BOARDS={"3":"../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html","12":"../plans/12-dokka-and-project-site/dashboard.html"};
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1278,7 +1512,7 @@ function linkIssues(root){ const r=root||document;
   r.querySelectorAll("a[data-issue]").forEach(a=>{ const n=a.dataset.issue, b=boardOf(n); a.href=b||ghIssue(n); if(b) a.title=`#${n}: its issue board`; else { a.target="_blank"; a.rel="noopener"; } }); }
 window.addEventListener("DOMContentLoaded",()=>linkIssues());
 const SYSTEMS=REG.systems.filter(s=>s.kind!=="repo");
-$("#sys-count").textContent=`${SYSTEMS.filter(s=>s.status==="built").length} built · ${SYSTEMS.filter(s=>s.status==="planned").length} planned`;
+if($("#sys-count")) $("#sys-count").textContent=`${SYSTEMS.filter(s=>s.status==="built").length} built · ${SYSTEMS.filter(s=>s.status==="planned").length} planned`;
 
 /* ---------- System colours ----------
    One categorical slot per top-level system (one whose parent is not itself on this board), by its place in registry order; a child takes its
@@ -1461,11 +1695,9 @@ function renderSystems(){
 renderSystems();
 paintSystems();
 
-/* =========================================================================
-   MODEL — the hand-placed cross-system views: how the systems compose, the threads and processes they start, a decision that
-   crosses them, an interaction that spans them. The registry and the DSL hold the rest; `c4` maps structure boxes to their
-   DSL elements so the Structure and C4 tabs cross-reference each other.
-   ========================================================================= */
+/* ---------- MODEL ----------
+   What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
+   words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
   sides:{consumer:"the contributor",external:"outside the repository"},
   c4:{"definition":"sg.definition","conventions":"sg.conventions","apiGuard":"sg.apiGuard","docs":"sg.docs","testSets":"sg.testSets","bom":"sg.bom","modules":"sg.modules","suite":"sg.suite","publishing":"sg.publishing","ci":"sg.ci","release":"sg.release","governance":"sg.governance","repoDocs":"sg.repoDocs"},
@@ -1485,8 +1717,8 @@ const MODEL = {
       {"id":"apiGuard","sys":"public-api-guard","x":20,"y":290,"w":200,"h":56,"t":"public-api-guard","s":"explicit API and committed dumps","d":{"role":"Makes every public declaration deliberate and every public-API change visible as a reviewed diff."}},
       {"id":"modules","sys":"library-module-skeletons","x":280,"y":290,"w":200,"h":56,"t":"library-module-skeletons","s":"core and desktop, no source yet","d":{"role":"The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet."}},
       {"id":"bom","sys":"bill-of-materials","x":540,"y":290,"w":200,"h":56,"t":"bill-of-materials","s":"one version for every artifact","d":{"role":"graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list."}},
-      {"id":"docs","sys":"documentation-pipeline","x":800,"y":290,"w":200,"h":56,"t":"documentation-pipeline","s":"Dokka jars and one API site","d":{"role":"Renders each library module's API with Dokka into its javadoc jars and one aggregated site, and fails the build when Dokka would document nothing or gives a warning."}},
-      {"id":"suite","sys":"build-logic-test-suite","x":20,"y":410,"w":200,"h":56,"t":"build-logic-test-suite","s":"17 classes, mostly nested builds","d":{"role":"Proves what the build promises, in the test set that matches each behaviour's risk, mostly by running real Gradle builds on a copy of this one, and never from the build cache."}}
+      {"id":"docs","sys":"documentation-pipeline","x":800,"y":290,"w":200,"h":56,"t":"documentation-pipeline","s":"API reference and project site","d":{"role":"Renders each library module's API with Dokka into its javadoc jars and one API reference, assembles the project site around that reference, and fails the build when Dokka would document nothing or gives a warning."}},
+      {"id":"suite","sys":"build-logic-test-suite","x":20,"y":410,"w":200,"h":56,"t":"build-logic-test-suite","s":"20 classes, 9 with nested builds","d":{"role":"Proves what the build promises, in the test set that matches each behaviour's risk, where it takes one by running real Gradle builds on a copy of this one, and never from the build cache."}}
     ],
     deps:[["repoDocs","definition","explains"],["ci","definition","runs"],["governance","ci","requires"],["definition","conventions","includes"],["conventions","testSets","calls"],["conventions","publishing","applies"],["conventions","apiGuard","calls"],["release","publishing","runs"],["modules","conventions","apply"],["modules","bom","platform"],["bom","publishing","applies"],["publishing","docs","calls"],["suite","apiGuard","tests"]]
   },
@@ -1497,7 +1729,8 @@ const MODEL = {
     "test JVM":{"sys":"build-logic-test-suite","kind":"process","created":"by each of build-logic's four test tasks","runs":"The test classes of one task.","note":""},
     "nested Gradle daemon":{"sys":"build-logic-test-suite","kind":"process","created":"by TestKit, only for the nested suites","runs":"A build of the copied repository, with no build cache.","note":""},
     "detection job":{"sys":"ci-workflow","kind":"process","created":"by GitHub, on every trigger","runs":"A git diff against the pull request's base, on its own runner.","note":""},
-    "four check jobs":{"sys":"ci-workflow","kind":"process","created":"after detection, unless only documentation changed","runs":"One Gradle invocation each, on Windows, Ubuntu and macOS runners.","note":""}
+    "four check jobs":{"sys":"ci-workflow","kind":"process","created":"after detection, unless only documentation changed","runs":"One Gradle invocation each, on Windows, Ubuntu and macOS runners; the Windows build then assembles the project site.","note":""},
+    "project site jobs":{"sys":"documentation-pipeline","kind":"process","created":"by GitHub, on a push to main; a run by hand on another branch builds the site and deploys nothing","runs":"The API reference and the assembly script on an Ubuntu runner, then the deployment to GitHub Pages.","note":"They have not run yet: the workflow is not on main, and GitHub Pages is not turned on."}
   },
   flows:[
     {id:"stop",label:"which system",kicker:"DECISION PATH",runsOn:"",foot:"each check runs on a contributor's machine and in CI; e2eTest is asked for by name",
@@ -1514,7 +1747,7 @@ const MODEL = {
     steps:[
       {"f":0,"t":1,"l":"open a pull request","n":"It changes more than documentation."},
       {"f":1,"t":2,"l":"start the workflow","n":"Detection runs first and finds a build file."},
-      {"f":2,"t":3,"l":"./gradlew build …","n":"On Windows; two more jobs compile on Ubuntu and macOS."},
+      {"f":2,"t":3,"l":"./gradlew build …","n":"On Windows, where the project site is then assembled; two more jobs compile on Ubuntu and macOS."},
       {"f":3,"t":4,"l":"compile and apply","n":"The included build supplies the conventions."},
       {"f":4,"t":5,"l":"configure","n":"Each module gets its targets, floor, guards and publication shape."},
       {"f":5,"t":5,"l":"compile, test, check","n":"Nothing to compile yet: the API, BOM and Dokka guards run all the same.","self":true},
@@ -1623,7 +1856,7 @@ function parseDsl(src){
 /* a count and its noun, "1 view", "2 views" */
 const plural=(n,one,many)=>`${n} ${Number(n)===1?one:(many||one+"s")}`;
 const C4=parseDsl(document.getElementById("dsl").textContent);
-$("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
+if($("#dsl-stats")) $("#dsl-stats").textContent=`${plural(C4.order.length,"element")} · ${plural(C4.rels.length,"relationship")} · ${plural(C4.views.length,"view")}`;
 
 const el=id=>C4.elements[id];
 applyParts();
@@ -2021,6 +2254,23 @@ function sectionKeys(){
       return [st.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"",st.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress</span>`:"",st.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""]; })()]);
 }
 sectionKeys();
+/* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
+   A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
+   far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+  const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+    const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
+      inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
+    g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
+function bodyKeys(){ document.querySelectorAll(".legend[data-drawn]").forEach(k=>{ const v=k.closest(".view"), all=k.dataset.drawn==="all", has=q=>[...v.querySelectorAll(q)].some(e=>!k.contains(e)), at=(q,i,w)=>all&&has(q)?`<span>${i}${w}</span>`:"";
+  const slugs=[...new Set([...v.querySelectorAll("[data-sys]")].filter(e=>!k.contains(e)).map(e=>e.dataset.sys))];
+  k.insertAdjacentHTML("beforeend",(typeof sysKey==="function"&&slugs.length?sysKey(slugs,has("tr[data-sys]")?"sbar":"sys"):"")
+    +at(".dnode.lib",'<i class="ext"></i>',"outside the repository")+at(".ddep.api",'<i class="lnapi"></i>',"api: on the consumer's compile classpath")+at(".ddep.impl",'<i class="lnimpl"></i>',"implementation: at runtime only")
+    +at(".chk.ok",'<span class="chk ok"></span>',"checked")+at(".chk.gapc",'<span class="chk gapc"></span>',"checked, with a known gap")+at(".chk.none",'<span class="chk none"></span>',"not checked")
+    +at(".gap",'<i class="gapk">gap</i>',"italic, muted: not established, said as a gap")+(has(".planned")&&!k.querySelector(".pln")?'<span><i class="pln"></i>planned, not built</span>':""));
+  if(!k.childElementCount) k.remove(); }); }
+bodyMaps(); bodyKeys();
 
 /* labels:begin. The labels of the Tabs the displays bring (verify/slots.json "tabs"): each a decided name, or null while it is undecided (the
    Tab is then never added). In a working copy of the skill an undecided label holds a placeholder, "⟦T-n⟧", which cannot pass for a name: the
@@ -3005,6 +3255,7 @@ tabs.forEach((t,i)=>{ t.addEventListener("click",()=>show(t.id)); });
 function tabKeys(list,go){ list.forEach((t,i)=>{ t.tabIndex=t.getAttribute("aria-selected")==="true"?0:-1; t.addEventListener("keydown",e=>{ const n=list.length, j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key]; if(j==null) return; e.preventDefault(); list[j].focus(); go(list[j].id); }); }); }
 tabKeys(tabs,id=>show(id));
 let start="t-systems"; try{ const s=localStorage.getItem("dash-tab-"+location.pathname); if(s&&document.getElementById(s)) start=s; }catch(e){}
+if(tabs[0]&&!document.getElementById(start)) start=tabs[0].id;
 const hash=location.hash.replace("#",""); if(hash&&document.getElementById("t-"+hash)) start="t-"+hash;
 show(start);
 

@@ -22,10 +22,11 @@ import org.gradle.work.DisableCachingByDefault
 //endregion
 
 /**
- * The Dokka task that holds a module's HTML site in a declared `@OutputDirectory`; the input of every javadoc jar.
+ * The name of the Dokka task that renders a module's HTML site, from which every javadoc jar of the module is built.
  */
 internal const val DOKKA_HTML_PUBLICATION = "dokkaGeneratePublicationHtml" // not dokkaGenerate: it has no outputs
 
+// Source links lead to main, so those in a release's javadoc jar show the current source, not the released one.
 private const val SOURCE_LINK_ROOT_URL = "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main"
 
 /**
@@ -72,15 +73,16 @@ public abstract class VerifyDokkaSourceSets : DefaultTask() {
 }
 
 /**
- * Applies Dokka to a Kotlin library module and configures it: JDK level, source links, the module footer, the
- * `verifyDokkaSourceSets` guard and the `javadocJars` lifecycle task. Call it once per project, from
+ * Applies Dokka to a Kotlin library module and configures it: JDK level, source links, the theme (stylesheet, logo,
+ * footer), the `verifyDokkaSourceSets` guard and the `javadocJars` lifecycle task. Call it once per project, from
  * `withPlugin(<kotlin plugin>)`, never for the BOM.
  *
  * `check`, `dokkaGenerateModuleHtml` (what the root aggregate consumes) and `dokkaGeneratePublicationHtml` (what every
  * javadoc jar consumes) depend on `verifyDokkaSourceSets`. A Dokka warning, such as a KDoc link to a name that does not
  * exist, fails both HTML tasks.
  *
- * @throws org.gradle.api.UnknownTaskException if Dokka registers no task of one of those names (a Dokka upgrade).
+ * @throws org.gradle.api.UnknownTaskException if one of those three tasks is not registered: `check`, which the Kotlin
+ *   plugin brings, or one of the other two, which a Dokka upgrade may rename.
  * @throws org.gradle.api.UnknownDomainObjectException if the Dokka extension is not the one this build compiled
  *   against.
  */
@@ -102,6 +104,8 @@ internal fun Project.configureDokka() {
     dokka.dokkaPublications.configureEach { failOnWarning.set(true) }
     // Module pages render with their OWN html configuration; the root block only styles the aggregate pages.
     dokka.pluginsConfiguration.withType<DokkaHtmlPluginParameters>().configureEach {
+        customStyleSheets.from(repositoryRoot.file(SpartanBuild.DOKKA_STYLESHEET_PATH))
+        customAssets.from(repositoryRoot.file(SpartanBuild.BRAND_LOGO_PATH))
         footerMessage.set(SpartanBuild.DOKKA_FOOTER)
     }
 

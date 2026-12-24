@@ -1770,7 +1770,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "Build skeleton",
   "issueTitle": "G1: Build skeleton",
   "function": "Phase 1's first stage asks for the build skeleton every later stage adds modules and code to. This run builds, with no Kotlin source, a build that already behaves like the finished library build: three Gradle projects (`graphics-core`, `graphics-desktop`, `graphics-bom`), a private `build-logic` with convention plugins, strict explicit API with ABI validation, Dokka, test-set selection by package filter, publishing for the automatic release to Maven Central, a CI workflow, the protection of `main`, and the repository's documents, which point to the organisation's coding rules rather than copying them. It lands as one pull request on `feature/3-g1-build-skeleton`, built in the order U1 to U6, with U7's GitHub settings steps around the merge.",
-  "status": "building",
+  "status": "built",
   "parent": {
     "issue": 1,
     "board": null
@@ -2719,10 +2719,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-23T13:35:25Z",
-    "updated": "2026-12-23T13:35:25Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-23T13:50:55Z",
+    "updated": "2026-12-23T13:50:55Z",
+    "detail": "Landed in PR #14.",
     "steps": [
       "sizing",
       "interview",
@@ -2738,9 +2738,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "next": null,
     "qa": [
       {
@@ -2823,9 +2821,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     },
     "landing": null,
     "event": {
-      "name": "document",
-      "at": "2026-12-23T13:35:25Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-23T13:50:55Z"
     },
     "waits": [
       {
@@ -3862,6 +3859,74 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "event": {
             "name": "document",
             "at": "2026-12-22T19:43:45Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T17:05:32Z",
+                "finished": "2026-12-22T17:19:31Z",
+                "report": "The first documentation check found 72 points, most of them missing or inaccurate comments. They are being fixed, and Dokka will fail on warnings from now on. The logo and the stylesheet of the API site stay with #12. The game client builds with this library on Gradle 9.0.0 and on Gradle 9.9.4."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T17:19:31Z",
+                "finished": "2026-12-22T18:10:02Z",
+                "report": "The comments are corrected in 36 files after two documentation checks. The build and the API documentation finish without a warning, and a broken link in a comment now fails the documentation build. All 115 tests pass on the final text. The plan is being brought in line with what was built."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T18:10:02Z",
+                "report": "The comments are corrected in 36 files after two documentation checks. The build and the API documentation finish without a warning, and a broken link in a comment now fails the documentation build. All 115 tests pass on the final text. The plan is being brought in line with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T18:10:02Z",
+                "finished": "2026-12-22T19:17:21Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T19:17:21Z",
+                "finished": "2026-12-22T19:22:08Z",
+                "report": "A Dokka warning now fails the documentation build, and the nonfunctional tests wait for the integration tests in every run. All 115 tests pass with both. The README, the contributing guide and the changelog say so, and their commands now also work in Windows PowerShell."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T19:23:03Z",
+                "finished": "2026-12-22T19:39:16Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-22T19:39:16Z",
+                "finished": "2026-12-22T19:43:45Z"
+              }
+            ]
+          }
+        },
+        {
+          "since": "2026-12-23T13:35:25Z",
+          "ended": "2026-12-23T13:50:55Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "document",
+            "at": "2026-12-23T13:35:25Z",
             "note": "7 of 7 stages done"
           },
           "detail": "Document: 7 of 7 stages done; every stage done.",
@@ -6198,21 +6263,21 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "asBuilt": {
-        "state": "as-planned",
+        "state": "deviated",
         "statements": [
           {
-            "text": "`.github/workflows/ci.yml` holds the change-detection job and the four required jobs, `Build (windows-latest)`, `Compile (ubuntu-latest)`, `Compile (macos-latest)` and `build-logic (TestKit)`, whose names match the protection's four check names exactly.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#u5-ci-workflow",
+            "text": "`.github/workflows/ci.yml` holds the change-detection job and four plain jobs. Three are the required checks of `main`: `Build (windows-latest)`, `Compile (ubuntu-latest)` and `build-logic (TestKit)`. `Compile (macos-latest)` runs beside them and blocks no merge.",
+            "state": "deviated",
+            "ref": "final-implementation.md#u7-repository-settings-and-protection",
             "excerpt": {
-              "ref": "final-implementation.md#u5-ci-workflow",
-              "heading": "U5 CI workflow",
-              "paragraph": "One, in a check; none in the files. `.github/workflows/ci.yml` holds the content `plan-ci-and-release.md` §5.1 gives it, and the repository has no release workflow (§5.2).",
-              "hash": "a49eaa3ac84c"
+              "ref": "final-implementation.md#u7-repository-settings-and-protection",
+              "heading": "U7 Repository settings and protection",
+              "paragraph": "Six. The payloads, the order of the writes and every read-back are otherwise those of `plan-main-protection.md` §6.",
+              "hash": "2e336a997d7b"
             }
           },
           {
-            "text": "Each of the four jobs carries the documentation-only condition as the plan writes it; that it skips on a documentation-only pull request is seen on the first pull request after the commit.",
+            "text": "Each of the four jobs carries the documentation-only condition as the plan writes it. No pull request has shown the skip yet: the first one that changes only documentation will.",
             "state": "as-planned",
             "ref": "final-implementation.md#u5-ci-workflow",
             "excerpt": {
@@ -6259,7 +6324,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "files": [
           ".github/workflows/ci.yml"
         ],
-        "verified": "Its job names match the protection's four check names, every task of its three Gradle command lines ran green locally, and the change-detection script gives the five outcomes the plan lists; the workflow's own parse and every check that reads a CI run wait for the pull request.",
+        "verified": "The workflow ran three times on GitHub before the protection was applied: on two heads of pull request #14 and on `main` at the merge. `Build (windows-latest)`, `Compile (ubuntu-latest)` and `build-logic (TestKit)` are green in each, the last on a second attempt once, after a download timed out; `Compile (macos-latest)` is green in one and was cancelled in two for lack of a machine. The heavy job takes about 8 minutes.",
         "link": "final-implementation.md#u5-ci-workflow",
         "changes": [
           {
@@ -6279,6 +6344,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "why": "They follow the organisation's documentation levels: KDoc states each contract, and a reason stands in a line comment beside the code or is gone where the code needs none. No code differs by it.",
             "when": "Document",
             "link": "final-implementation.md#all-stages"
+          },
+          {
+            "what": "Three of the four jobs are required checks of `main`, not all four: `Compile (macos-latest)` runs and does not block a merge. The comments of `ci.yml` say so; its jobs and commands are unchanged.",
+            "why": "GitHub had a macOS machine for one of the first three runs, after a wait of 10 minutes, and cancelled the job twice after 15 minutes without one. As a required check it would block every pull request that changes code. Today it compiles the same tasks as `Compile (ubuntu-latest)`.",
+            "when": "after the merge",
+            "ref": "PR #16",
+            "link": "final-implementation.md#u7-repository-settings-and-protection"
           }
         ]
       }
@@ -6459,7 +6531,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           },
           {
-            "text": "`CONTRIBUTING.md` supplements the organisation's contributing guide with this repository's own facts, the Gradle 9.9.4 wrapper among them, and links back to it, in the plan's text re-wrapped at 120 columns, with a few rows of its command and CI tables saying more; its table rows and the four `gh api` command lines under \"Later changes\" stay longer.",
+            "text": "`CONTRIBUTING.md` supplements the organisation's contributing guide with this repository's own facts, the Gradle 9.9.4 wrapper and the three required checks among them, and links back to it, in the plan's text re-wrapped at 120 columns, with a few rows of its command and CI tables saying more; its table rows and the four `gh api` command lines under \"Later changes\" stay longer.",
             "state": "amended",
             "ref": "final-implementation.md#u6-repository-documents",
             "excerpt": {
@@ -6554,6 +6626,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "what": "`CHANGELOG.md`'s Dokka entry also says that a Dokka warning, such as a KDoc link to a name that does not exist, fails the documentation build.",
             "why": "It follows from `failOnWarning`, set on the aggregate and on every library module.",
             "when": "Document",
+            "link": "final-implementation.md#u6-repository-documents"
+          },
+          {
+            "what": "`CONTRIBUTING.md`, \"CI and branch protection\", names three required checks where the plan names four, and says why `Compile (macos-latest)` is not one.",
+            "why": "It describes the protection of `main` as it was applied after the merge.",
+            "when": "after the merge",
+            "ref": "PR #16",
             "link": "final-implementation.md#u6-repository-documents"
           }
         ],
@@ -6719,14 +6798,103 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "asBuilt": {
-        "state": "partially-built",
-        "summary": "Built: the repository settings, applied and read back before the merge. Pull requests merge with a merge commit only, titled and described from the pull request; head branches are deleted on merge; the default workflow token is read-only. Left: the protection of `main` with its four required checks, which follows a green CI run on `main`, and the documentation pull request that proves it."
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "The repository settings were applied before the merge and read back: merge commits only, titled and described from the pull request; head branches deleted on merge; a read-only default workflow token.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#45-the-settings-and-the-protection-of-main",
+            "excerpt": {
+              "ref": "final-implementation.md#45-the-settings-and-the-protection-of-main",
+              "heading": "4.5 The settings and the protection of `main`",
+              "paragraph": "The proof (Procedure 3, §6.6) ran on pull request #16, which adds this section, at its first commit `79bdeef`, from 13:23Z to 13:25Z on 2026-12-23, while its checks ran:",
+              "hash": "9dbcc9d48f9b"
+            }
+          },
+          {
+            "text": "Pull request #14 merged with a merge commit, `15d77ee`, once the settings were read back and its four checks were green. GitHub added the pull request's number to the subject and wrapped the body at 72 columns.",
+            "state": "amended",
+            "ref": "final-implementation.md#u7-repository-settings-and-protection",
+            "excerpt": {
+              "ref": "final-implementation.md#u7-repository-settings-and-protection",
+              "heading": "U7 Repository settings and protection",
+              "paragraph": "Six. The payloads, the order of the writes and every read-back are otherwise those of `plan-main-protection.md` §6.",
+              "hash": "2e336a997d7b"
+            }
+          },
+          {
+            "text": "Classic protection of `main`, administrators included, was applied after the merge and read back field by field. It requires three checks: `Build (windows-latest)`, `Compile (ubuntu-latest)` and `build-logic (TestKit)`.",
+            "state": "amended",
+            "ref": "final-implementation.md#45-the-settings-and-the-protection-of-main",
+            "excerpt": {
+              "ref": "final-implementation.md#45-the-settings-and-the-protection-of-main",
+              "heading": "4.5 The settings and the protection of `main`",
+              "paragraph": "The proof (Procedure 3, §6.6) ran on pull request #16, which adds this section, at its first commit `79bdeef`, from 13:23Z to 13:25Z on 2026-12-23, while its checks ran:",
+              "hash": "9dbcc9d48f9b"
+            }
+          },
+          {
+            "text": "Pull request #16 proved the protection and recorded it: with its checks running it was blocked, and GitHub refused an administrator merge and a direct push to `main`. It merged as `2573266` once the three required checks were green.",
+            "state": "amended",
+            "ref": "final-implementation.md#45-the-settings-and-the-protection-of-main",
+            "excerpt": {
+              "ref": "final-implementation.md#45-the-settings-and-the-protection-of-main",
+              "heading": "4.5 The settings and the protection of `main`",
+              "paragraph": "The proof (Procedure 3, §6.6) ran on pull request #16, which adds this section, at its first commit `79bdeef`, from 13:23Z to 13:25Z on 2026-12-23, while its checks ran:",
+              "hash": "9dbcc9d48f9b"
+            }
+          }
+        ],
+        "verified": "Each setting and every field of the protection was read back from GitHub. On pull request #16 the merge state was blocked with exactly the three required checks; the administrator merge was refused with two of them in progress, the direct push was refused (GH006), and `main` stayed at `15d77ee`. The normal merge went through once they were green.",
+        "link": "final-implementation.md#u7-repository-settings-and-protection",
+        "changes": [
+          {
+            "what": "`main` requires three checks where the accepted option has four: `Compile (macos-latest)` runs and does not block a merge.",
+            "why": "GitHub had a macOS machine for one of the first three runs, after a wait of 10 minutes, and cancelled the job twice after 15 minutes without one. As a required check it would block every pull request that changes code. Today it compiles the same tasks as `Compile (ubuntu-latest)`.",
+            "when": "after the merge",
+            "link": "final-implementation.md#u7-repository-settings-and-protection"
+          },
+          {
+            "what": "The protection followed a run on `main` that was not green as a whole: `Compile (macos-latest)` was cancelled.",
+            "why": "It had no machine; the three required checks were green.",
+            "when": "after the merge",
+            "link": "final-implementation.md#u7-repository-settings-and-protection"
+          },
+          {
+            "what": "The merge commit's subject carries the pull request's number, and its body is wrapped at 72 columns.",
+            "why": "GitHub does both; the text is otherwise the description's.",
+            "when": "the merge",
+            "ref": "15d77ee",
+            "link": "final-implementation.md#u7-repository-settings-and-protection"
+          },
+          {
+            "what": "The proof pull request also brings the documents and the comments of `ci.yml` to three required checks.",
+            "why": "They named four. A change of `ci.yml` counts as code, so all its jobs ran, and the skip of a documentation-only pull request is not shown by it.",
+            "when": "after the merge",
+            "ref": "PR #16",
+            "link": "final-implementation.md#u7-repository-settings-and-protection"
+          },
+          {
+            "what": "The direct push was refused for the pending checks alone, where the plan expects GitHub to name the pull-request rule as well.",
+            "why": "The answer names only the required checks. The pull-request rule is read back as set, and no test has shown it refusing a push by itself.",
+            "when": "after the merge",
+            "link": "final-implementation.md#u7-repository-settings-and-protection"
+          },
+          {
+            "what": "The outcomes of the first runs and of the settings reached the as-built record after the merge, not before it.",
+            "why": "They were in the description of pull request #14 until the pull request that followed it.",
+            "when": "after the merge",
+            "ref": "PR #16",
+            "link": "final-implementation.md#u7-repository-settings-and-protection"
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "G1 publishes nothing and moves no version: `0.1.0-SNAPSHOT` stays, and the first release is G7's `0.1.0`. It fixes the coordinates, the published shape and the automatic release that release will use, and lets composite consumers include the build from Gradle 9.0.0 on JDK 17. Once the protection of `main` is applied, every later change to it passes four required checks.",
+    "basis": "as-built",
+    "summary": "G1 publishes nothing and moves no version: `0.1.0-SNAPSHOT` stays, and the first release is G7's `0.1.0`. It fixes the coordinates, the published shape and the automatic release that release will use, and lets composite consumers include the build from Gradle 9.0.0 on JDK 17. `main` is protected: every later change to it arrives by pull request and passes three required checks.",
     "none": null,
     "release": {
       "bump": "none",
@@ -6758,7 +6926,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "kind": "operator",
         "system": "repository-governance",
         "effect": "behaviour",
-        "summary": "Pull requests merge with a merge commit only, their branches are deleted on merge, and workflows hold a read-only token by default. Once the protection of `main` is applied, every change reaches it through a pull request with four green required checks, administrators included; a pull request that changes only documentation skips the four jobs, which still report success.",
+        "summary": "Every change reaches `main` through a pull request whose three required checks are green, administrators included. `Compile (macos-latest)` runs and does not block, so a pull request can merge although it does not compile on macOS. Pull requests merge with a merge commit only, their branches are deleted on merge, and workflows hold a read-only token by default. A pull request that changes only documentation skips the four jobs, which still report success.",
         "link": "consequences.md#32-github-state-u7"
       },
       {
@@ -6766,7 +6934,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "kind": "system",
         "system": "library-module-skeletons",
         "effect": "additive",
-        "summary": "They add modules through the guarded add-a-module path, fill the empty API dumps from G2, add each new CI job to the protection's check list in the same step, and make the first version bump, and so the first automatic release, at G7. From their first declarations a Dokka warning, such as a KDoc link to a name that does not exist, fails the documentation build.",
+        "summary": "They add modules through the guarded add-a-module path, fill the empty API dumps from G2, add each new required CI job to the protection's check list in the same pull request, and make the first version bump, and so the first automatic release, at G7. From their first declarations a Dokka warning, such as a KDoc link to a name that does not exist, fails the documentation build.",
         "link": "consequences.md#4-sibling-units-the-later-stages-of-phase-1"
       },
       {
@@ -6798,7 +6966,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "who": "Contributors and the maintainer",
         "system": "repository-governance",
         "need": "required",
-        "summary": "Once the protection of `main` is applied, change it only through a pull request whose four checks pass; renaming or adding a CI job changes the protection's check list in the same pull request.",
+        "summary": "Change `main` only through a pull request that is up to date with it and whose three required checks pass, and read the result of `Compile (macos-latest)` before merging. Renaming or adding a required CI job changes the protection's check list in the same pull request.",
         "link": "consequences.md#32-github-state-u7"
       },
       {
@@ -6839,7 +7007,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "system": "ci-workflow",
         "change": "added",
         "tier": null,
-        "summary": "`Build (windows-latest)`, `Compile (ubuntu-latest)`, `Compile (macos-latest)` and `build-logic (TestKit)`, the checks the protection requires; renaming one changes the protection's check list in the same step.",
+        "summary": "`Build (windows-latest)`, `Compile (ubuntu-latest)` and `build-logic (TestKit)` are the checks the protection of `main` requires; renaming one changes the protection's check list in the same pull request. `Compile (macos-latest)` is not required.",
         "link": "architecture.md#82-public-surfaces-of-the-build-and-their-stability"
       }
     ],
@@ -6913,6 +7081,30 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "entry": "api.1",
         "system": "test-set-selection",
         "ref": "final-implementation.md#u6-repository-documents"
+      },
+      {
+        "what": "A pull request can merge although it does not compile on macOS: the protection requires three checks, and `Compile (macos-latest)` is not one.",
+        "why": "GitHub had a macOS machine for one of the first three runs, after a wait of 10 minutes, and cancelled the job twice after 15 minutes without one. As a required check it would block every pull request that changes code.",
+        "when": "after the merge",
+        "entry": "downstream.2",
+        "system": "repository-governance",
+        "ref": "final-implementation.md#u7-repository-settings-and-protection"
+      },
+      {
+        "what": "A change needs three green checks, not four, and the result of `Compile (macos-latest)` is read before a merge.",
+        "why": "The macOS check blocks nothing, so only a reader sees that it failed.",
+        "when": "after the merge",
+        "entry": "adaptation.1",
+        "system": "repository-governance",
+        "ref": "final-implementation.md#u7-repository-settings-and-protection"
+      },
+      {
+        "what": "Three of the four CI job names are bound to the protection's check list, not all four.",
+        "why": "`Compile (macos-latest)` is not on the list, so renaming it changes nothing there.",
+        "when": "after the merge",
+        "entry": "api.3",
+        "system": "ci-workflow",
+        "ref": "final-implementation.md#u7-repository-settings-and-protection"
       }
     ]
   },
@@ -7018,7 +7210,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   ],
   "notes": {
     "paths": "Paths are relative to the repository root; document links are relative to this folder. Evidence is on the baseline 765bf15, and holds unchanged on 6c71ecb, where PR #11 added the research and IDE entries below line 14 of `.gitignore`.",
-    "systems": "The thirteen systems are `architecture.md` §5's inventory, S1 to S13. The registry, `docs/dashboards/systems.json`, holds them under the same slugs and gives them their colours; the build-logic test suite takes the convention layer's, whose folder it is in. Eleven have a system board; the release and the repository governance are planned there, since no file, setting or release of theirs exists yet.",
+    "systems": "The thirteen systems are `architecture.md` §5's inventory, S1 to S13. The registry, `docs/dashboards/systems.json`, holds them under the same slugs and gives them their colours; the build-logic test suite takes the convention layer's, whose folder it is in. Twelve have a system board; the release is planned there, since no file or release of it exists yet.",
     "rows": "One row per unit of `architecture.md` §10.1, U1 to U7, under its primary system; a unit spanning several systems names them in its gap's detail. The Considered and Verdict columns are written once the plans are accepted.",
     "corrections": [
       {
@@ -7072,6 +7264,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       {
         "what": "The link of the trail entry on Consideration 1 opens `architecture.md` §12, Considerations: the section was §13 when the entry was written and has been renumbered since. The entry keeps its words.",
+        "when": "after the merge, 2026-12-23"
+      },
+      {
+        "what": "The step history had lost the second Document visit, of 2026-12-23 13:35:25 UTC, and showed the Merge step running on to 13:50:55 UTC, because the landing was recorded on a copy of the board older than that visit. The visit is restored, from 13:35:25 to the landing recorded at 13:50:55 UTC, and the Merge visit before it ends at 13:35:25 UTC. That Merge visit is long because the board stayed at the merge after PR #14, merged at 02:24:46 UTC, until the protection of `main` was proven. The restored visit is the one the committed board holds, with the landing applied again at its own time; nothing else differed.",
         "when": "after the merge, 2026-12-23"
       }
     ]

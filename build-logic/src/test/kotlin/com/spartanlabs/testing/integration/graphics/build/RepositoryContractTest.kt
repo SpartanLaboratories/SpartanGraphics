@@ -2,6 +2,7 @@ package com.spartanlabs.testing.integration.graphics.build
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
+import com.spartanlabs.graphics.build.SpartanBuild
 import com.spartanlabs.testing.support.RealBuildWorkspace
 //endregion
 
@@ -24,8 +25,8 @@ import org.junit.jupiter.api.io.TempDir
  * Set: integration. Guards: the repository contract the build relies on but no task checks: committed ABI dumps for
  * every library module and none for the BOM, `include(...)` entries that match the module directories with no renames,
  * the group and version in `gradle.properties`, the line-ending rules in `.gitattributes`, the exceptions in
- * `.gitignore` that keep the wrapper jar and the package directories named `build`, and the absence of a
- * `testing.gating` package anywhere.
+ * `.gitignore` that keep the wrapper jar and the package directories named `build`, the theme files `SpartanBuild`
+ * names, which the root script names too, and the absence of a `testing.gating` package anywhere.
  */
 class RepositoryContractTest {
     @TempDir
@@ -167,6 +168,15 @@ class RepositoryContractTest {
                 gitignore.lastIndexOf(negation) > gitignore.lastIndexOf(rule),
                 ".gitignore must hold the line '$negation' below the line '$rule'",
             )
+        }
+    }
+
+    @Test
+    fun `the theme files exist and the root script names the same two paths`() {
+        val rootScript = File(root, "build.gradle.kts").readText()
+        listOf(SpartanBuild.DOKKA_STYLESHEET_PATH, SpartanBuild.BRAND_LOGO_PATH).forEach { path ->
+            assertTrue(File(root, path).isFile, "$path must be committed")
+            assertTrue("file(\"$path\")" in rootScript, "build.gradle.kts must load $path")
         }
     }
 
