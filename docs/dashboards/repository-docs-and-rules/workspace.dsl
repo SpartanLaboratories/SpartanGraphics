@@ -1,5 +1,5 @@
 // repository-docs-and-rules — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics docs/main-protection 79bdeef (2026-12-23). Code is authoritative on any conflict.
+// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -10,12 +10,14 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         org = softwareSystem "Organization guide" "The organization's contributing baseline, coding rules and versioning scheme." "External"
         sg = softwareSystem "SpartanGraphics" "The repository as a software system: its Gradle build and the libraries it builds." {
             repoDocs = container "repository-docs-and-rules" "Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine." "Markdown · dotfiles" {
-                readme = component "README.md" "The modules and their coordinates, what a consumer needs, how to build, how to use the build from another one, and the roadmap." "Markdown" "Public"
+                readme = component "README.md" "The modules and their coordinates, what a consumer needs, how to build, how to use the build from another one, the project site and the roadmap." "Markdown" "Public"
                 changelog = component "CHANGELOG.md" "What changed, version by version. A release takes its notes from here." "Markdown" "Public"
                 contributing = component "CONTRIBUTING.md" "This repository's own facts, beside the organization's baseline and coding rules it links to." "Markdown" "Public"
                 build = component "build and test" "What to run, when, and what the six selectable sets and the gating set are." "Markdown section" "Internal"
-                extend = component "extend" "Every place a new module is written in, and how the API dumps are updated." "Markdown section" "Internal"
+                extend = component "extend" "Every place a new module is written in, its card on the landing page included, and how the API dumps are updated." "Markdown section" "Internal"
                 ship = component "CI, protection and releases" "The jobs and which of them are required, how main is protected and the way out of a stuck check, and how a version bump is released." "Markdown section" "Internal"
+                siteGuide = component "project site" "How the project site is assembled and published, the GitHub Pages setting it needs, and what to do when a deployment fails." "Markdown section" "Internal"
+                websiteReadme = component "website/README.md" "What each file of the project site is, what on the page goes out of date, its checks, and how to look at it locally. It is not published." "Markdown" "Public"
                 attributes = component ".gitattributes" "Line endings in every checkout, with rules of their own for gradlew, the API dumps and the Yarn lock." "Git attributes" "Public"
                 editor = component ".editorconfig" "Shared editor defaults. The API dumps and the Yarn lock are left exactly as their tools wrote them." "EditorConfig" "Public"
                 ignore = component ".gitignore" "Keeps build output out of Git, and keeps the wrapper jar and source folders named build in." "Git ignore rules" "Public"
@@ -25,8 +27,9 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             apiGuard = container "public-api-guard" "Strict explicit API and the committed API dumps, checked by check." "Kotlin Gradle plugin ABI validation"
             ci = container "ci-workflow" "The GitHub Actions workflow that runs the build's guards." "GitHub Actions"
             governance = container "repository-governance" "GitHub's settings: how main is protected, and how a pull request merges." "GitHub branch protection"
+            docs = container "documentation-pipeline" "Dokka on each library module, the API reference, the project site around it and the guard against an empty reference." "Dokka 2.3.1"
             testSets = container "test-set-selection" "-PtestSet selects test sets by package on every test task." "Kotlin helper"
-            suite = container "build-logic-test-suite" "The tests of the build logic, most of them nested Gradle builds of a copy of this build." "JUnit 5 · Gradle TestKit"
+            suite = container "build-logic-test-suite" "The tests of the build logic, many of them nested Gradle builds of a copy of this build." "JUnit 5 · Gradle TestKit"
         }
         reader -> sg.repoDocs.readme "Reads first"
         contributor -> sg.repoDocs.contributing "Follows"
@@ -35,6 +38,10 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.repoDocs.contributing -> sg.repoDocs.build "Holds"
         sg.repoDocs.contributing -> sg.repoDocs.extend "Holds"
         sg.repoDocs.contributing -> sg.repoDocs.ship "Holds"
+        sg.repoDocs.contributing -> sg.repoDocs.siteGuide "Holds"
+        sg.repoDocs.siteGuide -> sg.docs "Documents the project site of"
+        sg.repoDocs.siteGuide -> sg.repoDocs.websiteReadme "Leaves the page itself to"
+        sg.repoDocs.websiteReadme -> sg.docs "Explains the pages of"
         sg.repoDocs.contributing -> org "Supplements"
         sg.repoDocs.changelog -> org "Follows the versioning scheme of"
         sg.repoDocs.ship -> sg.repoDocs.changelog "Has a release take its notes from"
@@ -58,7 +65,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.repoDocs "Components" "repository-docs-and-rules as built at 79bdeef." {
+        component sg.repoDocs "Components" "repository-docs-and-rules as built at 85c8440." {
             include *
             autoLayout tb
         }

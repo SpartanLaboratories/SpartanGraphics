@@ -1,5 +1,5 @@
 // convention-layer — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/3-g1-build-skeleton 4915039 (2026-12-22). Code is authoritative on any conflict.
+// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -13,7 +13,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
                 targets = component "targets" "The jvm target states its JVM level as a variant attribute, so a consumer on an older JVM fails at dependency resolution." "Kotlin DSL" "Internal"
                 sourceSets = component "source-set dependencies" "The BOM, the stdlib floor and kotlin-logging in common code, slf4j on the JVM, the compiler's stdlib on js, and the test libraries." "Kotlin DSL" "Internal"
                 jvm = component "spartangraphics.jvm-library" "Configures a JVM library with the same floor, JVM level, dependencies, API guard, test sets and publishing." "precompiled script plugin" "Public"
-                policy = component "SpartanBuild" "Build policy that is not a version: the JVM level, the six test sets, the markers left out of the API dumps, the BOM's path and the documentation footer." "Kotlin object" "Public"
+                policy = component "SpartanBuild" "Build policy that is not a version: the JVM level, the six test sets, the markers left out of the API dumps, the BOM's path, and the documentation's footer, stylesheet and logo." "Kotlin object" "Public"
                 catalogKt = component "Catalog.kt" "The one place a catalog alias is looked up. A missing entry fails with the file, the table and the alias." "Kotlin" "Public"
                 floorKt = component "Floor.kt" "Turns the catalog's floor into a Kotlin language level, and sets the JVM target and default-method shape." "Kotlin" "Internal"
                 logicSettings = component "build-logic/settings.gradle.kts" "Creates the catalog libs from the root build's file, so both builds read one set of versions." "Gradle settings script" "Internal"
@@ -25,7 +25,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             testSets = container "test-set-selection" "-PtestSet selects test sets by package on every test task." "Kotlin helper"
             publishing = container "publishing" "Coordinates, POM, signing and artifact shape by module kind." "vanniktech 0.37.0"
             bom = container "bill-of-materials" "graphics-bom: keeps every published artifact on one version, and fails check when a module is missing." "java-platform"
-            suite = container "build-logic-test-suite" "The tests of the build logic, most of them nested Gradle builds of a copy of this build." "JUnit 5 · Gradle TestKit"
+            suite = container "build-logic-test-suite" "The tests of the build logic, many of them nested Gradle builds of a copy of this build." "JUnit 5 · Gradle TestKit"
         }
         contributor -> sg.conventions.policy "Changes a shared value in"
         sg.modules -> sg.conventions.kmp "Applies, in graphics-core"
@@ -63,7 +63,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.conventions "Components" "convention-layer as built at 4915039." {
+        component sg.conventions "Components" "convention-layer as built at 85c8440." {
             include *
             autoLayout tb
         }
