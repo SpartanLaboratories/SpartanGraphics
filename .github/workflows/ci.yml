@@ -7,21 +7,23 @@ name: CI
 #
 # Why no `paths:` / `branches:` filter on pull_request: a workflow that is skipped by a filter leaves its required
 # checks pending and blocks the merge. Documentation-only pull requests are skipped inside the workflow instead: the
-# `changes` job reports relevant=false when a pull request changes only files under docs/ and Markdown files, and
-# each of the four jobs then skips itself (a skipped job reports success, so a required check still reports). Any
-# other change runs all four jobs. Only an explicit `false` skips, so a failed or cancelled detection runs
-# everything. See docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md, section 6.4.
+# `changes` job reports relevant=false when a pull request changes only Markdown files and files under docs/, except
+# those of docs/brand/ and docs/dokka/ (the logo and the stylesheet are inputs of the API docs and of the project
+# site), and each of the four jobs then skips itself (a skipped job reports success, so a required check still
+# reports). Any other change runs all four jobs. Only an explicit `false` skips, so a failed or cancelled detection
+# runs everything. See docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan-ci-and-release.md, section 6.4.
 
 on:
   push:
-    # Also the only place the Gradle cache is written (setup-gradle writes from the default branch only).
+    # This push also writes the Gradle cache: setup-gradle writes it from the default branch only. pages.yml, which the
+    # same push starts, writes it too.
     branches: [main]
   pull_request:
   workflow_dispatch: # manual convenience only: its runs satisfy no required check
 
 concurrency:
   group: ci-${{ github.ref }}
-  # Cancel superseded pull-request runs; never cancel a push to main (that run is the cache writer).
+  # Cancel superseded pull-request runs; never cancel a push to main (that run writes the Gradle cache).
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -34,8 +36,9 @@ env:
 
 jobs:
   # Not a required check. Reports relevant=false only for a pull request that changes at least one file and nothing
-  # but files under docs/ and Markdown files. A push, a manual run, an empty diff or any other change reports
-  # relevant=true. A failed detection reports nothing, which runs the four jobs too.
+  # but Markdown files and files under docs/, those of docs/brand/ and docs/dokka/ excepted. A push, a manual run, an
+  # empty diff or any other change reports relevant=true. A failed detection reports nothing, which runs the four jobs
+  # too.
   changes:
     name: Detect build-relevant changes
     runs-on: ubuntu-latest
@@ -61,6 +64,7 @@ jobs:
               relevant=false
               while IFS= read -r file; do
                 case "$file" in
+                  docs/brand/* | docs/dokka/*) relevant=true ;;
                   docs/* | *.md) ;;
                   *) relevant=true ;;
                 esac
@@ -103,6 +107,11 @@ jobs:
           path: build/dokka/html
           if-no-files-found: error
           retention-days: 14
+      # The deployment's own script (pages.yml), on the docs rendered above: a site that cannot be assembled fails this
+      # required check, not the deployment after the merge. On Windows `bash` is the one of Git for Windows.
+      - name: Assemble the project site
+        shell: bash
+        run: bash .github/scripts/assemble-site.sh
       - name: Upload reports of a failed build
         if: failure()
         uses: actions/upload-artifact@v7

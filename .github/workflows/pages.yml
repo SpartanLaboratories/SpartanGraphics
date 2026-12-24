@@ -1,0 +1,74 @@
+name: GitHub Pages
+
+# Publishes the project site, https://spartanlaboratories.github.io/SpartanGraphics/: website/ at its root and the Dokka
+# API reference under /api/. The repository's Pages source has to be GitHub Actions, a repository setting outside this
+# tree (CONTRIBUTING.md, "Project site"). Without it the deploy job fails with "Ensure GitHub Pages has been enabled"
+# and nothing is published.
+#
+# No job here is a required check: they run after a merge. What stops a merge is the same assembly in ci.yml's
+# `Build (windows-latest)`.
+
+on:
+  push:
+    branches: [main]
+  # By hand: from main it deploys again; from another branch it only builds the site, which tries that branch's site on
+  # Linux before the merge.
+  workflow_dispatch:
+
+# The job that runs Gradle holds no token that can deploy: the two write scopes are on the deploy job alone.
+permissions:
+  contents: read
+
+# The runs for main wait for one another, and a deployment that has started is never cancelled. Of several waiting runs
+# GitHub keeps the newest, whose state of main is the one to publish.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Keep equal to SpartanBuild.JVM_LEVEL in build-logic, as in ci.yml.
+  JAVA_VERSION: "21"
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # no later step needs the checkout's token
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic # the MIT-licensed provider, as in ci.yml
+      - name: Render the API reference
+        run: ./gradlew :dokkaGeneratePublicationHtml --stacktrace
+      # The script ci.yml runs on every pull request that changes more than documentation. It fails when the reference
+      # is missing.
+      - name: Assemble the project site
+        shell: bash
+        run: bash .github/scripts/assemble-site.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+          include-hidden-files: true # without this the artifact drops .nojekyll
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
