@@ -47,8 +47,8 @@ jobs:
           cache-provider: basic # the MIT-licensed provider, as in ci.yml
       - name: Render the API reference
         run: ./gradlew :dokkaGeneratePublicationHtml --stacktrace
-      # The script ci.yml runs on every pull request that changes more than documentation. It fails when the reference
-      # is missing.
+      # The script ci.yml runs on every pull request that changes more than documentation. It fails when the reference,
+      # or a module's page in it, is missing.
       - name: Assemble the project site
         shell: bash
         run: bash .github/scripts/assemble-site.sh

@@ -22,10 +22,11 @@ import org.gradle.work.DisableCachingByDefault
 //endregion
 
 /**
- * The Dokka task that holds a module's HTML site in a declared `@OutputDirectory`; the input of every javadoc jar.
+ * The name of the Dokka task that renders a module's HTML site, from which every javadoc jar of the module is built.
  */
 internal const val DOKKA_HTML_PUBLICATION = "dokkaGeneratePublicationHtml" // not dokkaGenerate: it has no outputs
 
+// Source links lead to main, so those in a release's javadoc jar show the current source, not the released one.
 private const val SOURCE_LINK_ROOT_URL = "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main"
 
 /**
@@ -80,7 +81,8 @@ public abstract class VerifyDokkaSourceSets : DefaultTask() {
  * javadoc jar consumes) depend on `verifyDokkaSourceSets`. A Dokka warning, such as a KDoc link to a name that does not
  * exist, fails both HTML tasks.
  *
- * @throws org.gradle.api.UnknownTaskException if Dokka registers no task of one of those names (a Dokka upgrade).
+ * @throws org.gradle.api.UnknownTaskException if one of those three tasks is not registered: `check`, which the Kotlin
+ *   plugin brings, or one of the other two, which a Dokka upgrade may rename.
  * @throws org.gradle.api.UnknownDomainObjectException if the Dokka extension is not the one this build compiled
  *   against.
  */

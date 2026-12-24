@@ -1,8 +1,9 @@
 # Project website
 
 The source of the project site at <https://spartanlaboratories.github.io/SpartanGraphics/>: a static landing page with
-no build step and no site generator. The files are published as they are, with two additions, the logo under
-`assets/brand/` and the API reference under `api/`. This README is not published.
+no build step and no site generator. The files are published as they are, with three additions: the logo under
+`assets/brand/`, the API reference under `api/`, and an empty `.nojekyll`, which tells GitHub Pages to serve every file
+as it is. This README is not published.
 
 | File | What it is |
 | --- | --- |

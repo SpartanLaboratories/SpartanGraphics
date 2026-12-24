@@ -52,7 +52,7 @@ class ProjectSitePagesTest {
             ::structureProblems,
             """ lang="en"""" to "",
             """ lang="en"""" to """ lang=" """",
-            "<title>Made up</title>" to "", // the titles of the svg elements are left
+            "<title>Made up</title>" to "", // the svg elements keep theirs
             "<title>Made up</title>" to "<title> </title>",
             "<main>" to "<div>",
             "<main>" to "<main><main>",
@@ -86,7 +86,8 @@ class ProjectSitePagesTest {
         )
     }
 
-    // The settings of a viewport meta: the device's width, and nothing that stops a reader from enlarging the page.
+    // The settings of a viewport meta: the device's width, and nothing that stops a reader from enlarging the page. A
+    // maximum-scale that is not a number counts as 0, so the viewport fails.
     private fun isZoomable(viewport: List<String>): Boolean {
         val maximum = viewport.firstOrNull { it.startsWith(MAXIMUM_SCALE) }?.removePrefix(MAXIMUM_SCALE)
         return "width=device-width" in viewport &&
@@ -162,10 +163,9 @@ class ProjectSitePagesTest {
             "margin: 0" to "background: url('$elsewhere')",
         )
         // A link, an image and a data: address in a style may be there.
-        assertEquals(
-            emptyList<String>(),
-            externalLoads("""<a href="$elsewhere">x</a><img src="$elsewhere" alt=""><p style="$DATA_STYLE">x</p>"""),
-        )
+        //language=HTML
+        val allowed = """<a href="$elsewhere">x</a><img src="$elsewhere" alt=""><p style="$DATA_STYLE">x</p>"""
+        assertEquals(emptyList<String>(), externalLoads(allowed))
     }
 
     private fun externalLoads(page: String): List<String> {
@@ -228,6 +228,7 @@ class ProjectSitePagesTest {
             </body>
             </html>"""
 
+        // A <title> element; group 1 is its text.
         //language=RegExp
         val TITLE = Regex("""(?is)<title\b[^>]*>(.*?)</title>""")
         // A button; group 1 is its opening tag, a quoted value read whole, and group 2 its content.

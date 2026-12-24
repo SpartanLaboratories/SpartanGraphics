@@ -46,14 +46,24 @@ class PagesWorkflowTest {
         val right = mapOf("ci.yml" to workflow(), "pages.yml" to workflow(deploy = DEPLOY_SCOPES))
         val scopesOnTheBuildJob = mapOf("ci.yml" to workflow(), "pages.yml" to workflow(build = DEPLOY_SCOPES))
         val scopesOnALaterJob = mapOf("ci.yml" to workflow(), "pages.yml" to workflow(later = DEPLOY_SCOPES))
-        val scopeInAnotherWorkflow = right + ("ci.yml" to workflow(build = listOf("id-token: write")))
-        val writeAll = right + ("ci.yml" to "permissions: write-all\n" + workflow())
+        //language=yaml
+        val tokenScope = "id-token: write"
+        val scopeInAnotherWorkflow = right + ("ci.yml" to workflow(build = listOf(tokenScope)))
+        //language=yaml
+        val allScopes = "permissions: write-all\n"
+        val writeAll = right + ("ci.yml" to allScopes + workflow())
         val otherSpellings = listOf(
+            //language=yaml
             """pages: "write"""",
+            //language=yaml
             "id-token: 'write'",
+            //language=yaml
             "pages:   write",
+            //language=yaml
             """"pages": write""",
+            //language=yaml
             "'id-token' : write",
+            //language=yaml
             """{ pages: "write", id-token: "write" }""",
         ).map { scope -> right + ("ci.yml" to workflow(build = listOf(scope))) }
 
@@ -67,16 +77,20 @@ class PagesWorkflowTest {
     @Test
     fun `the pages workflow itself can only read`() {
         val block = pages.lines().dropWhile { it != "permissions:" }.drop(1).takeWhile { it.startsWith(" ") }
+        //language=yaml
+        val readOnly = "contents: read"
 
-        assertEquals(listOf("contents: read"), block.map(String::trim))
+        assertEquals(listOf(readOnly), block.map(String::trim))
     }
 
     @Test
     fun `no deployment cancels another`() {
         val lines = pages.lines().map(String::trim)
+        //language=yaml
+        val noCancel = "cancel-in-progress: false"
 
         assertEquals(1, lines.count { it.startsWith("concurrency:") }, "pages.yml has one concurrency group")
-        assertEquals(listOf("cancel-in-progress: false"), lines.filter { "cancel-in-progress" in it })
+        assertEquals(listOf(noCancel), lines.filter { "cancel-in-progress" in it })
     }
 
     @Test
@@ -98,9 +112,12 @@ class PagesWorkflowTest {
 
     @Test
     fun `ci and the deployment assemble the site with the same script`() {
+        //language=yaml
+        val assembly = "run: bash .github/scripts/assemble-site.sh"
+
         listOf("ci.yml", "pages.yml").forEach { name ->
             assertTrue(
-                "run: bash .github/scripts/assemble-site.sh" in workflows.getValue(name).lines().map(String::trim),
+                assembly in workflows.getValue(name).lines().map(String::trim),
                 "$name must run the assembly script",
             )
         }
@@ -158,7 +175,12 @@ class PagesWorkflowTest {
 
     private companion object {
         // The two scopes a deployment to GitHub Pages needs.
-        val DEPLOY_SCOPES = listOf("pages: write", "id-token: write")
+        val DEPLOY_SCOPES = listOf(
+            //language=yaml
+            "pages: write",
+            //language=yaml
+            "id-token: write",
+        )
         // The same two by their key, each with the pattern of what grants it: the whole key, then "write", either of
         // them in quotes or not, on a line of its own or inside braces.
         val DEPLOY_GRANTS = listOf("pages", "id-token").associateWith { key ->
@@ -166,7 +188,9 @@ class PagesWorkflowTest {
             Regex("""(?<![\w-])["']?$key["']?\s*:\s*["']?write\b""")
         }
 
+        //language=yaml
         const val NEEDS_BUILD = "needs: build"
+        //language=yaml
         const val IF_MAIN = "if: \${{ github.ref == 'refs/heads/main' }}"
     }
 }

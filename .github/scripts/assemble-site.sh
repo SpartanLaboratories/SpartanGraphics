@@ -14,11 +14,11 @@
 # result. So it uses only bash and the tools that Git for Windows and the Linux runner both bring, and nothing of the
 # runner: no path, variable or setting.
 #
-# It fails, naming the missing page and writing nothing, when the reference has no index page, or no page for a module
-# whose API dumps record a declaration. A module whose dumps are blank has no public API, and Dokka renders no page for
-# it.
+# It first removes an earlier build/site. It fails, naming the missing page and leaving no build/site, when the
+# reference has no index page, or no page for a module whose API dumps record a declaration. A module whose dumps are
+# blank has no public API, and Dokka renders no page for it.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../.." # the repository's root, which every path below starts from
 
 reference=build/dokka/html
 site=build/site
@@ -32,6 +32,7 @@ fi
 
 # The members of the root's Dokka aggregate: its dokka(project(":<module>")) lines.
 for module in $(sed -nE 's/^[[:space:]]*dokka\(project\(":([^"]+)"\)\).*/\1/p' build.gradle.kts); do
+  # A dump that is not blank records a declaration; a missing dump counts as blank.
   if grep -qs '[^[:space:]]' "$module"/api/*.api && [ ! -f "$reference/$module/index.html" ]; then
     echo "::error::No API reference for $module: $reference/$module/index.html is missing."
     exit 1
@@ -42,7 +43,7 @@ mkdir -p "$site/assets/brand"
 cp -R website/. "$site/"
 rm -f "$site/README.md"
 cp -R docs/brand/. "$site/assets/brand/"
-mkdir "$site/api" # without -p: fails when website/ holds an api folder, which the reference would mix with
+mkdir "$site/api" # without -p: fails when website/ holds an api folder, so the reference never mixes with it
 cp -R "$reference/." "$site/api/"
 touch "$site/.nojekyll"
 echo "Assembled the site in $site"

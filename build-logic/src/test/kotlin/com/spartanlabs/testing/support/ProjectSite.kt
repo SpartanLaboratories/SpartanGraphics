@@ -34,7 +34,7 @@ internal class ProjectSite(private val root: File) {
 
     /**
      * The targets of a page that lead nowhere: a local file the published site does not hold, or an id the page lacks.
-     * Read are each `href` and `src`, and each `content` that starts with [ADDRESS]. An address on another site is not
+     * Each `href` and `src`, and each `content` that starts with [ADDRESS], is read. An address on another site is not
      * looked at. On `404.html` a relative target is always dead: GitHub Pages serves that page at any depth.
      *
      * @param page the page's file name.
@@ -55,7 +55,7 @@ internal class ProjectSite(private val root: File) {
             isExternalAddress(local) -> true
             local.startsWith("#") -> local.removePrefix("#") in ids
             path.startsWith(SITE_ROOT) -> holds(path.removePrefix(SITE_ROOT))
-            path.startsWith("/") -> false
+            path.startsWith("/") -> false // on the same host, but outside this site's folder
             else -> page != NOT_FOUND_PAGE && holds(path)
         }
     }
@@ -71,6 +71,7 @@ internal class ProjectSite(private val root: File) {
     fun holds(path: String): Boolean {
         val file = if (path.isEmpty() || path.endsWith("/")) "${path}index.html" else path
         return when {
+            // A path that climbs out of the site, and the README, which is not published.
             ".." in file.split('/') || file == "README.md" -> false
             file.startsWith(BRAND) -> isFileOfExactCase(File(root, "docs/brand"), file.removePrefix(BRAND))
             // The assembly fails when the reference has no index.

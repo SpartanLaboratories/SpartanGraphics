@@ -74,7 +74,7 @@ jobs:
           echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
 
   # Plain jobs, not a matrix: a required-check name is the job's `name:`, so each name is a literal, and the Linux
-  # job will later diverge (it hosts the GL tests). Each of the four skips itself only on an explicit
+  # job will later diverge (it will host the GL tests). Each of the four skips itself only on an explicit
   # relevant == 'false'; `!cancelled()` lets it run even when `changes` failed (a failed `needs` job would otherwise
   # skip it without a blocking status).
   build:

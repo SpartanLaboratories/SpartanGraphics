@@ -49,6 +49,7 @@ class ProjectSiteLinksTest {
         val texts = listOf("robots.txt", "sitemap.xml").map { File(root, "website/$it").readText() }
         val addresses = texts.flatMap(::hostAddresses)
 
+        // robots.txt names one address and sitemap.xml two: with fewer than three, one is gone or was not read.
         assertTrue(addresses.size >= 3, "robots.txt and sitemap.xml name only $addresses")
         assertEquals(emptyList<String>(), texts.flatMap(::addressProblems))
     }
@@ -88,28 +89,35 @@ class ProjectSiteLinksTest {
             "assets/brand/spartan-laboratories-logo.png",
             "/SpartanGraphics/#x",
         )
-        val links = (dead + good).joinToString("\n") { """<a href="$it">link</a>""" }
+        val links = (dead + good).joinToString("\n") {
+            //language=HTML
+            """<a href="$it">link</a>"""
+        }
+        //language=HTML
+        val page = """<main id="here">$links</main>"""
+        //language=HTML
+        val relativeLink = """<a href="index.html">home</a>"""
 
-        assertEquals(dead, site.deadLinks("made-up.html", """<main id="here">$links</main>"""))
-        assertEquals(listOf("index.html"), site.deadLinks("404.html", """<a href="index.html">home</a>"""))
-        assertEquals(emptyList<String>(), site.deadLinks("made-up.html", """<a href="index.html">home</a>"""))
+        assertEquals(dead, site.deadLinks("made-up.html", page))
+        assertEquals(listOf("index.html"), site.deadLinks("404.html", relativeLink))
+        assertEquals(emptyList<String>(), site.deadLinks("made-up.html", relativeLink))
     }
 
     @Test
     fun `the link check reads the sources and the addresses of a page's metas too`() {
         // Negative control of the attributes read beside href.
         val gone = "${ProjectSite.ADDRESS}gone.html"
+        //language=HTML
+        val page = """<img src="missing.png"><meta content="$gone">"""
 
-        assertEquals(
-            listOf("missing.png", gone),
-            site.deadLinks("made-up.html", """<img src="missing.png"><meta content="$gone">"""),
-        )
+        assertEquals(listOf("missing.png", gone), site.deadLinks("made-up.html", page))
     }
 
     @Test
     fun `only a module whose dump records a declaration has pages in the reference`() {
         // Negative control of the module rule: one member of the aggregate has a declaration, the other has none.
         File(tempDir, "build.gradle.kts").writeText(
+            //language=kotlin
             """
             dependencies {
                 dokka(project(":declaring"))
