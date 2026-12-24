@@ -1,0 +1,614 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "bill-of-materials",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › bill-of-materials",
+    "name": "bill-of-materials",
+    "function": "`graphics-bom` keeps every artifact this repository publishes on one version in a consumer's build, and fails `check` when a module is missing from its list.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**java-platform · pom packaging**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "2 files", "note": "the BOM's script and `VerifyBomCoverage.kt`"},
+    {"id": "constraints", "label": "Constraints", "value": "4", "note": "`graphics-core`, its `-jvm` and `-js`, and `graphics-desktop`"},
+    {"id": "module-lists", "label": "Module lists", "value": "2", "note": "one per module kind, written by hand"},
+    {"id": "guard-task", "label": "Guard task", "value": "1", "note": "`verifyBomCoverage`, on `check`"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "its check is a Gradle task"},
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "touching this system · 2026-12-22"}
+  ],
+  "sides": {"server": "the BOM", "client": "coverage check", "wire": "published", "consumer": "the developer or a consumer's build", "external": "outside the system"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of bill-of-materials",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "graphics-bom", "text": "GRAPHICS-BOM", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "coverage-check", "text": "COVERAGE CHECK", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "what-consumer-gets", "text": "WHAT A CONSUMER GETS", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "script",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 152,
+            "t": "graphics-bom/build.gradle.kts",
+            "s": "a java-platform project, constraints only",
+            "d": {
+              "role": "The BOM project. allowDependencies() is not called, so a dependency added by mistake fails at configuration instead of being published.",
+              "vis": "Gradle project",
+              "files": ["graphics-bom/build.gradle.kts"]
+            },
+            "container": true
+          },
+          {
+            "id": "kmpList",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "kmpModules",
+            "s": "graphics-core: root, -jvm and -js",
+            "d": {
+              "role": "The multiplatform modules. Each gives a project constraint for the root coordinate and a string constraint for each target's artifact.",
+              "vis": "hand-written list",
+              "files": ["graphics-bom/build.gradle.kts"]
+            }
+          },
+          {
+            "id": "jvmList",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "jvmModules",
+            "s": "graphics-desktop",
+            "d": {"role": "The JVM modules. Each gives one project constraint.", "vis": "hand-written list", "files": ["graphics-bom/build.gradle.kts"]}
+          },
+          {
+            "id": "task",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "VerifyBomCoverage",
+            "s": "verifyBomCoverage, on check",
+            "d": {
+              "role": "Reads every module's build script and fails with one line per disagreement. It reads files only, never another project.",
+              "vis": "public abstract task class",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt"],
+              "threads": ["verifyBomCoverage"]
+            }
+          },
+          {
+            "id": "problems",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "bomCoverageProblems(…)",
+            "s": "pure: scripts and lists in, sentences out",
+            "d": {
+              "role": "Classifies each script by the library convention id it applies, comments left out, and compares it with the lists. Each cause is reported once, with its repair.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt"]
+            }
+          },
+          {
+            "id": "reader",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "readModuleScripts(files)",
+            "s": "Result: every script, or the one unreadable",
+            "d": {
+              "role": "Reads the module scripts; a failure names the file and is never a partial map.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/VerifyBomCoverage.kt"]
+            }
+          },
+          {
+            "id": "artifact",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 56,
+            "t": "graphics-bom",
+            "s": ["io.github.spartanlaboratories:graphics-bom", "0.1.0-SNAPSHOT, not published yet"],
+            "d": {
+              "role": "The platform a consumer imports to keep every SpartanGraphics artifact on one version. Every library module carries it as an api platform.",
+              "vis": "Maven artifact, pom packaging",
+              "files": ["graphics-bom/README.md", "graphics-bom/build.gradle.kts"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "used-by-other-systems-or", "mark": {"side": "server", "visibility": "public"}, "text": "used by other systems or a consumer · the BOM"},
+        {"id": "internal-bom", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the BOM"},
+        {"id": "used-by-other-systems-or-2", "mark": {"side": "client", "visibility": "public"}, "text": "used by other systems or a consumer · coverage check"},
+        {"id": "internal-coverage-check", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · coverage check"},
+        {"id": "used-by-other-systems-or-3", "mark": {"side": "wire", "visibility": "public"}, "text": "used by other systems or a consumer · published"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "script": "sg.bom.script",
+        "kmpList": "sg.bom.kmpList",
+        "jvmList": "sg.bom.jvmList",
+        "task": "sg.bom.task",
+        "problems": "sg.bom.problems",
+        "reader": "sg.bom.reader",
+        "artifact": "sg.bom.artifact"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: Gradle runs its check in this task.",
+      "groups": [{"id": "coverage-check", "title": "coverage check", "threads": ["verifyBomCoverage"]}],
+      "threads": [
+        {
+          "name": "verifyBomCoverage",
+          "side": "client",
+          "kind": "Gradle task",
+          "daemon": false,
+          "created": "with check on graphics-bom",
+          "runs": "The reading of every module's build script and the comparison.",
+          "sends": [],
+          "note": "It is never cached and never starts another project's configuration.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "compares the lists with the modules on disk",
+          "shown": "verifyBomCoverage {kind|Gradle task}"
+        }
+      ],
+      "legend": [
+        {"id": "coverage-check", "mark": {"thread": "client"}, "text": "coverage check"},
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Is a module covered?",
+      "lede": "Pick what holds for a module folder; the path ends at the message check gives.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "one module",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "bomCoverageProblems(), in verifyBomCoverage",
+          "controls": [
+            {"id": "lib", "label": "Library", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "kno", "label": "Known kind", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "lst", "label": "Listed", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "rgt", "label": "Right list", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a folder with a", "build.gradle.kts"]},
+            "lib": {"c": 1, "r": 0, "k": "d", "t": ["applies a library", "convention?"]},
+            "libX": {"c": 1, "r": 2, "k": "t", "lvl": "NONE", "status": "neutral", "t": ["ignored"]},
+            "kno": {"c": 2, "r": 0, "k": "d", "t": ["exactly one,", "and known?"]},
+            "knoX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["teach the check,", "or keep one"]},
+            "lst": {"c": 3, "r": 0, "k": "d", "t": ["in a", "module list?"]},
+            "lstX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["add it to its", "list"]},
+            "rgt": {"c": 4, "r": 0, "k": "d", "t": ["in the list of", "its own kind?"]},
+            "rgtX": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["move it to the", "other list"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["covered by", "the BOM"]}
+          },
+          "edges": [
+            ["IN", "lib"],
+            ["lib", "libX", "no"],
+            ["lib", "kno", "yes"],
+            ["kno", "knoX", "no"],
+            ["kno", "lst", "yes"],
+            ["lst", "lstX", "no"],
+            ["lst", "rgt", "yes"],
+            ["rgt", "rgtX", "no"],
+            ["rgt", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"lib": "y", "kno": "y", "lst": "y", "rgt": "y"},
+              "path": ["IN", "lib", "kno", "lst", "rgt", "OK"],
+              "outcome": "The module's publications are constrained to the shared version.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"lib": "y", "kno": "y", "lst": "y", "rgt": "n"},
+              "path": ["IN", "lib", "kno", "lst", "rgt", "rgtX"],
+              "outcome": "The message names the list it is in and the convention it applies.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"lib": "y", "kno": "y", "lst": "n"},
+              "path": ["IN", "lib", "kno", "lst", "lstX"],
+              "outcome": "The message names the module, its convention and the list it belongs in.",
+              "irrelevant": ["rgt"]
+            },
+            {
+              "id": "y-n",
+              "when": {"lib": "y", "kno": "n"},
+              "path": ["IN", "lib", "kno", "knoX"],
+              "outcome": "An unknown *-library id asks to teach VerifyBomCoverage the kind; both ids at once is one too many.",
+              "irrelevant": ["lst", "rgt"]
+            },
+            {
+              "id": "n",
+              "when": {"lib": "n"},
+              "path": ["IN", "lib", "libX"],
+              "outcome": "The BOM itself applies no library convention, and neither does build-logic; both are ignored.",
+              "irrelevant": ["kno", "lst", "rgt"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "Adding a module and forgetting the BOM",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "module-script", "n": "module script", "side": "external"},
+          {"id": "verifybomcoverage", "n": "verifyBomCoverage", "side": "client"},
+          {"id": "readmodulescripts", "n": "readModuleScripts", "side": "client"},
+          {"id": "bomcoverageproblems", "n": "bomCoverageProblems", "side": "client"},
+          {"id": "module-lists", "n": "module lists", "side": "server"}
+        ],
+        "steps": [
+          {
+            "id": "add-library-module",
+            "from": "contributor",
+            "to": "module-script",
+            "label": "add a library module",
+            "n": "Its script applies a library convention."
+          },
+          {"id": "gradlew-check", "from": "contributor", "to": "verifybomcoverage", "label": "./gradlew check", "n": "The coverage check is on it."},
+          {
+            "id": "read-every-script",
+            "from": "verifybomcoverage",
+            "to": "readmodulescripts",
+            "label": "read every script",
+            "n": "One level below the repository root."
+          },
+          {"id": "two-lists", "from": "verifybomcoverage", "to": "module-lists", "label": "the two lists", "n": "As the task's inputs."},
+          {"id": "compare", "from": "verifybomcoverage", "to": "bomcoverageproblems", "label": "compare", "n": "By the convention id each script applies."},
+          {
+            "id": "fails-add-it-there",
+            "from": "verifybomcoverage",
+            "to": "contributor",
+            "label": "fails: add it there",
+            "n": "One sentence with the module, the convention and the list.",
+            "ret": true
+          },
+          {"id": "add-name", "from": "contributor", "to": "module-lists", "label": "add the name", "n": "In the list of its kind."},
+          {"id": "gradlew-check-passes", "from": "contributor", "to": "verifybomcoverage", "label": "./gradlew check passes", "n": "Lists and folders agree."}
+        ],
+        "phases": [
+          {"id": "forget", "label": "FORGET", "from": "add-library-module", "to": "gradlew-check"},
+          {"id": "check", "label": "CHECK", "from": "read-every-script", "to": "fails-add-it-there"},
+          {"id": "repair", "label": "REPAIR", "from": "add-name", "to": "gradlew-check-passes"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "From a module list to a consumer's build, and the rules the list keeps.",
+      "cards": [
+        {
+          "id": "building-bom",
+          "title": "Building the BOM",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "group-version-come-from-gradle", "text": "group and version come from `gradle.properties`"},
+                {"id": "each-module-gives-its-constraints", "text": "each module gives its constraints"},
+                {"id": "publishing-convention-gives-it-pom", "text": "the publishing convention gives it pom packaging"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checking-it",
+          "title": "Checking it",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "read-module-scripts", "text": "read the module scripts"},
+                {"id": "classify-each-by-its-convention", "text": "classify each by its convention"},
+                {"id": "compare-with-two-lists", "text": "compare with the two lists"},
+                {"id": "fail-with-one-line-per", "text": "fail with one line per problem"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {"id": "constraints-only-dependency-in-bom", "kind": "note", "text": "**Constraints only.** A dependency in the BOM fails at configuration."},
+            {
+              "id": "target-needs-its-own-line",
+              "kind": "note",
+              "text": "**A target needs its own line.** A project constraint covers the root coordinate alone, so `-jvm` and `-js` are string constraints; a build-logic test fails when a target has none."
+            },
+            {"id": "published-artifacts-nothing-else-no", "kind": "note", "text": "**Published artifacts and nothing else**: no tests, samples or tooling."}
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "missing-stale-or-misplaced-module", "text": "A missing, stale or misplaced module fails `check`, one line per problem with its repair"}]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "kmpmodules-jvmmodules-lists-new-module", "text": "`kmpModules` and `jvmModules`: the lists a new module is added to"},
+            {"id": "verifybomcoverage-is-public-because-gradle", "text": "`VerifyBomCoverage` is public because Gradle needs it; it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "3 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [{"id": "integration", "name": "integration", "count": 2, "text": "2"}, {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"}]
+        },
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "bomcoverageproblemstest-verifybomcoveragetest-bomcoverageguardtest",
+              "text": "`BomCoverageProblemsTest`, `VerifyBomCoverageTest` and `BomCoverageGuardTest`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "version-0-1-0-snapshot", "text": "Version `0.1.0-SNAPSHOT`, shared by every artifact; not published yet"}]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "comparison-is-pure-function-task", "text": "The comparison is a pure function; the task reads files only, never another project"}]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "io-github-spartanlaboratories-graphics-bom",
+              "text": "`io.github.spartanlaboratories:graphics-bom`: constraints only, no dependency of its own"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "current"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G4: Input and the platform contracts",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G6: Audio (audio-core and audio-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "3-more-its-issues-touch", "kind": "text", "text": "3 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "graphics-bom-readme-how-consumer",
+              "text": "[graphics-bom README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/graphics-bom/README.md) — how a consumer imports it"
+            },
+            {
+              "id": "contributing-md-adding-module",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — adding a module"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton"}
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "ci-workflow",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › ci-workflow",
+    "name": "ci-workflow",
+    "function": "Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to `main`. Three of the jobs are required checks of `main`.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**GitHub Actions · Temurin JDK 21**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "1 file", "note": "`.github/workflows/ci.yml`"},
+    {"id": "jobs", "label": "Jobs", "value": "5", "note": "one detection job and four that check the build, three of them required"},
+    {"id": "systems", "label": "Systems", "value": "3", "note": "Windows, Ubuntu and macOS runners"},
+    {"id": "triggers", "label": "Triggers", "value": "3", "note": "pull request, push to `main`, by hand"},
+    {"id": "artifacts", "label": "Artifacts", "value": "1", "note": "the rendered API reference, kept 14 days"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "touching this system · 2026-12-24"}
+  ],
+  "sides": {
+    "server": "build and test",
+    "client": "compile only",
+    "wire": "detection",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of ci-workflow",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "first", "text": "FIRST", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "build-test", "text": "BUILD AND TEST", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "compile-only", "text": "COMPILE ONLY", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "changes",
+            "side": "wire",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "Detect build-relevant changes",
+            "s": "Ubuntu · 5 minutes at most",
+            "d": {
+              "role": "Says that nothing build-relevant changed only when a pull request touches nothing but Markdown files and files under docs/, those of docs/brand/ and docs/dokka/ excepted: the logo and the stylesheet are built into the API reference and the project site. It builds nothing and is not a required check.",
+              "vis": "job",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["Detect build-relevant changes"]
+            }
+          },
+          {
+            "id": "settings",
+            "side": "wire",
+            "vis": "int",
+            "x": 30,
+            "y": 114,
+            "w": 300,
+            "h": 56,
+            "t": "workflow settings",
+            "s": ["read-only token · one run per branch", "a newer pull-request run cancels the older"],
+            "d": {
+              "role": "Permissions, concurrency and the JDK version every job uses. A push to main is never cancelled: it writes the Gradle cache, as the deployment of the project site does.",
+              "vis": "workflow level",
+              "files": [".github/workflows/ci.yml"]
+            }
+          },
+          {
+            "id": "build",
+            "side": "server",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 56,
+            "t": "Build (windows-latest)",
+            "s": ["build · build-logic's check · API reference", "javadoc jars · project site · 30 minutes"],
+            "d": {
+              "role": "Runs every check of every module, renders the API reference and uploads it, then assembles the project site with the deployment's own script. A required check of main.",
+              "vis": "job",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["Build (windows-latest)"]
+            }
+          },
+          {
+            "id": "testkit",
+            "side": "server",
+            "vis": "pub",
+            "x": 350,
+            "y": 126,
+            "w": 300,
+            "h": 56,
+            "t": "build-logic (TestKit)",
+            "s": ["the three nested suites, no build cache", "40 minutes at most"],
+            "d": {
+              "role": "Runs the integration, end-to-end and nonfunctional suites of build-logic on Windows. A required check of main.",
+              "vis": "job",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["build-logic (TestKit)"]
+            }
+          },
+          {
+            "id": "ubuntu",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "Compile (ubuntu-latest)",
+            "s": "jars, main and test classes · 20 minutes",
+            "d": {
+              "role": "Checks that gradlew is executable, then compiles everything on Linux. A required check of main.",
+              "vis": "job",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["Compile (ubuntu-latest)"]
+            }
+          },
+          {
+            "id": "macos",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 114,
+            "w": 300,
+            "h": 56,
+            "t": "Compile (macos-latest)",
+            "s": ["jars, main and test classes · 20 minutes", "not required for a merge"],
+            "d": {
+              "role": "Checks that gradlew is executable, then compiles everything on macOS. Not a required check: GitHub does not always have a macOS machine free, and cancels a job that has waited 15 minutes for one.",
+              "vis": "job",
+              "files": [".github/workflows/ci.yml"],
+              "threads": ["Compile (macos-latest)"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "named-check-on-pull-request", "mark": {"side": "server", "visibility": "public"}, "text": "a named check on a pull request · build and test"},
+        {"id": "named-check-on-pull-request-2", "mark": {"side": "client", "visibility": "public"}, "text": "a named check on a pull request · compile only"},
+        {"id": "named-check-on-pull-request-3", "mark": {"side": "wire", "visibility": "public"}, "text": "a named check on a pull request · detection"},
+        {"id": "internal-detection", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · detection"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "changes": "sg.ci.changes",
+        "settings": "sg.ci.settings",
+        "build": "sg.ci.build",
+        "testkit": "sg.ci.testkit",
+        "ubuntu": "sg.ci.ubuntu",
+        "macos": "sg.ci.macos"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "Each job runs on a runner of its own; the four that check the build run side by side once detection ends.",
+      "groups": [
+        {"id": "detection", "title": "detection", "threads": ["Detect build-relevant changes"]},
+        {"id": "build-test", "title": "build and test", "threads": ["Build (windows-latest)", "build-logic (TestKit)"]},
+        {"id": "compile-only", "title": "compile only", "threads": ["Compile (ubuntu-latest)", "Compile (macos-latest)"]}
+      ],
+      "threads": [
+        {
+          "name": "Detect build-relevant changes",
+          "side": "wire",
+          "kind": "job",
+          "daemon": false,
+          "created": "at once, on every trigger",
+          "runs": "A git diff against the pull request's base.",
+          "sends": [],
+          "note": "If it fails, the four jobs run.",
+          "start": {"kind": "eager", "word": "every run"},
+          "short": "lists the changed files",
+          "shown": "Detect build-relevant changes {kind|job}"
+        },
+        {
+          "name": "Build (windows-latest)",
+          "side": "server",
+          "kind": "job",
+          "daemon": false,
+          "created": "after detection, unless it said that nothing relevant changed",
+          "runs": "One Gradle invocation with --continue, so it reports every failure together; then the upload of the API reference and the assembly of the project site.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "cond", "word": "if relevant"},
+          "short": "every check, the API reference, the project site",
+          "shown": "Build (windows-latest) {kind|job}"
+        },
+        {
+          "name": "build-logic (TestKit)",
+          "side": "server",
+          "kind": "job",
+          "daemon": false,
+          "created": "after detection, unless it said that nothing relevant changed",
+          "runs": "Nested Gradle builds that share the runner's Gradle home.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "cond", "word": "if relevant"},
+          "short": "the three nested suites",
+          "shown": "build-logic (TestKit) {kind|job}"
+        },
+        {
+          "name": "Compile (ubuntu-latest)",
+          "side": "client",
+          "kind": "job",
+          "daemon": false,
+          "created": "after detection, unless it said that nothing relevant changed",
+          "runs": "Every module's jars and test classes; no test and no ABI check.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "cond", "word": "if relevant"},
+          "short": "compiles on Linux",
+          "shown": "Compile (ubuntu-latest) {kind|job}"
+        },
+        {
+          "name": "Compile (macos-latest)",
+          "side": "client",
+          "kind": "job",
+          "daemon": false,
+          "created": "after detection, unless it said that nothing relevant changed",
+          "runs": "Every module's jars and test classes; no test and no ABI check.",
+          "sends": [],
+          "note": "Not required for a merge. GitHub cancels it when no macOS machine is free within 15 minutes.",
+          "start": {"kind": "cond", "word": "if relevant"},
+          "short": "compiles on macOS; not required for a merge",
+          "shown": "Compile (macos-latest) {kind|job}"
+        }
+      ],
+      "legend": [
+        {"id": "detection", "mark": {"thread": "wire"}, "text": "detection"},
+        {"id": "build-test", "mark": {"thread": "server"}, "text": "build and test"},
+        {"id": "compile-only", "mark": {"thread": "client"}, "text": "compile only"},
+        {"id": "runs-on-every-trigger", "mark": {"start": "eager", "word": "every run"}, "text": "runs on every trigger"},
+        {"id": "only-under-condition-it-names", "mark": {"start": "cond", "word": "if …"}, "text": "only under the condition it names"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Do the four jobs run?",
+      "lede": "Pick what triggered the workflow; the path ends at what the four jobs do.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "one run",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "the detection job, then each job's own condition",
+          "controls": [
+            {"id": "pr", "label": "Trigger", "def": "y", "options": [["y", "pull request"], ["n", "push or by hand"]]},
+            {"id": "ok", "label": "Detection", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "code", "label": "Changes", "def": "y", "options": [["y", "build files too"], ["n", "documentation only"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a trigger"]},
+            "pr": {"c": 1, "r": 0, "k": "d", "t": ["a pull", "request?"]},
+            "prX": {"c": 1, "r": 2, "k": "t", "lvl": "RUN", "status": "good", "t": ["all four", "run"]},
+            "ok": {"c": 2, "r": 0, "k": "d", "t": ["detection", "succeeded?"]},
+            "okX": {"c": 2, "r": 2, "k": "t", "lvl": "RUN", "status": "good", "t": ["all four", "run"]},
+            "code": {"c": 3, "r": 0, "k": "d", "t": ["more than", "documentation?"]},
+            "codeX": {"c": 3, "r": 2, "k": "t", "lvl": "SKIP", "status": "neutral", "t": ["all four skip,", "as success"]},
+            "OK": {"c": 4, "r": 0, "k": "t", "lvl": "RUN", "status": "good", "t": ["all four", "run"]}
+          },
+          "edges": [["IN", "pr"], ["pr", "prX", "no"], ["pr", "ok", "yes"], ["ok", "okX", "no"], ["ok", "code", "yes"], ["code", "codeX", "no"], ["code", "OK", "yes"]],
+          "paths": [
+            {
+              "id": "y-y-y",
+              "when": {"pr": "y", "ok": "y", "code": "y"},
+              "path": ["IN", "pr", "ok", "code", "OK"],
+              "outcome": "Build, two compiles and the nested suites run side by side.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"pr": "y", "ok": "y", "code": "n"},
+              "path": ["IN", "pr", "ok", "code", "codeX"],
+              "outcome": "Each job skips itself and reports success, so a pull request is not left waiting. The logo and the Dokka stylesheet, though under docs/, are no documentation.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-n",
+              "when": {"pr": "y", "ok": "n"},
+              "path": ["IN", "pr", "ok", "okX"],
+              "outcome": "Only an explicit answer skips a job, so a failed detection runs everything.",
+              "irrelevant": ["code"]
+            },
+            {
+              "id": "n",
+              "when": {"pr": "n"},
+              "path": ["IN", "pr", "prX"],
+              "outcome": "A push to main or a run by hand always runs everything.",
+              "irrelevant": ["ok", "code"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A pull request that changes the build",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "github", "n": "GitHub", "side": "external"},
+          {"id": "detection", "n": "detection", "side": "wire"},
+          {"id": "build-windows", "n": "Build (Windows)", "side": "server"},
+          {"id": "testkit-windows", "n": "TestKit (Windows)", "side": "server"},
+          {"id": "compile-ubuntu", "n": "Compile (Ubuntu)", "side": "client"},
+          {"id": "compile-macos", "n": "Compile (macOS)", "side": "client"}
+        ],
+        "steps": [
+          {"id": "open-or-update", "from": "contributor", "to": "github", "label": "open or update", "n": "A newer push cancels the run before it."},
+          {"id": "start", "from": "github", "to": "detection", "label": "start", "n": "With the whole history, to compare with the base."},
+          {
+            "id": "relevant-true",
+            "from": "detection",
+            "to": "github",
+            "label": "relevant=true",
+            "n": "A file has changed that is not documentation: neither Markdown nor under docs/, or the logo or the Dokka stylesheet there.",
+            "ret": true
+          },
+          {"id": "build", "from": "github", "to": "build-windows", "label": "build", "n": "Every check of every module."},
+          {"id": "nested-suites", "from": "github", "to": "testkit-windows", "label": "nested suites", "n": "With no build cache."},
+          {"id": "compile", "from": "github", "to": "compile-ubuntu", "label": "compile", "n": "After checking that gradlew is executable."},
+          {"id": "compile-2", "from": "github", "to": "compile-macos", "label": "compile", "n": "The same on macOS, when GitHub has a machine."},
+          {
+            "id": "build-check-render",
+            "from": "build-windows",
+            "to": "build-windows",
+            "label": "build, check, render",
+            "n": "One invocation with --continue.",
+            "self": true
+          },
+          {"id": "api-reference", "from": "build-windows", "to": "github", "label": "API reference", "n": "Uploaded, and kept for 14 days.", "ret": true},
+          {
+            "id": "assemble-project-site",
+            "from": "build-windows",
+            "to": "build-windows",
+            "label": "assemble project site",
+            "n": "With the script the deployment runs. A site that cannot be assembled fails the job.",
+            "self": true
+          },
+          {
+            "id": "result-per-job",
+            "from": "github",
+            "to": "contributor",
+            "label": "a result per job",
+            "n": "A merge waits for three of them; the macOS compile does not hold it back.",
+            "ret": true
+          }
+        ],
+        "phases": [
+          {"id": "detect", "label": "DETECT", "from": "open-or-update", "to": "relevant-true"},
+          {"id": "check", "label": "CHECK", "from": "build", "to": "assemble-project-site"},
+          {"id": "report", "label": "REPORT", "from": "result-per-job", "to": "result-per-job"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "A run from trigger to result, and the rules the workflow keeps.",
+      "cards": [
+        {
+          "id": "start",
+          "title": "Start",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "trigger-starts-workflow", "text": "a trigger starts the workflow"},
+                {"id": "older-run-same-pull-request", "text": "an older run of the same pull request is cancelled"},
+                {"id": "detection-lists-changed-files", "text": "detection lists the changed files"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "each-four-jobs",
+          "title": "Each of the four jobs",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "check-out-install-temurin-jdk", "text": "check out, install Temurin JDK 21"},
+                {"id": "set-up-gradle-with-basic", "text": "set up Gradle with the basic cache; the wrapper jar is validated"},
+                {"id": "one-gradle-invocation", "text": "one Gradle invocation"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Result",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "windows-build-uploads-api-reference", "text": "the Windows build uploads the API reference and assembles the project site"},
+                {"id": "failed-run-uploads-its-reports", "text": "a failed run uploads its reports"},
+                {"id": "each-job-reports-under-its", "text": "each job reports under its name"},
+                {"id": "merge-waits-for-three-required", "text": "a merge waits for the three required checks"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "no-filter-on-pull-requests",
+              "kind": "note",
+              "text": "**No filter on pull requests.** A workflow a filter skips would leave its checks waiting forever."
+            },
+            {
+              "id": "three-jobs-are-required-checks",
+              "kind": "note",
+              "text": "**Three jobs are required checks of `main`**: Build, Compile on Ubuntu and TestKit. Their names stand in the protection of `main` too; a rename changes both places."
+            },
+            {
+              "id": "compile-on-macos-blocks-no",
+              "kind": "note",
+              "text": "**Compile on macOS blocks no merge**, because GitHub does not always have a macOS machine free. Its result is there to be read before a merge."
+            },
+            {"id": "token-only-reads-no-publishing", "kind": "note", "text": "**The token only reads**, and no publishing credential enters CI."},
+            {
+              "id": "project-site-is-assembled-here",
+              "kind": "note",
+              "text": "**The project site is assembled here, not published.** A workflow of its own, `pages.yml`, publishes it after a merge and is no required check."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · teardown"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "failing-job-fails-its-check", "text": "A failing job fails its check; `--continue` reports every failure of a run together"},
+            {
+              "id": "failed-or-missing-required-check",
+              "text": "A failed or missing required check holds a merge back; a failed or cancelled macOS compile does not"
+            },
+            {"id": "project-site-that-cannot-be", "text": "A project site that cannot be assembled fails the Windows build, and so stops the merge"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "new-target-adds-its-test", "text": "A new target adds its test-classes task to both compile jobs"},
+            {"id": "it-has-no-public-api", "text": "It has no public API, so no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "0 classes",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "no-class-its-own-pagesworkflowtest",
+              "text": "No class of its own; `PagesWorkflowTest` reads the file for two rules: no job here can deploy, and the project site is assembled with the deployment's script"
+            },
+            {
+              "id": "no-test-holds-triggers-jobs",
+              "text": "{gap|No test holds the triggers, the jobs or the change detection; they are exercised by the workflow's own runs}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "actions-are-pinned-by-major", "text": "Actions are pinned by major version: checkout 7, setup-java 6, setup-gradle 6, upload-artifact 7"},
+            {"id": "jdk-version-must-be-kept", "text": "The JDK version must be kept equal to `SpartanBuild.JVM_LEVEL` by hand, as the one in `pages.yml`"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "one-run-per-branch-at", "text": "One run per branch at a time; only pull-request runs are cancelled"}]}]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "every-job-has-time-limit", "text": "Every job has a time limit: 5, 20, 30 or 40 minutes"},
+            {
+              "id": "two-windows-jobs-do-not",
+              "text": "{gap|The two Windows jobs do not save their Gradle cache: the Gradle daemon still holds its lock files when the job ends}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "nothing-workflow-publishes-no-artifact", "text": "Nothing: the workflow publishes no artifact to a repository"}]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartangraphics-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G5: The desktop backend (graphics-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "5-more-its-issues-touch", "kind": "text", "text": "5 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "2 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartangraphics-12",
+              "issue": 12,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "Adopt the organization's Dokka and project site standard",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartangraphics-15",
+              "issue": 15,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-ci-its-required",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — CI, its required checks, the protection of `main` and the project site"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}

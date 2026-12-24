@@ -1,0 +1,717 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "convention-layer",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › convention-layer",
+    "name": "convention-layer",
+    "function": "Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle Kotlin DSL · JVM**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "7 files", "note": "2 library conventions, 3 helper files, 2 build scripts"},
+    {"id": "conventions", "label": "Conventions", "value": "2", "note": "one per library kind: multiplatform and JVM"},
+    {"id": "bytecode", "label": "Bytecode", "value": "JVM 21", "note": "toolchain and target, declared on the variants"},
+    {"id": "consumer-floor", "label": "Consumer floor", "value": "Kotlin 2.2", "note": "language and API level, stdlib 2.2.0"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "its code runs while Gradle configures a project"},
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "touching this system · 2026-12-24"}
+  ],
+  "sides": {
+    "server": "convention plugins",
+    "client": "helpers",
+    "wire": "plugin build",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of convention-layer",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "plugins-module-applies", "text": "PLUGINS A MODULE APPLIES", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "shared-values-helpers", "text": "SHARED VALUES AND HELPERS", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "build-that-compiles-them", "text": "THE BUILD THAT COMPILES THEM", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "kmp",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 152,
+            "t": "spartangraphics.kmp-library",
+            "s": "Kotlin Multiplatform: jvm and js on Node",
+            "d": {
+              "role": "Configures a multiplatform library: the jvm and js targets, the consumer floor, the source sets' dependencies, the API guard, the test sets and publishing.",
+              "vis": "plugin id",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]
+            },
+            "container": true
+          },
+          {
+            "id": "targets",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "targets",
+            "s": "jvm() · js { nodejs() } · no browser, no wasm",
+            "d": {
+              "role": "The jvm target states its JVM level as a variant attribute, so a consumer on an older JVM fails at dependency resolution.",
+              "vis": "kotlin block",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]
+            }
+          },
+          {
+            "id": "sourceSets",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "source-set dependencies",
+            "s": "common, jvm, js and the two test sets",
+            "d": {
+              "role": "The BOM, the stdlib floor and kotlin-logging in common code, slf4j on the JVM, the compiler's stdlib on js, and the test libraries.",
+              "vis": "kotlin block",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]
+            }
+          },
+          {
+            "id": "jvm",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 222,
+            "w": 300,
+            "h": 44,
+            "t": "spartangraphics.jvm-library",
+            "s": "java-library and Kotlin/JVM",
+            "d": {
+              "role": "Configures a JVM library with the same floor, JVM level, dependencies, API guard, test sets and publishing.",
+              "vis": "plugin id",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts"]
+            }
+          },
+          {
+            "id": "policy",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "SpartanBuild",
+            "s": "JVM level, test sets, BOM path, docs theme",
+            "d": {
+              "role": "Build policy that is not a version: the JVM level, the six test sets, the markers left out of the API dumps, the BOM's path, and the documentation's footer, stylesheet and logo.",
+              "vis": "internal object",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"]
+            }
+          },
+          {
+            "id": "catalogKt",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "Catalog.kt",
+            "s": "version(…) · library(…) · kotlinFloor()",
+            "d": {
+              "role": "The one place a catalog alias is looked up. A missing entry fails with the file, the table and the alias.",
+              "vis": "internal functions",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Catalog.kt"]
+            }
+          },
+          {
+            "id": "floorKt",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "Floor.kt",
+            "s": "parseKotlinFloor · applyFloor · applyJvmShape",
+            "d": {
+              "role": "Turns the catalog's floor into a Kotlin language level, and sets the JVM target and default-method shape.",
+              "vis": "internal functions",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Floor.kt"]
+            }
+          },
+          {
+            "id": "logicSettings",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "build-logic/settings.gradle.kts",
+            "s": "imports the root build's catalog",
+            "d": {
+              "role": "Creates the catalog libs from the root build's file, so both builds read one set of versions.",
+              "vis": "settings script",
+              "files": ["build-logic/settings.gradle.kts"]
+            }
+          },
+          {
+            "id": "logicBuild",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 114,
+            "w": 300,
+            "h": 56,
+            "t": "build-logic/build.gradle.kts",
+            "s": ["kotlin-dsl, four plugin markers", "and the wiring of the test tasks"],
+            "d": {
+              "role": "Compiles the conventions with Gradle's embedded Kotlin, with the four plugins' markers taken from the catalog.",
+              "vis": "build script",
+              "files": ["build-logic/build.gradle.kts"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {
+          "id": "applied-or-called-by-other",
+          "mark": {"side": "server", "visibility": "public"},
+          "text": "applied or called by other systems · convention plugins"
+        },
+        {"id": "internal-convention-plugins", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · convention plugins"},
+        {"id": "applied-or-called-by-other-2", "mark": {"side": "client", "visibility": "public"}, "text": "applied or called by other systems · helpers"},
+        {"id": "internal-helpers", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · helpers"},
+        {"id": "internal-plugin-build", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · plugin build"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "kmp": "sg.conventions.kmp",
+        "targets": "sg.conventions.targets",
+        "sourceSets": "sg.conventions.sourceSets",
+        "jvm": "sg.conventions.jvm",
+        "policy": "sg.conventions.policy",
+        "catalogKt": "sg.conventions.catalogKt",
+        "floorKt": "sg.conventions.floorKt",
+        "logicSettings": "sg.conventions.logicSettings",
+        "logicBuild": "sg.conventions.logicBuild"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: its plugins run on the thread that configures the project.",
+      "groups": [
+        {"id": "convention-plugins", "title": "convention plugins", "threads": ["project configuration"]},
+        {"id": "plugin-build", "title": "plugin build", "threads": ["compile build-logic"]}
+      ],
+      "threads": [
+        {
+          "name": "project configuration",
+          "side": "server",
+          "kind": "Gradle phase",
+          "daemon": false,
+          "created": "when Gradle evaluates a module's plugins block",
+          "runs": "The convention script and every helper it calls.",
+          "sends": [],
+          "note": "Skipped when a configuration cache entry is reused.",
+          "start": {"kind": "eager", "word": "at configuration"},
+          "short": "runs the convention script once per module that applies it",
+          "shown": "project configuration {kind|Gradle phase}"
+        },
+        {
+          "name": "compile build-logic",
+          "side": "wire",
+          "kind": "Gradle tasks",
+          "daemon": false,
+          "created": "before the including build is configured, when the sources or the Gradle version changed",
+          "runs": "Kotlin compilation of the convention scripts and helpers.",
+          "sends": [],
+          "note": "An including build compiles them with its own Gradle, which is why that Gradle must be 9.0.0 or newer.",
+          "start": {"kind": "cond", "word": "if changed"},
+          "short": "compiles the plugins with Gradle's embedded Kotlin",
+          "shown": "compile build-logic {kind|Gradle tasks}"
+        }
+      ],
+      "legend": [
+        {"id": "convention-plugins", "mark": {"thread": "server"}, "text": "convention plugins"},
+        {"id": "plugin-build", "mark": {"thread": "wire"}, "text": "plugin build"},
+        {
+          "id": "runs-whenever-gradle-configures-project",
+          "mark": {"start": "eager", "word": "at configuration"},
+          "text": "runs whenever Gradle configures the project"
+        },
+        {"id": "only-under-condition-it-names", "mark": {"start": "cond", "word": "if …"}, "text": "only under the condition it names"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Is the consumer floor usable?",
+      "lede": "Pick the state of the catalog; the path shows which message a contributor meets.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "the floor",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "Catalog.kt and Floor.kt, while a library module is configured",
+          "controls": [
+            {"id": "cat", "label": "Catalog", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "ent", "label": "Entry", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "num", "label": "Readable", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "kno", "label": "Known level", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["kotlinFloor()", "reads the catalog"]},
+            "cat": {"c": 1, "r": 0, "k": "d", "t": ["catalog libs", "registered?"]},
+            "catX": {"c": 1, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["No version catalog", "'libs'"]},
+            "ent": {"c": 2, "r": 0, "k": "d", "t": ["kotlin-floor", "entry there?"]},
+            "entX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["no [versions]", "entry"]},
+            "num": {"c": 3, "r": 0, "k": "d", "t": ["major.minor", "readable?"]},
+            "numX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["expected major", ".minor[.patch]"]},
+            "kno": {"c": 4, "r": 0, "k": "d", "t": ["known to the", "Kotlin plugin?"]},
+            "knoX": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["language level", "not known"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["language and", "API level 2.2"]}
+          },
+          "edges": [
+            ["IN", "cat"],
+            ["cat", "catX", "no"],
+            ["cat", "ent", "yes"],
+            ["ent", "entX", "no"],
+            ["ent", "num", "yes"],
+            ["num", "numX", "no"],
+            ["num", "kno", "yes"],
+            ["kno", "knoX", "no"],
+            ["kno", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"cat": "y", "ent": "y", "num": "y", "kno": "y"},
+              "path": ["IN", "cat", "ent", "num", "kno", "OK"],
+              "outcome": "The module compiles at language and API level 2.2 with stdlib 2.2.0.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"cat": "y", "ent": "y", "num": "y", "kno": "n"},
+              "path": ["IN", "cat", "ent", "num", "kno", "knoX"],
+              "outcome": "The Kotlin plugin on the classpath does not know that level, and the message says so.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"cat": "y", "ent": "y", "num": "n"},
+              "path": ["IN", "cat", "ent", "num", "numX"],
+              "outcome": "The parser's failure becomes a GradleException that names the catalog key and the expected form.",
+              "irrelevant": ["kno"]
+            },
+            {
+              "id": "y-n",
+              "when": {"cat": "y", "ent": "n"},
+              "path": ["IN", "cat", "ent", "entX"],
+              "outcome": "A GradleException names the file, the table and the alias.",
+              "irrelevant": ["num", "kno"]
+            },
+            {
+              "id": "n",
+              "when": {"cat": "n"},
+              "path": ["IN", "cat", "catX"],
+              "outcome": "A GradleException names the catalog and its file.",
+              "irrelevant": ["ent", "num", "kno"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "Applying a library convention",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "module-script", "n": "module script", "side": "consumer"},
+          {"id": "library-convention", "n": "library convention", "side": "server"},
+          {"id": "publishing", "n": "publishing", "side": "external"},
+          {"id": "catalog-kt", "n": "Catalog.kt", "side": "client"},
+          {"id": "floor-kt", "n": "Floor.kt", "side": "client"},
+          {"id": "kotlin-plugin", "n": "Kotlin plugin", "side": "external"}
+        ],
+        "steps": [
+          {"id": "apply-by-id", "from": "module-script", "to": "library-convention", "label": "apply by id", "n": "The one line a module script needs."},
+          {
+            "id": "apply-kotlin-plugin-no-version",
+            "from": "library-convention",
+            "to": "kotlin-plugin",
+            "label": "apply the Kotlin plugin, no version",
+            "n": "The root script loaded it once."
+          },
+          {
+            "id": "apply-publishing",
+            "from": "library-convention",
+            "to": "publishing",
+            "label": "apply publishing",
+            "n": "Coordinates, POM, signing and the artifact shape."
+          },
+          {
+            "id": "strict-explicit-api-abi-validation",
+            "from": "library-convention",
+            "to": "kotlin-plugin",
+            "label": "strict explicit API and ABI validation",
+            "n": "Through guardPublicApi()."
+          },
+          {"id": "jvm-21-toolchain", "from": "library-convention", "to": "kotlin-plugin", "label": "JVM 21 toolchain", "n": "From SpartanBuild.JVM_LEVEL."},
+          {"id": "kotlinfloor", "from": "library-convention", "to": "catalog-kt", "label": "kotlinFloor()", "n": "Reads kotlin-floor from the catalog."},
+          {"id": "parse-2-2-0", "from": "catalog-kt", "to": "floor-kt", "label": "parse 2.2.0", "n": "Gives language level 2.2."},
+          {
+            "id": "library-for-each-dependency",
+            "from": "library-convention",
+            "to": "catalog-kt",
+            "label": "library(…) for each dependency",
+            "n": "Every coordinate and version comes from the catalog."
+          },
+          {
+            "id": "configuretestsets-junit-platform",
+            "from": "library-convention",
+            "to": "library-convention",
+            "label": "configureTestSets(), JUnit Platform",
+            "n": "On every test task of the module.",
+            "self": true
+          }
+        ],
+        "phases": [
+          {"id": "apply", "label": "APPLY", "from": "apply-by-id", "to": "apply-publishing"},
+          {"id": "configure", "label": "CONFIGURE", "from": "strict-explicit-api-abi-validation", "to": "library-for-each-dependency"},
+          {"id": "tests", "label": "TESTS", "from": "configuretestsets-junit-platform", "to": "configuretestsets-junit-platform"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What a convention sets up, in order, and the rules it keeps for every module.",
+      "cards": [
+        {
+          "id": "what-applying-convention-does",
+          "title": "What applying a convention does",
+          "sub": "both library kinds",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "kotlin-plugin-publishing-convention", "text": "Kotlin plugin and publishing convention"},
+                {"id": "api-guard", "text": "API guard"},
+                {"id": "jdk-21-toolchain", "text": "JDK 21 toolchain"},
+                {"id": "language-api-jvm-level", "text": "language, API and JVM level"},
+                {"id": "dependencies-per-source-set-or", "text": "dependencies per source set or configuration"},
+                {"id": "test-sets-junit-platform", "text": "test sets and JUnit Platform"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "no-version-on-plugin-request",
+              "kind": "note",
+              "text": "**No version on a plugin request.** The root script loaded each plugin once; a version here fails or splits the classpath."
+            },
+            {
+              "id": "floor-is-written-once-stdlib",
+              "kind": "note",
+              "text": "**The floor is written once.** The stdlib pin and the language level both come from `kotlin-floor`."
+            },
+            {
+              "id": "one-library-convention-per-module",
+              "kind": "note",
+              "text": "**One library convention per module.** The BOM's coverage check reports a module that applies both."
+            },
+            {
+              "id": "four-constants-are-written-elsewhere",
+              "kind": "note",
+              "text": "**Four constants are written elsewhere too.** The documentation's footer, stylesheet and logo stand in the root script as well, and the JVM level in both workflows. Change each with its twins."
+            }
+          ]
+        },
+        {
+          "id": "what-module-still-declares",
+          "title": "What a module still declares",
+          "sub": "nothing else",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "convention-s-id", "text": "the convention's id"},
+                {"id": "its-pom-name-description", "text": "its POM name and description"},
+                {"id": "its-api-edges-to-other", "text": "its `api` edges to other modules"}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "bad-catalog-entry-is-gradleexception", "text": "A bad catalog entry is a `GradleException` naming the file, table and alias"},
+            {"id": "pure-floor-parser-returns-kotlin", "text": "The pure floor parser returns `kotlin.Result`; one place turns its failure into the exception"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "spartangraphics-kmp-library-spartangraphics-jvm",
+              "text": "`spartangraphics.kmp-library` and `spartangraphics.jvm-library`, applied by id in this repository only"
+            },
+            {"id": "internal-code-it-carries-no", "text": "Internal code: it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "4 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "component", "name": "component", "count": 1, "text": "1"},
+            {"id": "integration", "name": "integration", "count": 1, "text": "1"},
+            {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"},
+            {"id": "e2e", "name": "e2e", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "catalogtest-kotlinfloortest-compilercontracttest-compositeconsumerfloortest",
+              "text": "`CatalogTest`, `KotlinFloorTest`, `CompilerContractTest` and `CompositeConsumerFloorTest`"
+            },
+            {
+              "id": "repositorycontracttest-counted-under-build-definition",
+              "text": "`RepositoryContractTest`, counted under build-definition, holds the paths of the logo and the stylesheet equal to the root script's"
+            },
+            {"id": "no-test-holds-footer-or", "text": "{gap|No test holds the footer or the workflows' JVM level equal}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "module-s-jvm-consumers-need", "text": "A module's JVM consumers need Kotlin 2.1.20 or newer and JVM 21"},
+            {"id": "js-consumer-needs-kotlin-2", "text": "A js consumer needs Kotlin 2.4, the compiler's own"},
+            {"id": "build-logic-is-not-published", "text": "`build-logic` is not published"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "spartanbuild-is-immutable", "text": "`SpartanBuild` is immutable"},
+            {"id": "helpers-hold-no-state-each", "text": "The helpers hold no state; each call configures the project it is given"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "graphics-bom-as-api-platform", "text": "`graphics-bom` as an api platform and `kotlin-stdlib` 2.2.0 as api, on every library"},
+            {"id": "kotlin-logging-8-0-7", "text": "kotlin-logging 8.0.7 and, on the JVM, slf4j-api 2.0.20 at runtime only"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {"id": "6-more-its-issues-touch", "kind": "text", "text": "6 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartangraphics-12",
+              "issue": 12,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "Adopt the organization's Dokka and project site standard",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-module-layout-adding",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the module layout and adding a module"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}

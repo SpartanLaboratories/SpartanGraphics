@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>build-definition · SpartanGraphics</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,50 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › build-definition</div>
-  <h1>build-definition</h1>
-  <p class="function">Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Gradle 9.9.4 · JDK 21 toolchain</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">5 files</div><div class="s">settings, root script, properties, catalog, wrapper properties</div></div>
-  <div class="kpi-tile"><div class="l">Projects</div><div class="v">3</div><div class="s"><code>graphics-bom</code>, <code>graphics-core</code>, <code>graphics-desktop</code></div></div>
-  <div class="kpi-tile"><div class="l">Versions</div><div class="v">9</div><div class="s">in the catalog, with 8 libraries and 4 plugins</div></div>
-  <div class="kpi-tile"><div class="l">Plugins hoisted</div><div class="v">4</div><div class="s">each loaded once from the root script</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">Gradle runs the build; it starts none of its own</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">4</div><div class="s">touching this system · 2026-12-24</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role and files, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of build-definition"></svg>
-    <div class="legend"><span><i class="pub srv"></i>read by other systems · settings and root script</span><span><i class="srv"></i>internal · settings and root script</span><span><i class="pub cli"></i>read by other systems · versions and properties</span><span><i class="cli"></i>internal · versions and properties</span><span><i class="pub wir"></i>read by other systems · wrapper</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -745,57 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>What runs, and where</h2>
-    <p class="lede">The system starts no thread: its files are read by the processes below, which Gradle starts.</p>
-    <div class="threads">
-      <div class="tside"><h3>versions and properties</h3>
-        <div class="thread client" data-t="Gradle daemon" tabindex="0" role="button"><span class="n">Gradle daemon <span class="k">process</span></span><span class="pill lazy">on demand</span><span class="r">evaluates the settings and scripts, then runs the tasks</span></div>
-        <div class="thread client" data-t="Kotlin daemon" tabindex="0" role="button"><span class="n">Kotlin daemon <span class="k">process</span></span><span class="pill lazy">on demand</span><span class="r">compiles Kotlin, with the Gradle daemon's memory settings</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bc"></i>versions and properties</span><span><span class="pill lazy">on demand</span>runs when its task is asked for, directly or through another task</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Does the build configure?</h2>
-    <p class="lede">Pick what holds; the path shows where a broken setup stops.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
+    <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>One invocation, from wrapper to projects</h2>
-    <p class="lede">Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">What happens in which order, and the rules a change to these files must keep.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>Configuration order <small>one invocation</small></h3>
-        <ol class="steps"><li>wrapper checks and starts Gradle</li><li><code>gradle.properties</code> is read</li><li>settings: <code>build-logic</code>, foojay, repositories, projects</li><li>root script: plugins, then the documentation aggregate</li><li>module scripts apply their convention</li></ol></div>
-      <div class="card ph2"><h3>Rules</h3>
-
-        <div class="callout"><b>One version source.</b> A version is written in the catalog; foojay's is the only one outside it.</div>
-        <div class="callout"><b>Folder = project = artifact.</b> The three names are the same, and settings renames no project; a test checks it.</div>
-        <div class="callout"><b>One version line.</b> <code>version=</code> in <code>gradle.properties</code> is what every publication carries.</div>
-        <div class="callout"><b>One <code>dokka(project(…))</code> line per module.</b> The script that assembles the project site, and a test, find the modules by the form of these lines.</div></div>
-      <div class="card ph2"><h3>Adding a project <small>what a new entry in settings also needs</small></h3>
-        <ol class="steps"><li>the project's folder and script</li><li>its line in the BOM's module lists</li><li>for a library, its <code>dokka(project(…))</code> line in the root script</li><li>for a library, its committed API dumps</li><li>for a library, its card on the landing page of the project site</li></ol></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -806,60 +762,810 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>Every fault is a build failure at configuration, with Gradle's message</li><li>A distribution that does not match its checksum is refused by the wrapper</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>include(…)</code>, the catalog and <code>version=</code> are the points a change goes through</li><li>Not a public API: it carries no stability tier</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>2 classes</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-        <span class="lbl">nonfunctional</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-      </div>
-      <ul><li><code>RepositoryContractTest</code> checks the project list, names and files, and that the root script and <code>SpartanBuild</code> name the same logo and stylesheet</li><li><code>ConfigurationCacheTest</code> checks that the configuration cache is stored and reused</li></ul></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Gradle 9.9.4 here; an including build needs Gradle 9.0.0 or newer on JDK 17 or newer</li><li>The version is <code>0.1.0-SNAPSHOT</code>; nothing is published</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>Projects are built in parallel</li><li>The configuration cache is on for this build's own runs</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close: Gradle owns its daemons</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>Nothing: the root project publishes no artifact</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-24</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="7"><span data-unit="done">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">closed</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">G4: Input and the platform contracts</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">G6: Audio (audio-core and audio-desktop)</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/9" target="_blank" rel="noopener">#9</a><span><a data-board="9">G7: Release 0.1.0</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">3 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-24</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Adopt the organization's Dokka and project site standard</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — its section 5 describes this system</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md" target="_blank" rel="noopener">README</a> — how to build, and how another build includes this one</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — adding a module, and the floor for an including build</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="3">#3</a>, <a data-issue="12">#12</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "build-definition",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › build-definition",
+    "name": "build-definition",
+    "function": "Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle 9.9.4 · JDK 21 toolchain**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "5 files", "note": "settings, root script, properties, catalog, wrapper properties"},
+    {"id": "projects", "label": "Projects", "value": "3", "note": "`graphics-bom`, `graphics-core`, `graphics-desktop`"},
+    {"id": "versions", "label": "Versions", "value": "9", "note": "in the catalog, with 8 libraries and 4 plugins"},
+    {"id": "plugins-hoisted", "label": "Plugins hoisted", "value": "4", "note": "each loaded once from the root script"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "Gradle runs the build; it starts none of its own"},
+    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "touching this system · 2026-12-24"}
+  ],
+  "sides": {
+    "server": "settings and root script",
+    "client": "versions and properties",
+    "wire": "wrapper",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of build-definition",
+      "map": {
+        "h": 416,
+        "lanes": [
+          {"id": "what-is-built", "text": "WHAT IS BUILT", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "which-versions", "text": "WHICH VERSIONS", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "which-gradle", "text": "WHICH GRADLE", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "settings",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 204,
+            "t": "settings.gradle.kts",
+            "s": "project list, plugin builds, repositories",
+            "d": {
+              "role": "Names the build SpartanGraphics, includes build-logic as a plugin build and the three projects, and declares Maven Central for their dependencies.",
+              "vis": "read first by every invocation",
+              "files": ["settings.gradle.kts"]
+            },
+            "container": true
+          },
+          {
+            "id": "includeLogic",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "pluginManagement",
+            "s": "includeBuild(\"build-logic\")",
+            "d": {
+              "role": "Includes build-logic as a plugin build, so it supplies the convention plugins and offers no dependency substitution to a consumer's composite.",
+              "vis": "settings block",
+              "files": ["settings.gradle.kts"]
+            }
+          },
+          {
+            "id": "foojay",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "foojay resolver 1.0.0",
+            "s": "provisions the JDK 21 toolchain",
+            "d": {
+              "role": "The toolchain resolver. Its version is the one written outside the catalog, because a settings plugin cannot read the catalog.",
+              "vis": "settings plugin",
+              "files": ["settings.gradle.kts"]
+            }
+          },
+          {
+            "id": "include",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 204,
+            "w": 276,
+            "h": 44,
+            "t": "include(…)",
+            "s": "graphics-bom · graphics-core · graphics-desktop",
+            "d": {
+              "role": "The project list. A folder's name is its Gradle project name and its artifact id.",
+              "vis": "settings statement",
+              "files": ["settings.gradle.kts"]
+            }
+          },
+          {
+            "id": "root",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 274,
+            "w": 300,
+            "h": 100,
+            "t": "build.gradle.kts",
+            "s": "holds no source; hoists plugins, aggregates docs",
+            "d": {
+              "role": "The root script. It loads the plugins every module uses and aggregates the modules' API documentation into one reference, with its logo, stylesheet and footer; it publishes nothing.",
+              "vis": "root project",
+              "files": ["build.gradle.kts"]
+            },
+            "container": true
+          },
+          {
+            "id": "hoist",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 318,
+            "w": 276,
+            "h": 44,
+            "t": "plugins { } hoist",
+            "s": "Kotlin ×2, vanniktech: apply false · Dokka applied",
+            "d": {
+              "role": "Loads the two Kotlin plugins, vanniktech and Dokka once into the root classpath, from the catalog aliases, so every project shares one copy of each. Dokka is applied, because the root is the aggregate.",
+              "vis": "plugins block",
+              "files": ["build.gradle.kts"]
+            }
+          },
+          {
+            "id": "catalog",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 152,
+            "t": "gradle/libs.versions.toml",
+            "s": "9 versions · 8 libraries · 4 plugins",
+            "d": {
+              "role": "The one place a version is written, foojay's excepted. The root script and build-logic read the same aliases, so they cannot load different plugin versions.",
+              "vis": "version catalog libs",
+              "files": ["gradle/libs.versions.toml"]
+            },
+            "container": true
+          },
+          {
+            "id": "floor",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "kotlin-floor = 2.2.0",
+            "s": "the stdlib pin; language level 2.2 follows from it",
+            "d": {
+              "role": "The consumer floor: the Kotlin standard library a consumer is asked for, and the source of the language and API level.",
+              "vis": "catalog entry",
+              "files": ["gradle/libs.versions.toml"]
+            }
+          },
+          {
+            "id": "kotlin",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "kotlin = 2.4.21",
+            "s": "the compiler and the Kotlin Gradle plugin",
+            "d": {"role": "The version of the Kotlin compiler and of both Kotlin plugins.", "vis": "catalog entry", "files": ["gradle/libs.versions.toml"]}
+          },
+          {
+            "id": "properties",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 222,
+            "w": 300,
+            "h": 164,
+            "t": "gradle.properties",
+            "s": "group, version and the runtime flags",
+            "d": {"role": "Project identity and the flags of this build's own runs.", "vis": "read by Gradle before any script", "files": ["gradle.properties"]},
+            "container": true
+          },
+          {
+            "id": "identity",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 266,
+            "w": 276,
+            "h": 44,
+            "t": "group and version",
+            "s": "io.github.spartanlaboratories · 0.1.0-SNAPSHOT",
+            "d": {
+              "role": "Gradle assigns both to every project before a script runs, so every publication, the BOM included, carries the one version line.",
+              "vis": "project properties",
+              "files": ["gradle.properties"]
+            }
+          },
+          {
+            "id": "flags",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 318,
+            "w": 276,
+            "h": 56,
+            "t": "runtime flags",
+            "s": ["configuration cache · parallel · build cache", "2 GB daemon heap"],
+            "d": {
+              "role": "Used when this build is the root of an invocation. A composite consumer that includes this build runs with its own flags.",
+              "vis": "org.gradle.* properties",
+              "files": ["gradle.properties"]
+            }
+          },
+          {
+            "id": "wrapper",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 56,
+            "t": "Gradle wrapper",
+            "s": ["9.9.4, the -bin distribution", "pinned by its SHA-256"],
+            "d": {
+              "role": "Downloads and starts the pinned Gradle for a contributor and for CI. The distribution is checked against its SHA-256.",
+              "vis": "gradlew · gradlew.bat",
+              "files": ["gradle/wrapper/gradle-wrapper.properties", "gradlew", "gradlew.bat"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "read-by-other-systems-settings", "mark": {"side": "server", "visibility": "public"}, "text": "read by other systems · settings and root script"},
+        {"id": "internal-settings-root-script", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · settings and root script"},
+        {"id": "read-by-other-systems-versions", "mark": {"side": "client", "visibility": "public"}, "text": "read by other systems · versions and properties"},
+        {"id": "internal-versions-properties", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · versions and properties"},
+        {"id": "read-by-other-systems-wrapper", "mark": {"side": "wire", "visibility": "public"}, "text": "read by other systems · wrapper"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "settings": "sg.definition.settings",
+        "includeLogic": "sg.definition.includeLogic",
+        "foojay": "sg.definition.foojay",
+        "include": "sg.definition.include",
+        "root": "sg.definition.root",
+        "hoist": "sg.definition.hoist",
+        "catalog": "sg.definition.catalog",
+        "floor": "sg.definition.floor",
+        "kotlin": "sg.definition.kotlin",
+        "properties": "sg.definition.properties",
+        "identity": "sg.definition.identity",
+        "flags": "sg.definition.flags",
+        "wrapper": "sg.definition.wrapper"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: its files are read by the processes below, which Gradle starts.",
+      "groups": [{"id": "versions-properties", "title": "versions and properties", "threads": ["Gradle daemon", "Kotlin daemon"]}],
+      "threads": [
+        {
+          "name": "Gradle daemon",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by the wrapper, when no compatible daemon is idle",
+          "runs": "The configuration of every project and the tasks asked for, projects in parallel.",
+          "sends": [],
+          "note": "Its heap is 2 GB, set by org.gradle.jvmargs; the configuration cache lets a repeated invocation skip configuration.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "evaluates the settings and scripts, then runs the tasks",
+          "shown": "Gradle daemon {kind|process}"
+        },
+        {
+          "name": "Kotlin daemon",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by the Kotlin Gradle plugin, at the first compile",
+          "runs": "Kotlin compilation of the modules.",
+          "sends": [],
+          "note": "It inherits org.gradle.jvmargs.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "compiles Kotlin, with the Gradle daemon's memory settings",
+          "shown": "Kotlin daemon {kind|process}"
+        }
+      ],
+      "legend": [
+        {"id": "versions-properties", "mark": {"thread": "client"}, "text": "versions and properties"},
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Does the build configure?",
+      "lede": "Pick what holds; the path shows where a broken setup stops.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "configuration",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "checked while the build starts and is configured",
+          "controls": [
+            {"id": "sha", "label": "Checksum", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "kot", "label": "Kotlin hoisted", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "ver", "label": "One version source", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "dok", "label": "Dokka hoisted", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["./gradlew", "any task"]},
+            "sha": {"c": 1, "r": 0, "k": "d", "t": ["Gradle's checksum", "matches?"]},
+            "shaX": {"c": 1, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["wrapper refuses", "the download"]},
+            "kot": {"c": 2, "r": 0, "k": "d", "t": ["Kotlin plugins", "hoisted?"]},
+            "kotX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["configuration fails", "at vanniktech"]},
+            "ver": {"c": 3, "r": 0, "k": "d", "t": ["no version named", "elsewhere?"]},
+            "verX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["plugin already on", "the classpath"]},
+            "dok": {"c": 4, "r": 0, "k": "d", "t": ["Dokka line", "present?"]},
+            "dokX": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["root script does", "not compile"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["build", "configured"]}
+          },
+          "edges": [
+            ["IN", "sha"],
+            ["sha", "shaX", "no"],
+            ["sha", "kot", "yes"],
+            ["kot", "kotX", "no"],
+            ["kot", "ver", "yes"],
+            ["ver", "verX", "no"],
+            ["ver", "dok", "yes"],
+            ["dok", "dokX", "no"],
+            ["dok", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"sha": "y", "kot": "y", "ver": "y", "dok": "y"},
+              "path": ["IN", "sha", "kot", "ver", "dok", "OK"],
+              "outcome": "Every project is configured with one copy of each plugin.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"sha": "y", "kot": "y", "ver": "y", "dok": "n"},
+              "path": ["IN", "sha", "kot", "ver", "dok", "dokX"],
+              "outcome": "The root script's dokka block needs the plugin applied on the root.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"sha": "y", "kot": "y", "ver": "n"},
+              "path": ["IN", "sha", "kot", "ver", "verX"],
+              "outcome": "Naming a plugin version outside the catalog fails: the plugin is already on the classpath with an unknown version.",
+              "irrelevant": ["dok"]
+            },
+            {
+              "id": "y-n",
+              "when": {"sha": "y", "kot": "n"},
+              "path": ["IN", "sha", "kot", "kotX"],
+              "outcome": "vanniktech's plugin cannot reach the Kotlin plugin classes, and its message says to apply both from the root.",
+              "irrelevant": ["ver", "dok"]
+            },
+            {
+              "id": "n",
+              "when": {"sha": "n"},
+              "path": ["IN", "sha", "shaX"],
+              "outcome": "The wrapper compares the distribution with its SHA-256 and stops.",
+              "irrelevant": ["kot", "ver", "dok"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "One invocation, from wrapper to projects",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "wrapper", "n": "wrapper", "side": "wire"},
+          {"id": "settings", "n": "settings", "side": "server"},
+          {"id": "build-logic", "n": "build-logic", "side": "external"},
+          {"id": "gradle-properties", "n": "gradle.properties", "side": "client"},
+          {"id": "root-script", "n": "root script", "side": "server"},
+          {"id": "modules", "n": "modules", "side": "external"}
+        ],
+        "steps": [
+          {"id": "gradlew-build", "from": "contributor", "to": "wrapper", "label": "./gradlew build", "n": "The contributor runs the wrapper."},
+          {"id": "start-9-9-4", "from": "wrapper", "to": "settings", "label": "start 9.9.4", "n": "The wrapper starts the pinned Gradle on the settings."},
+          {
+            "id": "includebuild",
+            "from": "settings",
+            "to": "build-logic",
+            "label": "includeBuild",
+            "n": "The plugin build is included, so its convention plugins can be found by id."
+          },
+          {
+            "id": "foojay-repositories",
+            "from": "settings",
+            "to": "settings",
+            "label": "foojay, repositories",
+            "n": "The toolchain resolver is applied and Maven Central declared.",
+            "self": true
+          },
+          {
+            "id": "include-three-projects",
+            "from": "settings",
+            "to": "settings",
+            "label": "include three projects",
+            "n": "The project list is fixed here.",
+            "self": true
+          },
+          {
+            "id": "group-version",
+            "from": "gradle-properties",
+            "to": "modules",
+            "label": "group and version",
+            "n": "Gradle assigns both to every project before any script runs."
+          },
+          {
+            "id": "hoist-four-plugins",
+            "from": "root-script",
+            "to": "root-script",
+            "label": "hoist four plugins",
+            "n": "The versions come from the catalog aliases.",
+            "self": true
+          },
+          {
+            "id": "one-shared-copy",
+            "from": "root-script",
+            "to": "modules",
+            "label": "one shared copy",
+            "n": "Each module's convention applies the plugins with no version."
+          }
+        ],
+        "phases": [
+          {"id": "start", "label": "START", "from": "gradlew-build", "to": "start-9-9-4"},
+          {"id": "settings", "label": "SETTINGS", "from": "includebuild", "to": "include-three-projects"},
+          {"id": "projects", "label": "PROJECTS", "from": "group-version", "to": "one-shared-copy"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What happens in which order, and the rules a change to these files must keep.",
+      "cards": [
+        {
+          "id": "configuration-order",
+          "title": "Configuration order",
+          "sub": "one invocation",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "wrapper-checks-starts-gradle", "text": "wrapper checks and starts Gradle"},
+                {"id": "gradle-properties-is-read", "text": "`gradle.properties` is read"},
+                {"id": "settings-build-logic-foojay-repositories", "text": "settings: `build-logic`, foojay, repositories, projects"},
+                {"id": "root-script-plugins-then-documentation", "text": "root script: plugins, then the documentation aggregate"},
+                {"id": "module-scripts-apply-their-convention", "text": "module scripts apply their convention"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "one-version-source-version-is",
+              "kind": "note",
+              "text": "**One version source.** A version is written in the catalog; foojay's is the only one outside it."
+            },
+            {
+              "id": "folder-project-artifact-three-names",
+              "kind": "note",
+              "text": "**Folder = project = artifact.** The three names are the same, and settings renames no project; a test checks it."
+            },
+            {
+              "id": "one-version-line-version-in",
+              "kind": "note",
+              "text": "**One version line.** `version=` in `gradle.properties` is what every publication carries."
+            },
+            {
+              "id": "one-dokka-project-line-per",
+              "kind": "note",
+              "text": "**One `dokka(project(…))` line per module.** The script that assembles the project site, and a test, find the modules by the form of these lines."
+            }
+          ]
+        },
+        {
+          "id": "adding-project",
+          "title": "Adding a project",
+          "sub": "what a new entry in settings also needs",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "project-s-folder-script", "text": "the project's folder and script"},
+                {"id": "its-line-in-bom-s", "text": "its line in the BOM's module lists"},
+                {"id": "for-library-its-dokka-project", "text": "for a library, its `dokka(project(…))` line in the root script"},
+                {"id": "for-library-its-committed-api", "text": "for a library, its committed API dumps"},
+                {"id": "for-library-its-card-on", "text": "for a library, its card on the landing page of the project site"}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "every-fault-is-build-failure", "text": "Every fault is a build failure at configuration, with Gradle's message"},
+            {"id": "distribution-that-does-not-match", "text": "A distribution that does not match its checksum is refused by the wrapper"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "include-catalog-version-are-points", "text": "`include(…)`, the catalog and `version=` are the points a change goes through"},
+            {"id": "not-public-api-it-carries", "text": "Not a public API: it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "2 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [{"id": "integration", "name": "integration", "count": 1, "text": "1"}, {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}]
+        },
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "repositorycontracttest-checks-project-list-names",
+              "text": "`RepositoryContractTest` checks the project list, names and files, and that the root script and `SpartanBuild` name the same logo and stylesheet"
+            },
+            {
+              "id": "configurationcachetest-checks-that-configuration-cache",
+              "text": "`ConfigurationCacheTest` checks that the configuration cache is stored and reused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "gradle-9-9-4-here", "text": "Gradle 9.9.4 here; an including build needs Gradle 9.0.0 or newer on JDK 17 or newer"},
+            {"id": "version-is-0-1-0", "text": "The version is `0.1.0-SNAPSHOT`; nothing is published"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "projects-are-built-in-parallel", "text": "Projects are built in parallel"},
+            {"id": "configuration-cache-is-on-for", "text": "The configuration cache is on for this build's own runs"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-gradle-owns", "text": "Nothing to close: Gradle owns its daemons"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-root-project-publishes-no", "text": "Nothing: the root project publishes no artifact"}]}]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartangraphics-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G4: Input and the platform contracts",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G6: Audio (audio-core and audio-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "3-more-its-issues-touch", "kind": "text", "text": "3 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartangraphics-12",
+              "issue": 12,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "Adopt the organization's Dokka and project site standard",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "readme-how-to-build-how",
+              "text": "[README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md) — how to build, and how another build includes this one"
+            },
+            {
+              "id": "contributing-md-adding-module-floor",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — adding a module, and the floor for an including build"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -1178,8 +1884,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanGraphics";
-const SRC=REPO+"/blob/main/";
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1193,7 +1899,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"3":"../../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html","12":"../../plans/12-dokka-and-project-site/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1204,7 +1910,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1246,57 +1952,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{"server":"settings and root script","client":"versions and properties","wire":"wrapper","consumer":"the developer or a consumer's build","external":"outside the system"},
-  c4:{"settings":"sg.definition.settings","includeLogic":"sg.definition.includeLogic","foojay":"sg.definition.foojay","include":"sg.definition.include","root":"sg.definition.root","hoist":"sg.definition.hoist","catalog":"sg.definition.catalog","floor":"sg.definition.floor","kotlin":"sg.definition.kotlin","properties":"sg.definition.properties","identity":"sg.definition.identity","flags":"sg.definition.flags","wrapper":"sg.definition.wrapper"},
-  structure: {
-    h:416,
-    lanes:[["WHAT IS BUILT",30,40,"start"],["WHICH VERSIONS",350,40,"start"],["WHICH GRADLE",670,40,"start"]],
-    notes:[],
-    nodes:[
-      {"id":"settings","side":"server","vis":"pub","x":30,"y":56,"w":300,"h":204,"t":"settings.gradle.kts","s":"project list, plugin builds, repositories","d":{"role":"Names the build SpartanGraphics, includes build-logic as a plugin build and the three projects, and declares Maven Central for their dependencies.","vis":"read first by every invocation","files":["settings.gradle.kts"]},"container":true},
-      {"id":"includeLogic","side":"server","vis":"int","x":42,"y":100,"w":276,"h":44,"t":"pluginManagement","s":"includeBuild(\"build-logic\")","d":{"role":"Includes build-logic as a plugin build, so it supplies the convention plugins and offers no dependency substitution to a consumer's composite.","vis":"settings block","files":["settings.gradle.kts"]}},
-      {"id":"foojay","side":"server","vis":"int","x":42,"y":152,"w":276,"h":44,"t":"foojay resolver 1.0.0","s":"provisions the JDK 21 toolchain","d":{"role":"The toolchain resolver. Its version is the one written outside the catalog, because a settings plugin cannot read the catalog.","vis":"settings plugin","files":["settings.gradle.kts"]}},
-      {"id":"include","side":"server","vis":"int","x":42,"y":204,"w":276,"h":44,"t":"include(…)","s":"graphics-bom · graphics-core · graphics-desktop","d":{"role":"The project list. A folder's name is its Gradle project name and its artifact id.","vis":"settings statement","files":["settings.gradle.kts"]}},
-      {"id":"root","side":"server","vis":"pub","x":30,"y":274,"w":300,"h":100,"t":"build.gradle.kts","s":"holds no source; hoists plugins, aggregates docs","d":{"role":"The root script. It loads the plugins every module uses and aggregates the modules' API documentation into one reference, with its logo, stylesheet and footer; it publishes nothing.","vis":"root project","files":["build.gradle.kts"]},"container":true},
-      {"id":"hoist","side":"server","vis":"int","x":42,"y":318,"w":276,"h":44,"t":"plugins { } hoist","s":"Kotlin ×2, vanniktech: apply false · Dokka applied","d":{"role":"Loads the two Kotlin plugins, vanniktech and Dokka once into the root classpath, from the catalog aliases, so every project shares one copy of each. Dokka is applied, because the root is the aggregate.","vis":"plugins block","files":["build.gradle.kts"]}},
-      {"id":"catalog","side":"client","vis":"pub","x":350,"y":56,"w":300,"h":152,"t":"gradle/libs.versions.toml","s":"9 versions · 8 libraries · 4 plugins","d":{"role":"The one place a version is written, foojay's excepted. The root script and build-logic read the same aliases, so they cannot load different plugin versions.","vis":"version catalog libs","files":["gradle/libs.versions.toml"]},"container":true},
-      {"id":"floor","side":"client","vis":"int","x":362,"y":100,"w":276,"h":44,"t":"kotlin-floor = 2.2.0","s":"the stdlib pin; language level 2.2 follows from it","d":{"role":"The consumer floor: the Kotlin standard library a consumer is asked for, and the source of the language and API level.","vis":"catalog entry","files":["gradle/libs.versions.toml"]}},
-      {"id":"kotlin","side":"client","vis":"int","x":362,"y":152,"w":276,"h":44,"t":"kotlin = 2.4.21","s":"the compiler and the Kotlin Gradle plugin","d":{"role":"The version of the Kotlin compiler and of both Kotlin plugins.","vis":"catalog entry","files":["gradle/libs.versions.toml"]}},
-      {"id":"properties","side":"client","vis":"pub","x":350,"y":222,"w":300,"h":164,"t":"gradle.properties","s":"group, version and the runtime flags","d":{"role":"Project identity and the flags of this build's own runs.","vis":"read by Gradle before any script","files":["gradle.properties"]},"container":true},
-      {"id":"identity","side":"client","vis":"int","x":362,"y":266,"w":276,"h":44,"t":"group and version","s":"io.github.spartanlaboratories · 0.1.0-SNAPSHOT","d":{"role":"Gradle assigns both to every project before a script runs, so every publication, the BOM included, carries the one version line.","vis":"project properties","files":["gradle.properties"]}},
-      {"id":"flags","side":"client","vis":"int","x":362,"y":318,"w":276,"h":56,"t":"runtime flags","s":["configuration cache · parallel · build cache","2 GB daemon heap"],"d":{"role":"Used when this build is the root of an invocation. A composite consumer that includes this build runs with its own flags.","vis":"org.gradle.* properties","files":["gradle.properties"]}},
-      {"id":"wrapper","side":"wire","vis":"pub","x":670,"y":56,"w":300,"h":56,"t":"Gradle wrapper","s":["9.9.4, the -bin distribution","pinned by its SHA-256"],"d":{"role":"Downloads and starts the pinned Gradle for a contributor and for CI. The distribution is checked against its SHA-256.","vis":"gradlew · gradlew.bat","files":["gradle/wrapper/gradle-wrapper.properties","gradlew","gradlew.bat"]}}
-    ]
-  },
-  threads:{
-    "Gradle daemon":{"side":"client","kind":"process","daemon":false,"created":"by the wrapper, when no compatible daemon is idle","runs":"The configuration of every project and the tasks asked for, projects in parallel.","sends":[],"note":"Its heap is 2 GB, set by org.gradle.jvmargs; the configuration cache lets a repeated invocation skip configuration."},
-    "Kotlin daemon":{"side":"client","kind":"process","daemon":false,"created":"by the Kotlin Gradle plugin, at the first compile","runs":"Kotlin compilation of the modules.","sends":[],"note":"It inherits org.gradle.jvmargs."}
-  },
-  words:{sends:"Hands on"},
-  flows:[
-    {id:"main",label:"configuration",kicker:"DECISION PATH",runsOn:"",foot:"checked while the build starts and is configured",
-     controls:[{"key":"sha","label":"Checksum","def":"y","options":[["y","yes"],["n","no"]]},{"key":"kot","label":"Kotlin hoisted","def":"y","options":[["y","yes"],["n","no"]]},{"key":"ver","label":"One version source","def":"y","options":[["y","yes"],["n","no"]]},{"key":"dok","label":"Dokka hoisted","def":"y","options":[["y","yes"],["n","no"]]}],
-     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["./gradlew","any task"]},"sha":{"c":1,"r":0,"k":"d","t":["Gradle's checksum","matches?"]},"shaX":{"c":1,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["wrapper refuses","the download"]},"kot":{"c":2,"r":0,"k":"d","t":["Kotlin plugins","hoisted?"]},"kotX":{"c":2,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["configuration fails","at vanniktech"]},"ver":{"c":3,"r":0,"k":"d","t":["no version named","elsewhere?"]},"verX":{"c":3,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["plugin already on","the classpath"]},"dok":{"c":4,"r":0,"k":"d","t":["Dokka line","present?"]},"dokX":{"c":4,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["root script does","not compile"]},"OK":{"c":5,"r":0,"k":"t","lvl":"PASSES","status":"good","t":["build","configured"]}},
-     edges:[["IN","sha"],["sha","shaX","no"],["sha","kot","yes"],["kot","kotX","no"],["kot","ver","yes"],["ver","verX","no"],["ver","dok","yes"],["dok","dokX","no"],["dok","OK","yes"]],
-     rules(s){ const go={"IN":"sha","sha":["sha",{"n":"shaX","y":"kot"}],"kot":["kot",{"n":"kotX","y":"ver"}],"ver":["ver",{"n":"verX","y":"dok"}],"dok":["dok",{"n":"dokX","y":"OK"}]}, out={"shaX":"The wrapper compares the distribution with its SHA-256 and stops.","kotX":"vanniktech's plugin cannot reach the Kotlin plugin classes, and its message says to apply both from the root.","verX":"Naming a plugin version outside the catalog fails: the plugin is already on the classpath with an unknown version.","dokX":"The root script's dokka block needs the plugin applied on the root.","OK":"Every project is configured with one copy of each plugin."}, used=new Set(), path=["IN"]; let n="IN";
-       while(go[n]){ const g=go[n]; if(typeof g==="string") n=g; else { used.add(g[0]); n=g[1][s[g[0]]]; } path.push(n); }
-       return {path,outcome:out[n],irrelevant:this.controls.map(c=>c.key).filter(k=>!used.has(k))}; }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{"n":"contributor","side":"consumer"},{"n":"wrapper","side":"wire"},{"n":"settings","side":"server"},{"n":"build-logic","side":"external"},{"n":"gradle.properties","side":"client"},{"n":"root script","side":"server"},{"n":"modules","side":"external"}],
-    phases:[["START",0,1],["SETTINGS",2,4],["PROJECTS",5,7]],
-    steps:[
-      {"f":0,"t":1,"l":"./gradlew build","n":"The contributor runs the wrapper."},
-      {"f":1,"t":2,"l":"start 9.9.4","n":"The wrapper starts the pinned Gradle on the settings."},
-      {"f":2,"t":3,"l":"includeBuild","n":"The plugin build is included, so its convention plugins can be found by id."},
-      {"f":2,"t":2,"l":"foojay, repositories","n":"The toolchain resolver is applied and Maven Central declared.","self":true},
-      {"f":2,"t":2,"l":"include three projects","n":"The project list is fixed here.","self":true},
-      {"f":4,"t":6,"l":"group and version","n":"Gradle assigns both to every project before any script runs."},
-      {"f":5,"t":5,"l":"hoist four plugins","n":"The versions come from the catalog aliases.","self":true},
-      {"f":5,"t":6,"l":"one shared copy","n":"Each module's convention applies the plugins with no version."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -2520,7 +3176,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });
