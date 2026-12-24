@@ -9,8 +9,12 @@ artifacts. It has no knowledge of GameTools or of any game.
 **Status: pre-release, `0.1.0-SNAPSHOT`.** The build, its checks and its publishing setup are in place, and the
 modules hold no Kotlin source yet. The basic types, the camera, shapes, input, the desktop renderer and audio arrive
 in the Phase 1 stages of the [roadmap](docs/roadmap/vision-and-roadmap.md). Every version bump that reaches `main` is
-released to Maven Central automatically; the first release, `0.1.0`, comes at the end of Phase 1. Nothing is published
-yet.
+released to Maven Central automatically; the first release, `0.1.0`, comes at the end of Phase 1. Nothing is on Maven
+Central yet.
+
+The [project site](https://spartanlaboratories.github.io/SpartanGraphics/) presents the library. The
+[API reference](https://spartanlaboratories.github.io/SpartanGraphics/api/) on it is still empty: the modules have no
+public declarations yet.
 
 ## Modules
 
@@ -46,7 +50,8 @@ pins Gradle 9.9.4.
 ./gradlew check :build-logic:test "-PtestSet=component,deterministic" # the pre-commit run (the gating set)
 ./gradlew updateKotlinAbi                                             # after an intended public-API change; commit
                                                                       # the dump diff
-./gradlew :dokkaGeneratePublicationHtml                               # the API site, in build/dokka/html/
+./gradlew :dokkaGeneratePublicationHtml                               # the API site, in build/dokka/html/; each push
+                                                                      # to main publishes it with the project site
 ```
 
 Tests live in `com.spartanlabs.testing.<set>.<production package>`, one package segment per set: `component`,

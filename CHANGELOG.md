@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 [versioning scheme](https://github.com/SpartanLaboratories/.github/blob/main/policy/version/README.md),
 `Major.Feature.MinorChange`, with a trailing letter for a bug-fix release. Every artifact (`graphics-core`,
 `graphics-desktop`, `graphics-bom`) is released together on one version. Every version bump that reaches `main` is
-released to Maven Central automatically and tagged; nothing is published yet.
+released to Maven Central automatically and tagged; nothing is on Maven Central yet.
 
 ## [Unreleased]
 
@@ -36,12 +36,16 @@ released to Maven Central automatically and tagged; nothing is published yet.
   TestKit builds of a mutated copy of this build, and a Gradle 9.0.0 consumer of the composite.
 - Publishing set up with the vanniktech Maven publish plugin for the Central Portal, with signing, in the shape of
   GeneralTools'. Every version bump that reaches `main` is released automatically with
-  `publishAndReleaseToMavenCentral`; signing keys and Central Portal credentials never enter CI. Nothing is published
-  yet.
+  `publishAndReleaseToMavenCentral`; signing keys and Central Portal credentials never enter CI. Nothing is on Maven
+  Central yet.
 - GitHub Actions: `Build (windows-latest)`, `Compile (ubuntu-latest)`, `Compile (macos-latest)` and
   `build-logic (TestKit)` on every pull request; a pull request that changes only documentation has all four jobs
-  skipped, and they report success.
+  skipped, and they report success. A change to `docs/brand/` or `docs/dokka/` does not count as documentation (#12).
 - Repository documents: the root `README.md`, a `README.md` per module, `CONTRIBUTING.md` (supplementing the
   organisation's guide and pointing to its coding rules) and this changelog.
+- The project site (#12), <https://spartanlaboratories.github.io/SpartanGraphics/>: a landing page, with the API
+  reference under `/api/`. Each push to `main` publishes it to GitHub Pages.
+- The Spartan Laboratories logo and stylesheet (#12) on the API reference and in the javadoc jars. A module's javadoc
+  jars stay empty until it has a public declaration.
 
 [Unreleased]: https://github.com/SpartanLaboratories/SpartanGraphics/commits/main

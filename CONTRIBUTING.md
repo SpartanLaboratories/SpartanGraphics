@@ -354,4 +354,4 @@ In this repository:
   publishing machine.
 - G1 releases nothing. The first release is `0.1.0`, whose tag style is settled then (the repository has no tags yet).
   It replaces the landing page's pre-release wording, which `website/README.md` lists, and adds this library's card to
-  the organization's page.
+  the organization's page, whose source is [OrganizationPage](https://github.com/SpartanLaboratories/OrganizationPage).
