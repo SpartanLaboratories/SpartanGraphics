@@ -72,8 +72,8 @@ public abstract class VerifyDokkaSourceSets : DefaultTask() {
 }
 
 /**
- * Applies Dokka to a Kotlin library module and configures it: JDK level, source links, the module footer, the
- * `verifyDokkaSourceSets` guard and the `javadocJars` lifecycle task. Call it once per project, from
+ * Applies Dokka to a Kotlin library module and configures it: JDK level, source links, the theme (stylesheet, logo,
+ * footer), the `verifyDokkaSourceSets` guard and the `javadocJars` lifecycle task. Call it once per project, from
  * `withPlugin(<kotlin plugin>)`, never for the BOM.
  *
  * `check`, `dokkaGenerateModuleHtml` (what the root aggregate consumes) and `dokkaGeneratePublicationHtml` (what every
@@ -102,6 +102,8 @@ internal fun Project.configureDokka() {
     dokka.dokkaPublications.configureEach { failOnWarning.set(true) }
     // Module pages render with their OWN html configuration; the root block only styles the aggregate pages.
     dokka.pluginsConfiguration.withType<DokkaHtmlPluginParameters>().configureEach {
+        customStyleSheets.from(repositoryRoot.file(SpartanBuild.DOKKA_STYLESHEET_PATH))
+        customAssets.from(repositoryRoot.file(SpartanBuild.BRAND_LOGO_PATH))
         footerMessage.set(SpartanBuild.DOKKA_FOOTER)
     }
 
