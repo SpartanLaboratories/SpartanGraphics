@@ -1,8 +1,8 @@
 {
   "slug": "spartangraphics",
   "version": null,
-  "asIs": {"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},
-  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "85c8440"},
-  "written": {"sha": "85c8440"},
-  "consumers": {"computed": {"sha": "85c8440", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:01:08Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
+  "asIs": {"ref": "main", "sha": "54c1f62", "date": "2026-12-24T14:35:24Z"},
+  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "54c1f62"},
+  "written": {"sha": "54c1f62"},
+  "consumers": {"computed": {"sha": "54c1f62", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:57:02Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
 }

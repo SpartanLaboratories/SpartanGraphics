@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>convention-layer · SpartanGraphics</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -502,15 +502,15 @@ footer code{color:var(--ink-2)}
 span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 /* the slots' CSS (verify/slots.json), each owned by one job */
 /* slot s51 begin */
-/* The public surface's Tab (its script's slot): the counts as filter Chips; the seams, one Row each (its supplied implementations, its Card with
+/* The public surface's Tab (its script's slot): the counts as filter ToggleButtons; the seams, one Row each (its supplied implementations, its Card with
    two neutral tier Badges, the members it is passed to), drawn in SVG and stacked as Cards under 760 px; every public declaration, one Row
    each, a Card per Row under 760 px. Tiers are never coloured; a Row's colour (--sc) is its component's side or its part's colour. */
-#slot-s55 .filter-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
-#slot-s55 .filter-chip{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
-#slot-s55 .filter-chip b{color:var(--ink);font-weight:700}
-#slot-s55 .filter-chip:hover{border-color:var(--ink-2)}
-#slot-s55 .filter-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#slot-s55 .filter-chip[aria-pressed="true"] b{color:var(--bg)}
+#slot-s55 .surface-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+#slot-s55 .filter-togglebutton{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#slot-s55 .filter-togglebutton b{color:var(--ink);font-weight:700}
+#slot-s55 .filter-togglebutton:hover{border-color:var(--ink-2)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"] b{color:var(--bg)}
 #slot-s55 .fact-label{font:12px/1.2 var(--mono);padding:6px 4px;color:var(--ink-2);overflow-wrap:anywhere}
 #slot-s55 .fact-label b{color:var(--ink)}
 #slot-s55 .fact-label.gap-label{font-style:italic;color:var(--muted)}
@@ -594,7 +594,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 #slot-s55 .legend i.seam-swatch{border-color:var(--ink-2);background:var(--surface-2);border-width:2px}
 #slot-s55 .legend i.fold-swatch{background:var(--surface-2)}
 #slot-s55 .legend svg.sample-arrow{flex:none}
-#slot-s55 .legend .filter-chip{cursor:default;padding:2px 6px}
+#slot-s55 .legend .filter-togglebutton{cursor:default;padding:2px 6px}
 #slot-s55 .legend .tier-text{font:11px var(--mono);color:var(--ink-2)}
 .inspector .tier-quote{margin:4px 0;padding:6px 8px;border-left:3px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--ink);border-radius:3px}
 .inspector .surface-list{margin:2px 0;padding-left:16px}
@@ -689,50 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › convention-layer</div>
-  <h1>convention-layer</h1>
-  <p class="function">Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Gradle Kotlin DSL · JVM</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">7 files</div><div class="s">2 library conventions, 3 helper files, 2 build scripts</div></div>
-  <div class="kpi-tile"><div class="l">Conventions</div><div class="v">2</div><div class="s">one per library kind: multiplatform and JVM</div></div>
-  <div class="kpi-tile"><div class="l">Bytecode</div><div class="v">JVM 21</div><div class="s">toolchain and target, declared on the variants</div></div>
-  <div class="kpi-tile"><div class="l">Consumer floor</div><div class="v">Kotlin 2.2</div><div class="s">language and API level, stdlib 2.2.0</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">its code runs while Gradle configures a project</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">1</div><div class="s">touching this system · 2026-12-24</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role and files, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of convention-layer"></svg>
-    <div class="legend"><span><i class="pub srv"></i>applied or called by other systems · convention plugins</span><span><i class="srv"></i>internal · convention plugins</span><span><i class="pub cli"></i>applied or called by other systems · helpers</span><span><i class="cli"></i>internal · helpers</span><span><i class="wir"></i>internal · plugin build</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -745,59 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>What runs, and where</h2>
-    <p class="lede">The system starts no thread: its plugins run on the thread that configures the project.</p>
-    <div class="threads">
-      <div class="tside"><h3>convention plugins</h3>
-        <div class="thread server" data-t="project configuration" tabindex="0" role="button"><span class="n">project configuration <span class="k">Gradle phase</span></span><span class="pill eager">at configuration</span><span class="r">runs the convention script once per module that applies it</span></div>
-      </div>
-      <div class="tside"><h3>plugin build</h3>
-        <div class="thread wire" data-t="compile build-logic" tabindex="0" role="button"><span class="n">compile build-logic <span class="k">Gradle tasks</span></span><span class="pill cond">if changed</span><span class="r">compiles the plugins with Gradle's embedded Kotlin</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>convention plugins</span><span><i class="bw"></i>plugin build</span><span><span class="pill eager">at configuration</span>runs whenever Gradle configures the project</span><span><span class="pill cond">if …</span>only under the condition it names</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Is the consumer floor usable?</h2>
-    <p class="lede">Pick the state of the catalog; the path shows which message a contributor meets.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
+    <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>Applying a library convention</h2>
-    <p class="lede">Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">What a convention sets up, in order, and the rules it keeps for every module.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>What applying a convention does <small>both library kinds</small></h3>
-        <ol class="steps"><li>Kotlin plugin and publishing convention</li><li>API guard</li><li>JDK 21 toolchain</li><li>language, API and JVM level</li><li>dependencies per source set or configuration</li><li>test sets and JUnit Platform</li></ol></div>
-      <div class="card ph2"><h3>Rules</h3>
-
-        <div class="callout"><b>No version on a plugin request.</b> The root script loaded each plugin once; a version here fails or splits the classpath.</div>
-        <div class="callout"><b>The floor is written once.</b> The stdlib pin and the language level both come from <code>kotlin-floor</code>.</div>
-        <div class="callout"><b>One library convention per module.</b> The BOM's coverage check reports a module that applies both.</div>
-        <div class="callout"><b>Four constants are written elsewhere too.</b> The documentation's footer, stylesheet and logo stand in the root script as well, and the JVM level in both workflows. Change each with its twins.</div></div>
-      <div class="card ph2"><h3>What a module still declares <small>nothing else</small></h3>
-        <ol class="steps"><li>the convention's id</li><li>its POM name and description</li><li>its <code>api</code> edges to other modules</li></ol></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -808,58 +762,723 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>A bad catalog entry is a <code>GradleException</code> naming the file, table and alias</li><li>The pure floor parser returns <code>kotlin.Result</code>; one place turns its failure into the exception</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>spartangraphics.kmp-library</code> and <code>spartangraphics.jvm-library</code>, applied by id in this repository only</li><li>Internal code: it carries no stability tier</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>4 classes</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-        <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-        <span class="lbl">e2e</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-      </div>
-      <ul><li><code>CatalogTest</code>, <code>KotlinFloorTest</code>, <code>CompilerContractTest</code> and <code>CompositeConsumerFloorTest</code></li><li><code>RepositoryContractTest</code>, counted under build-definition, holds the paths of the logo and the stylesheet equal to the root script's</li><li><span class="gap">No test holds the footer or the workflows' JVM level equal</span></li></ul></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>A module's JVM consumers need Kotlin 2.1.20 or newer and JVM 21</li><li>A js consumer needs Kotlin 2.4, the compiler's own</li><li><code>build-logic</code> is not published</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li><code>SpartanBuild</code> is immutable</li><li>The helpers hold no state; each call configures the project it is given</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li><code>graphics-bom</code> as an api platform and <code>kotlin-stdlib</code> 2.2.0 as api, on every library</li><li>kotlin-logging 8.0.7 and, on the JVM, slf4j-api 2.0.20 at runtime only</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-24</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="1" data-total="7"><span data-unit="done">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">closed</span></span></li>
-          </ul>
-          <p class="more">6 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>1 open · 2026-12-24</small></h3>
-      <ul class="issues">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Adopt the organization's Dokka and project site standard</a></span><span class="tags"><span class="badge">open</span></span></li>
-      </ul></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — its section 5 describes this system</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — the module layout and adding a module</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="3">#3</a>, <a data-issue="12">#12</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "convention-layer",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › convention-layer",
+    "name": "convention-layer",
+    "function": "Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle Kotlin DSL · JVM**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "7 files", "note": "2 library conventions, 3 helper files, 2 build scripts"},
+    {"id": "conventions", "label": "Conventions", "value": "2", "note": "one per library kind: multiplatform and JVM"},
+    {"id": "bytecode", "label": "Bytecode", "value": "JVM 21", "note": "toolchain and target, declared on the variants"},
+    {"id": "consumer-floor", "label": "Consumer floor", "value": "Kotlin 2.2", "note": "language and API level, stdlib 2.2.0"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "its code runs while Gradle configures a project"},
+    {"id": "open-issues", "label": "Open issues", "value": "0", "note": "touching this system · 2026-12-24"}
+  ],
+  "sides": {
+    "server": "convention plugins",
+    "client": "helpers",
+    "wire": "plugin build",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of convention-layer",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "plugins-module-applies", "text": "PLUGINS A MODULE APPLIES", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "shared-values-helpers", "text": "SHARED VALUES AND HELPERS", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "build-that-compiles-them", "text": "THE BUILD THAT COMPILES THEM", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "kmp",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 152,
+            "t": "spartangraphics.kmp-library",
+            "s": "Kotlin Multiplatform: jvm and js on Node",
+            "d": {
+              "role": "Configures a multiplatform library: the jvm and js targets, the consumer floor, the source sets' dependencies, the API guard, the test sets and publishing.",
+              "vis": "plugin id",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]
+            },
+            "container": true
+          },
+          {
+            "id": "targets",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "targets",
+            "s": "jvm() · js { nodejs() } · no browser, no wasm",
+            "d": {
+              "role": "The jvm target states its JVM level as a variant attribute, so a consumer on an older JVM fails at dependency resolution.",
+              "vis": "kotlin block",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]
+            }
+          },
+          {
+            "id": "sourceSets",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "source-set dependencies",
+            "s": "common, jvm, js and the two test sets",
+            "d": {
+              "role": "The BOM, the stdlib floor and kotlin-logging in common code, slf4j on the JVM, the compiler's stdlib on js, and the test libraries.",
+              "vis": "kotlin block",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]
+            }
+          },
+          {
+            "id": "jvm",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 222,
+            "w": 300,
+            "h": 44,
+            "t": "spartangraphics.jvm-library",
+            "s": "java-library and Kotlin/JVM",
+            "d": {
+              "role": "Configures a JVM library with the same floor, JVM level, dependencies, API guard, test sets and publishing.",
+              "vis": "plugin id",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts"]
+            }
+          },
+          {
+            "id": "policy",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "SpartanBuild",
+            "s": "JVM level, test sets, BOM path, docs theme",
+            "d": {
+              "role": "Build policy that is not a version: the JVM level, the six test sets, the markers left out of the API dumps, the BOM's path, and the documentation's footer, stylesheet and logo.",
+              "vis": "internal object",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"]
+            }
+          },
+          {
+            "id": "catalogKt",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "Catalog.kt",
+            "s": "version(…) · library(…) · kotlinFloor()",
+            "d": {
+              "role": "The one place a catalog alias is looked up. A missing entry fails with the file, the table and the alias.",
+              "vis": "internal functions",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Catalog.kt"]
+            }
+          },
+          {
+            "id": "floorKt",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "Floor.kt",
+            "s": "parseKotlinFloor · applyFloor · applyJvmShape",
+            "d": {
+              "role": "Turns the catalog's floor into a Kotlin language level, and sets the JVM target and default-method shape.",
+              "vis": "internal functions",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Floor.kt"]
+            }
+          },
+          {
+            "id": "logicSettings",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "build-logic/settings.gradle.kts",
+            "s": "imports the root build's catalog",
+            "d": {
+              "role": "Creates the catalog libs from the root build's file, so both builds read one set of versions.",
+              "vis": "settings script",
+              "files": ["build-logic/settings.gradle.kts"]
+            }
+          },
+          {
+            "id": "logicBuild",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 114,
+            "w": 300,
+            "h": 56,
+            "t": "build-logic/build.gradle.kts",
+            "s": ["kotlin-dsl, four plugin markers", "and the wiring of the test tasks"],
+            "d": {
+              "role": "Compiles the conventions with Gradle's embedded Kotlin, with the four plugins' markers taken from the catalog.",
+              "vis": "build script",
+              "files": ["build-logic/build.gradle.kts"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {
+          "id": "applied-or-called-by-other",
+          "mark": {"side": "server", "visibility": "public"},
+          "text": "applied or called by other systems · convention plugins"
+        },
+        {"id": "internal-convention-plugins", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · convention plugins"},
+        {"id": "applied-or-called-by-other-2", "mark": {"side": "client", "visibility": "public"}, "text": "applied or called by other systems · helpers"},
+        {"id": "internal-helpers", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · helpers"},
+        {"id": "internal-plugin-build", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · plugin build"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "kmp": "sg.conventions.kmp",
+        "targets": "sg.conventions.targets",
+        "sourceSets": "sg.conventions.sourceSets",
+        "jvm": "sg.conventions.jvm",
+        "policy": "sg.conventions.policy",
+        "catalogKt": "sg.conventions.catalogKt",
+        "floorKt": "sg.conventions.floorKt",
+        "logicSettings": "sg.conventions.logicSettings",
+        "logicBuild": "sg.conventions.logicBuild"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: its plugins run on the thread that configures the project.",
+      "groups": [
+        {"id": "convention-plugins", "title": "convention plugins", "threads": ["project configuration"]},
+        {"id": "plugin-build", "title": "plugin build", "threads": ["compile build-logic"]}
+      ],
+      "threads": [
+        {
+          "name": "project configuration",
+          "side": "server",
+          "kind": "Gradle phase",
+          "daemon": false,
+          "created": "when Gradle evaluates a module's plugins block",
+          "runs": "The convention script and every helper it calls.",
+          "sends": [],
+          "note": "Skipped when a configuration cache entry is reused.",
+          "start": {"kind": "eager", "word": "at configuration"},
+          "short": "runs the convention script once per module that applies it",
+          "shown": "project configuration {kind|Gradle phase}"
+        },
+        {
+          "name": "compile build-logic",
+          "side": "wire",
+          "kind": "Gradle tasks",
+          "daemon": false,
+          "created": "before the including build is configured, when the sources or the Gradle version changed",
+          "runs": "Kotlin compilation of the convention scripts and helpers.",
+          "sends": [],
+          "note": "An including build compiles them with its own Gradle, which is why that Gradle must be 9.0.0 or newer.",
+          "start": {"kind": "cond", "word": "if changed"},
+          "short": "compiles the plugins with Gradle's embedded Kotlin",
+          "shown": "compile build-logic {kind|Gradle tasks}"
+        }
+      ],
+      "legend": [
+        {"id": "convention-plugins", "mark": {"thread": "server"}, "text": "convention plugins"},
+        {"id": "plugin-build", "mark": {"thread": "wire"}, "text": "plugin build"},
+        {
+          "id": "runs-whenever-gradle-configures-project",
+          "mark": {"start": "eager", "word": "at configuration"},
+          "text": "runs whenever Gradle configures the project"
+        },
+        {"id": "only-under-condition-it-names", "mark": {"start": "cond", "word": "if …"}, "text": "only under the condition it names"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Is the consumer floor usable?",
+      "lede": "Pick the state of the catalog; the path shows which message a contributor meets.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "the floor",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "Catalog.kt and Floor.kt, while a library module is configured",
+          "controls": [
+            {"id": "cat", "label": "Catalog", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "ent", "label": "Entry", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "num", "label": "Readable", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "kno", "label": "Known level", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["kotlinFloor()", "reads the catalog"]},
+            "cat": {"c": 1, "r": 0, "k": "d", "t": ["catalog libs", "registered?"]},
+            "catX": {"c": 1, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["No version catalog", "'libs'"]},
+            "ent": {"c": 2, "r": 0, "k": "d", "t": ["kotlin-floor", "entry there?"]},
+            "entX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["no [versions]", "entry"]},
+            "num": {"c": 3, "r": 0, "k": "d", "t": ["major.minor", "readable?"]},
+            "numX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["expected major", ".minor[.patch]"]},
+            "kno": {"c": 4, "r": 0, "k": "d", "t": ["known to the", "Kotlin plugin?"]},
+            "knoX": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["language level", "not known"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["language and", "API level 2.2"]}
+          },
+          "edges": [
+            ["IN", "cat"],
+            ["cat", "catX", "no"],
+            ["cat", "ent", "yes"],
+            ["ent", "entX", "no"],
+            ["ent", "num", "yes"],
+            ["num", "numX", "no"],
+            ["num", "kno", "yes"],
+            ["kno", "knoX", "no"],
+            ["kno", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"cat": "y", "ent": "y", "num": "y", "kno": "y"},
+              "path": ["IN", "cat", "ent", "num", "kno", "OK"],
+              "outcome": "The module compiles at language and API level 2.2 with stdlib 2.2.0.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"cat": "y", "ent": "y", "num": "y", "kno": "n"},
+              "path": ["IN", "cat", "ent", "num", "kno", "knoX"],
+              "outcome": "The Kotlin plugin on the classpath does not know that level, and the message says so.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"cat": "y", "ent": "y", "num": "n"},
+              "path": ["IN", "cat", "ent", "num", "numX"],
+              "outcome": "The parser's failure becomes a GradleException that names the catalog key and the expected form.",
+              "irrelevant": ["kno"]
+            },
+            {
+              "id": "y-n",
+              "when": {"cat": "y", "ent": "n"},
+              "path": ["IN", "cat", "ent", "entX"],
+              "outcome": "A GradleException names the file, the table and the alias.",
+              "irrelevant": ["num", "kno"]
+            },
+            {
+              "id": "n",
+              "when": {"cat": "n"},
+              "path": ["IN", "cat", "catX"],
+              "outcome": "A GradleException names the catalog and its file.",
+              "irrelevant": ["ent", "num", "kno"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "Applying a library convention",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "module-script", "n": "module script", "side": "consumer"},
+          {"id": "library-convention", "n": "library convention", "side": "server"},
+          {"id": "publishing", "n": "publishing", "side": "external"},
+          {"id": "catalog-kt", "n": "Catalog.kt", "side": "client"},
+          {"id": "floor-kt", "n": "Floor.kt", "side": "client"},
+          {"id": "kotlin-plugin", "n": "Kotlin plugin", "side": "external"}
+        ],
+        "steps": [
+          {"id": "apply-by-id", "from": "module-script", "to": "library-convention", "label": "apply by id", "n": "The one line a module script needs."},
+          {
+            "id": "apply-kotlin-plugin-no-version",
+            "from": "library-convention",
+            "to": "kotlin-plugin",
+            "label": "apply the Kotlin plugin, no version",
+            "n": "The root script loaded it once."
+          },
+          {
+            "id": "apply-publishing",
+            "from": "library-convention",
+            "to": "publishing",
+            "label": "apply publishing",
+            "n": "Coordinates, POM, signing and the artifact shape."
+          },
+          {
+            "id": "strict-explicit-api-abi-validation",
+            "from": "library-convention",
+            "to": "kotlin-plugin",
+            "label": "strict explicit API and ABI validation",
+            "n": "Through guardPublicApi()."
+          },
+          {"id": "jvm-21-toolchain", "from": "library-convention", "to": "kotlin-plugin", "label": "JVM 21 toolchain", "n": "From SpartanBuild.JVM_LEVEL."},
+          {"id": "kotlinfloor", "from": "library-convention", "to": "catalog-kt", "label": "kotlinFloor()", "n": "Reads kotlin-floor from the catalog."},
+          {"id": "parse-2-2-0", "from": "catalog-kt", "to": "floor-kt", "label": "parse 2.2.0", "n": "Gives language level 2.2."},
+          {
+            "id": "library-for-each-dependency",
+            "from": "library-convention",
+            "to": "catalog-kt",
+            "label": "library(…) for each dependency",
+            "n": "Every coordinate and version comes from the catalog."
+          },
+          {
+            "id": "configuretestsets-junit-platform",
+            "from": "library-convention",
+            "to": "library-convention",
+            "label": "configureTestSets(), JUnit Platform",
+            "n": "On every test task of the module.",
+            "self": true
+          }
+        ],
+        "phases": [
+          {"id": "apply", "label": "APPLY", "from": "apply-by-id", "to": "apply-publishing"},
+          {"id": "configure", "label": "CONFIGURE", "from": "strict-explicit-api-abi-validation", "to": "library-for-each-dependency"},
+          {"id": "tests", "label": "TESTS", "from": "configuretestsets-junit-platform", "to": "configuretestsets-junit-platform"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What a convention sets up, in order, and the rules it keeps for every module.",
+      "cards": [
+        {
+          "id": "what-applying-convention-does",
+          "title": "What applying a convention does",
+          "sub": "both library kinds",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "kotlin-plugin-publishing-convention", "text": "Kotlin plugin and publishing convention"},
+                {"id": "api-guard", "text": "API guard"},
+                {"id": "jdk-21-toolchain", "text": "JDK 21 toolchain"},
+                {"id": "language-api-jvm-level", "text": "language, API and JVM level"},
+                {"id": "dependencies-per-source-set-or", "text": "dependencies per source set or configuration"},
+                {"id": "test-sets-junit-platform", "text": "test sets and JUnit Platform"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "no-version-on-plugin-request",
+              "kind": "note",
+              "text": "**No version on a plugin request.** The root script loaded each plugin once; a version here fails or splits the classpath."
+            },
+            {
+              "id": "floor-is-written-once-stdlib",
+              "kind": "note",
+              "text": "**The floor is written once.** The stdlib pin and the language level both come from `kotlin-floor`."
+            },
+            {
+              "id": "one-library-convention-per-module",
+              "kind": "note",
+              "text": "**One library convention per module.** The BOM's coverage check reports a module that applies both."
+            },
+            {
+              "id": "four-constants-are-written-elsewhere",
+              "kind": "note",
+              "text": "**Four constants are written elsewhere too.** The documentation's footer, stylesheet and logo stand in the root script as well, and the JVM level in both workflows. Change each with its twins."
+            }
+          ]
+        },
+        {
+          "id": "what-module-still-declares",
+          "title": "What a module still declares",
+          "sub": "nothing else",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "convention-s-id", "text": "the convention's id"},
+                {"id": "its-pom-name-description", "text": "its POM name and description"},
+                {"id": "its-api-edges-to-other", "text": "its `api` edges to other modules"}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "bad-catalog-entry-is-gradleexception", "text": "A bad catalog entry is a `GradleException` naming the file, table and alias"},
+            {"id": "pure-floor-parser-returns-kotlin", "text": "The pure floor parser returns `kotlin.Result`; one place turns its failure into the exception"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "spartangraphics-kmp-library-spartangraphics-jvm",
+              "text": "`spartangraphics.kmp-library` and `spartangraphics.jvm-library`, applied by id in this repository only"
+            },
+            {"id": "internal-code-it-carries-no", "text": "Internal code: it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "4 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "component", "name": "component", "count": 1, "text": "1"},
+            {"id": "integration", "name": "integration", "count": 1, "text": "1"},
+            {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"},
+            {"id": "e2e", "name": "e2e", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "catalogtest-kotlinfloortest-compilercontracttest-compositeconsumerfloortest",
+              "text": "`CatalogTest`, `KotlinFloorTest`, `CompilerContractTest` and `CompositeConsumerFloorTest`"
+            },
+            {
+              "id": "repositorycontracttest-counted-under-build-definition",
+              "text": "`RepositoryContractTest`, counted under build-definition, holds the paths of the logo and the stylesheet equal to the root script's"
+            },
+            {"id": "no-test-holds-footer-or", "text": "{gap|No test holds the footer or the workflows' JVM level equal}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "module-s-jvm-consumers-need", "text": "A module's JVM consumers need Kotlin 2.1.20 or newer and JVM 21"},
+            {"id": "js-consumer-needs-kotlin-2", "text": "A js consumer needs Kotlin 2.4, the compiler's own"},
+            {"id": "build-logic-is-not-published", "text": "`build-logic` is not published"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "spartanbuild-is-immutable", "text": "`SpartanBuild` is immutable"},
+            {"id": "helpers-hold-no-state-each", "text": "The helpers hold no state; each call configures the project it is given"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "graphics-bom-as-api-platform", "text": "`graphics-bom` as an api platform and `kotlin-stdlib` 2.2.0 as api, on every library"},
+            {"id": "kotlin-logging-8-0-7", "text": "kotlin-logging 8.0.7 and, on the JVM, slf4j-api 2.0.20 at runtime only"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    }
+                  ]
+                },
+                {"id": "6-more-its-issues-touch", "kind": "text", "text": "6 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-module-layout-adding",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the module layout and adding a module"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -867,10 +1486,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "convention-layer",
   "version": null,
-  "asIs": {"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},
-  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "85c8440"},
-  "written": {"sha": "85c8440"},
-  "consumers": {"computed": {"sha": "85c8440", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:01:09Z", "inside": [{"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Applies, in graphics-core"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Applies, in graphics-desktop"}, {"slug": "build-definition", "element": "sg.definition", "status": "built", "rel": "Includes the build of"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests a copy of"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Apply a library convention of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "095ffaa", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Changes a shared value in"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "main", "sha": "54c1f62", "date": "2026-12-24T14:35:24Z"},
+  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "54c1f62"},
+  "written": {"sha": "54c1f62"},
+  "consumers": {"computed": {"sha": "54c1f62", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:57:03Z", "inside": [{"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Applies, in graphics-core"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Applies, in graphics-desktop"}, {"slug": "build-definition", "element": "sg.definition", "status": "built", "rel": "Includes the build of"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests a copy of"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Apply a library convention of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "9508c15", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Changes a shared value in"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "systemType": "build"
 }
 </script>
 
@@ -878,7 +1498,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // convention-layer — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -942,7 +1562,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.conventions "Components" "convention-layer as built at 85c8440." {
+        component sg.conventions "Components" "convention-layer as built at 54c1f62." {
             include *
             autoLayout tb
         }
@@ -985,6 +1605,8 @@ const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s
    system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
    here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
 const boardContent=(()=>{
+/* the form of the content this text draws (system/content.schema.json); a check reads it here, on the page */
+const FORM="state-board/2";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
 /* ----- A marked text ----- */
@@ -1043,7 +1665,7 @@ const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])
 const plainText=s=>wordsOf(parseText(s));
 /* ----- A decision path ----- */
 /* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
-const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.id]:o[0]}))),[{}]);
 const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
 const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
 /* ----- Links ----- */
@@ -1051,12 +1673,12 @@ const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
    board's is dashboard.html, any other's index.html */
 function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
 const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
-const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.slug}`;
 
 /* the parts of the board of content C, standing in the folder `dir` of its repository */
 function parts(C,dir){
   dir=dir==null?folderOf(C):dir;
-  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.id===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
   const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
   const maps={};
   /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
@@ -1101,11 +1723,11 @@ function parts(C,dir){
   /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
      scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
   const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
-  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.id===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
     return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
       +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
         return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
-      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.id)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
       +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
   const BLOCK={
     text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
@@ -1114,49 +1736,49 @@ function parts(C,dir){
     documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
     steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
     issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
-    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.id)}</li>`).join("")}</ol>`,
     table,bars,states,map};
-  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
-  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.id)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.id)}</div>`;
 
   /* ----- Legends ----- */
   const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
   const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
   /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
-  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.id}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
 
   /* ----- The Tabs ----- */
   const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
   const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
-  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
-  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.id)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.id);
   const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
   const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
   const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
-  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.id));
   const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
   const slots={
     header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
     figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
-    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.id==="c4"&&"model")} role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
     "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
     "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
     "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
     "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
-    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
-    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,id:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.id}" aria-labelledby="t-${t.id}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.id)}${legend(t,"all")}</section>`).join(""),
     guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
-  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.id?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
 
   /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
   const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
-  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
-  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.id===k);
+  const NONE=[{id:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{id:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
   const model={sides:C.sides,
     structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
     c4:tab("c4").elements||{},threads:lines,
-    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
-    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    flows:(tab("datagrams").flows||NONE).map(f=>{ return {...f,controls:f.controls.map(({id,...c})=>({key:id,...c})),paths:f.paths.map(({id,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({id,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({id,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
   /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
@@ -1164,7 +1786,7 @@ function parts(C,dir){
   return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
-return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+return {FORM,MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
 })();
 /* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
    its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
@@ -1176,8 +1798,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanGraphics";
-const SRC=REPO+"/blob/main/";
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1191,7 +1813,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"3":"../../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html","12":"../../plans/12-dokka-and-project-site/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1202,7 +1824,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1244,54 +1866,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{"server":"convention plugins","client":"helpers","wire":"plugin build","consumer":"the developer or a consumer's build","external":"outside the system"},
-  c4:{"kmp":"sg.conventions.kmp","targets":"sg.conventions.targets","sourceSets":"sg.conventions.sourceSets","jvm":"sg.conventions.jvm","policy":"sg.conventions.policy","catalogKt":"sg.conventions.catalogKt","floorKt":"sg.conventions.floorKt","logicSettings":"sg.conventions.logicSettings","logicBuild":"sg.conventions.logicBuild"},
-  structure: {
-    h:300,
-    lanes:[["PLUGINS A MODULE APPLIES",30,40,"start"],["SHARED VALUES AND HELPERS",350,40,"start"],["THE BUILD THAT COMPILES THEM",670,40,"start"]],
-    notes:[],
-    nodes:[
-      {"id":"kmp","side":"server","vis":"pub","x":30,"y":56,"w":300,"h":152,"t":"spartangraphics.kmp-library","s":"Kotlin Multiplatform: jvm and js on Node","d":{"role":"Configures a multiplatform library: the jvm and js targets, the consumer floor, the source sets' dependencies, the API guard, the test sets and publishing.","vis":"plugin id","files":["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]},"container":true},
-      {"id":"targets","side":"server","vis":"int","x":42,"y":100,"w":276,"h":44,"t":"targets","s":"jvm() · js { nodejs() } · no browser, no wasm","d":{"role":"The jvm target states its JVM level as a variant attribute, so a consumer on an older JVM fails at dependency resolution.","vis":"kotlin block","files":["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]}},
-      {"id":"sourceSets","side":"server","vis":"int","x":42,"y":152,"w":276,"h":44,"t":"source-set dependencies","s":"common, jvm, js and the two test sets","d":{"role":"The BOM, the stdlib floor and kotlin-logging in common code, slf4j on the JVM, the compiler's stdlib on js, and the test libraries.","vis":"kotlin block","files":["build-logic/src/main/kotlin/spartangraphics.kmp-library.gradle.kts"]}},
-      {"id":"jvm","side":"server","vis":"pub","x":30,"y":222,"w":300,"h":44,"t":"spartangraphics.jvm-library","s":"java-library and Kotlin/JVM","d":{"role":"Configures a JVM library with the same floor, JVM level, dependencies, API guard, test sets and publishing.","vis":"plugin id","files":["build-logic/src/main/kotlin/spartangraphics.jvm-library.gradle.kts"]}},
-      {"id":"policy","side":"client","vis":"pub","x":350,"y":56,"w":300,"h":44,"t":"SpartanBuild","s":"JVM level, test sets, BOM path, docs theme","d":{"role":"Build policy that is not a version: the JVM level, the six test sets, the markers left out of the API dumps, the BOM's path, and the documentation's footer, stylesheet and logo.","vis":"internal object","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"]}},
-      {"id":"catalogKt","side":"client","vis":"pub","x":350,"y":114,"w":300,"h":44,"t":"Catalog.kt","s":"version(…) · library(…) · kotlinFloor()","d":{"role":"The one place a catalog alias is looked up. A missing entry fails with the file, the table and the alias.","vis":"internal functions","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Catalog.kt"]}},
-      {"id":"floorKt","side":"client","vis":"int","x":350,"y":172,"w":300,"h":44,"t":"Floor.kt","s":"parseKotlinFloor · applyFloor · applyJvmShape","d":{"role":"Turns the catalog's floor into a Kotlin language level, and sets the JVM target and default-method shape.","vis":"internal functions","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Floor.kt"]}},
-      {"id":"logicSettings","side":"wire","vis":"int","x":670,"y":56,"w":300,"h":44,"t":"build-logic/settings.gradle.kts","s":"imports the root build's catalog","d":{"role":"Creates the catalog libs from the root build's file, so both builds read one set of versions.","vis":"settings script","files":["build-logic/settings.gradle.kts"]}},
-      {"id":"logicBuild","side":"wire","vis":"int","x":670,"y":114,"w":300,"h":56,"t":"build-logic/build.gradle.kts","s":["kotlin-dsl, four plugin markers","and the wiring of the test tasks"],"d":{"role":"Compiles the conventions with Gradle's embedded Kotlin, with the four plugins' markers taken from the catalog.","vis":"build script","files":["build-logic/build.gradle.kts"]}}
-    ]
-  },
-  threads:{
-    "project configuration":{"side":"server","kind":"Gradle phase","daemon":false,"created":"when Gradle evaluates a module's plugins block","runs":"The convention script and every helper it calls.","sends":[],"note":"Skipped when a configuration cache entry is reused."},
-    "compile build-logic":{"side":"wire","kind":"Gradle tasks","daemon":false,"created":"before the including build is configured, when the sources or the Gradle version changed","runs":"Kotlin compilation of the convention scripts and helpers.","sends":[],"note":"An including build compiles them with its own Gradle, which is why that Gradle must be 9.0.0 or newer."}
-  },
-  words:{sends:"Hands on"},
-  flows:[
-    {id:"main",label:"the floor",kicker:"DECISION PATH",runsOn:"",foot:"Catalog.kt and Floor.kt, while a library module is configured",
-     controls:[{"key":"cat","label":"Catalog","def":"y","options":[["y","yes"],["n","no"]]},{"key":"ent","label":"Entry","def":"y","options":[["y","yes"],["n","no"]]},{"key":"num","label":"Readable","def":"y","options":[["y","yes"],["n","no"]]},{"key":"kno","label":"Known level","def":"y","options":[["y","yes"],["n","no"]]}],
-     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["kotlinFloor()","reads the catalog"]},"cat":{"c":1,"r":0,"k":"d","t":["catalog libs","registered?"]},"catX":{"c":1,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["No version catalog","'libs'"]},"ent":{"c":2,"r":0,"k":"d","t":["kotlin-floor","entry there?"]},"entX":{"c":2,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["no [versions]","entry"]},"num":{"c":3,"r":0,"k":"d","t":["major.minor","readable?"]},"numX":{"c":3,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["expected major",".minor[.patch]"]},"kno":{"c":4,"r":0,"k":"d","t":["known to the","Kotlin plugin?"]},"knoX":{"c":4,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["language level","not known"]},"OK":{"c":5,"r":0,"k":"t","lvl":"PASSES","status":"good","t":["language and","API level 2.2"]}},
-     edges:[["IN","cat"],["cat","catX","no"],["cat","ent","yes"],["ent","entX","no"],["ent","num","yes"],["num","numX","no"],["num","kno","yes"],["kno","knoX","no"],["kno","OK","yes"]],
-     rules(s){ const go={"IN":"cat","cat":["cat",{"n":"catX","y":"ent"}],"ent":["ent",{"n":"entX","y":"num"}],"num":["num",{"n":"numX","y":"kno"}],"kno":["kno",{"n":"knoX","y":"OK"}]}, out={"catX":"A GradleException names the catalog and its file.","entX":"A GradleException names the file, the table and the alias.","numX":"The parser's failure becomes a GradleException that names the catalog key and the expected form.","knoX":"The Kotlin plugin on the classpath does not know that level, and the message says so.","OK":"The module compiles at language and API level 2.2 with stdlib 2.2.0."}, used=new Set(), path=["IN"]; let n="IN";
-       while(go[n]){ const g=go[n]; if(typeof g==="string") n=g; else { used.add(g[0]); n=g[1][s[g[0]]]; } path.push(n); }
-       return {path,outcome:out[n],irrelevant:this.controls.map(c=>c.key).filter(k=>!used.has(k))}; }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{"n":"module script","side":"consumer"},{"n":"library convention","side":"server"},{"n":"publishing","side":"external"},{"n":"Catalog.kt","side":"client"},{"n":"Floor.kt","side":"client"},{"n":"Kotlin plugin","side":"external"}],
-    phases:[["APPLY",0,2],["CONFIGURE",3,7],["TESTS",8,8]],
-    steps:[
-      {"f":0,"t":1,"l":"apply by id","n":"The one line a module script needs."},
-      {"f":1,"t":5,"l":"apply the Kotlin plugin, no version","n":"The root script loaded it once."},
-      {"f":1,"t":2,"l":"apply publishing","n":"Coordinates, POM, signing and the artifact shape."},
-      {"f":1,"t":5,"l":"strict explicit API and ABI validation","n":"Through guardPublicApi()."},
-      {"f":1,"t":5,"l":"JVM 21 toolchain","n":"From SpartanBuild.JVM_LEVEL."},
-      {"f":1,"t":3,"l":"kotlinFloor()","n":"Reads kotlin-floor from the catalog."},
-      {"f":3,"t":4,"l":"parse 2.2.0","n":"Gives language level 2.2."},
-      {"f":1,"t":3,"l":"library(…) for each dependency","n":"Every coordinate and version comes from the catalog."},
-      {"f":1,"t":1,"l":"configureTestSets(), JUnit Platform","n":"On every test task of the module.","self":true}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -1848,9 +2423,9 @@ sectionKeys();
 /* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
    A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
    far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
-function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.id===k), list=(L,f)=>L.map(f).join("<br>");
   const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
-  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.id), inn=m.lines.filter(l=>l.to===x.id);
     const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
       inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
@@ -2061,15 +2636,15 @@ const kdOf=r=>kindText(r.t)+(r.gated?" · gated":"")+(r.taken?" · of "+sysLabel
 /* ---------- the counts, each a filter ---------- */
 function countsHtml(M){
   const T=M.rows.filter(r=>!r.fn), F=M.rows.filter(r=>r.fn), n=k=>M.rows.filter(FILTERS[k]).length, typed=M.rows.filter(r=>!r.listed);
-  const chip=(k,c,label)=>`<button type="button" class="filter-chip" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
+  const count=(k,c,label)=>`<button type="button" class="filter-togglebutton" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
   const fact=(h,gap)=>`<span class="fact-label${gap?" gap-label":""}">${h}</span>`;
-  let h=chip("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
-  h+=chip("seams",n("seams"),n("seams")===1?"seam":"seams");
-  if(n("gated")) h+=chip("gated",n("gated"),"gated by an opt-in to extend");
-  if(n("sealed")) h+=chip("sealed",n("sealed"),"sealed");
-  if(n("dump")) h+=chip("dump",n("dump"),"in the ABI dump");
-  if(n("source")) h+=chip("source",n("source"),"source only, not in the dump");
-  if(n("unmarked")) h+=chip("unmarked",n("unmarked"),"tier not marked or not stated");
+  let h=count("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
+  h+=count("seams",n("seams"),n("seams")===1?"seam":"seams");
+  if(n("gated")) h+=count("gated",n("gated"),"gated by an opt-in to extend");
+  if(n("sealed")) h+=count("sealed",n("sealed"),"sealed");
+  if(n("dump")) h+=count("dump",n("dump"),"in the ABI dump");
+  if(n("source")) h+=count("source",n("source"),"source only, not in the dump");
+  if(n("unmarked")) h+=count("unmarked",n("unmarked"),"tier not marked or not stated");
   h+=fact(`a tier sentence on <b>${num(typed.filter(r=>fromOf(r.t)==="sentence").length)}</b> of ${num(typed.length)}`);
   const marked=typed.filter(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence").length; if(marked) h+=fact(`a tier read from a marker on <b>${num(marked)}</b>`);
   if(M.taken.length) h+=fact(`takes ${plural(M.taken.length,"seam")} of other systems`);
@@ -2154,7 +2729,7 @@ function legendHtml(M,bands,taken){
   if(M.rows.some(r=>NM.test(r.call||"")||NM.test(r.ext||""))) l.push(`<span><span class="tier-badge nm">? not marked</span> no tier stated in the code: never Stable Core by default; "? not stated": its sentence speaks of extending only</span>`);
   if(M.rows.some(r=>r.gaps.length)) l.push(`<span><i class="gapk">gap</i>italic, muted: what the build does not check</span>`);
   if(M.rows.some(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence")) l.push(`<span><span class="tier-text">Experimental<sup>*</sup></span> a tier read from a marker the code carries, not a KDoc sentence (the inspector names it)</span>`);
-  l.push(`<span><span class="filter-chip" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
+  l.push(`<span><span class="filter-togglebutton" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
   if(M.rows.some(r=>str(r.t.ref))) l.push(`<span>reference: the page in the generated reference, relative to its root${referenceSite()?" (the link on the counts line)":", which no registry entry records"}; not linked one by one</span>`);
   return `<div class="legend">${l.join("")}</div>`; }
 
@@ -2207,7 +2782,7 @@ const LEDE=KIND==="supersystem"?"One Row per seam across its parts: what impleme
 /* a surface the stamp could not read: one line with its reason, the Tab shown */
 const errorHtml=M=>`<p class="surface-error">not recorded at ${E(M.sha||"?")}: ${E(M.error)}</p><div class="legend"><span><i class="gapk">not recorded</i>italic, muted: the public surface could not be read at the stamp, so nothing else is drawn</span></div>`;
 function draw(el){ const M=model(); if(!M){ el.innerHTML=""; return; } wire(el); watchPanel(el); if(M.error){ el.innerHTML=errorHtml(M); return; } const bands=bandsOf(M), taken=takenBands(M);
-  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="filter-chips" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
+  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="surface-filters" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
 /* the component map's entry (hook structure-inspector): the public types the chosen component holds, each opening its entry on this Tab */
 const TAB="t-t6";
 function holds(n,t){ if(KIND==="supersystem") return !!n.sys&&t.system===n.sys; return nodeOf(t)===n||(!!t.file&&arr(n.d&&n.d.files).some(f=>endsAt(str(t.file),str(f)))); }
@@ -2515,7 +3090,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });

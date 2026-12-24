@@ -1,0 +1,641 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "repository-docs-and-rules",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › repository-docs-and-rules",
+    "name": "repository-docs-and-rules",
+    "function": "Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Markdown · Git and editor settings**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "7 files", "note": "4 documents and 3 rule files"},
+    {"id": "documents", "label": "Documents", "value": "4", "note": "`README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `website/README.md`"},
+    {"id": "rule-files", "label": "Rule files", "value": "3", "note": "`.gitattributes`, `.editorconfig`, `.gitignore`"},
+    {"id": "versions-listed", "label": "Versions listed", "value": "0", "note": "the changelog holds only its unreleased entries"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "nothing here runs"},
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "touching this system · 2026-12-24"}
+  ],
+  "sides": {
+    "server": "for a reader",
+    "client": "for a contributor",
+    "wire": "read by tools",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of repository-docs-and-rules",
+      "map": {
+        "h": 390,
+        "lanes": [
+          {"id": "for-reader", "text": "FOR A READER", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "for-contributor", "text": "FOR A CONTRIBUTOR", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "for-tools", "text": "FOR TOOLS", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "readme",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "README.md",
+            "s": "what it is, its modules, how to use it",
+            "d": {
+              "role": "The modules and their coordinates, what a consumer needs, how to build, how to use the build from another one, the project site and the roadmap.",
+              "vis": "root document",
+              "files": ["README.md"]
+            }
+          },
+          {
+            "id": "changelog",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "CHANGELOG.md",
+            "s": "Keep a Changelog · unreleased entries only",
+            "d": {"role": "What changed, version by version. A release takes its notes from here.", "vis": "root document", "files": ["CHANGELOG.md"]}
+          },
+          {
+            "id": "contributing",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 256,
+            "t": "CONTRIBUTING.md",
+            "s": "supplements the organization's guide",
+            "d": {
+              "role": "This repository's own facts, beside the organization's baseline and coding rules it links to.",
+              "vis": "root document",
+              "files": ["CONTRIBUTING.md"]
+            },
+            "container": true
+          },
+          {
+            "id": "build",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "build and test",
+            "s": "the commands, the test sets, the pre-commit run",
+            "d": {"role": "What to run, when, and what the six selectable sets and the gating set are.", "vis": "sections", "files": ["CONTRIBUTING.md"]}
+          },
+          {
+            "id": "extend",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "extend",
+            "s": "adding a module · recording an API change",
+            "d": {
+              "role": "Every place a new module is written in, its card on the landing page included, and how the API dumps are updated.",
+              "vis": "sections",
+              "files": ["CONTRIBUTING.md"]
+            }
+          },
+          {
+            "id": "ship",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 204,
+            "w": 276,
+            "h": 44,
+            "t": "CI, protection and releases",
+            "s": "the required checks, the version line",
+            "d": {
+              "role": "The jobs and which of them are required, how main is protected and the way out of a stuck check, and how a version bump is released.",
+              "vis": "sections",
+              "files": ["CONTRIBUTING.md"]
+            }
+          },
+          {
+            "id": "siteGuide",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 256,
+            "w": 276,
+            "h": 44,
+            "t": "project site",
+            "s": "the deployment and its repository setting",
+            "d": {
+              "role": "How the project site is assembled and published, the GitHub Pages setting it needs, and what to do when a deployment fails.",
+              "vis": "section",
+              "files": ["CONTRIBUTING.md"]
+            }
+          },
+          {
+            "id": "websiteReadme",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 326,
+            "w": 300,
+            "h": 44,
+            "t": "website/README.md",
+            "s": "the landing page, file by file",
+            "d": {
+              "role": "What each file of the project site is, what on the page goes out of date, its checks, and how to look at it locally. It is not published.",
+              "vis": "document beside the pages",
+              "files": ["website/README.md"]
+            }
+          },
+          {
+            "id": "attributes",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": ".gitattributes",
+            "s": "LF everywhere, CRLF for batch files",
+            "d": {
+              "role": "Line endings in every checkout, with rules of their own for gradlew, the API dumps and the Yarn lock.",
+              "vis": "read by Git",
+              "files": [".gitattributes"]
+            }
+          },
+          {
+            "id": "editor",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": ".editorconfig",
+            "s": "UTF-8, 120 columns, generated files untouched",
+            "d": {
+              "role": "Shared editor defaults. The API dumps and the Yarn lock are left exactly as their tools wrote them.",
+              "vis": "read by editors",
+              "files": [".editorconfig"]
+            }
+          },
+          {
+            "id": "ignore",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": ".gitignore",
+            "s": "build output out, the wrapper jar in",
+            "d": {
+              "role": "Keeps build output out of Git, and keeps the wrapper jar and source folders named build in.",
+              "vis": "read by Git",
+              "files": [".gitignore"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "read-by-people-or-tools", "mark": {"side": "server", "visibility": "public"}, "text": "read by people or tools · for a reader"},
+        {"id": "read-by-people-or-tools-2", "mark": {"side": "client", "visibility": "public"}, "text": "read by people or tools · for a contributor"},
+        {"id": "internal-for-contributor", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · for a contributor"},
+        {"id": "read-by-people-or-tools-3", "mark": {"side": "wire", "visibility": "public"}, "text": "read by people or tools · read by tools"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "readme": "sg.repoDocs.readme",
+        "changelog": "sg.repoDocs.changelog",
+        "contributing": "sg.repoDocs.contributing",
+        "build": "sg.repoDocs.build",
+        "extend": "sg.repoDocs.extend",
+        "ship": "sg.repoDocs.ship",
+        "siteGuide": "sg.repoDocs.siteGuide",
+        "websiteReadme": "sg.repoDocs.websiteReadme",
+        "attributes": "sg.repoDocs.attributes",
+        "editor": "sg.repoDocs.editor",
+        "ignore": "sg.repoDocs.ignore"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "Nothing here runs. These are the tools that read the files, and when.",
+      "groups": [{"id": "read-by-tools", "title": "read by tools", "threads": ["Git", "RepositoryContractTest"]}],
+      "threads": [
+        {
+          "name": "Git",
+          "side": "wire",
+          "kind": "tool",
+          "daemon": false,
+          "created": "at each checkout and commit",
+          "runs": ".gitattributes and .gitignore.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "applies line endings and ignore rules",
+          "shown": "Git {kind|tool}"
+        },
+        {
+          "name": "RepositoryContractTest",
+          "side": "wire",
+          "kind": "test class",
+          "daemon": false,
+          "created": "with :build-logic:integrationTest",
+          "runs": "Checks of the rules for the API dumps, the wrapper script, the Yarn lock and the wrapper jar.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "checks the attribute and ignore rules",
+          "shown": "RepositoryContractTest {kind|test class}"
+        }
+      ],
+      "legend": [
+        {"id": "read-by-tools", "mark": {"thread": "wire"}, "text": "read by tools"},
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which document answers it?",
+      "lede": "Pick the question; the path ends at the file to open.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "a question",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "the reader's choice",
+          "controls": [
+            {"id": "own", "label": "Subject", "def": "y", "options": [["y", "this repository"], ["n", "the coding rules"]]},
+            {"id": "chg", "label": "Time", "def": "y", "options": [["y", "now"], ["n", "what changed"]]},
+            {"id": "wrk", "label": "Purpose", "def": "y", "options": [["y", "to change it"], ["n", "to use it"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a question", "about the repository"]},
+            "own": {"c": 1, "r": 0, "k": "d", "t": ["about this", "repository?"]},
+            "ownX": {"c": 1, "r": 2, "k": "t", "lvl": "LINKED", "status": "neutral", "t": ["the organization's", "guide"]},
+            "chg": {"c": 2, "r": 0, "k": "d", "t": ["how it is now,", "not its changes?"]},
+            "chgX": {"c": 2, "r": 2, "k": "t", "lvl": "OPEN", "status": "good", "t": ["CHANGELOG.md"]},
+            "wrk": {"c": 3, "r": 0, "k": "d", "t": ["to change it,", "not to use it?"]},
+            "wrkX": {"c": 3, "r": 2, "k": "t", "lvl": "OPEN", "status": "good", "t": ["README.md"]},
+            "OK": {"c": 4, "r": 0, "k": "t", "lvl": "OPEN", "status": "good", "t": ["CONTRIBUTING.md"]}
+          },
+          "edges": [
+            ["IN", "own"],
+            ["own", "ownX", "no"],
+            ["own", "chg", "yes"],
+            ["chg", "chgX", "no"],
+            ["chg", "wrk", "yes"],
+            ["wrk", "wrkX", "no"],
+            ["wrk", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y",
+              "when": {"own": "y", "chg": "y", "wrk": "y"},
+              "path": ["IN", "own", "chg", "wrk", "OK"],
+              "outcome": "Commands, test sets, adding a module, the API dumps, CI, the project site and releases. website/README.md goes through the landing page itself.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"own": "y", "chg": "y", "wrk": "n"},
+              "path": ["IN", "own", "chg", "wrk", "wrkX"],
+              "outcome": "Modules, coordinates, what a consumer needs and how another build includes this one.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-n",
+              "when": {"own": "y", "chg": "n"},
+              "path": ["IN", "own", "chg", "chgX"],
+              "outcome": "One entry per change, under the version that brought it.",
+              "irrelevant": ["wrk"]
+            },
+            {
+              "id": "n",
+              "when": {"own": "n"},
+              "path": ["IN", "own", "ownX"],
+              "outcome": "CONTRIBUTING.md links to the organization's rules and does not copy them.",
+              "irrelevant": ["chg", "wrk"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "From the README to a commit",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "readme-md", "n": "README.md", "side": "server"},
+          {"id": "contributing-md", "n": "CONTRIBUTING.md", "side": "client"},
+          {"id": "organization-guide", "n": "organization guide", "side": "external"},
+          {"id": "gradle", "n": "Gradle", "side": "external"},
+          {"id": "git", "n": "Git", "side": "external"}
+        ],
+        "steps": [
+          {"id": "what-is-this", "from": "contributor", "to": "readme-md", "label": "what is this?", "n": "The modules and how to build."},
+          {"id": "how-do-i-contribute", "from": "readme-md", "to": "contributing-md", "label": "how do I contribute?", "n": "A link."},
+          {"id": "shared-rules", "from": "contributing-md", "to": "organization-guide", "label": "the shared rules", "n": "Linked, never copied."},
+          {"id": "pre-commit-run", "from": "contributor", "to": "gradle", "label": "the pre-commit run", "n": "The command stands in CONTRIBUTING.md."},
+          {"id": "pass-or-fail", "from": "gradle", "to": "contributor", "label": "pass or fail", "n": "With the message of the guard that failed.", "ret": true},
+          {"id": "add-changelog-entry", "from": "contributor", "to": "contributor", "label": "add a changelog entry", "n": "Under Unreleased.", "self": true},
+          {"id": "commit", "from": "contributor", "to": "git", "label": "commit", "n": "With a scope from CONTRIBUTING.md."},
+          {"id": "lf-in-index", "from": "git", "to": "git", "label": "LF in the index", "n": "By .gitattributes.", "self": true}
+        ],
+        "phases": [
+          {"id": "read", "label": "READ", "from": "what-is-this", "to": "shared-rules"},
+          {"id": "work", "label": "WORK", "from": "pre-commit-run", "to": "add-changelog-entry"},
+          {"id": "commit", "label": "COMMIT", "from": "commit", "to": "lf-in-index"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "When each document changes, and the rules the files keep.",
+      "cards": [
+        {
+          "id": "with-every-change",
+          "title": "With every change",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "changelog-s-unreleased-entry", "text": "the changelog's `[Unreleased]` entry"},
+                {"id": "readme-when-what-it-says", "text": "the README, when what it says has changed"},
+                {"id": "contributing-when-command-or-step", "text": "CONTRIBUTING, when a command or a step has changed"},
+                {
+                  "id": "readme-s-status-landing-page",
+                  "text": "the README's status and the landing page's first lines, together, when a stage of the roadmap lands"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "with-version",
+          "title": "With a version",
+          "sub": "none yet",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "entries-move-under-version-s", "text": "the entries move under the version's heading"},
+                {"id": "release-takes-its-notes-from", "text": "the release takes its notes from them"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {"id": "organization-s-rules-are-linked", "kind": "note", "text": "**The organization's rules are linked, not copied.**"},
+            {
+              "id": "generated-files-are-left-alone",
+              "kind": "note",
+              "text": "**Generated files are left alone**: the API dumps and the Yarn lock are written by their tools."
+            },
+            {"id": "gradlew-stays-lf-executable-ci", "kind": "note", "text": "**`gradlew` stays LF and executable**; CI checks the executable bit."}
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "with-every-change", "mark": {"phase": "run"}, "text": "with every change"},
+        {"id": "with-version", "mark": {"phase": "stop"}, "text": "with a version"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "wrong-line-ending-or-missing",
+              "text": "A wrong line ending or a missing rule is found by `RepositoryContractTest`; nothing checks the documents' text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "not-code-it-has-no", "text": "Not code: it has no seam and no stability tier"}]}]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "0 classes",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "no-test-class-its-own", "text": "No test class of its own; `RepositoryContractTest` reads `.gitattributes` and `.gitignore`"}]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "changelog-follows-keep-changelog-1",
+              "text": "The changelog follows Keep a Changelog 1.1.0 and the organization's versioning scheme; no version is released yet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-runs-so-nothing-is", "text": "Nothing runs, so nothing is shared"}]}]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-no-artifact-holds-these", "text": "Nothing: no artifact holds these files"}]}]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartangraphics-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G2: Basic types and the camera",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "4-more-its-issues-touch", "kind": "text", "text": "4 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {"id": "readme-front-page", "text": "[README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md) — the front page"},
+            {
+              "id": "contributing-md-contributor-s-guide",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the contributor's guide"
+            },
+            {
+              "id": "changelog-md-what-changed",
+              "text": "[CHANGELOG.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CHANGELOG.md) — what changed"
+            },
+            {
+              "id": "website-readme-md-files-project",
+              "text": "[website/README.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/website/README.md) — the files of the project site"
+            },
+            {
+              "id": "vision-roadmap-where-libraries-are",
+              "text": "[vision and roadmap](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md) — where the libraries are going"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}

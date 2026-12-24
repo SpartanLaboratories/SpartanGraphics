@@ -1,0 +1,630 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "library-module-skeletons",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › library-module-skeletons",
+    "name": "library-module-skeletons",
+    "function": "The two library projects, `graphics-core` and `graphics-desktop`, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin Multiplatform (JVM, JS) · Kotlin/JVM**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "none yet", "note": "two build scripts and no Kotlin file"},
+    {"id": "modules", "label": "Modules", "value": "2", "note": "`graphics-core` and `graphics-desktop`"},
+    {"id": "targets", "label": "Targets", "value": "3", "note": "`jvm` and `js` on Node in core; JVM in desktop"},
+    {"id": "module-edges", "label": "Module edges", "value": "1", "note": "`graphics-desktop` has `graphics-core` as `api`"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "there is no code to run"},
+    {"id": "open-issues", "label": "Open issues", "value": "7", "note": "touching this system · 2026-12-22"}
+  ],
+  "sides": {
+    "server": "graphics-core",
+    "client": "graphics-desktop",
+    "wire": "shared",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of library-module-skeletons",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "multiplatform", "text": "MULTIPLATFORM", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "jvm", "text": "JVM", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "shared", "text": "SHARED", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "core",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 204,
+            "t": "graphics-core",
+            "s": "Kotlin Multiplatform · 0.1.0-SNAPSHOT",
+            "d": {
+              "role": "Will hold the renderer-independent graphics model and the backend contracts, for the JVM and JS. It has no source yet.",
+              "vis": "Gradle project and artifact",
+              "files": ["graphics-core/build.gradle.kts", "graphics-core/README.md"]
+            },
+            "container": true
+          },
+          {
+            "id": "coreJvm",
+            "side": "server",
+            "vis": "pub",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-core-jvm",
+            "s": "the jvm target · JVM 21 bytecode",
+            "d": {
+              "role": "The JVM artifact. Its variants state JVM 21, so an older consumer fails at resolution.",
+              "vis": "target artifact",
+              "files": ["graphics-core/build.gradle.kts"]
+            }
+          },
+          {
+            "id": "coreJs",
+            "side": "server",
+            "vis": "pub",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-core-js",
+            "s": "the js target · Node",
+            "d": {
+              "role": "The js artifact. Its standard library follows the compiler, so a web consumer needs Kotlin 2.4.",
+              "vis": "target artifact",
+              "files": ["graphics-core/build.gradle.kts"]
+            }
+          },
+          {
+            "id": "coreApi",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 204,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-core/api",
+            "s": "two dumps, both empty",
+            "d": {
+              "role": "The recorded public API of both targets.",
+              "vis": "committed files",
+              "files": ["graphics-core/api/graphics-core.api", "graphics-core/api/graphics-core.klib.api"]
+            }
+          },
+          {
+            "id": "desktop",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 100,
+            "t": "graphics-desktop",
+            "s": "Kotlin/JVM · 0.1.0-SNAPSHOT",
+            "d": {
+              "role": "Will hold the desktop backend: window, input and OpenGL rendering on LWJGL. It has no source yet, and no LWJGL dependency.",
+              "vis": "Gradle project and artifact",
+              "files": ["graphics-desktop/build.gradle.kts", "graphics-desktop/README.md"]
+            },
+            "container": true
+          },
+          {
+            "id": "desktopApi",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-desktop/api",
+            "s": "one dump, empty",
+            "d": {"role": "The recorded public API.", "vis": "committed file", "files": ["graphics-desktop/api/graphics-desktop.api"]}
+          },
+          {
+            "id": "yarn",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "kotlin-js-store/yarn.lock",
+            "s": "the js target's locked tool versions",
+            "d": {"role": "The Yarn lock the Kotlin/JS plugin writes and checks.", "vis": "committed file", "files": ["kotlin-js-store/yarn.lock"]}
+          }
+        ]
+      },
+      "legend": [
+        {"id": "artifact-or-committed-api-graphics", "mark": {"side": "server", "visibility": "public"}, "text": "artifact or committed API · graphics-core"},
+        {"id": "internal-graphics-core", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · graphics-core"},
+        {
+          "id": "artifact-or-committed-api-graphics-2",
+          "mark": {"side": "client", "visibility": "public"},
+          "text": "artifact or committed API · graphics-desktop"
+        },
+        {"id": "internal-graphics-desktop", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · graphics-desktop"},
+        {"id": "internal-shared", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "core": "sg.modules.core",
+        "coreJvm": "sg.modules.coreJvm",
+        "coreJs": "sg.modules.coreJs",
+        "coreApi": "sg.modules.coreApi",
+        "desktop": "sg.modules.desktop",
+        "desktopApi": "sg.modules.desktopApi",
+        "yarn": "sg.modules.yarn"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread and holds no code; these tasks exist and have nothing to do yet.",
+      "groups": [
+        {"id": "graphics-core", "title": "graphics-core", "threads": ["jvmTest · jsNodeTest"]},
+        {"id": "graphics-desktop", "title": "graphics-desktop", "threads": ["test"]}
+      ],
+      "threads": [
+        {
+          "name": "jvmTest · jsNodeTest",
+          "side": "server",
+          "kind": "Gradle tasks",
+          "daemon": false,
+          "created": "with check on graphics-core",
+          "runs": "Nothing yet: the module has no test.",
+          "sends": [],
+          "note": "The js tests run on Node.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "run graphics-core's tests on both targets",
+          "shown": "jvmTest · jsNodeTest {kind|Gradle tasks}"
+        },
+        {
+          "name": "test",
+          "side": "client",
+          "kind": "Gradle task",
+          "daemon": false,
+          "created": "with check on graphics-desktop",
+          "runs": "Nothing yet: the module has no test.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "runs graphics-desktop's tests",
+          "shown": "test {kind|Gradle task}"
+        }
+      ],
+      "legend": [
+        {"id": "graphics-core", "mark": {"thread": "server"}, "text": "graphics-core"},
+        {"id": "graphics-desktop", "mark": {"thread": "client"}, "text": "graphics-desktop"},
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Can a JVM project use the libraries?",
+      "lede": "Pick what holds for the consumer; the path ends at what its build says.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "a JVM consumer",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "the consumer's dependency resolution, then its compile",
+          "controls": [
+            {"id": "cmp", "label": "Composite", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "rot", "label": "Root coordinate", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "jdk", "label": "Java 21", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "kot", "label": "Kotlin", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a JVM project", "asks for desktop"]},
+            "cmp": {"c": 1, "r": 0, "k": "d", "t": ["includes this", "build?"]},
+            "cmpX": {"c": 1, "r": 2, "k": "t", "lvl": "NOT FOUND", "status": "critical", "t": ["not on Maven", "Central yet"]},
+            "rot": {"c": 2, "r": 0, "k": "d", "t": ["asks for the", "root coordinate?"]},
+            "rotX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["-jvm and -js are", "not substituted"]},
+            "jdk": {"c": 3, "r": 0, "k": "d", "t": ["Java 21", "or newer?"]},
+            "jdkX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["resolution fails,", "naming Java 21"]},
+            "kot": {"c": 4, "r": 0, "k": "d", "t": ["Kotlin 2.1.20", "or newer?"]},
+            "kotX": {"c": 4, "r": 2, "k": "t", "lvl": "UNSUPPORTED", "status": "serious", "t": ["below the", "consumer floor"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["compiles against", "the modules"]}
+          },
+          "edges": [
+            ["IN", "cmp"],
+            ["cmp", "cmpX", "no"],
+            ["cmp", "rot", "yes"],
+            ["rot", "rotX", "no"],
+            ["rot", "jdk", "yes"],
+            ["jdk", "jdkX", "no"],
+            ["jdk", "kot", "yes"],
+            ["kot", "kotX", "no"],
+            ["kot", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"cmp": "y", "rot": "y", "jdk": "y", "kot": "y"},
+              "path": ["IN", "cmp", "rot", "jdk", "kot", "OK"],
+              "outcome": "Both modules resolve to this build's projects, with no declaration in them yet.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"cmp": "y", "rot": "y", "jdk": "y", "kot": "n"},
+              "path": ["IN", "cmp", "rot", "jdk", "kot", "kotX"],
+              "outcome": "The supported floor for a JVM consumer is Kotlin 2.1.20.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"cmp": "y", "rot": "y", "jdk": "n"},
+              "path": ["IN", "cmp", "rot", "jdk", "jdkX"],
+              "outcome": "The variants state JVM 21, so an older target fails at dependency resolution.",
+              "irrelevant": ["kot"]
+            },
+            {
+              "id": "y-n",
+              "when": {"cmp": "y", "rot": "n"},
+              "path": ["IN", "cmp", "rot", "rotX"],
+              "outcome": "Gradle substitutes project names only: ask for graphics-desktop or graphics-core.",
+              "irrelevant": ["jdk", "kot"]
+            },
+            {
+              "id": "n",
+              "when": {"cmp": "n"},
+              "path": ["IN", "cmp", "cmpX"],
+              "outcome": "Nothing is published, so a composite build is the only way today.",
+              "irrelevant": ["rot", "jdk", "kot"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A composite build resolves graphics-desktop",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "consumer-build", "n": "consumer build", "side": "consumer"},
+          {"id": "gradle", "n": "Gradle", "side": "external"},
+          {"id": "graphics-desktop", "n": "graphics-desktop", "side": "client"},
+          {"id": "graphics-core", "n": "graphics-core", "side": "server"},
+          {"id": "graphics-bom", "n": "graphics-bom", "side": "external"}
+        ],
+        "steps": [
+          {"id": "includebuild", "from": "consumer-build", "to": "gradle", "label": "includeBuild(…)", "n": "With the consumer's own Gradle, 9.0.0 or newer."},
+          {"id": "graphics-desktop", "from": "consumer-build", "to": "gradle", "label": "graphics-desktop", "n": "By its root coordinate."},
+          {
+            "id": "substitute-project",
+            "from": "gradle",
+            "to": "graphics-desktop",
+            "label": "substitute the project",
+            "n": "By group and name; no rule is written."
+          },
+          {"id": "api-edge", "from": "graphics-desktop", "to": "graphics-core", "label": "api edge", "n": "The consumer sees graphics-core too."},
+          {"id": "choose-jvm-variant", "from": "gradle", "to": "graphics-core", "label": "choose the jvm variant", "n": "By its attributes: platform, JVM 21."},
+          {
+            "id": "api-platform",
+            "from": "graphics-core",
+            "to": "graphics-bom",
+            "label": "api platform",
+            "n": "Both modules carry it, so versions stay aligned."
+          },
+          {
+            "id": "compile-classpath",
+            "from": "gradle",
+            "to": "consumer-build",
+            "label": "the compile classpath",
+            "n": "The two modules and kotlin-stdlib 2.2.0.",
+            "ret": true
+          }
+        ],
+        "phases": [
+          {"id": "include", "label": "INCLUDE", "from": "includebuild", "to": "graphics-desktop"},
+          {"id": "resolve", "label": "RESOLVE", "from": "substitute-project", "to": "compile-classpath"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What a module is made of, and the rules it keeps.",
+      "cards": [
+        {
+          "id": "module-s-script",
+          "title": "A module's script",
+          "sub": "all that is written in it",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "convention-s-id", "text": "the convention's id"},
+                {"id": "api-edges-to-other-modules", "text": "`api` edges to other modules"},
+                {"id": "its-pom-name-description", "text": "its POM name and description"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "depend-on-root-coordinate-graphics",
+              "kind": "note",
+              "text": "**Depend on the root coordinate.** `graphics-core`, never `graphics-core-jvm`: a composite build substitutes projects, and Gradle picks the variant."
+            },
+            {"id": "no-version-in-module-group", "kind": "note", "text": "**No version in a module.** Group and version come from `gradle.properties`."},
+            {"id": "every-public-declaration-is-recorded", "kind": "note", "text": "**Every public declaration is recorded** in the module's `api/` folder."}
+          ]
+        },
+        {
+          "id": "not-there-yet",
+          "title": "Not there yet",
+          "phase": "run",
+          "body": [{"id": "no-kotlin-source-no-test", "kind": "note", "text": "No Kotlin source, no test and no published artifact in either module."}]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-state-yet-modules", "text": "{gap|Nothing to state yet: the modules hold no code}"}]}]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "no-public-declaration-yet-so", "text": "{gap|No public declaration yet, so no seam and no stability tier}"}]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "0 classes",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "no-test-yet-build-around", "text": "No test yet; the build around the modules is tested in `build-logic`"}]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-0-1-0-snapshot", "text": "Version `0.1.0-SNAPSHOT`, one for both and the BOM; nothing is published"},
+            {"id": "jvm-java-21-kotlin-2", "text": "JVM: Java 21 and Kotlin 2.1.20 or newer; js: Kotlin 2.4"},
+            {"id": "public-api-is-compared-with", "text": "The public API is compared with committed dumps on every `check`"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-state-yet-modules", "text": "{gap|Nothing to state yet: the modules hold no code}"}]}]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-modules-hold", "text": "Nothing to close: the modules hold no code"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "graphics-bom-as-platform-org",
+              "text": "`graphics-bom` as a platform and `org.jetbrains.kotlin:kotlin-stdlib:2.2.0`; js takes the compiler's stdlib"
+            },
+            {"id": "graphics-desktop-adds-graphics-core", "text": "`graphics-desktop` adds `graphics-core`"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "current"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G2: Basic types and the camera",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G3: Shapes, layers and the draw model",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G4: Input and the platform contracts",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G5: The desktop backend (graphics-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G6: Audio (audio-core and audio-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "graphics-core-readme-what-module",
+              "text": "[graphics-core README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/graphics-core/README.md) — what the module is for"
+            },
+            {
+              "id": "graphics-desktop-readme-what-module",
+              "text": "[graphics-desktop README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/graphics-desktop/README.md) — what the module is for"
+            },
+            {
+              "id": "vision-roadmap-what-libraries-will",
+              "text": "[vision and roadmap](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md) — what the libraries will hold, and in which order"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton"}
+  }
+}

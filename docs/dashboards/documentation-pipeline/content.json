@@ -1,0 +1,1059 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "documentation-pipeline",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › documentation-pipeline",
+    "name": "documentation-pipeline",
+    "function": "Renders each library module's API with Dokka into its javadoc jars and one API reference, assembles the project site around that reference, and fails the build when Dokka would document nothing or gives a warning.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Dokka 2.3.1 · Gradle · GitHub Actions**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {
+      "id": "source",
+      "label": "Source",
+      "value": "12 files",
+      "note": "`Docs.kt`, a script, a workflow, 7 files of the site, the logo and the stylesheet; the aggregate's blocks are in the root script"
+    },
+    {"id": "modules-documented", "label": "Modules documented", "value": "2", "note": "`graphics-core` and `graphics-desktop`"},
+    {"id": "outputs", "label": "Outputs", "value": "3 kinds", "note": "a javadoc jar per publication, the API reference, the project site"},
+    {"id": "guard-task", "label": "Guard task", "value": "1 per module", "note": "`verifyDokkaSourceSets`, on `check`"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "its work is Gradle tasks, a script and two workflow jobs"},
+    {"id": "open-issues", "label": "Open issues", "value": "5", "note": "touching this system · 2026-12-24"}
+  ],
+  "sides": {
+    "server": "per module",
+    "client": "reference and project site",
+    "wire": "guard",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of documentation-pipeline",
+      "map": {
+        "h": 530,
+        "lanes": [
+          {"id": "in-each-library-module", "text": "IN EACH LIBRARY MODULE", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "guard", "text": "GUARD", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "in-root-project", "text": "IN THE ROOT PROJECT", "at": {"x": 670, "y": 40}, "align": "start"},
+          {"id": "theme", "text": "THE THEME", "at": {"x": 350, "y": 184}, "align": "start"},
+          {"id": "project-site", "text": "THE PROJECT SITE", "at": {"x": 670, "y": 184}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "configure",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "configureDokka()",
+            "s": "applies Dokka to a Kotlin module",
+            "d": {
+              "role": "Applies Dokka with no version and sets the JDK level, source links to the main branch, the theme (stylesheet, logo and footer), the guard and javadocJars, and makes a Dokka warning a failure. Called for a module that has a Kotlin plugin, never for the BOM.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"]
+            }
+          },
+          {
+            "id": "html",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "dokkaGeneratePublicationHtml",
+            "s": "a module's own HTML site",
+            "d": {
+              "role": "Renders the module's site. Its output is what goes into each javadoc jar. A Dokka warning, such as a KDoc link to a name that does not exist, fails it.",
+              "vis": "Dokka task",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],
+              "threads": ["Dokka generation"]
+            }
+          },
+          {
+            "id": "jars",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "javadocJars",
+            "s": "builds every javadoc jar of the module",
+            "d": {
+              "role": "A lifecycle task over vanniktech's javadoc-jar tasks, found lazily.",
+              "vis": "Gradle task",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"]
+            }
+          },
+          {
+            "id": "verify",
+            "side": "wire",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "VerifyDokkaSourceSets",
+            "s": "verifyDokkaSourceSets, on check",
+            "d": {
+              "role": "Fails when no Dokka source set would be documented. A module whose source sets hold no source yet passes.",
+              "vis": "public abstract task class",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"],
+              "threads": ["verifyDokkaSourceSets"]
+            }
+          },
+          {
+            "id": "message",
+            "side": "wire",
+            "vis": "int",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "noDokkaSourceSetsMessage",
+            "s": "names the module, the cause and the repair",
+            "d": {
+              "role": "The failure's text: Dokka could not load the Kotlin plugin, and the plugins belong in the root script's plugins block.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt"]
+            }
+          },
+          {
+            "id": "aggregate",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "dokka { } and dokka(project(…))",
+            "s": "two library modules, listed by hand",
+            "d": {
+              "role": "The aggregate: its module list, name and theme, with a Dokka warning made a failure here too. A module left out of the list fails no check task; a build-logic test finds it. The assembly script reads the list too, so each module keeps a line of its own.",
+              "vis": "root script blocks",
+              "files": ["build.gradle.kts"]
+            }
+          },
+          {
+            "id": "site",
+            "side": "client",
+            "vis": "int",
+            "x": 670,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "build/dokka/html",
+            "s": "the API reference",
+            "d": {
+              "role": "The API reference over both modules, rendered by the root's dokkaGeneratePublicationHtml. A build output: the project site holds it under /api/. It has no module's page yet, because no module has a public declaration.",
+              "vis": "build output",
+              "files": ["build.gradle.kts"]
+            }
+          },
+          {
+            "id": "look",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 200,
+            "w": 300,
+            "h": 56,
+            "t": "logo and stylesheet",
+            "s": ["docs/brand · docs/dokka/styles", "for the reference, the modules' pages, the jars"],
+            "d": {
+              "role": "The Spartan Laboratories logo and the Dokka stylesheet. They style the reference and each module's own pages, and so the javadoc jars; the project site shows the same logo.",
+              "vis": "files",
+              "files": ["docs/brand/spartan-laboratories-logo.png", "docs/dokka/styles/dokka-styles.css"]
+            }
+          },
+          {
+            "id": "website",
+            "side": "client",
+            "vis": "int",
+            "x": 670,
+            "y": 200,
+            "w": 300,
+            "h": 44,
+            "t": "website/",
+            "s": "the landing page and what belongs to it",
+            "d": {
+              "role": "The landing page, the page for a missing address, their stylesheet and script, the tab's icon, robots.txt and sitemap.xml. They are published as they are, with no build step.",
+              "vis": "static files",
+              "files": [
+                "website/index.html",
+                "website/404.html",
+                "website/assets/styles.css",
+                "website/assets/site.js",
+                "website/assets/favicon.svg",
+                "website/robots.txt",
+                "website/sitemap.xml"
+              ]
+            }
+          },
+          {
+            "id": "assemble",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 258,
+            "w": 300,
+            "h": 44,
+            "t": "assemble-site.sh",
+            "s": "run by CI and by the deployment",
+            "d": {
+              "role": "Puts website/, the logo and the rendered reference together. It fails, naming the page and leaving no build/site, when the reference has no index page, or no page for a module whose API dump records a declaration.",
+              "vis": "bash script",
+              "files": [".github/scripts/assemble-site.sh"],
+              "threads": ["assemble-site.sh"]
+            }
+          },
+          {
+            "id": "assembled",
+            "side": "client",
+            "vis": "int",
+            "x": 670,
+            "y": 316,
+            "w": 300,
+            "h": 44,
+            "t": "build/site",
+            "s": "the page, the reference and the logo, together",
+            "d": {
+              "role": "The project site as it is published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output.",
+              "vis": "build output",
+              "files": [".github/scripts/assemble-site.sh"]
+            }
+          },
+          {
+            "id": "deployment",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 374,
+            "w": 300,
+            "h": 56,
+            "t": "pages.yml",
+            "s": ["builds the site on Linux, then deploys it", "on each push to main, or by hand"],
+            "d": {
+              "role": "The workflow GitHub Pages. For each push to main it renders the reference on Linux, runs the assembly script and deploys the result; started by hand on another branch, it builds the site and deploys nothing. Only its deploy job can deploy.",
+              "vis": "GitHub Actions workflow",
+              "files": [".github/workflows/pages.yml"],
+              "threads": ["Build site", "Deploy to GitHub Pages"]
+            }
+          },
+          {
+            "id": "published",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 444,
+            "w": 300,
+            "h": 56,
+            "t": "the published site",
+            "s": ["on GitHub Pages", "the landing page, with /api/"],
+            "d": {
+              "role": "The project site at spartanlaboratories.github.io/SpartanGraphics: the landing page, with the API reference under /api/. GitHub Pages serves what the last successful deployment of main put there.",
+              "vis": "website on GitHub Pages",
+              "files": [".github/workflows/pages.yml"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "used-by-other-systems-or", "mark": {"side": "server", "visibility": "public"}, "text": "used by other systems or a contributor · per module"},
+        {
+          "id": "used-by-other-systems-or-2",
+          "mark": {"side": "client", "visibility": "public"},
+          "text": "used by other systems or a contributor · reference and project site"
+        },
+        {"id": "internal-reference-project-site", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · reference and project site"},
+        {"id": "used-by-other-systems-or-3", "mark": {"side": "wire", "visibility": "public"}, "text": "used by other systems or a contributor · guard"},
+        {"id": "internal-guard", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · guard"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "configure": "sg.docs.configure",
+        "html": "sg.docs.html",
+        "jars": "sg.docs.jars",
+        "verify": "sg.docs.verify",
+        "message": "sg.docs.message",
+        "aggregate": "sg.docs.aggregate",
+        "site": "sg.docs.site",
+        "look": "sg.docs.look",
+        "website": "sg.docs.website",
+        "assemble": "sg.docs.assemble",
+        "assembled": "sg.docs.assembled",
+        "deployment": "sg.docs.deployment",
+        "published": "published"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: Gradle, bash and GitHub Actions run its work.",
+      "groups": [
+        {"id": "guard", "title": "guard", "threads": ["verifyDokkaSourceSets"]},
+        {"id": "per-module", "title": "per module", "threads": ["Dokka generation"]},
+        {
+          "id": "reference-project-site",
+          "title": "reference and project site",
+          "threads": [":dokkaGeneratePublicationHtml", "assemble-site.sh", "Build site", "Deploy to GitHub Pages"]
+        }
+      ],
+      "threads": [
+        {
+          "name": "verifyDokkaSourceSets",
+          "side": "wire",
+          "kind": "Gradle task",
+          "daemon": false,
+          "created": "with check, and before either Dokka HTML task",
+          "runs": "A check of the source-set names captured when the build was configured.",
+          "sends": [],
+          "note": "On a run that reuses a configuration cache entry Dokka prints no warning, and this task is the only signal.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "fails when nothing would be documented",
+          "shown": "verifyDokkaSourceSets {kind|Gradle task}"
+        },
+        {
+          "name": "Dokka generation",
+          "side": "server",
+          "kind": "Gradle tasks",
+          "daemon": false,
+          "created": "when a javadoc jar, a publication or the API reference is asked for",
+          "runs": "Dokka's rendering of one module.",
+          "sends": ["the module's HTML, into its javadoc jars", "the module's pages, to the root aggregate"],
+          "note": "A Dokka warning fails it.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "renders a module, for its jar or for the aggregate",
+          "shown": "Dokka generation {kind|Gradle tasks}"
+        },
+        {
+          "name": ":dokkaGeneratePublicationHtml",
+          "side": "client",
+          "kind": "Gradle task",
+          "daemon": false,
+          "created": "when a contributor or CI asks for it",
+          "runs": "The aggregation, after each module's guard and pages.",
+          "sends": ["build/dokka/html, to the assembly script"],
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "joins the modules' pages into the API reference",
+          "shown": ":dokkaGeneratePublicationHtml {kind|Gradle task}"
+        },
+        {
+          "name": "assemble-site.sh",
+          "side": "client",
+          "kind": "bash script",
+          "daemon": false,
+          "created": "by a contributor, by CI's Windows build and by Build site",
+          "runs": "The checks of the reference, then the copies into build/site. An earlier build/site is removed first.",
+          "sends": ["build/site, to the upload of Build site"],
+          "note": "It uses only bash and tools that Git for Windows and the Linux runner both have.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "puts the project site together in build/site",
+          "shown": "assemble-site.sh {kind|bash script}"
+        },
+        {
+          "name": "Build site",
+          "side": "client",
+          "kind": "job",
+          "daemon": false,
+          "created": "with each push to main, or by hand on any branch",
+          "runs": "The render of the reference and the assembly script, on Ubuntu, for 30 minutes at most.",
+          "sends": ["the site, to Deploy to GitHub Pages"],
+          "note": "Its token only reads.",
+          "start": {"kind": "eager", "word": "push to main"},
+          "short": "renders the reference and assembles the site, on Linux",
+          "shown": "Build site {kind|job}"
+        },
+        {
+          "name": "Deploy to GitHub Pages",
+          "side": "client",
+          "kind": "job",
+          "daemon": false,
+          "created": "after Build site, for main alone",
+          "runs": "The deployment, for 15 minutes at most.",
+          "sends": [],
+          "note": "The one job with the permissions a deployment needs. It fails while GitHub Pages is off.",
+          "start": {"kind": "cond", "word": "if on main"},
+          "short": "hands the built site to GitHub Pages",
+          "shown": "Deploy to GitHub Pages {kind|job}"
+        }
+      ],
+      "legend": [
+        {"id": "guard", "mark": {"thread": "wire"}, "text": "guard"},
+        {"id": "per-module", "mark": {"thread": "server"}, "text": "per module"},
+        {"id": "reference-project-site", "mark": {"thread": "client"}, "text": "reference and project site"},
+        {
+          "id": "runs-when-it-is-asked",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when it is asked for, directly or through another task or job"
+        },
+        {"id": "starts-with-each-push-to", "mark": {"start": "eager", "word": "push to main"}, "text": "starts with each push to main, or by hand"},
+        {"id": "only-under-condition-it-names", "mark": {"start": "cond", "word": "if …"}, "text": "only under the condition it names"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Is it documented, and is the site published?",
+      "lede": "Choose the module or the site, then what holds; the path ends at the result or at what stops it.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "a module",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "configureDokka(), then verifyDokkaSourceSets, then the rendering and the aggregate",
+          "controls": [
+            {"id": "kot", "label": "Kotlin plugin", "def": "y", "options": [["y", "yes"], ["n", "no, the BOM"]]},
+            {"id": "set", "label": "Source set found", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "wrn", "label": "No warning", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "lst", "label": "Listed", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a published", "module"]},
+            "kot": {"c": 1, "r": 0, "k": "d", "t": ["has a Kotlin", "plugin?"]},
+            "kotX": {"c": 1, "r": 2, "k": "t", "lvl": "NONE", "status": "neutral", "t": ["no Dokka, no", "javadoc jar"]},
+            "set": {"c": 2, "r": 0, "k": "d", "t": ["a source set", "to document?"]},
+            "setX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["verifyDokka-", "SourceSets fails"]},
+            "wrn": {"c": 3, "r": 0, "k": "d", "t": ["rendered with", "no warning?"]},
+            "wrnX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["the documentation", "build fails"]},
+            "lst": {"c": 4, "r": 0, "k": "d", "t": ["listed in the", "root script?"]},
+            "lstX": {"c": 4, "r": 2, "k": "t", "lvl": "TEST FAILS", "status": "serious", "t": ["missing from", "the reference"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["in its jars and", "the reference"]}
+          },
+          "edges": [
+            ["IN", "kot"],
+            ["kot", "kotX", "no"],
+            ["kot", "set", "yes"],
+            ["set", "setX", "no"],
+            ["set", "wrn", "yes"],
+            ["wrn", "wrnX", "no"],
+            ["wrn", "lst", "yes"],
+            ["lst", "lstX", "no"],
+            ["lst", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"kot": "y", "set": "y", "wrn": "y", "lst": "y"},
+              "path": ["IN", "kot", "set", "wrn", "lst", "OK"],
+              "outcome": "The module's API is in its javadoc jars and in build/dokka/html.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"kot": "y", "set": "y", "wrn": "y", "lst": "n"},
+              "path": ["IN", "kot", "set", "wrn", "lst", "lstX"],
+              "outcome": "No check task finds it; DokkaSourceSetGuardTest in build-logic does.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"kot": "y", "set": "y", "wrn": "n"},
+              "path": ["IN", "kot", "set", "wrn", "wrnX"],
+              "outcome": "A Dokka warning, such as a KDoc link to a name that does not exist, fails the module's rendering, and with it the reference and the javadoc jars.",
+              "irrelevant": ["lst"]
+            },
+            {
+              "id": "y-n",
+              "when": {"kot": "y", "set": "n"},
+              "path": ["IN", "kot", "set", "setX"],
+              "outcome": "Dokka could not load the Kotlin plugin. The message names the module and the repair.",
+              "irrelevant": ["wrn", "lst"]
+            },
+            {
+              "id": "n",
+              "when": {"kot": "n"},
+              "path": ["IN", "kot", "kotX"],
+              "outcome": "The BOM holds no code, so it gets no Dokka and no javadoc jar.",
+              "irrelevant": ["set", "wrn", "lst"]
+            }
+          ]
+        },
+        {
+          "id": "site",
+          "label": "the project site",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "pages.yml: assemble-site.sh, then the condition of the deploy job",
+          "controls": [
+            {"id": "ref", "label": "Reference rendered", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "mod", "label": "Module pages", "def": "y", "options": [["y", "all there"], ["n", "one missing"]]},
+            {"id": "mai", "label": "Run for", "def": "y", "options": [["y", "main"], ["n", "another branch"]]},
+            {"id": "set", "label": "GitHub Pages", "def": "y", "options": [["y", "on, as now"], ["n", "off"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a run of", "pages.yml"]},
+            "ref": {"c": 1, "r": 0, "k": "d", "t": ["the reference has", "an index page?"]},
+            "refX": {"c": 1, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["the assembly", "names the page"]},
+            "mod": {"c": 2, "r": 0, "k": "d", "t": ["a page for each", "declaring module?"]},
+            "modX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["the assembly", "names the page"]},
+            "mai": {"c": 3, "r": 0, "k": "d", "t": ["a run for", "main?"]},
+            "maiX": {"c": 3, "r": 2, "k": "t", "lvl": "BUILT ONLY", "status": "neutral", "t": ["the site is built,", "not deployed"]},
+            "set": {"c": 4, "r": 0, "k": "d", "t": ["GitHub Pages", "turned on?"]},
+            "setX": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["the deploy job fails,", "nothing published"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PUBLISHED", "status": "good", "part": "published", "t": ["the project site,", "with /api/"]}
+          },
+          "edges": [
+            ["IN", "ref"],
+            ["ref", "refX", "no"],
+            ["ref", "mod", "yes"],
+            ["mod", "modX", "no"],
+            ["mod", "mai", "yes"],
+            ["mai", "maiX", "no"],
+            ["mai", "set", "yes"],
+            ["set", "setX", "no"],
+            ["set", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"ref": "y", "mod": "y", "mai": "y", "set": "y"},
+              "path": ["IN", "ref", "mod", "mai", "set", "OK"],
+              "outcome": "The site is at spartanlaboratories.github.io/SpartanGraphics, with the reference under /api/. Each deployment replaces the one before.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"ref": "y", "mod": "y", "mai": "y", "set": "n"},
+              "path": ["IN", "ref", "mod", "mai", "set", "setX"],
+              "outcome": "While GitHub Pages is off, the deploy job fails and nothing is published. An administrator turns it on again.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"ref": "y", "mod": "y", "mai": "n"},
+              "path": ["IN", "ref", "mod", "mai", "maiX"],
+              "outcome": "A run by hand on another branch tries that branch's site on Linux. The deploy job is skipped.",
+              "irrelevant": ["set"]
+            },
+            {
+              "id": "y-n",
+              "when": {"ref": "y", "mod": "n"},
+              "path": ["IN", "ref", "mod", "modX"],
+              "outcome": "A module whose API dump records a declaration must have its page. No module has one yet, so none is asked for.",
+              "irrelevant": ["mai", "set"]
+            },
+            {
+              "id": "n",
+              "when": {"ref": "n"},
+              "path": ["IN", "ref", "refX"],
+              "outcome": "The script exits before it copies anything and leaves no build/site. In CI the same failure stops the merge.",
+              "irrelevant": ["mod", "mai", "set"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "Rendering the reference and assembling the site",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor-or-ci", "n": "contributor or CI", "side": "consumer"},
+          {"id": "root-aggregate", "n": "root aggregate", "side": "client"},
+          {"id": "graphics-core", "n": "graphics-core", "side": "external"},
+          {"id": "graphics-desktop", "n": "graphics-desktop", "side": "external"},
+          {"id": "guard", "n": "guard", "side": "wire"},
+          {"id": "build-dokka-html", "n": "build/dokka/html", "side": "client"},
+          {"id": "assemble-site-sh", "n": "assemble-site.sh", "side": "client"}
+        ],
+        "steps": [
+          {
+            "id": "dokkagenerate-html",
+            "from": "contributor-or-ci",
+            "to": "root-aggregate",
+            "label": ":dokkaGenerate…Html",
+            "n": "The root project's dokkaGeneratePublicationHtml; the leading colon asks for the root's task alone."
+          },
+          {
+            "id": "module-pages",
+            "from": "root-aggregate",
+            "to": "graphics-core",
+            "label": "module pages",
+            "n": "The aggregate needs each listed module's pages."
+          },
+          {"id": "module-pages-2", "from": "root-aggregate", "to": "graphics-desktop", "label": "module pages", "n": "The same for the desktop module."},
+          {
+            "id": "verifydokkasourcesets",
+            "from": "graphics-core",
+            "to": "guard",
+            "label": "verifyDokkaSourceSets",
+            "n": "Runs before a module's pages are rendered, in both modules."
+          },
+          {
+            "id": "render",
+            "from": "graphics-core",
+            "to": "graphics-core",
+            "label": "render",
+            "n": "With the theme each module sets for its own pages. A Dokka warning fails it.",
+            "self": true
+          },
+          {
+            "id": "pages",
+            "from": "graphics-core",
+            "to": "root-aggregate",
+            "label": "pages",
+            "n": "Empty of declarations while the module has no source.",
+            "ret": true
+          },
+          {"id": "pages-2", "from": "graphics-desktop", "to": "root-aggregate", "label": "pages", "n": "The same for the desktop module.", "ret": true},
+          {
+            "id": "api-reference",
+            "from": "root-aggregate",
+            "to": "build-dokka-html",
+            "label": "the API reference",
+            "n": "Named SpartanGraphics, with the logo and the stylesheet, and links to the source on main."
+          },
+          {
+            "id": "read-or-uploaded-by-ci",
+            "from": "build-dokka-html",
+            "to": "contributor-or-ci",
+            "label": "read, or uploaded by CI",
+            "n": "CI keeps it as a build artifact for 14 days.",
+            "ret": true
+          },
+          {
+            "id": "run-script",
+            "from": "contributor-or-ci",
+            "to": "assemble-site-sh",
+            "label": "run the script",
+            "n": "CI's Windows build does so on a pull request that changes more than documentation, the deployment on a push to main."
+          },
+          {
+            "id": "index-module-pages",
+            "from": "assemble-site-sh",
+            "to": "build-dokka-html",
+            "label": "index and module pages?",
+            "n": "A missing page stops the script, which names it."
+          },
+          {
+            "id": "copy-it-together",
+            "from": "assemble-site-sh",
+            "to": "assemble-site-sh",
+            "label": "copy it together",
+            "n": "website/ without its README, the logo, the reference under api/, and an empty .nojekyll.",
+            "self": true
+          },
+          {
+            "id": "build-site",
+            "from": "assemble-site-sh",
+            "to": "contributor-or-ci",
+            "label": "build/site",
+            "n": "In CI that is all: the check is that it can be assembled. The deployment uploads it.",
+            "ret": true
+          }
+        ],
+        "phases": [
+          {"id": "guard", "label": "GUARD", "from": "dokkagenerate-html", "to": "verifydokkasourcesets"},
+          {"id": "render", "label": "RENDER", "from": "render", "to": "pages-2"},
+          {"id": "reference", "label": "REFERENCE", "from": "api-reference", "to": "read-or-uploaded-by-ci"},
+          {"id": "site", "label": "SITE", "from": "run-script", "to": "build-site"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "From configuration to the outputs, and the rules between them.",
+      "cards": [
+        {
+          "id": "setting-module-up",
+          "title": "Setting a module up",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "dokka-is-applied-with-no", "text": "Dokka is applied, with no version"},
+                {"id": "jdk-level-source-links-theme", "text": "JDK level, source links and theme"},
+                {"id": "dokka-warning-is-made-failure", "text": "a Dokka warning is made a failure"},
+                {"id": "guard-is-registered-wired-ahead", "text": "the guard is registered and wired ahead"},
+                {"id": "javadocjars-is-registered", "text": "`javadocJars` is registered"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jars-reference",
+          "title": "The jars and the reference",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "guard-passes", "text": "the guard passes"},
+                {"id": "module-s-html-is-rendered", "text": "the module's HTML is rendered; a warning stops it"},
+                {"id": "it-is-packed-into-each", "text": "it is packed into each javadoc jar"},
+                {"id": "root-joins-both-modules-pages", "text": "the root joins both modules' pages into the API reference"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "project-site",
+          "title": "The project site",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "script-joins-pages-logo-reference", "text": "the script joins the pages, the logo and the reference"},
+                {"id": "on-pull-request-ci-s", "text": "on a pull request, CI's Windows build runs it; a failure stops the merge"},
+                {"id": "on-main-pages-yml-renders", "text": "on `main`, `pages.yml` renders and assembles it again, on Linux"},
+                {"id": "it-is-published-on-github", "text": "it is published on GitHub Pages", "part": "published"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "jar-takes-html-publication-not",
+              "kind": "note",
+              "text": "**The jar takes the HTML publication**, not `dokkaGenerate`, which has no output and would give an empty jar."
+            },
+            {
+              "id": "dokka-warning-fails-documentation-build",
+              "kind": "note",
+              "text": "**A Dokka warning fails the documentation build.** The setting, `failOnWarning`, stands on the root aggregate and on every library module: a module's own setting catches its broken KDoc links."
+            },
+            {
+              "id": "check-renders-nothing-so-such",
+              "kind": "note",
+              "text": "**`check` renders nothing**, so such a warning shows when the reference or a javadoc jar is built, which CI does."
+            },
+            {
+              "id": "theme-is-written-twice-footer",
+              "kind": "note",
+              "text": "**The theme is written twice**: the footer and the paths of the logo and the stylesheet stand in the root script for the reference, and in `SpartanBuild` for the modules. A test holds the two paths equal."
+            },
+            {
+              "id": "renamed-dokka-task-fails-build",
+              "kind": "note",
+              "text": "**A renamed Dokka task fails the build**, because the guard looks its tasks up by name."
+            },
+            {
+              "id": "deployment-is-never-cancelled-runs",
+              "kind": "note",
+              "text": "**A deployment is never cancelled**: runs for `main` wait for one another. A failed one stops no merge and leaves what was published."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
+        {"id": "project-site", "mark": {"phase": "stop"}, "text": "the project site"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-to-document-is-build", "text": "Nothing to document is a build failure that names the module, the cause and the repair"},
+            {
+              "id": "dokka-warning-such-as-kdoc",
+              "text": "A Dokka warning, such as a KDoc link to a name that does not exist, fails the reference and the javadoc jars"
+            },
+            {"id": "assembly-fails-naming-missing-page", "text": "The assembly fails, naming the missing page; in CI that stops the merge"},
+            {"id": "failed-deployment-stops-nothing-is", "text": "A failed deployment stops nothing and is not retried by itself"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "root-script-s-dokka-project", "text": "The root script's `dokka(project(…))` list: one line per library module"},
+            {"id": "each-module-gets-card-on", "text": "Each module gets a card on the landing page, by hand"},
+            {
+              "id": "verifydokkasourcesets-is-public-because-gradle",
+              "text": "`VerifyDokkaSourceSets` is public because Gradle needs it; it carries no stability tier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "5 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "component", "name": "component", "count": 1, "text": "1"},
+            {"id": "integration", "name": "integration", "count": 3, "text": "3"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "verifydokkasourcesetstest-in-process-dokkasourcesetguardtest-in",
+              "text": "`VerifyDokkaSourceSetsTest` in-process, `DokkaSourceSetGuardTest` in nested builds"
+            },
+            {
+              "id": "projectsitelinkstest-projectsitepagestest-pagesworkflowtest-hold-site",
+              "text": "`ProjectSiteLinksTest`, `ProjectSitePagesTest` and `PagesWorkflowTest` hold the site's links, its accessibility basics and who can deploy"
+            },
+            {"id": "no-test-holds-failure-on", "text": "{gap|No test holds the failure on a warning; it was tried by hand, with a broken KDoc link}"},
+            {
+              "id": "no-test-runs-script-s",
+              "text": "{gap|No test runs the script's failure paths or the page's own script, or holds that a module's pages carry the theme; all were checked by hand}"
+            },
+            {"id": "nothing-renders-reference-on-linux", "text": "{gap|Nothing renders the reference on Linux before a merge}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "dokka-2-3-1-in", "text": "Dokka 2.3.1 in its V2 mode; an upgrade that renames a task fails the build"},
+            {
+              "id": "project-site-is-published-at",
+              "text": "The project site is published at [spartanlaboratories.github.io/SpartanGraphics](https://spartanlaboratories.github.io/SpartanGraphics/), on each push to `main`"
+            },
+            {"id": "its-reference-is-that-main", "text": "Its reference is that of `main`, not of a release"},
+            {
+              "id": "pages-yml-pins-its-actions",
+              "text": "`pages.yml` pins its actions by major version: checkout 7, setup-java 6, setup-gradle 6, upload-pages-artifact 5, deploy-pages 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "guard-reads-captured-names-only", "text": "The guard reads captured names only, so it is safe with the configuration cache"},
+            {"id": "one-deployment-at-time-started", "text": "One deployment at a time; a started one is never cancelled"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "nothing-to-close-both-jobs", "text": "Nothing to close: both jobs of `pages.yml` have a time limit, 30 and 15 minutes"}]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "nothing-javadoc-jar-is-classifier", "text": "Nothing: a javadoc jar is a classifier, never a dependency"}]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartangraphics-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G2: Basic types and the camera",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G4: Input and the platform contracts",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G6: Audio (audio-core and audio-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "2-more-its-issues-touch", "kind": "text", "text": "2 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "1 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartangraphics-18",
+              "issue": 18,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-documentation-commands-its",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the documentation commands, and its section \"Project site\" for the deployment"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}

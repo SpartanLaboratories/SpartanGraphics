@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>library-module-skeletons · SpartanGraphics</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -502,15 +502,15 @@ footer code{color:var(--ink-2)}
 span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 /* the slots' CSS (verify/slots.json), each owned by one job */
 /* slot s51 begin */
-/* The public surface's Tab (its script's slot): the counts as filter Chips; the seams, one Row each (its supplied implementations, its Card with
+/* The public surface's Tab (its script's slot): the counts as filter ToggleButtons; the seams, one Row each (its supplied implementations, its Card with
    two neutral tier Badges, the members it is passed to), drawn in SVG and stacked as Cards under 760 px; every public declaration, one Row
    each, a Card per Row under 760 px. Tiers are never coloured; a Row's colour (--sc) is its component's side or its part's colour. */
-#slot-s55 .filter-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
-#slot-s55 .filter-chip{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
-#slot-s55 .filter-chip b{color:var(--ink);font-weight:700}
-#slot-s55 .filter-chip:hover{border-color:var(--ink-2)}
-#slot-s55 .filter-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#slot-s55 .filter-chip[aria-pressed="true"] b{color:var(--bg)}
+#slot-s55 .surface-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+#slot-s55 .filter-togglebutton{appearance:none;font:12px/1.2 var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#slot-s55 .filter-togglebutton b{color:var(--ink);font-weight:700}
+#slot-s55 .filter-togglebutton:hover{border-color:var(--ink-2)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#slot-s55 .filter-togglebutton[aria-pressed="true"] b{color:var(--bg)}
 #slot-s55 .fact-label{font:12px/1.2 var(--mono);padding:6px 4px;color:var(--ink-2);overflow-wrap:anywhere}
 #slot-s55 .fact-label b{color:var(--ink)}
 #slot-s55 .fact-label.gap-label{font-style:italic;color:var(--muted)}
@@ -594,7 +594,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 #slot-s55 .legend i.seam-swatch{border-color:var(--ink-2);background:var(--surface-2);border-width:2px}
 #slot-s55 .legend i.fold-swatch{background:var(--surface-2)}
 #slot-s55 .legend svg.sample-arrow{flex:none}
-#slot-s55 .legend .filter-chip{cursor:default;padding:2px 6px}
+#slot-s55 .legend .filter-togglebutton{cursor:default;padding:2px 6px}
 #slot-s55 .legend .tier-text{font:11px var(--mono);color:var(--ink-2)}
 .inspector .tier-quote{margin:4px 0;padding:6px 8px;border-left:3px solid var(--line);background:var(--surface-2);font-size:12.5px;color:var(--ink);border-radius:3px}
 .inspector .surface-list{margin:2px 0;padding-left:16px}
@@ -689,50 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › library-module-skeletons</div>
-  <h1>library-module-skeletons</h1>
-  <p class="function">The two library projects, <code>graphics-core</code> and <code>graphics-desktop</code>, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Kotlin Multiplatform (JVM, JS) · Kotlin/JVM</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">none yet</div><div class="s">two build scripts and no Kotlin file</div></div>
-  <div class="kpi-tile"><div class="l">Modules</div><div class="v">2</div><div class="s"><code>graphics-core</code> and <code>graphics-desktop</code></div></div>
-  <div class="kpi-tile"><div class="l">Targets</div><div class="v">3</div><div class="s"><code>jvm</code> and <code>js</code> on Node in core; JVM in desktop</div></div>
-  <div class="kpi-tile"><div class="l">Module edges</div><div class="v">1</div><div class="s"><code>graphics-desktop</code> has <code>graphics-core</code> as <code>api</code></div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">there is no code to run</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">7</div><div class="s">touching this system · 2026-12-22</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role and files, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of library-module-skeletons"></svg>
-    <div class="legend"><span><i class="pub srv"></i>artifact or committed API · graphics-core</span><span><i class="srv"></i>internal · graphics-core</span><span><i class="pub cli"></i>artifact or committed API · graphics-desktop</span><span><i class="cli"></i>internal · graphics-desktop</span><span><i class="wir"></i>internal · shared</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -745,59 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>What runs, and where</h2>
-    <p class="lede">The system starts no thread and holds no code; these tasks exist and have nothing to do yet.</p>
-    <div class="threads">
-      <div class="tside"><h3>graphics-core</h3>
-        <div class="thread server" data-t="jvmTest · jsNodeTest" tabindex="0" role="button"><span class="n">jvmTest · jsNodeTest <span class="k">Gradle tasks</span></span><span class="pill lazy">on demand</span><span class="r">run graphics-core's tests on both targets</span></div>
-      </div>
-      <div class="tside"><h3>graphics-desktop</h3>
-        <div class="thread client" data-t="test" tabindex="0" role="button"><span class="n">test <span class="k">Gradle task</span></span><span class="pill lazy">on demand</span><span class="r">runs graphics-desktop's tests</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>graphics-core</span><span><i class="bc"></i>graphics-desktop</span><span><span class="pill lazy">on demand</span>runs when its task is asked for, directly or through another task</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Can a JVM project use the libraries?</h2>
-    <p class="lede">Pick what holds for the consumer; the path ends at what its build says.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
+    <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>A composite build resolves graphics-desktop</h2>
-    <p class="lede">Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">What a module is made of, and the rules it keeps.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>A module's script <small>all that is written in it</small></h3>
-        <ol class="steps"><li>the convention's id</li><li><code>api</code> edges to other modules</li><li>its POM name and description</li></ol></div>
-      <div class="card ph2"><h3>Rules</h3>
-
-        <div class="callout"><b>Depend on the root coordinate.</b> <code>graphics-core</code>, never <code>graphics-core-jvm</code>: a composite build substitutes projects, and Gradle picks the variant.</div>
-        <div class="callout"><b>No version in a module.</b> Group and version come from <code>gradle.properties</code>.</div>
-        <div class="callout"><b>Every public declaration is recorded</b> in the module's <code>api/</code> folder.</div></div>
-      <div class="card ph2"><h3>Not there yet</h3>
-
-        <div class="callout">No Kotlin source, no test and no published artifact in either module.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -808,57 +762,651 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li><span class="gap">Nothing to state yet: the modules hold no code</span></li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><span class="gap">No public declaration yet, so no seam and no stability tier</span></li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>0 classes</small></h3>
-      <ul><li>No test yet; the build around the modules is tested in <code>build-logic</code></li></ul></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Version <code>0.1.0-SNAPSHOT</code>, one for both and the BOM; nothing is published</li><li>JVM: Java 21 and Kotlin 2.1.20 or newer; js: Kotlin 2.4</li><li>The public API is compared with committed dumps on every <code>check</code></li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li><span class="gap">Nothing to state yet: the modules hold no code</span></li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close: the modules hold no code</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li><code>graphics-bom</code> as a platform and <code>org.jetbrains.kotlin:kotlin-stdlib:2.2.0</code>; js takes the compiler's stdlib</li><li><code>graphics-desktop</code> adds <code>graphics-core</code></li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="7"><span data-unit="current">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/4" target="_blank" rel="noopener">#4</a><span><a data-board="4">G2: Basic types and the camera</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/5" target="_blank" rel="noopener">#5</a><span><a data-board="5">G3: Shapes, layers and the draw model</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/6" target="_blank" rel="noopener">#6</a><span><a data-board="6">G4: Input and the platform contracts</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/7" target="_blank" rel="noopener">#7</a><span><a data-board="7">G5: The desktop backend (graphics-desktop)</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/8" target="_blank" rel="noopener">#8</a><span><a data-board="8">G6: Audio (audio-core and audio-desktop)</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/9" target="_blank" rel="noopener">#9</a><span><a data-board="9">G7: Release 0.1.0</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
-      <p>No open issue outside the roadmap touches this system.</p></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — its section 5 describes this system</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/graphics-core/README.md" target="_blank" rel="noopener">graphics-core README</a> — what the module is for</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/graphics-desktop/README.md" target="_blank" rel="noopener">graphics-desktop README</a> — what the module is for</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md" target="_blank" rel="noopener">vision and roadmap</a> — what the libraries will hold, and in which order</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="3">#3</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "library-module-skeletons",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › library-module-skeletons",
+    "name": "library-module-skeletons",
+    "function": "The two library projects, `graphics-core` and `graphics-desktop`, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin Multiplatform (JVM, JS) · Kotlin/JVM**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "none yet", "note": "two build scripts and no Kotlin file"},
+    {"id": "modules", "label": "Modules", "value": "2", "note": "`graphics-core` and `graphics-desktop`"},
+    {"id": "targets", "label": "Targets", "value": "3", "note": "`jvm` and `js` on Node in core; JVM in desktop"},
+    {"id": "module-edges", "label": "Module edges", "value": "1", "note": "`graphics-desktop` has `graphics-core` as `api`"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "there is no code to run"},
+    {"id": "open-issues", "label": "Open issues", "value": "7", "note": "touching this system · 2026-12-22"}
+  ],
+  "sides": {
+    "server": "graphics-core",
+    "client": "graphics-desktop",
+    "wire": "shared",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of library-module-skeletons",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "multiplatform", "text": "MULTIPLATFORM", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "jvm", "text": "JVM", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "shared", "text": "SHARED", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "core",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 204,
+            "t": "graphics-core",
+            "s": "Kotlin Multiplatform · 0.1.0-SNAPSHOT",
+            "d": {
+              "role": "Will hold the renderer-independent graphics model and the backend contracts, for the JVM and JS. It has no source yet.",
+              "vis": "Gradle project and artifact",
+              "files": ["graphics-core/build.gradle.kts", "graphics-core/README.md"]
+            },
+            "container": true
+          },
+          {
+            "id": "coreJvm",
+            "side": "server",
+            "vis": "pub",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-core-jvm",
+            "s": "the jvm target · JVM 21 bytecode",
+            "d": {
+              "role": "The JVM artifact. Its variants state JVM 21, so an older consumer fails at resolution.",
+              "vis": "target artifact",
+              "files": ["graphics-core/build.gradle.kts"]
+            }
+          },
+          {
+            "id": "coreJs",
+            "side": "server",
+            "vis": "pub",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-core-js",
+            "s": "the js target · Node",
+            "d": {
+              "role": "The js artifact. Its standard library follows the compiler, so a web consumer needs Kotlin 2.4.",
+              "vis": "target artifact",
+              "files": ["graphics-core/build.gradle.kts"]
+            }
+          },
+          {
+            "id": "coreApi",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 204,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-core/api",
+            "s": "two dumps, both empty",
+            "d": {
+              "role": "The recorded public API of both targets.",
+              "vis": "committed files",
+              "files": ["graphics-core/api/graphics-core.api", "graphics-core/api/graphics-core.klib.api"]
+            }
+          },
+          {
+            "id": "desktop",
+            "side": "client",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 100,
+            "t": "graphics-desktop",
+            "s": "Kotlin/JVM · 0.1.0-SNAPSHOT",
+            "d": {
+              "role": "Will hold the desktop backend: window, input and OpenGL rendering on LWJGL. It has no source yet, and no LWJGL dependency.",
+              "vis": "Gradle project and artifact",
+              "files": ["graphics-desktop/build.gradle.kts", "graphics-desktop/README.md"]
+            },
+            "container": true
+          },
+          {
+            "id": "desktopApi",
+            "side": "client",
+            "vis": "int",
+            "x": 362,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "graphics-desktop/api",
+            "s": "one dump, empty",
+            "d": {"role": "The recorded public API.", "vis": "committed file", "files": ["graphics-desktop/api/graphics-desktop.api"]}
+          },
+          {
+            "id": "yarn",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "kotlin-js-store/yarn.lock",
+            "s": "the js target's locked tool versions",
+            "d": {"role": "The Yarn lock the Kotlin/JS plugin writes and checks.", "vis": "committed file", "files": ["kotlin-js-store/yarn.lock"]}
+          }
+        ]
+      },
+      "legend": [
+        {"id": "artifact-or-committed-api-graphics", "mark": {"side": "server", "visibility": "public"}, "text": "artifact or committed API · graphics-core"},
+        {"id": "internal-graphics-core", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · graphics-core"},
+        {
+          "id": "artifact-or-committed-api-graphics-2",
+          "mark": {"side": "client", "visibility": "public"},
+          "text": "artifact or committed API · graphics-desktop"
+        },
+        {"id": "internal-graphics-desktop", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · graphics-desktop"},
+        {"id": "internal-shared", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "core": "sg.modules.core",
+        "coreJvm": "sg.modules.coreJvm",
+        "coreJs": "sg.modules.coreJs",
+        "coreApi": "sg.modules.coreApi",
+        "desktop": "sg.modules.desktop",
+        "desktopApi": "sg.modules.desktopApi",
+        "yarn": "sg.modules.yarn"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread and holds no code; these tasks exist and have nothing to do yet.",
+      "groups": [
+        {"id": "graphics-core", "title": "graphics-core", "threads": ["jvmTest · jsNodeTest"]},
+        {"id": "graphics-desktop", "title": "graphics-desktop", "threads": ["test"]}
+      ],
+      "threads": [
+        {
+          "name": "jvmTest · jsNodeTest",
+          "side": "server",
+          "kind": "Gradle tasks",
+          "daemon": false,
+          "created": "with check on graphics-core",
+          "runs": "Nothing yet: the module has no test.",
+          "sends": [],
+          "note": "The js tests run on Node.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "run graphics-core's tests on both targets",
+          "shown": "jvmTest · jsNodeTest {kind|Gradle tasks}"
+        },
+        {
+          "name": "test",
+          "side": "client",
+          "kind": "Gradle task",
+          "daemon": false,
+          "created": "with check on graphics-desktop",
+          "runs": "Nothing yet: the module has no test.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "runs graphics-desktop's tests",
+          "shown": "test {kind|Gradle task}"
+        }
+      ],
+      "legend": [
+        {"id": "graphics-core", "mark": {"thread": "server"}, "text": "graphics-core"},
+        {"id": "graphics-desktop", "mark": {"thread": "client"}, "text": "graphics-desktop"},
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Can a JVM project use the libraries?",
+      "lede": "Pick what holds for the consumer; the path ends at what its build says.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "a JVM consumer",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "the consumer's dependency resolution, then its compile",
+          "controls": [
+            {"id": "cmp", "label": "Composite", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "rot", "label": "Root coordinate", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "jdk", "label": "Java 21", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "kot", "label": "Kotlin", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a JVM project", "asks for desktop"]},
+            "cmp": {"c": 1, "r": 0, "k": "d", "t": ["includes this", "build?"]},
+            "cmpX": {"c": 1, "r": 2, "k": "t", "lvl": "NOT FOUND", "status": "critical", "t": ["not on Maven", "Central yet"]},
+            "rot": {"c": 2, "r": 0, "k": "d", "t": ["asks for the", "root coordinate?"]},
+            "rotX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["-jvm and -js are", "not substituted"]},
+            "jdk": {"c": 3, "r": 0, "k": "d", "t": ["Java 21", "or newer?"]},
+            "jdkX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["resolution fails,", "naming Java 21"]},
+            "kot": {"c": 4, "r": 0, "k": "d", "t": ["Kotlin 2.1.20", "or newer?"]},
+            "kotX": {"c": 4, "r": 2, "k": "t", "lvl": "UNSUPPORTED", "status": "serious", "t": ["below the", "consumer floor"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["compiles against", "the modules"]}
+          },
+          "edges": [
+            ["IN", "cmp"],
+            ["cmp", "cmpX", "no"],
+            ["cmp", "rot", "yes"],
+            ["rot", "rotX", "no"],
+            ["rot", "jdk", "yes"],
+            ["jdk", "jdkX", "no"],
+            ["jdk", "kot", "yes"],
+            ["kot", "kotX", "no"],
+            ["kot", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"cmp": "y", "rot": "y", "jdk": "y", "kot": "y"},
+              "path": ["IN", "cmp", "rot", "jdk", "kot", "OK"],
+              "outcome": "Both modules resolve to this build's projects, with no declaration in them yet.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"cmp": "y", "rot": "y", "jdk": "y", "kot": "n"},
+              "path": ["IN", "cmp", "rot", "jdk", "kot", "kotX"],
+              "outcome": "The supported floor for a JVM consumer is Kotlin 2.1.20.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"cmp": "y", "rot": "y", "jdk": "n"},
+              "path": ["IN", "cmp", "rot", "jdk", "jdkX"],
+              "outcome": "The variants state JVM 21, so an older target fails at dependency resolution.",
+              "irrelevant": ["kot"]
+            },
+            {
+              "id": "y-n",
+              "when": {"cmp": "y", "rot": "n"},
+              "path": ["IN", "cmp", "rot", "rotX"],
+              "outcome": "Gradle substitutes project names only: ask for graphics-desktop or graphics-core.",
+              "irrelevant": ["jdk", "kot"]
+            },
+            {
+              "id": "n",
+              "when": {"cmp": "n"},
+              "path": ["IN", "cmp", "cmpX"],
+              "outcome": "Nothing is published, so a composite build is the only way today.",
+              "irrelevant": ["rot", "jdk", "kot"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A composite build resolves graphics-desktop",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "consumer-build", "n": "consumer build", "side": "consumer"},
+          {"id": "gradle", "n": "Gradle", "side": "external"},
+          {"id": "graphics-desktop", "n": "graphics-desktop", "side": "client"},
+          {"id": "graphics-core", "n": "graphics-core", "side": "server"},
+          {"id": "graphics-bom", "n": "graphics-bom", "side": "external"}
+        ],
+        "steps": [
+          {"id": "includebuild", "from": "consumer-build", "to": "gradle", "label": "includeBuild(…)", "n": "With the consumer's own Gradle, 9.0.0 or newer."},
+          {"id": "graphics-desktop", "from": "consumer-build", "to": "gradle", "label": "graphics-desktop", "n": "By its root coordinate."},
+          {
+            "id": "substitute-project",
+            "from": "gradle",
+            "to": "graphics-desktop",
+            "label": "substitute the project",
+            "n": "By group and name; no rule is written."
+          },
+          {"id": "api-edge", "from": "graphics-desktop", "to": "graphics-core", "label": "api edge", "n": "The consumer sees graphics-core too."},
+          {"id": "choose-jvm-variant", "from": "gradle", "to": "graphics-core", "label": "choose the jvm variant", "n": "By its attributes: platform, JVM 21."},
+          {
+            "id": "api-platform",
+            "from": "graphics-core",
+            "to": "graphics-bom",
+            "label": "api platform",
+            "n": "Both modules carry it, so versions stay aligned."
+          },
+          {
+            "id": "compile-classpath",
+            "from": "gradle",
+            "to": "consumer-build",
+            "label": "the compile classpath",
+            "n": "The two modules and kotlin-stdlib 2.2.0.",
+            "ret": true
+          }
+        ],
+        "phases": [
+          {"id": "include", "label": "INCLUDE", "from": "includebuild", "to": "graphics-desktop"},
+          {"id": "resolve", "label": "RESOLVE", "from": "substitute-project", "to": "compile-classpath"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "What a module is made of, and the rules it keeps.",
+      "cards": [
+        {
+          "id": "module-s-script",
+          "title": "A module's script",
+          "sub": "all that is written in it",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "convention-s-id", "text": "the convention's id"},
+                {"id": "api-edges-to-other-modules", "text": "`api` edges to other modules"},
+                {"id": "its-pom-name-description", "text": "its POM name and description"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "depend-on-root-coordinate-graphics",
+              "kind": "note",
+              "text": "**Depend on the root coordinate.** `graphics-core`, never `graphics-core-jvm`: a composite build substitutes projects, and Gradle picks the variant."
+            },
+            {"id": "no-version-in-module-group", "kind": "note", "text": "**No version in a module.** Group and version come from `gradle.properties`."},
+            {"id": "every-public-declaration-is-recorded", "kind": "note", "text": "**Every public declaration is recorded** in the module's `api/` folder."}
+          ]
+        },
+        {
+          "id": "not-there-yet",
+          "title": "Not there yet",
+          "phase": "run",
+          "body": [{"id": "no-kotlin-source-no-test", "kind": "note", "text": "No Kotlin source, no test and no published artifact in either module."}]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-state-yet-modules", "text": "{gap|Nothing to state yet: the modules hold no code}"}]}]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "no-public-declaration-yet-so", "text": "{gap|No public declaration yet, so no seam and no stability tier}"}]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "0 classes",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "no-test-yet-build-around", "text": "No test yet; the build around the modules is tested in `build-logic`"}]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version-0-1-0-snapshot", "text": "Version `0.1.0-SNAPSHOT`, one for both and the BOM; nothing is published"},
+            {"id": "jvm-java-21-kotlin-2", "text": "JVM: Java 21 and Kotlin 2.1.20 or newer; js: Kotlin 2.4"},
+            {"id": "public-api-is-compared-with", "text": "The public API is compared with committed dumps on every `check`"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-state-yet-modules", "text": "{gap|Nothing to state yet: the modules hold no code}"}]}]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close-modules-hold", "text": "Nothing to close: the modules hold no code"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "graphics-bom-as-platform-org",
+              "text": "`graphics-bom` as a platform and `org.jetbrains.kotlin:kotlin-stdlib:2.2.0`; js takes the compiler's stdlib"
+            },
+            {"id": "graphics-desktop-adds-graphics-core", "text": "`graphics-desktop` adds `graphics-core`"}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "current"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G2: Basic types and the camera",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G3: Shapes, layers and the draw model",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G4: Input and the platform contracts",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G5: The desktop backend (graphics-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G6: Audio (audio-core and audio-desktop)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "graphics-core-readme-what-module",
+              "text": "[graphics-core README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/graphics-core/README.md) — what the module is for"
+            },
+            {
+              "id": "graphics-desktop-readme-what-module",
+              "text": "[graphics-desktop README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/graphics-desktop/README.md) — what the module is for"
+            },
+            {
+              "id": "vision-roadmap-what-libraries-will",
+              "text": "[vision and roadmap](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md) — what the libraries will hold, and in which order"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton"}
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -968,6 +1516,8 @@ const day=v=>{ const s=String(v==null?"":v).trim(), u=STAMP_RE.test(s)&&utcIso(s
    system/scripts/contentlib.js runs this same text to read and check a board: the marks of a text and the look-up of a decision path stand
    here once. A board that keeps its content as HTML has no content block and none of those places, and none of this applies to it. */
 const boardContent=(()=>{
+/* the form of the content this text draws (system/content.schema.json); a check reads it here, on the page */
+const FORM="state-board/2";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), q=v=>JSON.stringify(v), list=v=>v==null?[]:[].concat(v);
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), A=s=>E(s).replace(/"/g,"&quot;");
 /* ----- A marked text ----- */
@@ -1026,7 +1576,7 @@ const wordsOf=R=>R.map(r=>r.text||r.code||wordsOf(r.bold||r.stress||r.words||[])
 const plainText=s=>wordsOf(parseText(s));
 /* ----- A decision path ----- */
 /* the state every combination of a flow's controls gives, and the line of its paths a state takes: the first whose `when` matches, or null */
-const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.key]:o[0]}))),[{}]);
+const statesOf=controls=>controls.reduce((L,c)=>L.flatMap(s=>c.options.map(o=>({...s,[c.id]:o[0]}))),[{}]);
 const takes=(line,s)=>Object.entries(line.when).every(([k,v])=>list(v).includes(s[k]));
 const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
 /* ----- Links ----- */
@@ -1034,12 +1584,12 @@ const litPath=(flow,s)=>flow.paths.find(p=>takes(p,s))||null;
    board's is dashboard.html, any other's index.html */
 function relative(dir,to){ const a=dir.split("/").filter(Boolean), b=to.split("/"); let k=0; while(k<a.length&&k<b.length-1&&a[k]===b[k]) k++; return "../".repeat(a.length-k)+b.slice(k).join("/"); }
 const boardFile=(t,issue)=>{ const [p,...f]=t.split("#"); return `${p}/${issue||/^docs\/plans\/[^/]/.test(p)?"dashboard":"index"}.html${f.length?"#"+f.join("#"):""}`; };
-const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.key}`;
+const folderOf=C=>C.kind==="repository"?"docs/dashboards":`docs/dashboards/${C.slug}`;
 
 /* the parts of the board of content C, standing in the folder `dir` of its repository */
 function parts(C,dir){
   dir=dir==null?folderOf(C):dir;
-  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.key===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
+  const one=C.kind==="system", tab=k=>C.tabs.find(t=>t.id===k)||{}, PH={start:"ph1",run:"ph2",stop:"ph3"}, SIDE={server:"srv",client:"cli",wire:"wir",consumer:"con",external:"ext"}, BAR={server:"bs",client:"bc",wire:"bw"};
   const cls=(...L)=>{ const c=L.filter(Boolean).join(" "); return c?` class="${c}"`:""; }, tied=x=>(x.part?` data-part="${A(x.part)}"`:"");
   const maps={};
   /* a text's HTML; one whose marks do not read is shown as it is written (contentlib.js refuses it) */
@@ -1084,11 +1634,11 @@ function parts(C,dir){
   /* boxes and lines at their places: a box is a system's, in its colour, or a third party's, neutral; a line of scope api is thick, one of
      scope implementation thin. bodyMaps(), below, gives a box its entry in the inspector */
   const edge=(b,t)=>{ const cx=b.at.x+b.size.width/2, cy=b.at.y+b.size.height/2, dx=t.at.x+t.size.width/2-cx, dy=t.at.y+t.size.height/2-cy; if(!dx&&!dy) return [cx,cy]; const k=Math.min(Math.abs(b.size.width/2/(dx||1e-9)),Math.abs(b.size.height/2/(dy||1e-9))); return [cx+dx*k,cy+dy*k].map(v=>Math.round(v*100)/100); };
-  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.key===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
+  const map=(b,at)=>{ const id="arrow-"+at, box=k=>b.boxes.find(x=>x.id===k), far=l=>l.planned||box(l.from).planned||box(l.to).planned; maps[at]=b;
     return `<div class="scroll"><svg class="body-map" data-map="${A(at)}" viewBox="0 0 ${b.size.width} ${b.size.height}" role="img" aria-label="${A(b.label)}">${arrow(id)}`
       +b.lines.map(l=>{ const [ax,ay]=edge(box(l.from),box(l.to)), [bx,by]=edge(box(l.to),box(l.from)), mx=(ax+bx)/2, my=(ay+by)/2, w=l.label?l.label.length*5.4+10:0;
         return `<g${cls("ddep",l.scope==="implementation"?"impl":l.scope,far(l)&&"planned")}><path d="M${ax},${ay} L${bx},${by}" marker-end="url(#${id})"/>${l.label?`<rect class="lbg" x="${mx-w/2}" y="${my-7}" width="${w}" height="13" rx="6"/><text x="${mx}" y="${my+3}" text-anchor="middle">${E(l.label)}</text>`:""}</g>`; }).join("")
-      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.key)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
+      +b.boxes.map(x=>`<g${cls("dnode",x.outside&&"lib",x.planned&&"planned")} tabindex="0" role="button" data-id="${A(x.id)}"${x.system?` data-sys="${A(x.system)}"`:""} aria-label="${A(x.name)}"><rect x="${x.at.x}" y="${x.at.y}" width="${x.size.width}" height="${x.size.height}" rx="6"/><text class="t" x="${x.at.x+8}" y="${x.at.y+19}">${E(x.name)}</text><text class="s" x="${x.at.x+8}" y="${x.at.y+34}">${E(x.sub)}</text></g>`).join("")
       +list(b.notes).map(n=>label(n,"note")).join("")+`</svg></div>`; };
   const BLOCK={
     text:b=>`<p${cls({more:"more",remark:"note"}[b.role])}>${rich(b.text)}</p>`,
@@ -1097,49 +1647,49 @@ function parts(C,dir){
     documents:b=>`<ul class="docs">${b.items.map(x=>`<li>${rich(x.text)}</li>`).join("")}</ul>`,
     steps:b=>`<ol class="steps">${b.items.map(x=>`<li${cls(PH[x.phase],x.planned&&"planned")}${tied(x)}>${rich(x.text)}</li>`).join("")}</ol>`,
     issues:b=>`<ul class="issues">${b.rows.map(r=>`<li>${issue(r)}</li>`).join("")}</ul>`,
-    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.key)}</li>`).join("")}</ol>`,
+    roadmap:(b,at)=>`<ol class="roadmap">${b.rows.map(r=>`<li>${r.issue!=null||r.lead!=null?`<div class="ri">${issue(r)}</div>`:rich(r.text)}${blocks(r.holds,at+"-"+r.id)}</li>`).join("")}</ol>`,
     table,bars,states,map};
-  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.key)).join("");
-  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.key)}</div>`;
+  const blocks=(L,at)=>list(L).map(b=>BLOCK[b.kind](b,at+"-"+b.id)).join("");
+  const card=(c,name,at)=>`<div${cls(name,PH[c.phase])}${tied(c)}>${head("h3",c)}${blocks(c.body,at+"-"+c.id)}</div>`;
 
   /* ----- Legends ----- */
   const mark=m=>m.start?`<span class="pill ${m.start}">${rich(m.word)}</span>`:`<i${cls(...(m.side?[m.visibility==="public"&&"pub",SIDE[m.side],m.state==="planned"&&"pln"]:[PH[m.phase]||BAR[m.thread]||{dot:"dot",standalone:"std"}[m.shape]||(m.state==="planned"?"pln":"")]))}></i>`;
   const entries=t=>list(t.legend).map(l=>`<span>${mark(l.mark)}${rich(l.text)}</span>`).join("");
   /* a Legend of the board's own entries; `more` marks one bodyKeys(), below, completes from what its Tab draws */
-  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.key}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
+  const legend=(t,more)=>t.legend||more?`<div class="legend"${more?` id="${t.id}-key" data-drawn="${more}"`:""}>${entries(t)}</div>`:"";
 
   /* ----- The Tabs ----- */
   const T=tab("threads"), byName=Object.fromEntries(list(T.threads).map(t=>[t.name,t]));
   const thread=t=>`<div${cls("thread",!t.plainRow&&t.side,t.planned&&"planned")}${t.sys?` data-sys="${A(t.sys)}"`:""}${tied(t)} data-t="${A(t.name)}" tabindex="0" role="button"><span class="n">${t.shown!=null?rich(t.shown):E(t.name)}</span>${t.start?`<span class="pill ${t.start.kind}">${rich(t.start.word)}</span>`:""}<span class="r">${rich(t.short)}</span></div>`;
-  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.key)).join("")}</div>`;
-  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.key);
+  const group=g=>g.kind?blocks([g],"threads"):`<div class="tside">${head("h3",g)}${list(g.threads).map(n=>thread(byName[n])).join("")}${list(g.body).map(b=>b.kind==="thread"?thread(byName[b.thread]):blocks([b],"threads-"+g.id)).join("")}</div>`;
+  const under=s=>s.kind?blocks([s],"threads"):head("h2",s).replace("<h2>",'<h2 style="margin-top:16px">')+lede(s)+blocks(s.body,"threads-"+s.id);
   const svg=(id,h,t)=>`<svg id="${id}" viewBox="0 0 ${h}" role="img" aria-label="${A(t.alt!=null?t.alt:plainOf(t.title||t.label||""))}"></svg>`;
   const plainOf=s=>{ try{ return plainText(s); }catch(e){ return s; } };
   const S=tab("structure"), M=S.map||{}, L=tab("lifecycles");
-  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.key));
+  const CORE=["systems","structure","c4","threads","datagrams","reliable","lifecycles"], own=C.tabs.filter(t=>!CORE.includes(t.id));
   const CHIP={version:'<span class="chip" id="chip-version" hidden></span>',asis:'<span class="chip" id="chip-asis" hidden></span>',written:'<span class="chip" id="chip-written" hidden></span>',model:'<span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>',systems:'<span class="chip"><span class="ck">systems</span> <b id="sys-count">…</b></span>'};
   const slots={
     header:`<header><div class="crumbs">${rich(C.header.trail)}</div><h1>${rich(C.header.name)}</h1><p class="function">${rich(C.header.function)}</p><div class="chips">${C.header.chips.map(c=>c.from?CHIP[c.from]:`<span${cls("chip",c.wide&&"wide")}${c.status?` data-sys-status="${A(c.status)}"`:""}><span class="ck">${rich(c.label)}</span> ${rich(c.value)}</span>`).join("")}</div></header>`,
     figures:C.figures?`<section class="kpis" aria-label="Key figures">${C.figures.map(f=>`<div class="kpi-tile"><div class="l">${rich(f.label)}</div><div class="v">${rich(f.value)}</div>${f.note!=null?`<div class="s">${rich(f.note)}</div>`:""}${f.bar?`<div class="seg-bar" aria-hidden="true">${f.bar.map(b=>`<i style="width:${b.share}%;background:var(--${b.tone})"></i>`).join("")}</div>`:""}</div>`).join("")}</section>`:"",
-    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.key==="c4"&&"model")} role="tab" id="t-${t.key}" aria-controls="p-${t.key}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
+    tabs:C.tabs.map((t,i)=>`<button${cls("tab",t.id==="c4"&&"model")} role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i===0}">${rich(t.label)}</button>`).join(""),
     "structure-map":svg("svg-structure",one?`1000 ${M.h||612}`:`1000 ${M.height||330}`,S), "structure-legend":legend(S),
     "c4-lede":tab("c4").lede!=null?lede(tab("c4")):"",
     "threads-groups":`<div class="threads">${list(T.groups).map(group).join("")}</div>`, "threads-legend":legend(T), "threads-after":list(T.after).map(under).join(""),
     "datagrams-path":svg("svg-flow",one?"980 580":"980 300",tab("datagrams")), "reliable-steps":svg("svg-seq",one?"1000 600":"1000 300",tab("reliable")),
-    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,key:"lifecycles"},!one&&"systems"),
-    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.key}" aria-labelledby="t-${t.key}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.key)}${legend(t,"all")}</section>`).join(""),
+    "lifecycles-cards":`<div class="lgrid">${list(L.cards).map(c=>card(c,"card","lifecycles")).join("")}</div>`, "lifecycles-legend":legend({...L,id:"lifecycles"},!one&&"systems"),
+    "own-tabs":own.map(t=>`<section class="view" role="tabpanel" id="p-${t.id}" aria-labelledby="t-${t.id}" data-body hidden>${head("h2",{...t,title:t.title!=null?t.title:t.label})}${lede(t)}${blocks(t.body,t.id)}${legend(t,"all")}</section>`).join(""),
     guarantees:C.guarantees.map(c=>card(c,"guarantee-card","guarantees")).join(""), context:C.context.map(c=>card(c,"card","context")).join(""), footer:rich(C.footer)};
-  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.key?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
+  ["systems","structure","threads","datagrams","reliable","lifecycles"].forEach(k=>{ const t=tab(k); slots[k+"-head"]=t.id?head("h2",{...t,title:t.title!=null?t.title:t.label})+lede(t):""; });
 
   /* ----- What the renderers read: MODEL, the links, what the inspector says on a Tab ----- */
   const lines=T.threads?Object.fromEntries(T.threads.map(({name,short,shown,start,plainRow,...x})=>[name,one&&!x.sends?{...x,sends:[]}:x])):{};
-  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.key===k);
-  const NONE=[{key:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{key:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
+  const Q=tab("reliable").sequence||{kicker:"",lifelines:[],steps:[],phases:[]}, at=(K,k)=>K.findIndex(x=>x.id===k);
+  const NONE=[{id:"none",label:"",kicker:"",runsOn:"",foot:"",controls:[{id:"none",label:"",def:"",options:[["",""]]}],nodes:{},edges:[],paths:[{when:{},path:[],outcome:"",irrelevant:[]}]}];
   const model={sides:C.sides,
     structure:{...M,lanes:list(M.lanes).map(l=>[l.text,l.at.x,l.at.y,...(l.align?[l.align]:[])]),notes:list(M.notes).map(n=>({x:n.at.x,y:n.at.y,lines:n.lines})),nodes:list(M.nodes),...(one?{}:{deps:list(M.deps)})},
     c4:tab("c4").elements||{},threads:lines,
-    flows:(tab("datagrams").flows||NONE).map(f=>{ const {key,label,paths,...x}=f; return {id:key,label,...x,paths:paths.map(({key:k,...p})=>p),rules:s=>litPath(f,s)}; }),
-    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({key,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({key,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
+    flows:(tab("datagrams").flows||NONE).map(f=>{ return {...f,controls:f.controls.map(({id,...c})=>({key:id,...c})),paths:f.paths.map(({id,...p})=>p),rules:s=>litPath(f,s)}; }),
+    sequence:{kicker:Q.kicker,lifelines:Q.lifelines.map(({id,...x})=>x),phases:Q.phases.map(p=>[p.label,at(Q.steps,p.from),at(Q.steps,p.to)]),steps:Q.steps.map(({id,from,to,label:l,...x})=>({f:at(Q.lifelines,from),t:at(Q.lifelines,to),l,...x}))},
     ...(C.words?{words:C.words}:{})};
   const K=C.links, target=(a,is)=>relative(dir,boardFile(a.replace(/^at:/,""),is));
   /* the page's title, on the browser's tab: the board's name, and on a system board its repository's after it, which two boards of one name differ by */
@@ -1147,7 +1697,7 @@ function parts(C,dir){
   return {title:plainOf(C.header.name)+(repoName?" · "+repoName:""),slots,model,maps,hints:Object.fromEntries(Object.entries(C.hints||{}).map(([k,h])=>[k,`<p>${rich(h)}</p>`])),
     links:{repository:K.repository||"",source:K.source||"",boards:Object.fromEntries(Object.entries(K.boards||{}).map(([n,a])=>[n,target(a,true)])),workBoard:{committed:K.workBoard?relative(dir,K.workBoard.replace(/^at:/,"")+"/index.html"):null,live:relative(dir,"docs/plans/.live/index.js")}}};
 }
-return {MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
+return {FORM,MARKS,linkTarget,parseText,plainText,statesOf,litPath,relative,boardFile,folderOf,parts};
 })();
 /* The board drawn from its content block before anything below reads the page: the places filled, a Tab the content leaves out hidden with
    its Panel. CONTENT is what the renderers take from it: MODEL, the links, the boxes of the maps, what the inspector says on a Tab. */
@@ -1159,8 +1709,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanGraphics";
-const SRC=REPO+"/blob/main/";
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1174,7 +1724,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"3":"../../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1185,7 +1735,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1227,50 +1777,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{"server":"graphics-core","client":"graphics-desktop","wire":"shared","consumer":"the developer or a consumer's build","external":"outside the system"},
-  c4:{"core":"sg.modules.core","coreJvm":"sg.modules.coreJvm","coreJs":"sg.modules.coreJs","coreApi":"sg.modules.coreApi","desktop":"sg.modules.desktop","desktopApi":"sg.modules.desktopApi","yarn":"sg.modules.yarn"},
-  structure: {
-    h:300,
-    lanes:[["MULTIPLATFORM",30,40,"start"],["JVM",350,40,"start"],["SHARED",670,40,"start"]],
-    notes:[],
-    nodes:[
-      {"id":"core","side":"server","vis":"pub","x":30,"y":56,"w":300,"h":204,"t":"graphics-core","s":"Kotlin Multiplatform · 0.1.0-SNAPSHOT","d":{"role":"Will hold the renderer-independent graphics model and the backend contracts, for the JVM and JS. It has no source yet.","vis":"Gradle project and artifact","files":["graphics-core/build.gradle.kts","graphics-core/README.md"]},"container":true},
-      {"id":"coreJvm","side":"server","vis":"pub","x":42,"y":100,"w":276,"h":44,"t":"graphics-core-jvm","s":"the jvm target · JVM 21 bytecode","d":{"role":"The JVM artifact. Its variants state JVM 21, so an older consumer fails at resolution.","vis":"target artifact","files":["graphics-core/build.gradle.kts"]}},
-      {"id":"coreJs","side":"server","vis":"pub","x":42,"y":152,"w":276,"h":44,"t":"graphics-core-js","s":"the js target · Node","d":{"role":"The js artifact. Its standard library follows the compiler, so a web consumer needs Kotlin 2.4.","vis":"target artifact","files":["graphics-core/build.gradle.kts"]}},
-      {"id":"coreApi","side":"server","vis":"int","x":42,"y":204,"w":276,"h":44,"t":"graphics-core/api","s":"two dumps, both empty","d":{"role":"The recorded public API of both targets.","vis":"committed files","files":["graphics-core/api/graphics-core.api","graphics-core/api/graphics-core.klib.api"]}},
-      {"id":"desktop","side":"client","vis":"pub","x":350,"y":56,"w":300,"h":100,"t":"graphics-desktop","s":"Kotlin/JVM · 0.1.0-SNAPSHOT","d":{"role":"Will hold the desktop backend: window, input and OpenGL rendering on LWJGL. It has no source yet, and no LWJGL dependency.","vis":"Gradle project and artifact","files":["graphics-desktop/build.gradle.kts","graphics-desktop/README.md"]},"container":true},
-      {"id":"desktopApi","side":"client","vis":"int","x":362,"y":100,"w":276,"h":44,"t":"graphics-desktop/api","s":"one dump, empty","d":{"role":"The recorded public API.","vis":"committed file","files":["graphics-desktop/api/graphics-desktop.api"]}},
-      {"id":"yarn","side":"wire","vis":"int","x":670,"y":56,"w":300,"h":44,"t":"kotlin-js-store/yarn.lock","s":"the js target's locked tool versions","d":{"role":"The Yarn lock the Kotlin/JS plugin writes and checks.","vis":"committed file","files":["kotlin-js-store/yarn.lock"]}}
-    ]
-  },
-  threads:{
-    "jvmTest · jsNodeTest":{"side":"server","kind":"Gradle tasks","daemon":false,"created":"with check on graphics-core","runs":"Nothing yet: the module has no test.","sends":[],"note":"The js tests run on Node."},
-    "test":{"side":"client","kind":"Gradle task","daemon":false,"created":"with check on graphics-desktop","runs":"Nothing yet: the module has no test.","sends":[],"note":""}
-  },
-  words:{sends:"Hands on"},
-  flows:[
-    {id:"main",label:"a JVM consumer",kicker:"DECISION PATH",runsOn:"",foot:"the consumer's dependency resolution, then its compile",
-     controls:[{"key":"cmp","label":"Composite","def":"y","options":[["y","yes"],["n","no"]]},{"key":"rot","label":"Root coordinate","def":"y","options":[["y","yes"],["n","no"]]},{"key":"jdk","label":"Java 21","def":"y","options":[["y","yes"],["n","no"]]},{"key":"kot","label":"Kotlin","def":"y","options":[["y","yes"],["n","no"]]}],
-     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["a JVM project","asks for desktop"]},"cmp":{"c":1,"r":0,"k":"d","t":["includes this","build?"]},"cmpX":{"c":1,"r":2,"k":"t","lvl":"NOT FOUND","status":"critical","t":["not on Maven","Central yet"]},"rot":{"c":2,"r":0,"k":"d","t":["asks for the","root coordinate?"]},"rotX":{"c":2,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["-jvm and -js are","not substituted"]},"jdk":{"c":3,"r":0,"k":"d","t":["Java 21","or newer?"]},"jdkX":{"c":3,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["resolution fails,","naming Java 21"]},"kot":{"c":4,"r":0,"k":"d","t":["Kotlin 2.1.20","or newer?"]},"kotX":{"c":4,"r":2,"k":"t","lvl":"UNSUPPORTED","status":"serious","t":["below the","consumer floor"]},"OK":{"c":5,"r":0,"k":"t","lvl":"PASSES","status":"good","t":["compiles against","the modules"]}},
-     edges:[["IN","cmp"],["cmp","cmpX","no"],["cmp","rot","yes"],["rot","rotX","no"],["rot","jdk","yes"],["jdk","jdkX","no"],["jdk","kot","yes"],["kot","kotX","no"],["kot","OK","yes"]],
-     rules(s){ const go={"IN":"cmp","cmp":["cmp",{"n":"cmpX","y":"rot"}],"rot":["rot",{"n":"rotX","y":"jdk"}],"jdk":["jdk",{"n":"jdkX","y":"kot"}],"kot":["kot",{"n":"kotX","y":"OK"}]}, out={"cmpX":"Nothing is published, so a composite build is the only way today.","rotX":"Gradle substitutes project names only: ask for graphics-desktop or graphics-core.","jdkX":"The variants state JVM 21, so an older target fails at dependency resolution.","kotX":"The supported floor for a JVM consumer is Kotlin 2.1.20.","OK":"Both modules resolve to this build's projects, with no declaration in them yet."}, used=new Set(), path=["IN"]; let n="IN";
-       while(go[n]){ const g=go[n]; if(typeof g==="string") n=g; else { used.add(g[0]); n=g[1][s[g[0]]]; } path.push(n); }
-       return {path,outcome:out[n],irrelevant:this.controls.map(c=>c.key).filter(k=>!used.has(k))}; }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{"n":"consumer build","side":"consumer"},{"n":"Gradle","side":"external"},{"n":"graphics-desktop","side":"client"},{"n":"graphics-core","side":"server"},{"n":"graphics-bom","side":"external"}],
-    phases:[["INCLUDE",0,1],["RESOLVE",2,6]],
-    steps:[
-      {"f":0,"t":1,"l":"includeBuild(…)","n":"With the consumer's own Gradle, 9.0.0 or newer."},
-      {"f":0,"t":1,"l":"graphics-desktop","n":"By its root coordinate."},
-      {"f":1,"t":2,"l":"substitute the project","n":"By group and name; no rule is written."},
-      {"f":2,"t":3,"l":"api edge","n":"The consumer sees graphics-core too."},
-      {"f":1,"t":3,"l":"choose the jvm variant","n":"By its attributes: platform, JVM 21."},
-      {"f":3,"t":4,"l":"api platform","n":"Both modules carry it, so versions stay aligned."},
-      {"f":1,"t":0,"l":"the compile classpath","n":"The two modules and kotlin-stdlib 2.2.0.","ret":true}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -1827,9 +2334,9 @@ sectionKeys();
 /* ---------- What a Tab of the board's own draws (content.json, a Tab with a body) ----------
    A map's boxes in the inspector, and the Legends completed from what their Panel draws: the systems, what a map's boxes and lines are, how
    far an input is checked, a gap, planned. A board that keeps its content as HTML has none of these. */
-function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.key===k), list=(L,f)=>L.map(f).join("<br>");
+function bodyMaps(){ document.querySelectorAll("svg.body-map").forEach(svg=>{ const m=CONTENT.maps[svg.dataset.map], box=k=>m.boxes.find(x=>x.id===k), list=(L,f)=>L.map(f).join("<br>");
   const SCOPE={api:"api: on the consumer's compile classpath",implementation:"implementation: at runtime only"}, line=(l,k,a)=>`${a} <b>${esc(box(l[k]).name)}</b>${l.scope?" — "+SCOPE[l.scope]:l.label?" — "+esc(l.label):""}`;
-  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.key), inn=m.lines.filter(l=>l.to===x.key);
+  svg.querySelectorAll(".dnode").forEach(g=>{ const x=box(g.dataset.id), out=m.lines.filter(l=>l.from===x.id), inn=m.lines.filter(l=>l.to===x.id);
     const go=()=>{ svg.querySelectorAll(".dnode").forEach(y=>y.classList.toggle("sel",y===g));
       inspect(`<div class="kicker">${x.outside?"OUTSIDE THE REPOSITORY":"SYSTEM"}${x.planned?" · PLANNED":""}</div><div class="name">${esc(x.name)}</div><div class="vis">${esc(x.sub)}</div><p>${esc(x.detail)}</p><dl>${out.length?`<dt>Depends on</dt><dd>${list(out,l=>line(l,"to","→"))}</dd>`:""}${inn.length?`<dt>Used by</dt><dd>${list(inn,l=>line(l,"from","←"))}</dd>`:""}</dl>`); };
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }); }); }
@@ -2040,15 +2547,15 @@ const kdOf=r=>kindText(r.t)+(r.gated?" · gated":"")+(r.taken?" · of "+sysLabel
 /* ---------- the counts, each a filter ---------- */
 function countsHtml(M){
   const T=M.rows.filter(r=>!r.fn), F=M.rows.filter(r=>r.fn), n=k=>M.rows.filter(FILTERS[k]).length, typed=M.rows.filter(r=>!r.listed);
-  const chip=(k,c,label)=>`<button type="button" class="filter-chip" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
+  const count=(k,c,label)=>`<button type="button" class="filter-togglebutton" data-filter="${k}" aria-pressed="${FILTER===k}"><b>${num(c)}</b> ${E(label)}</button>`;
   const fact=(h,gap)=>`<span class="fact-label${gap?" gap-label":""}">${h}</span>`;
-  let h=chip("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
-  h+=chip("seams",n("seams"),n("seams")===1?"seam":"seams");
-  if(n("gated")) h+=chip("gated",n("gated"),"gated by an opt-in to extend");
-  if(n("sealed")) h+=chip("sealed",n("sealed"),"sealed");
-  if(n("dump")) h+=chip("dump",n("dump"),"in the ABI dump");
-  if(n("source")) h+=chip("source",n("source"),"source only, not in the dump");
-  if(n("unmarked")) h+=chip("unmarked",n("unmarked"),"tier not marked or not stated");
+  let h=count("all",M.rows.length,M.rows.length===1?"public declaration":"public declarations")+fact(`${plural(T.length,"type")} · ${plural(F.length,"top-level function or property","top-level functions and properties")}`);
+  h+=count("seams",n("seams"),n("seams")===1?"seam":"seams");
+  if(n("gated")) h+=count("gated",n("gated"),"gated by an opt-in to extend");
+  if(n("sealed")) h+=count("sealed",n("sealed"),"sealed");
+  if(n("dump")) h+=count("dump",n("dump"),"in the ABI dump");
+  if(n("source")) h+=count("source",n("source"),"source only, not in the dump");
+  if(n("unmarked")) h+=count("unmarked",n("unmarked"),"tier not marked or not stated");
   h+=fact(`a tier sentence on <b>${num(typed.filter(r=>fromOf(r.t)==="sentence").length)}</b> of ${num(typed.length)}`);
   const marked=typed.filter(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence").length; if(marked) h+=fact(`a tier read from a marker on <b>${num(marked)}</b>`);
   if(M.taken.length) h+=fact(`takes ${plural(M.taken.length,"seam")} of other systems`);
@@ -2133,7 +2640,7 @@ function legendHtml(M,bands,taken){
   if(M.rows.some(r=>NM.test(r.call||"")||NM.test(r.ext||""))) l.push(`<span><span class="tier-badge nm">? not marked</span> no tier stated in the code: never Stable Core by default; "? not stated": its sentence speaks of extending only</span>`);
   if(M.rows.some(r=>r.gaps.length)) l.push(`<span><i class="gapk">gap</i>italic, muted: what the build does not check</span>`);
   if(M.rows.some(r=>str(r.t.tier)&&fromOf(r.t)!=="sentence")) l.push(`<span><span class="tier-text">Experimental<sup>*</sup></span> a tier read from a marker the code carries, not a KDoc sentence (the inspector names it)</span>`);
-  l.push(`<span><span class="filter-chip" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
+  l.push(`<span><span class="filter-togglebutton" aria-hidden="true"><b>n</b></span> a count is a filter: pressed, only its Rows show and the other seams fade</span>`,`<span>✓ in the dump · source only: not in the dump · not checked: no ABI dump</span>`);
   if(M.rows.some(r=>str(r.t.ref))) l.push(`<span>reference: the page in the generated reference, relative to its root${referenceSite()?" (the link on the counts line)":", which no registry entry records"}; not linked one by one</span>`);
   return `<div class="legend">${l.join("")}</div>`; }
 
@@ -2186,7 +2693,7 @@ const LEDE=KIND==="supersystem"?"One Row per seam across its parts: what impleme
 /* a surface the stamp could not read: one line with its reason, the Tab shown */
 const errorHtml=M=>`<p class="surface-error">not recorded at ${E(M.sha||"?")}: ${E(M.error)}</p><div class="legend"><span><i class="gapk">not recorded</i>italic, muted: the public surface could not be read at the stamp, so nothing else is drawn</span></div>`;
 function draw(el){ const M=model(); if(!M){ el.innerHTML=""; return; } wire(el); watchPanel(el); if(M.error){ el.innerHTML=errorHtml(M); return; } const bands=bandsOf(M), taken=takenBands(M);
-  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="filter-chips" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
+  el.innerHTML=`<p class="lede">${E(LEDE)}</p><div class="surface-filters" role="group" aria-label="The counts, each a filter of the Rows">${countsHtml(M)}</div><h3 class="surface-sub">Seams <small>what implements each, and the members it is passed to</small></h3><div class="seam-map">${mapSvg(M,bands,taken)}<div class="seam-stack">${stackHtml(M,bands,taken)}</div></div><h3 class="surface-sub">Public declarations <small>one Row each, grouped</small></h3><div class="surface-scroll">${tableHtml(M)}</div>${legendHtml(M,bands,taken)}`; }
 /* the component map's entry (hook structure-inspector): the public types the chosen component holds, each opening its entry on this Tab */
 const TAB="t-t6";
 function holds(n,t){ if(KIND==="supersystem") return !!n.sys&&t.system===n.sys; return nodeOf(t)===n||(!!t.file&&arr(n.d&&n.d.files).some(f=>endsAt(str(t.file),str(f)))); }
@@ -2494,7 +3001,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });

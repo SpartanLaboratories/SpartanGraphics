@@ -1,0 +1,1475 @@
+{
+  "schema": "state-board/2",
+  "kind": "repository",
+  "slug": "spartangraphics",
+  "header": {
+    "trail": "SpartanGraphics",
+    "name": "SpartanGraphics",
+    "function": "The Kotlin graphics libraries for the desktop and the web, still without source, and the Gradle build that configures, checks, documents and will publish them.",
+    "chips": [{"from": "systems"}, {"from": "asis"}, {"from": "written"}, {"from": "model"}]
+  },
+  "sides": {"consumer": "the contributor", "external": "outside the repository"},
+  "words": {"threads": {"lazy": "on demand", "cond": "if …", "process": "a process of its own"}},
+  "tabs": [
+    {
+      "id": "systems",
+      "label": "Systems",
+      "title": "Systems",
+      "lede": "Each system keeps its colour on every tab of this board; a built card opens the system's own board."
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "How the systems compose and depend on each other",
+      "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
+      "alt": "How the systems compose and depend on each other",
+      "map": {
+        "height": 530,
+        "lanes": [],
+        "notes": [
+          {
+            "id": "arrow-from-build-logic-test",
+            "at": {"x": 280, "y": 424},
+            "lines": [
+              "The arrow from build-logic-test-suite stands for all it tests: the conventions, the guards, the BOM,",
+              "the documentation, the test sets and the published metadata.",
+              "The dashed box and arrow are planned: nothing has been released yet."
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "repoDocs",
+            "sys": "repository-docs-and-rules",
+            "x": 20,
+            "y": 50,
+            "w": 200,
+            "h": 56,
+            "t": "repository-docs-and-rules",
+            "s": "documents, line endings, formatting",
+            "d": {
+              "role": "Tells a reader what this repository is and a contributor how to build, test, extend and release it, and keeps line endings and formatting the same on every machine."
+            }
+          },
+          {
+            "id": "definition",
+            "sys": "build-definition",
+            "x": 280,
+            "y": 50,
+            "w": 200,
+            "h": 56,
+            "t": "build-definition",
+            "s": "settings, catalog, version, wrapper",
+            "d": {
+              "role": "Declares what the build is made of and loads every plugin exactly once: the wrapper, the project list, the version catalog, the shared group and version, and the root script."
+            }
+          },
+          {
+            "id": "ci",
+            "sys": "ci-workflow",
+            "x": 540,
+            "y": 50,
+            "w": 200,
+            "h": 56,
+            "t": "ci-workflow",
+            "s": "every guard, on a pull request",
+            "d": {
+              "role": "Runs every guard of the build, in four jobs, on each pull request that changes more than documentation and on every push to main. Three of the jobs are required checks of main."
+            }
+          },
+          {
+            "id": "governance",
+            "sys": "repository-governance",
+            "x": 800,
+            "y": 50,
+            "w": 200,
+            "h": 56,
+            "t": "repository-governance",
+            "s": "main protected, merge commits only",
+            "d": {
+              "role": "GitHub's settings for the repository: changes reach main by pull request, with three required checks green and administrators included, and merge with a merge commit only."
+            }
+          },
+          {
+            "id": "testSets",
+            "sys": "test-set-selection",
+            "x": 20,
+            "y": 170,
+            "w": 200,
+            "h": 56,
+            "t": "test-set-selection",
+            "s": "-PtestSet, by package",
+            "d": {
+              "role": "Lets one Gradle property, -PtestSet, select test sets by package on every test task of every target, and refuses a request it does not know."
+            }
+          },
+          {
+            "id": "conventions",
+            "sys": "convention-layer",
+            "x": 280,
+            "y": 170,
+            "w": 200,
+            "h": 56,
+            "t": "convention-layer",
+            "s": "configures each library module",
+            "d": {
+              "role": "Turns a module's one-line plugin application into a fully configured, publishable library project, with every shared value read from one place."
+            }
+          },
+          {
+            "id": "publishing",
+            "sys": "publishing",
+            "x": 540,
+            "y": 170,
+            "w": 200,
+            "h": 56,
+            "t": "publishing",
+            "s": "coordinates, POM, signing, shape",
+            "d": {"role": "Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind."}
+          },
+          {
+            "id": "release",
+            "sys": "release-workflow",
+            "x": 800,
+            "y": 170,
+            "w": 200,
+            "h": 56,
+            "t": "release-workflow",
+            "s": "planned · nothing released yet",
+            "d": {
+              "role": "Turns each version bump on main into a Maven Central release, a tag and a GitHub release, outside CI. There is no workflow and nothing has been released."
+            }
+          },
+          {
+            "id": "apiGuard",
+            "sys": "public-api-guard",
+            "x": 20,
+            "y": 290,
+            "w": 200,
+            "h": 56,
+            "t": "public-api-guard",
+            "s": "explicit API and committed dumps",
+            "d": {"role": "Makes every public declaration deliberate and every public-API change visible as a reviewed diff."}
+          },
+          {
+            "id": "modules",
+            "sys": "library-module-skeletons",
+            "x": 280,
+            "y": 290,
+            "w": 200,
+            "h": 56,
+            "t": "library-module-skeletons",
+            "s": "core and desktop, no source yet",
+            "d": {
+              "role": "The two library projects, graphics-core and graphics-desktop, each a convention, its POM text, its dependencies on other modules and its committed API dumps. Neither holds Kotlin source yet."
+            }
+          },
+          {
+            "id": "bom",
+            "sys": "bill-of-materials",
+            "x": 540,
+            "y": 290,
+            "w": 200,
+            "h": 56,
+            "t": "bill-of-materials",
+            "s": "one version for every artifact",
+            "d": {
+              "role": "graphics-bom keeps every artifact this repository publishes on one version in a consumer's build, and fails check when a module is missing from its list."
+            }
+          },
+          {
+            "id": "docs",
+            "sys": "documentation-pipeline",
+            "x": 800,
+            "y": 290,
+            "w": 200,
+            "h": 56,
+            "t": "documentation-pipeline",
+            "s": "API reference and project site",
+            "d": {
+              "role": "Renders each library module's API with Dokka into its javadoc jars and one API reference, assembles the project site around that reference, and fails the build when Dokka would document nothing or gives a warning."
+            }
+          },
+          {
+            "id": "suite",
+            "sys": "build-logic-test-suite",
+            "x": 20,
+            "y": 410,
+            "w": 200,
+            "h": 56,
+            "t": "build-logic-test-suite",
+            "s": "20 classes, 9 with nested builds",
+            "d": {
+              "role": "Proves what the build promises, in the test set that matches each behaviour's risk, where it takes one by running real Gradle builds on a copy of this one, and never from the build cache."
+            }
+          }
+        ],
+        "deps": [
+          ["repoDocs", "definition", "explains"],
+          ["ci", "definition", "runs"],
+          ["governance", "ci", "requires"],
+          ["definition", "conventions", "includes"],
+          ["conventions", "testSets", "calls"],
+          ["conventions", "publishing", "applies"],
+          ["conventions", "apiGuard", "calls"],
+          ["release", "publishing", "runs"],
+          ["modules", "conventions", "apply"],
+          ["modules", "bom", "platform"],
+          ["bom", "publishing", "applies"],
+          ["publishing", "docs", "calls"],
+          ["suite", "apiGuard", "tests"]
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "The context the repository sits in, the systems as containers, and any flow that crosses them.",
+      "elements": {
+        "definition": "sg.definition",
+        "conventions": "sg.conventions",
+        "apiGuard": "sg.apiGuard",
+        "docs": "sg.docs",
+        "testSets": "sg.testSets",
+        "bom": "sg.bom",
+        "modules": "sg.modules",
+        "suite": "sg.suite",
+        "publishing": "sg.publishing",
+        "ci": "sg.ci",
+        "release": "sg.release",
+        "governance": "sg.governance",
+        "repoDocs": "sg.repoDocs"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Threads and processes across systems",
+      "lede": "No system starts a thread of its own; these are the processes their work runs in. Click one for details.",
+      "groups": [
+        {"id": "build-definition", "title": "build-definition", "system": "build-definition", "threads": ["Gradle daemon", "Kotlin daemon"]},
+        {"id": "documentation-pipeline", "title": "documentation-pipeline", "system": "documentation-pipeline", "threads": ["project site jobs"]},
+        {"id": "build-logic-test-suite", "title": "build-logic-test-suite", "system": "build-logic-test-suite", "threads": ["test JVM", "nested Gradle daemon"]},
+        {"id": "ci-workflow", "title": "ci-workflow", "system": "ci-workflow", "threads": ["detection job", "four check jobs"]}
+      ],
+      "threads": [
+        {
+          "name": "Gradle daemon",
+          "sys": "build-definition",
+          "kind": "process",
+          "created": "by the wrapper, when no compatible daemon is idle",
+          "runs": "The configuration of every project and the tasks asked for.",
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "configures every project and runs its tasks, projects in parallel",
+          "shown": "Gradle daemon {kind|process}"
+        },
+        {
+          "name": "Kotlin daemon",
+          "sys": "build-definition",
+          "kind": "process",
+          "created": "by the Kotlin Gradle plugin, at the first compile",
+          "runs": "Kotlin compilation of the modules.",
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "compiles Kotlin",
+          "shown": "Kotlin daemon {kind|process}"
+        },
+        {
+          "name": "test JVM",
+          "sys": "build-logic-test-suite",
+          "kind": "process",
+          "created": "by each of build-logic's four test tasks",
+          "runs": "The test classes of one task.",
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "runs one test task's classes, one fork per task",
+          "shown": "test JVM {kind|process}"
+        },
+        {
+          "name": "nested Gradle daemon",
+          "sys": "build-logic-test-suite",
+          "kind": "process",
+          "created": "by TestKit, only for the nested suites",
+          "runs": "A build of the copied repository, with no build cache.",
+          "note": "",
+          "start": {"kind": "cond", "word": "if nested"},
+          "short": "builds a copy of the repository",
+          "shown": "nested Gradle daemon {kind|process}"
+        },
+        {
+          "name": "detection job",
+          "sys": "ci-workflow",
+          "kind": "process",
+          "created": "by GitHub, on every trigger",
+          "runs": "A git diff against the pull request's base, on its own runner.",
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "says whether anything but documentation changed",
+          "shown": "detection job {kind|process}"
+        },
+        {
+          "name": "four check jobs",
+          "sys": "ci-workflow",
+          "kind": "process",
+          "created": "after detection, unless only documentation changed",
+          "runs": "One Gradle invocation each, on Windows, Ubuntu and macOS runners; the Windows build then assembles the project site.",
+          "note": "",
+          "start": {"kind": "cond", "word": "if relevant"},
+          "short": "build, two compiles and the nested suites, side by side",
+          "shown": "four check jobs {kind|process}"
+        },
+        {
+          "name": "project site jobs",
+          "sys": "documentation-pipeline",
+          "kind": "process",
+          "created": "by GitHub, on a push to main; a run by hand on another branch builds the site and deploys nothing",
+          "runs": "The API reference and the assembly script on an Ubuntu runner, then the deployment to GitHub Pages.",
+          "note": "A failed run stops no merge and leaves the site published before as it was.",
+          "start": {"kind": "cond", "word": "if on main"},
+          "short": "build the project site and deploy it, after a merge",
+          "shown": "project site jobs {kind|process}"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Something breaks: which system stops it?",
+      "lede": "Pick what a change breaks; the path lights up and ends at the system whose check fails.",
+      "alt": "Cross-system decision path",
+      "flows": [
+        {
+          "id": "stop",
+          "label": "which system",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "each check runs on a contributor's machine and in CI; e2eTest is asked for by name",
+          "controls": [
+            {
+              "id": "what",
+              "label": "It breaks",
+              "def": "api",
+              "options": [
+                ["api", "an unrecorded API change"],
+                ["bom", "a module missing from the BOM"],
+                ["dok", "nothing for Dokka to document"],
+                ["set", "an unknown test set"],
+                ["kin", "a new kind of project"],
+                ["flo", "the floor for an including build"]
+              ]
+            }
+          ],
+          "names": {
+            "api": "an unrecorded API change",
+            "bom": "a module missing from the BOM",
+            "dok": "nothing for Dokka to document",
+            "set": "an unknown test set",
+            "kin": "a new kind of project",
+            "flo": "the floor for an including build"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 2, "k": "p", "t": ["a change", "breaks…"]},
+            "Q": {"c": 1, "r": 2, "k": "d", "t": ["what does", "it break?"]},
+            "apiT": {"c": 3, "r": 0, "k": "p", "t": ["checkKotlinAbi"]},
+            "api": {"c": 5, "r": 0, "k": "t", "sys": "public-api-guard", "t": ["public-api-", "guard"]},
+            "bomT": {"c": 3, "r": 1, "k": "p", "t": ["verifyBomCoverage"]},
+            "bom": {"c": 5, "r": 1, "k": "t", "sys": "bill-of-materials", "t": ["bill-of-", "materials"]},
+            "dokT": {"c": 3, "r": 2, "k": "p", "t": ["verifyDokkaSourceSets"]},
+            "dok": {"c": 5, "r": 2, "k": "t", "sys": "documentation-pipeline", "t": ["documentation-", "pipeline"]},
+            "setT": {"c": 3, "r": 3, "k": "p", "t": ["configureTestSets"]},
+            "set": {"c": 5, "r": 3, "k": "t", "sys": "test-set-selection", "t": ["test-set-", "selection"]},
+            "kinT": {"c": 3, "r": 4, "k": "p", "t": ["the kind check"]},
+            "kin": {"c": 5, "r": 4, "k": "t", "sys": "publishing", "t": ["publishing"]},
+            "floT": {"c": 3, "r": 5, "k": "p", "t": ["e2eTest"]},
+            "flo": {"c": 5, "r": 5, "k": "t", "sys": "build-logic-test-suite", "t": ["build-logic-", "test-suite"]}
+          },
+          "edges": [
+            ["IN", "Q"],
+            ["Q", "apiT"],
+            ["apiT", "api"],
+            ["Q", "bomT"],
+            ["bomT", "bom"],
+            ["Q", "dokT"],
+            ["dokT", "dok"],
+            ["Q", "setT"],
+            ["setT", "set"],
+            ["Q", "kinT"],
+            ["kinT", "kin"],
+            ["Q", "floT"],
+            ["floT", "flo"]
+          ],
+          "paths": [
+            {
+              "id": "api",
+              "when": {"what": "api"},
+              "path": ["IN", "Q", "apiT", "api"],
+              "outcome": "check fails with the difference; updateKotlinAbi records an intended change.",
+              "irrelevant": []
+            },
+            {
+              "id": "bom",
+              "when": {"what": "bom"},
+              "path": ["IN", "Q", "bomT", "bom"],
+              "outcome": "check fails, naming the module and the list it belongs in.",
+              "irrelevant": []
+            },
+            {
+              "id": "dok",
+              "when": {"what": "dok"},
+              "path": ["IN", "Q", "dokT", "dok"],
+              "outcome": "check fails, naming the module and the plugins to keep in the root script.",
+              "irrelevant": []
+            },
+            {
+              "id": "set",
+              "when": {"what": "set"},
+              "path": ["IN", "Q", "setT", "set"],
+              "outcome": "Configuration fails, listing the six sets.",
+              "irrelevant": []
+            },
+            {
+              "id": "kin",
+              "when": {"what": "kin"},
+              "path": ["IN", "Q", "kinT", "kin"],
+              "outcome": "Configuration fails, naming the three kinds it knows.",
+              "irrelevant": []
+            },
+            {
+              "id": "flo",
+              "when": {"what": "flo"},
+              "path": ["IN", "Q", "floT", "flo"],
+              "outcome": "A consumer on Gradle 9.0.0 and Kotlin 2.1.20 no longer builds, and the end-to-end test fails.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A pull request that changes the build",
+      "lede": "Step through it, or click any message.",
+      "alt": "Cross-system sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "github", "n": "GitHub", "side": "external"},
+          {"id": "ci-workflow", "n": "ci-workflow", "sys": "ci-workflow"},
+          {"id": "build-definition", "n": "build-definition", "sys": "build-definition"},
+          {"id": "convention-layer", "n": "convention-layer", "sys": "convention-layer"},
+          {"id": "library-modules", "n": "library modules", "sys": "library-module-skeletons"},
+          {"id": "test-suite", "n": "test suite", "sys": "build-logic-test-suite"}
+        ],
+        "steps": [
+          {"id": "open-pull-request", "from": "contributor", "to": "github", "label": "open a pull request", "n": "It changes more than documentation."},
+          {"id": "start-workflow", "from": "github", "to": "ci-workflow", "label": "start the workflow", "n": "Detection runs first and finds a build file."},
+          {
+            "id": "gradlew-build",
+            "from": "ci-workflow",
+            "to": "build-definition",
+            "label": "./gradlew build …",
+            "n": "On Windows, where the project site is then assembled; two more jobs compile on Ubuntu and macOS."
+          },
+          {
+            "id": "compile-apply",
+            "from": "build-definition",
+            "to": "convention-layer",
+            "label": "compile and apply",
+            "n": "The included build supplies the conventions."
+          },
+          {
+            "id": "configure",
+            "from": "convention-layer",
+            "to": "library-modules",
+            "label": "configure",
+            "n": "Each module gets its targets, floor, guards and publication shape."
+          },
+          {
+            "id": "compile-test-check",
+            "from": "library-modules",
+            "to": "library-modules",
+            "label": "compile, test, check",
+            "n": "Nothing to compile yet: the API, BOM and Dokka guards run all the same.",
+            "self": true
+          },
+          {
+            "id": "three-nested-suites",
+            "from": "ci-workflow",
+            "to": "test-suite",
+            "label": "the three nested suites",
+            "n": "In a job of their own, with no build cache."
+          },
+          {
+            "id": "build-changed-copies-it",
+            "from": "test-suite",
+            "to": "convention-layer",
+            "label": "build changed copies of it",
+            "n": "Each guard is shown to fail when it should."
+          },
+          {"id": "four-results", "from": "ci-workflow", "to": "github", "label": "four results", "n": "One per job, under its name.", "ret": true},
+          {
+            "id": "green-or-what-failed",
+            "from": "github",
+            "to": "contributor",
+            "label": "green, or what failed",
+            "n": "A merge waits for three of them; the macOS compile does not hold it back.",
+            "ret": true
+          }
+        ],
+        "phases": [
+          {"id": "start", "label": "START", "from": "open-pull-request", "to": "gradlew-build"},
+          {"id": "build", "label": "BUILD", "from": "compile-apply", "to": "build-changed-copies-it"},
+          {"id": "report", "label": "REPORT", "from": "four-results", "to": "green-or-what-failed"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles across systems",
+      "lede": "From source to a release, and the one version line every artifact shares.",
+      "cards": [
+        {
+          "id": "source-to-release",
+          "title": "Source to release",
+          "sub": "the path every module takes",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "configure-module-applies-its-convention", "text": "configure: the module applies its convention", "phase": "start"},
+                {"id": "compile-with-every-public-declaration", "text": "compile, with every public declaration written out", "phase": "start"},
+                {"id": "tests-by-set", "text": "tests, by set", "phase": "run"},
+                {"id": "checks-api-dumps-bom-coverage", "text": "checks: API dumps, BOM coverage, documentation", "phase": "run"},
+                {"id": "ci-four-jobs-on-pull", "text": "CI: the four jobs on the pull request", "phase": "run"},
+                {"id": "merge-three-required-checks-are", "text": "merge: the three required checks are green", "phase": "run"},
+                {"id": "sign-publish-tag-release", "text": "sign, publish, tag and release", "part": "sys:release-workflow", "phase": "stop", "planned": true}
+              ]
+            },
+            {"id": "built-as-far-as-merge", "kind": "note", "text": "**Built as far as the merge.** No artifact has been published, tagged or released."}
+          ]
+        },
+        {
+          "id": "source-to-project-site",
+          "title": "Source to project site",
+          "sub": "the landing page and the API reference",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "render-modules-api-into-one", "text": "render the modules' API into one reference", "phase": "start"},
+                {"id": "assemble-it-with-landing-page", "text": "assemble it with the landing page and the logo", "phase": "start"},
+                {"id": "ci-same-assembly-on-pull", "text": "CI: the same assembly on the pull request, in a required check", "phase": "run"},
+                {"id": "merge", "text": "merge", "phase": "run"},
+                {"id": "publish-it-on-github-pages", "text": "publish it on GitHub Pages, at every push to `main`", "part": "site", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "published-from-main",
+              "kind": "note",
+              "text": "**Published.** The site at [spartanlaboratories.github.io/SpartanGraphics](https://spartanlaboratories.github.io/SpartanGraphics/) is that of `main`, not of a release."
+            }
+          ]
+        },
+        {
+          "id": "version-line",
+          "title": "Version line",
+          "sub": "one for every artifact",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "system", "text": "System"}, {"id": "version", "text": "Version"}, {"id": "moves-by", "text": "Moves by"}],
+              "rows": [
+                {
+                  "id": "graphics-core-graphics-desktop",
+                  "cells": ["{swatch system=library-module-skeletons|}graphics-core, graphics-desktop", "`0.1.0-SNAPSHOT`", "the `version=` line of `gradle.properties`"]
+                },
+                {"id": "graphics-bom", "cells": ["{swatch system=bill-of-materials|}graphics-bom", "`0.1.0-SNAPSHOT`", "the same line"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "new-module",
+          "title": "A new module",
+          "sub": "where each system meets it",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "its-name-in-settings-gradle", "text": "{swatch system=build-definition|}its name in `settings.gradle.kts`"},
+                {"id": "one-library-convention-in-its", "text": "{swatch system=convention-layer|}one library convention in its script"},
+                {"id": "its-line-in-bom-s", "text": "{swatch system=bill-of-materials|}its line in the BOM's lists"},
+                {
+                  "id": "its-line-in-root-script",
+                  "text": "{swatch system=documentation-pipeline|}its line in the root script's documentation list, and its card on the landing page"
+                },
+                {"id": "its-first-api-dumps-committed", "text": "{swatch system=public-api-guard|}its first API dumps, committed"}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "build", "mark": {"phase": "start"}, "text": "build"},
+        {"id": "verify", "mark": {"phase": "run"}, "text": "verify"},
+        {"id": "release", "mark": {"phase": "stop"}, "text": "release"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "build-definition",
+              "system": "build-definition",
+              "cells": [{"text": "build-definition", "head": true}, "Every fault is a build failure at configuration, with Gradle's message"]
+            },
+            {
+              "id": "convention-layer",
+              "system": "convention-layer",
+              "cells": [{"text": "convention-layer", "head": true}, "A bad catalog entry is a `GradleException` naming the file, table and alias"]
+            },
+            {
+              "id": "public-api-guard",
+              "system": "public-api-guard",
+              "cells": [{"text": "public-api-guard", "head": true}, "An unrecorded public-API change fails `check`; an unwritten visibility fails the compile"]
+            },
+            {
+              "id": "documentation-pipeline",
+              "system": "documentation-pipeline",
+              "cells": [
+                {"text": "documentation-pipeline", "head": true},
+                "Nothing to document is a build failure that names the module, the cause and the repair; a Dokka warning fails the documentation build, and a project site that cannot be assembled the pull request's Windows build"
+              ]
+            },
+            {
+              "id": "test-set-selection",
+              "system": "test-set-selection",
+              "cells": [{"text": "test-set-selection", "head": true}, "An unknown set fails the build with one message naming it and the six known sets"]
+            },
+            {
+              "id": "bill-materials",
+              "system": "bill-of-materials",
+              "cells": [{"text": "bill-of-materials", "head": true}, "A missing, stale or misplaced module fails `check`, one line per problem with its repair"]
+            },
+            {
+              "id": "library-module-skeletons",
+              "system": "library-module-skeletons",
+              "cells": [{"text": "library-module-skeletons", "head": true}, "{gap|Nothing to state yet: the modules hold no code}"]
+            },
+            {
+              "id": "build-logic-test-suite",
+              "system": "build-logic-test-suite",
+              "cells": [
+                {"text": "build-logic-test-suite", "head": true},
+                "A failing test fails its task; CI runs the three nested suites with `--continue`, so one run reports all of them"
+              ]
+            },
+            {
+              "id": "publishing",
+              "system": "publishing",
+              "cells": [{"text": "publishing", "head": true}, "A project of no known kind fails after evaluation, naming the three kinds"]
+            },
+            {
+              "id": "ci-workflow",
+              "system": "ci-workflow",
+              "cells": [
+                {"text": "ci-workflow", "head": true},
+                "A failing job fails its check, and three of the four hold a merge back; `--continue` reports every failure of a run together"
+              ]
+            },
+            {
+              "id": "release-workflow",
+              "system": "release-workflow",
+              "part": "sys:release-workflow",
+              "cells": [{"text": "release-workflow", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "repository-governance",
+              "system": "repository-governance",
+              "cells": [{"text": "repository-governance", "head": true}, "GitHub refuses the push or the merge and says what it still waits for"]
+            },
+            {
+              "id": "repository-docs-rules",
+              "system": "repository-docs-and-rules",
+              "cells": [
+                {"text": "repository-docs-and-rules", "head": true},
+                "A wrong line ending or a missing rule is found by `RepositoryContractTest`; nothing checks the documents' text"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "build-definition",
+              "system": "build-definition",
+              "cells": [{"text": "build-definition", "head": true}, "`include(…)`, the catalog and `version=` are the points a change goes through"]
+            },
+            {
+              "id": "convention-layer",
+              "system": "convention-layer",
+              "cells": [
+                {"text": "convention-layer", "head": true},
+                "`spartangraphics.kmp-library` and `spartangraphics.jvm-library`, applied by id in this repository only"
+              ]
+            },
+            {
+              "id": "public-api-guard",
+              "system": "public-api-guard",
+              "cells": [{"text": "public-api-guard", "head": true}, "`SpartanBuild.NON_PUBLIC_API_MARKERS`: annotations whose declarations stay out of the dumps; empty"]
+            },
+            {
+              "id": "documentation-pipeline",
+              "system": "documentation-pipeline",
+              "cells": [{"text": "documentation-pipeline", "head": true}, "The root script's `dokka(project(…))` list: one line per library module"]
+            },
+            {
+              "id": "test-set-selection",
+              "system": "test-set-selection",
+              "cells": [{"text": "test-set-selection", "head": true}, "`SpartanBuild.TEST_SETS`: the list a new set is added to"]
+            },
+            {
+              "id": "bill-materials",
+              "system": "bill-of-materials",
+              "cells": [{"text": "bill-of-materials", "head": true}, "`kmpModules` and `jvmModules`: the lists a new module is added to"]
+            },
+            {
+              "id": "library-module-skeletons",
+              "system": "library-module-skeletons",
+              "cells": [{"text": "library-module-skeletons", "head": true}, "{gap|No public declaration yet, so no seam and no stability tier}"]
+            },
+            {
+              "id": "build-logic-test-suite",
+              "system": "build-logic-test-suite",
+              "cells": [{"text": "build-logic-test-suite", "head": true}, "A new class lands in a task by its package alone"]
+            },
+            {
+              "id": "publishing",
+              "system": "publishing",
+              "cells": [{"text": "publishing", "head": true}, "One `withPlugin` branch per module kind: a new kind adds one"]
+            },
+            {
+              "id": "ci-workflow",
+              "system": "ci-workflow",
+              "cells": [{"text": "ci-workflow", "head": true}, "A new target adds its test-classes task to both compile jobs"]
+            },
+            {
+              "id": "release-workflow",
+              "system": "release-workflow",
+              "part": "sys:release-workflow",
+              "cells": [{"text": "release-workflow", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "repository-governance",
+              "system": "repository-governance",
+              "cells": [{"text": "repository-governance", "head": true}, "The list of required checks: one write to GitHub with the full new set"]
+            },
+            {
+              "id": "repository-docs-rules",
+              "system": "repository-docs-and-rules",
+              "cells": [{"text": "repository-docs-and-rules", "head": true}, "Not code: it has no seam and no stability tier"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "20 classes",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "wide": true,
+          "columns": [
+            {"id": "system", "text": "System"},
+            {"id": "gating", "text": "gating", "number": true},
+            {"id": "component", "text": "component", "number": true},
+            {"id": "integration", "text": "integration", "number": true},
+            {"id": "deterministic", "text": "deterministic", "number": true},
+            {"id": "e2e", "text": "e2e", "number": true},
+            {"id": "nonfunctional", "text": "nonfunctional", "number": true},
+            {"id": "uat", "text": "uat", "number": true}
+          ],
+          "rows": [
+            {
+              "id": "build-definition",
+              "system": "build-definition",
+              "cells": [
+                {"text": "build-definition", "head": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "convention-layer",
+              "system": "convention-layer",
+              "cells": [
+                {"text": "convention-layer", "head": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "1", "number": true},
+                {"text": "1", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "public-api-guard",
+              "system": "public-api-guard",
+              "cells": [
+                {"text": "public-api-guard", "head": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "documentation-pipeline",
+              "system": "documentation-pipeline",
+              "cells": [
+                {"text": "documentation-pipeline", "head": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "3", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "test-set-selection",
+              "system": "test-set-selection",
+              "cells": [
+                {"text": "test-set-selection", "head": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "1", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "bill-materials",
+              "system": "bill-of-materials",
+              "cells": [
+                {"text": "bill-of-materials", "head": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "library-module-skeletons",
+              "system": "library-module-skeletons",
+              "cells": [{"text": "library-module-skeletons", "head": true}, {"text": "no test class", "span": 7}]
+            },
+            {
+              "id": "build-logic-test-suite",
+              "system": "build-logic-test-suite",
+              "cells": [{"text": "build-logic-test-suite", "head": true}, {"text": "holds all 20 classes, each counted once, under the system it tests", "span": 7}]
+            },
+            {
+              "id": "publishing",
+              "system": "publishing",
+              "cells": [
+                {"text": "publishing", "head": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "ci-workflow",
+              "system": "ci-workflow",
+              "cells": [
+                {"text": "ci-workflow", "head": true},
+                {"text": "no test class of its own; `PagesWorkflowTest`, counted under documentation-pipeline, reads its file too", "span": 7}
+              ]
+            },
+            {
+              "id": "release-workflow",
+              "system": "release-workflow",
+              "part": "sys:release-workflow",
+              "cells": [{"text": "release-workflow", "head": true}, {"text": "planned — no tests yet", "span": 7}]
+            },
+            {
+              "id": "repository-governance",
+              "system": "repository-governance",
+              "cells": [{"text": "repository-governance", "head": true}, {"text": "no test class", "span": 7}]
+            },
+            {
+              "id": "repository-docs-rules",
+              "system": "repository-docs-and-rules",
+              "cells": [{"text": "repository-docs-and-rules", "head": true}, {"text": "no test class", "span": 7}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "build-definition",
+              "system": "build-definition",
+              "cells": [{"text": "build-definition", "head": true}, "Gradle 9.9.4 here; an including build needs Gradle 9.0.0 or newer on JDK 17 or newer"]
+            },
+            {
+              "id": "convention-layer",
+              "system": "convention-layer",
+              "cells": [{"text": "convention-layer", "head": true}, "A module's JVM consumers need Kotlin 2.1.20 or newer and JVM 21"]
+            },
+            {
+              "id": "public-api-guard",
+              "system": "public-api-guard",
+              "cells": [
+                {"text": "public-api-guard", "head": true},
+                "It shows every change of the JVM and js API; whether a change is allowed is the reviewer's judgement"
+              ]
+            },
+            {
+              "id": "documentation-pipeline",
+              "system": "documentation-pipeline",
+              "cells": [
+                {"text": "documentation-pipeline", "head": true},
+                "Dokka 2.3.1 in its V2 mode; an upgrade that renames a task fails the build. The project site is published on each push to `main`"
+              ]
+            },
+            {
+              "id": "test-set-selection",
+              "system": "test-set-selection",
+              "cells": [
+                {"text": "test-set-selection", "head": true},
+                "In a composite build the including build's `-PtestSet` reaches this build too, and an unknown set fails with this build's message"
+              ]
+            },
+            {
+              "id": "bill-materials",
+              "system": "bill-of-materials",
+              "cells": [{"text": "bill-of-materials", "head": true}, "Version `0.1.0-SNAPSHOT`, shared by every artifact; not published yet"]
+            },
+            {
+              "id": "library-module-skeletons",
+              "system": "library-module-skeletons",
+              "cells": [{"text": "library-module-skeletons", "head": true}, "Version `0.1.0-SNAPSHOT`, one for both and the BOM; nothing is published"]
+            },
+            {
+              "id": "build-logic-test-suite",
+              "system": "build-logic-test-suite",
+              "cells": [
+                {"text": "build-logic-test-suite", "head": true},
+                "`CompositeConsumerFloorTest` holds the floor for an including build: Gradle 9.0.0 and Kotlin 2.1.20"
+              ]
+            },
+            {
+              "id": "publishing",
+              "system": "publishing",
+              "cells": [{"text": "publishing", "head": true}, "Every artifact carries the version `0.1.0-SNAPSHOT`; nothing is published yet"]
+            },
+            {
+              "id": "ci-workflow",
+              "system": "ci-workflow",
+              "cells": [{"text": "ci-workflow", "head": true}, "Actions are pinned by major version: checkout 7, setup-java 6, setup-gradle 6, upload-artifact 7"]
+            },
+            {
+              "id": "release-workflow",
+              "system": "release-workflow",
+              "part": "sys:release-workflow",
+              "cells": [{"text": "release-workflow", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "repository-governance",
+              "system": "repository-governance",
+              "cells": [{"text": "repository-governance", "head": true}, "It names three jobs of the CI workflow: a renamed job changes both places"]
+            },
+            {
+              "id": "repository-docs-rules",
+              "system": "repository-docs-and-rules",
+              "cells": [
+                {"text": "repository-docs-and-rules", "head": true},
+                "The changelog follows Keep a Changelog 1.1.0 and the organization's versioning scheme; no version is released yet"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {"id": "build-definition", "system": "build-definition", "cells": [{"text": "build-definition", "head": true}, "Projects are built in parallel"]},
+            {"id": "convention-layer", "system": "convention-layer", "cells": [{"text": "convention-layer", "head": true}, "`SpartanBuild` is immutable"]},
+            {
+              "id": "public-api-guard",
+              "system": "public-api-guard",
+              "cells": [{"text": "public-api-guard", "head": true}, "Each module's check reads only its own dumps, so modules run in parallel"]
+            },
+            {
+              "id": "documentation-pipeline",
+              "system": "documentation-pipeline",
+              "cells": [
+                {"text": "documentation-pipeline", "head": true},
+                "The guard reads captured names only, so it is safe with the configuration cache; one deployment of the site runs at a time"
+              ]
+            },
+            {
+              "id": "test-set-selection",
+              "system": "test-set-selection",
+              "cells": [{"text": "test-set-selection", "head": true}, "The parser and the pattern are pure functions"]
+            },
+            {
+              "id": "bill-materials",
+              "system": "bill-of-materials",
+              "cells": [{"text": "bill-of-materials", "head": true}, "The comparison is a pure function; the task reads files only, never another project"]
+            },
+            {
+              "id": "library-module-skeletons",
+              "system": "library-module-skeletons",
+              "cells": [{"text": "library-module-skeletons", "head": true}, "{gap|Nothing to state yet: the modules hold no code}"]
+            },
+            {
+              "id": "build-logic-test-suite",
+              "system": "build-logic-test-suite",
+              "cells": [
+                {"text": "build-logic-test-suite", "head": true},
+                "Not parallel: the classes share one workspace, so each task has one fork and the suites run in order"
+              ]
+            },
+            {
+              "id": "publishing",
+              "system": "publishing",
+              "cells": [{"text": "publishing", "head": true}, "The convention configures only the project it is applied to"]
+            },
+            {
+              "id": "ci-workflow",
+              "system": "ci-workflow",
+              "cells": [{"text": "ci-workflow", "head": true}, "One run per branch at a time; only pull-request runs are cancelled"]
+            },
+            {
+              "id": "release-workflow",
+              "system": "release-workflow",
+              "part": "sys:release-workflow",
+              "cells": [{"text": "release-workflow", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "repository-governance",
+              "system": "repository-governance",
+              "cells": [{"text": "repository-governance", "head": true}, "Nothing runs, so nothing is shared"]
+            },
+            {
+              "id": "repository-docs-rules",
+              "system": "repository-docs-and-rules",
+              "cells": [{"text": "repository-docs-and-rules", "head": true}, "Nothing runs, so nothing is shared"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "build-definition",
+              "system": "build-definition",
+              "cells": [{"text": "build-definition", "head": true}, "Nothing to close: Gradle owns its daemons"]
+            },
+            {"id": "convention-layer", "system": "convention-layer", "cells": [{"text": "convention-layer", "head": true}, "Nothing to close"]},
+            {"id": "public-api-guard", "system": "public-api-guard", "cells": [{"text": "public-api-guard", "head": true}, "Nothing to close"]},
+            {
+              "id": "documentation-pipeline",
+              "system": "documentation-pipeline",
+              "cells": [{"text": "documentation-pipeline", "head": true}, "Nothing to close"]
+            },
+            {"id": "test-set-selection", "system": "test-set-selection", "cells": [{"text": "test-set-selection", "head": true}, "Nothing to close"]},
+            {"id": "bill-materials", "system": "bill-of-materials", "cells": [{"text": "bill-of-materials", "head": true}, "Nothing to close"]},
+            {
+              "id": "library-module-skeletons",
+              "system": "library-module-skeletons",
+              "cells": [{"text": "library-module-skeletons", "head": true}, "Nothing to close: the modules hold no code"]
+            },
+            {
+              "id": "build-logic-test-suite",
+              "system": "build-logic-test-suite",
+              "cells": [{"text": "build-logic-test-suite", "head": true}, "The workspace is restored after each change; a hung nested suite stops after 30 minutes"]
+            },
+            {"id": "publishing", "system": "publishing", "cells": [{"text": "publishing", "head": true}, "Nothing to close"]},
+            {
+              "id": "ci-workflow",
+              "system": "ci-workflow",
+              "cells": [{"text": "ci-workflow", "head": true}, "Every job has a time limit: 5, 20, 30 or 40 minutes"]
+            },
+            {
+              "id": "release-workflow",
+              "system": "release-workflow",
+              "part": "sys:release-workflow",
+              "cells": [{"text": "release-workflow", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "repository-governance",
+              "system": "repository-governance",
+              "cells": [{"text": "repository-governance", "head": true}, "Nothing to close; an administrator exempted for a stuck check must be included again"]
+            },
+            {
+              "id": "repository-docs-rules",
+              "system": "repository-docs-and-rules",
+              "cells": [{"text": "repository-docs-and-rules", "head": true}, "Nothing to close"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "build-definition",
+              "system": "build-definition",
+              "cells": [{"text": "build-definition", "head": true}, "Nothing: the root project publishes no artifact"]
+            },
+            {
+              "id": "convention-layer",
+              "system": "convention-layer",
+              "cells": [{"text": "convention-layer", "head": true}, "`graphics-bom` as an api platform and `kotlin-stdlib` 2.2.0 as api, on every library"]
+            },
+            {
+              "id": "public-api-guard",
+              "system": "public-api-guard",
+              "cells": [{"text": "public-api-guard", "head": true}, "Nothing: the guard adds no dependency to a library"]
+            },
+            {
+              "id": "documentation-pipeline",
+              "system": "documentation-pipeline",
+              "cells": [{"text": "documentation-pipeline", "head": true}, "Nothing: a javadoc jar is a classifier, never a dependency"]
+            },
+            {
+              "id": "test-set-selection",
+              "system": "test-set-selection",
+              "cells": [{"text": "test-set-selection", "head": true}, "Nothing: it is part of the build, not of a library"]
+            },
+            {
+              "id": "bill-materials",
+              "system": "bill-of-materials",
+              "cells": [{"text": "bill-of-materials", "head": true}, "`io.github.spartanlaboratories:graphics-bom`: constraints only, no dependency of its own"]
+            },
+            {
+              "id": "library-module-skeletons",
+              "system": "library-module-skeletons",
+              "cells": [
+                {"text": "library-module-skeletons", "head": true},
+                "`graphics-bom` as a platform and `org.jetbrains.kotlin:kotlin-stdlib:2.2.0`; js takes the compiler's stdlib"
+              ]
+            },
+            {
+              "id": "build-logic-test-suite",
+              "system": "build-logic-test-suite",
+              "cells": [{"text": "build-logic-test-suite", "head": true}, "Nothing: `build-logic` is not published"]
+            },
+            {
+              "id": "publishing",
+              "system": "publishing",
+              "cells": [{"text": "publishing", "head": true}, "It adds no dependency; it decides what the published metadata says of the libraries' own"]
+            },
+            {
+              "id": "ci-workflow",
+              "system": "ci-workflow",
+              "cells": [{"text": "ci-workflow", "head": true}, "Nothing: the workflow publishes no artifact to a repository"]
+            },
+            {
+              "id": "release-workflow",
+              "system": "release-workflow",
+              "part": "sys:release-workflow",
+              "cells": [{"text": "release-workflow", "head": true}, "planned — nothing built yet"]
+            },
+            {
+              "id": "repository-governance",
+              "system": "repository-governance",
+              "cells": [{"text": "repository-governance", "head": true}, "Nothing: no artifact holds a setting"]
+            },
+            {
+              "id": "repository-docs-rules",
+              "system": "repository-docs-and-rules",
+              "cells": [{"text": "repository-docs-and-rules", "head": true}, "Nothing: no artifact holds these files"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "2 items · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "repository-governance", "text": "repository-governance", "system": "repository-governance"}, {"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartangraphics-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G2: Basic types and the camera",
+                      "board": true,
+                      "badges": [
+                        {"id": "library-module-skeletons", "text": "library-module-skeletons", "system": "library-module-skeletons"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartangraphics-5",
+                      "issue": 5,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G3: Shapes, layers and the draw model",
+                      "board": true,
+                      "badges": [
+                        {"id": "library-module-skeletons", "text": "library-module-skeletons", "system": "library-module-skeletons"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartangraphics-6",
+                      "issue": 6,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G4: Input and the platform contracts",
+                      "board": true,
+                      "badges": [
+                        {"id": "library-module-skeletons", "text": "library-module-skeletons", "system": "library-module-skeletons"},
+                        {"id": "bill-materials", "text": "bill-of-materials", "system": "bill-of-materials"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartangraphics-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G5: The desktop backend (graphics-desktop)",
+                      "board": true,
+                      "badges": [
+                        {"id": "library-module-skeletons", "text": "library-module-skeletons", "system": "library-module-skeletons"},
+                        {"id": "ci-workflow", "text": "ci-workflow", "system": "ci-workflow"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartangraphics-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G6: Audio (audio-core and audio-desktop)",
+                      "board": true,
+                      "badges": [
+                        {"id": "library-module-skeletons", "text": "library-module-skeletons", "system": "library-module-skeletons"},
+                        {"id": "bill-materials", "text": "bill-of-materials", "system": "bill-of-materials"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [
+                        {"id": "release-workflow", "text": "release-workflow", "system": "release-workflow"},
+                        {"id": "publishing", "text": "publishing", "system": "publishing"},
+                        {"id": "open", "text": "open"}
+                      ]
+                    }
+                  ]
+                },
+                {"id": "3-built-every-built-system", "kind": "text", "text": "#3 built every built system.", "role": "more"}
+              ]
+            },
+            {
+              "id": "spartangraphics-2",
+              "issue": 2,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "Phase 2: Real fonts, text input and the audio engine (tracking)",
+              "board": true,
+              "note": "tracking issue",
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [{"id": "no-issue-is-under-it", "kind": "text", "text": "No issue is under it yet.", "role": "more"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "2 open · 2026-12-24",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "spartangraphics-15",
+              "issue": 15,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files",
+              "board": true,
+              "badges": [{"id": "ci-workflow", "text": "ci-workflow", "system": "ci-workflow"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartangraphics-18",
+              "issue": 18,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+              "board": true,
+              "badges": [{"id": "documentation-pipeline", "text": "documentation-pipeline", "system": "documentation-pipeline"}, {"id": "open", "text": "open"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "readme-modules-how-to-use",
+              "text": "[README](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/README.md) — the modules and how to use them"
+            },
+            {
+              "id": "contributing-md-building-testing-adding",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — building, testing, adding a module, the project site"
+            },
+            {
+              "id": "vision-roadmap-what-libraries-will",
+              "text": "[vision and roadmap](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/roadmap/vision-and-roadmap.md) — what the libraries will hold, and in which order"
+            },
+            {
+              "id": "architecture-document-thirteen-systems-build",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — the thirteen systems of the build, the planned one included"
+            },
+            {"id": "systems-json-registry-this-board", "text": "`systems.json` — the registry this board is built from"},
+            {"id": "plans-3-12", "text": "Plans: [#3](issue:3), [#12](issue:12), both landed"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `docs/dashboards/systems.json` and `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}

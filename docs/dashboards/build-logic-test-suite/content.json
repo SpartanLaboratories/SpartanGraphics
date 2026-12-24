@@ -1,0 +1,764 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "build-logic-test-suite",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › build-logic-test-suite",
+    "name": "build-logic-test-suite",
+    "function": "Proves what the build promises, in the test set that matches each behaviour's risk, where it takes one by running real Gradle builds on a copy of this one, and never from the build cache.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**JUnit 5 · Gradle TestKit · JVM 21**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "26 files", "note": "20 test classes, 4 support files, 2 probe scripts"},
+    {"id": "test-tasks", "label": "Test tasks", "value": "4", "note": "one in-process, three that run nested builds"},
+    {"id": "test-sets", "label": "Test sets", "value": "5", "note": "component, integration, deterministic, e2e, nonfunctional"},
+    {"id": "gradle-versions", "label": "Gradle versions", "value": "2", "note": "the wrapper's 9.9.4, and 9.0.0 for the consumer floor"},
+    {"id": "processes", "label": "Processes", "value": "2 kinds", "note": "a test JVM per task, and nested Gradle daemons"},
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "touching this system · 2026-12-24"}
+  ],
+  "sides": {
+    "server": "nested builds",
+    "client": "in-process",
+    "wire": "shared support",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of build-logic-test-suite",
+      "map": {
+        "h": 360,
+        "lanes": [
+          {"id": "on-build-logic-s-check", "text": "ON BUILD-LOGIC'S CHECK", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "asked-for-by-name", "text": "ASKED FOR BY NAME", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "support", "text": "SUPPORT", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "test",
+            "side": "client",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 152,
+            "t": "test",
+            "s": "seconds, in-process",
+            "d": {
+              "role": "Runs the component and deterministic sets. The other sets' packages are excluded by name, so a new class of theirs cannot slip in.",
+              "vis": "Gradle task, on :build-logic:check",
+              "files": ["build-logic/build.gradle.kts"],
+              "threads": ["test JVM"]
+            },
+            "container": true
+          },
+          {
+            "id": "component",
+            "side": "client",
+            "vis": "int",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "component · 3 classes",
+            "s": "catalog, test sets, Dokka guard",
+            "d": {
+              "role": "One helper each, against an in-memory Gradle project.",
+              "vis": "test package",
+              "files": [
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/component/graphics/build/CatalogTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/component/graphics/build/ConfigureTestSetsTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/component/graphics/build/VerifyDokkaSourceSetsTest.kt"
+              ]
+            }
+          },
+          {
+            "id": "deterministic",
+            "side": "client",
+            "vis": "int",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "deterministic · 3 classes",
+            "s": "BOM problems, floor, test-set parsing",
+            "d": {
+              "role": "The pure functions, on many inputs.",
+              "vis": "test package",
+              "files": [
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/graphics/build/BomCoverageProblemsTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/graphics/build/KotlinFloorTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/deterministic/graphics/build/TestSetsTest.kt"
+              ]
+            }
+          },
+          {
+            "id": "integrationTest",
+            "side": "server",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "integrationTest",
+            "s": "11 classes, 7 of them with nested builds",
+            "d": {
+              "role": "Guards, metadata, compiler settings, the repository's own files, the links of the project site and the workflow that publishes it. Four classes start no nested build: RepositoryContractTest, VerifyBomCoverageTest, ProjectSiteLinksTest and PagesWorkflowTest.",
+              "vis": "Gradle task, off check",
+              "files": [
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/AbiGuardTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/BomCoverageGuardTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/CompilerContractTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/DokkaSourceSetGuardTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/ExplicitApiTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/PagesWorkflowTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/ProjectSiteLinksTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/PublishedMetadataTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/RepositoryContractTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/TestSetFilterTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/VerifyBomCoverageTest.kt"
+              ],
+              "threads": ["test JVM", "nested Gradle daemon"]
+            }
+          },
+          {
+            "id": "e2eTest",
+            "side": "server",
+            "vis": "pub",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "e2eTest",
+            "s": "1 class: a consumer on Gradle 9.0.0",
+            "d": {
+              "role": "A Kotlin 2.1.20 consumer on Gradle 9.0.0 includes a copy of this build and compiles against it.",
+              "vis": "Gradle task, off check",
+              "files": ["build-logic/src/test/kotlin/com/spartanlabs/testing/e2e/graphics/build/CompositeConsumerFloorTest.kt"],
+              "threads": ["test JVM", "nested Gradle daemon"]
+            }
+          },
+          {
+            "id": "nonfunctionalTest",
+            "side": "server",
+            "vis": "pub",
+            "x": 350,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "nonfunctionalTest",
+            "s": "2 classes: configuration cache, site's pages",
+            "d": {
+              "role": "The configuration cache is stored without problems, reused, and the guards still run on the reused entry. The project site's pages keep the accessibility basics and load no code or style from another site; that class starts no nested build.",
+              "vis": "Gradle task, off check",
+              "files": [
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/graphics/build/ConfigurationCacheTest.kt",
+                "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/graphics/build/ProjectSitePagesTest.kt"
+              ],
+              "threads": ["test JVM", "nested Gradle daemon"]
+            }
+          },
+          {
+            "id": "buildCopy",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "RealBuildWorkspace",
+            "s": "a copy of the real build, changed and restored",
+            "d": {
+              "role": "Copies the real build, runs TestKit on it, and changes files only inside mutating { }, which restores them. It refuses check and the js test tasks.",
+              "vis": "internal class",
+              "files": ["build-logic/src/test/kotlin/com/spartanlabs/testing/support/RealBuildWorkspace.kt"]
+            }
+          },
+          {
+            "id": "consumer",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "ConsumerFixture",
+            "s": "a consumer build that includes the copy",
+            "d": {
+              "role": "Writes the consumer project the end-to-end test builds.",
+              "vis": "test support",
+              "files": ["build-logic/src/test/kotlin/com/spartanlabs/testing/support/ConsumerFixture.kt"]
+            }
+          },
+          {
+            "id": "metadata",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "ModuleMetadata",
+            "s": "reads a publication's module file",
+            "d": {
+              "role": "Reads the variants and dependencies of a published module.",
+              "vis": "test support",
+              "files": ["build-logic/src/test/kotlin/com/spartanlabs/testing/support/ModuleMetadata.kt"]
+            }
+          },
+          {
+            "id": "probes",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 230,
+            "w": 300,
+            "h": 44,
+            "t": "2 probe scripts",
+            "s": "appended to a copied script",
+            "d": {
+              "role": "Print the compiler options and the test filters of the copied build.",
+              "vis": "test resources",
+              "files": ["build-logic/src/test/resources/probes/compiler-options.probe", "build-logic/src/test/resources/probes/test-filter.probe"]
+            }
+          },
+          {
+            "id": "siteModel",
+            "side": "wire",
+            "vis": "int",
+            "x": 670,
+            "y": 288,
+            "w": 300,
+            "h": 44,
+            "t": "ProjectSite",
+            "s": "what the published site would hold",
+            "d": {
+              "role": "The project site as the repository's files would publish it: its pages, the logo and the reference's pages of each module that has a declaration. Nothing is rendered or assembled.",
+              "vis": "internal class",
+              "files": ["build-logic/src/test/kotlin/com/spartanlabs/testing/support/ProjectSite.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "task-contributor-or-ci-runs", "mark": {"side": "server", "visibility": "public"}, "text": "a task a contributor or CI runs · nested builds"},
+        {"id": "task-contributor-or-ci-runs-2", "mark": {"side": "client", "visibility": "public"}, "text": "a task a contributor or CI runs · in-process"},
+        {"id": "internal-in-process", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · in-process"},
+        {"id": "internal-shared-support", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · shared support"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "test": "sg.suite.test",
+        "component": "sg.suite.component",
+        "deterministic": "sg.suite.deterministic",
+        "integrationTest": "sg.suite.integrationTest",
+        "e2eTest": "sg.suite.e2eTest",
+        "nonfunctionalTest": "sg.suite.nonfunctionalTest",
+        "buildCopy": "sg.suite.buildCopy",
+        "consumer": "sg.suite.consumer",
+        "metadata": "sg.suite.metadata",
+        "probes": "sg.suite.probes",
+        "siteModel": "sg.suite.siteModel"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The suite starts processes: a JVM for each test task and, for the nested builds, Gradle daemons of their own.",
+      "groups": [
+        {"id": "in-process", "title": "in-process", "threads": ["test JVM"]},
+        {"id": "nested-builds", "title": "nested builds", "threads": ["nested Gradle daemon"]}
+      ],
+      "threads": [
+        {
+          "name": "test JVM",
+          "side": "client",
+          "kind": "process",
+          "daemon": false,
+          "created": "by each of the four test tasks",
+          "runs": "The test classes, one after another: one fork per task. For the nested suites it drives TestKit with a 1 GB heap.",
+          "sends": [],
+          "note": "A nested suite stops after 30 minutes.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "runs the test classes of one task",
+          "shown": "test JVM {kind|process}"
+        },
+        {
+          "name": "nested Gradle daemon",
+          "side": "server",
+          "kind": "process",
+          "daemon": false,
+          "created": "by TestKit, for the first nested build of a Gradle version",
+          "runs": "The copied build, with the heap of its own gradle.properties and no build cache.",
+          "sends": [],
+          "note": "Locally it keeps TestKit's own Gradle home, so a developer's settings cannot leak in; on CI it shares the runner's.",
+          "start": {"kind": "cond", "word": "if nested"},
+          "short": "builds the copied repository",
+          "shown": "nested Gradle daemon {kind|process}"
+        }
+      ],
+      "legend": [
+        {"id": "in-process", "mark": {"thread": "client"}, "text": "in-process"},
+        {"id": "nested-builds", "mark": {"thread": "server"}, "text": "nested builds"},
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        },
+        {"id": "only-under-condition-it-names", "mark": {"start": "cond", "word": "if …"}, "text": "only under the condition it names"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which task runs a test class?",
+      "lede": "Pick what holds for a test class of `build-logic`; the path ends at the task that runs it.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "a test class",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "chosen by package, in build-logic/build.gradle.kts",
+          "controls": [
+            {"id": "hvy", "label": "Heavy set", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "sys", "label": "Not integration", "def": "y", "options": [["y", "yes"], ["n", "integration"]]},
+            {"id": "e2e", "label": "Not e2e", "def": "y", "options": [["y", "yes"], ["n", "e2e"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a class in", "testing.<set>"]},
+            "hvy": {"c": 1, "r": 0, "k": "d", "t": ["one of the three", "heavy sets?"]},
+            "hvyX": {"c": 1, "r": 2, "k": "t", "lvl": "IN CHECK", "status": "good", "t": ["test, on", "check"]},
+            "sys": {"c": 2, "r": 0, "k": "d", "t": ["integration", "excluded?"]},
+            "sysX": {"c": 2, "r": 2, "k": "t", "lvl": "BY NAME", "status": "good", "t": ["integration-", "Test"]},
+            "e2e": {"c": 3, "r": 0, "k": "d", "t": ["e2e", "excluded?"]},
+            "e2eX": {"c": 3, "r": 2, "k": "t", "lvl": "BY NAME", "status": "good", "t": ["e2eTest"]},
+            "OK": {"c": 4, "r": 0, "k": "t", "lvl": "BY NAME", "status": "good", "t": ["nonfunctional-", "Test"]}
+          },
+          "edges": [
+            ["IN", "hvy"],
+            ["hvy", "hvyX", "no"],
+            ["hvy", "sys", "yes"],
+            ["sys", "sysX", "no"],
+            ["sys", "e2e", "yes"],
+            ["e2e", "e2eX", "no"],
+            ["e2e", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y",
+              "when": {"hvy": "y", "sys": "y", "e2e": "y"},
+              "path": ["IN", "hvy", "sys", "e2e", "OK"],
+              "outcome": ":build-logic:nonfunctionalTest runs it, off check.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"hvy": "y", "sys": "y", "e2e": "n"},
+              "path": ["IN", "hvy", "sys", "e2e", "e2eX"],
+              "outcome": ":build-logic:e2eTest runs it, off check.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-n",
+              "when": {"hvy": "y", "sys": "n"},
+              "path": ["IN", "hvy", "sys", "sysX"],
+              "outcome": ":build-logic:integrationTest runs it, off check.",
+              "irrelevant": ["e2e"]
+            },
+            {
+              "id": "n",
+              "when": {"hvy": "n"},
+              "path": ["IN", "hvy", "hvyX"],
+              "outcome": "Component and deterministic classes run in seconds with :build-logic:check.",
+              "irrelevant": ["sys", "e2e"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "One nested-build test",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "test-class", "n": "test class", "side": "server"},
+          {"id": "realbuildworkspace", "n": "RealBuildWorkspace", "side": "wire"},
+          {"id": "copied-build", "n": "copied build", "side": "external"},
+          {"id": "testkit", "n": "TestKit", "side": "external"},
+          {"id": "nested-daemon", "n": "nested daemon", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "open-workspace",
+            "from": "test-class",
+            "to": "realbuildworkspace",
+            "label": "open the workspace",
+            "n": "One per Gradle version, shared by the classes of a set."
+          },
+          {
+            "id": "copy-real-build",
+            "from": "realbuildworkspace",
+            "to": "copied-build",
+            "label": "copy the real build",
+            "n": "Settings, scripts, catalog, build-logic's sources and the module folders."
+          },
+          {"id": "mutating", "from": "test-class", "to": "realbuildworkspace", "label": "mutating { … }", "n": "The one place files may change."},
+          {
+            "id": "edit-append-or-delete",
+            "from": "test-class",
+            "to": "copied-build",
+            "label": "edit, append or delete",
+            "n": "For example, remove a line or add a probe."
+          },
+          {
+            "id": "build-or-buildandfail",
+            "from": "test-class",
+            "to": "testkit",
+            "label": "build(…) or buildAndFail(…)",
+            "n": "Named tasks only: never check, never the js tests."
+          },
+          {"id": "run-gradle", "from": "testkit", "to": "nested-daemon", "label": "run Gradle", "n": "With no build cache."},
+          {
+            "id": "output-task-outcomes",
+            "from": "nested-daemon",
+            "to": "test-class",
+            "label": "output and task outcomes",
+            "n": "What the test asserts on.",
+            "ret": true
+          },
+          {"id": "restore-every-file", "from": "realbuildworkspace", "to": "copied-build", "label": "restore every file", "n": "Even when the test failed."},
+          {
+            "id": "refuse-further-use-if-that",
+            "from": "realbuildworkspace",
+            "to": "realbuildworkspace",
+            "label": "refuse further use if that failed",
+            "n": "So one broken restore cannot falsify the next test.",
+            "self": true
+          }
+        ],
+        "phases": [
+          {"id": "prepare", "label": "PREPARE", "from": "open-workspace", "to": "mutating"},
+          {"id": "build", "label": "BUILD", "from": "edit-append-or-delete", "to": "output-task-outcomes"},
+          {"id": "restore", "label": "RESTORE", "from": "restore-every-file", "to": "refuse-further-use-if-that"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "How the suites run, in which order, and what keeps their results honest.",
+      "cards": [
+        {
+          "id": "preparing",
+          "title": "Preparing",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "real-build-is-copied-into", "text": "the real build is copied into TestKit's folder"},
+                {"id": "copy-keeps-wrapper-s-gradle", "text": "the copy keeps the wrapper's Gradle; the consumer test uses 9.0.0"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "order-nested-suites",
+          "title": "Order of the nested suites",
+          "sub": "one shared workspace",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "integrationtest", "text": "`integrationTest`"},
+                {"id": "e2etest", "text": "`e2eTest`"},
+                {"id": "nonfunctionaltest", "text": "`nonfunctionalTest`"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "never-from-cache-every-test",
+              "kind": "note",
+              "text": "**Never from the cache.** Every test task refuses the build cache, and a nested suite is never up to date, because the files it reads are not declared inputs."
+            },
+            {
+              "id": "test-names-its-tasks-check",
+              "kind": "note",
+              "text": "**A test names its tasks.** `check` and the js test tasks are refused, so Node.js is never downloaded."
+            },
+            {
+              "id": "two-sets-hold-no-class",
+              "kind": "note",
+              "text": "**Two sets hold no class here**: gating is the pre-commit run, and uat has no public API to try yet."
+            }
+          ]
+        },
+        {
+          "id": "restoring",
+          "title": "Restoring",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "every-changed-file-is-put", "text": "every changed file is put back"},
+                {"id": "created-files-are-deleted", "text": "created files are deleted"},
+                {"id": "failed-restore-closes-workspace", "text": "a failed restore closes the workspace"}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "prepare", "mark": {"phase": "start"}, "text": "prepare"},
+        {"id": "run-its-rules", "mark": {"phase": "run"}, "text": "run and its rules"},
+        {"id": "restore", "mark": {"phase": "stop"}, "text": "restore"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "failing-test-fails-its-task",
+              "text": "A failing test fails its task; CI runs the three nested suites with `--continue`, so one run reports all of them"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "new-class-lands-in-task", "text": "A new class lands in a task by its package alone"},
+            {"id": "test-code-it-carries-no", "text": "Test code: it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "20 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "component", "name": "component", "count": 3, "text": "3"},
+            {"id": "integration", "name": "integration", "count": 11, "text": "11"},
+            {"id": "deterministic", "name": "deterministic", "count": 3, "text": "3"},
+            {"id": "e2e", "name": "e2e", "count": 1, "text": "1"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 2, "text": "2"}
+          ]
+        },
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "136-tests-in-20-classes", "text": "136 tests in 20 classes; 43 of them run on `:build-logic:check`"},
+            {"id": "9-classes-run-nested-builds", "text": "9 classes run nested builds"},
+            {
+              "id": "nothing-ties-projectsite-to-script",
+              "text": "{gap|Nothing ties `ProjectSite` to the script that assembles the site: a file the script put elsewhere would go unnoticed}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "compositeconsumerfloortest-holds-floor-for-including",
+              "text": "`CompositeConsumerFloorTest` holds the floor for an including build: Gradle 9.0.0 and Kotlin 2.1.20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "not-parallel-classes-share-one",
+              "text": "Not parallel: the classes share one workspace, so each task has one fork and the suites run in order"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "workspace-is-restored-after-each", "text": "The workspace is restored after each change; a hung nested suite stops after 30 minutes"}]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-build-logic-is-not", "text": "Nothing: `build-logic` is not published"}]}]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-24",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 1,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "done"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "closed", "text": "closed"}]
+                    },
+                    {
+                      "id": "spartangraphics-4",
+                      "issue": 4,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G2: Basic types and the camera",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "5-more-its-issues-touch", "kind": "text", "text": "5 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-test-sets-commands",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the test sets and the commands for the nested suites"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+  }
+}
