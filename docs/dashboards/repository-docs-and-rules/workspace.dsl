@@ -1,5 +1,5 @@
 // repository-docs-and-rules — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -65,7 +65,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.repoDocs "Components" "repository-docs-and-rules as built at 85c8440." {
+        component sg.repoDocs "Components" "repository-docs-and-rules as built at 54c1f62." {
             include *
             autoLayout tb
         }

@@ -799,7 +799,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "systems", "label": "Systems", "value": "3", "note": "Windows, Ubuntu and macOS runners"},
     {"id": "triggers", "label": "Triggers", "value": "3", "note": "pull request, push to `main`, by hand"},
     {"id": "artifacts", "label": "Artifacts", "value": "1", "note": "the rendered API reference, kept 14 days"},
-    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "touching this system · 2026-12-24"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "touching this system · 2026-12-24"}
   ],
   "sides": {
     "server": "build and test",
@@ -1415,20 +1415,12 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-24",
+      "sub": "1 open · 2026-12-24",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
-            {
-              "id": "spartangraphics-12",
-              "issue": 12,
-              "repo": "SpartanLaboratories/SpartanGraphics",
-              "title": "Adopt the organization's Dokka and project site standard",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            },
             {
               "id": "spartangraphics-15",
               "issue": 15,
@@ -1458,7 +1450,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — CI, its required checks, the protection of `main` and the project site"
             },
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
@@ -1484,10 +1476,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "ci-workflow",
   "version": null,
-  "asIs": {"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},
-  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "85c8440"},
-  "written": {"sha": "85c8440"},
-  "consumers": {"computed": {"sha": "85c8440", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:01:09Z", "inside": [{"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Checks that no job can deploy under"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Documents, with the other jobs"}, {"slug": "repository-governance", "element": "sg.governance", "status": "built", "rel": "Requires before a merge"}, {"slug": "repository-governance", "element": "sg.governance", "status": "built", "rel": "Requires three checks of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "095ffaa", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "main", "sha": "54c1f62", "date": "2026-12-24T14:35:24Z"},
+  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "54c1f62"},
+  "written": {"sha": "54c1f62"},
+  "consumers": {"computed": {"sha": "54c1f62", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:57:03Z", "inside": [{"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Checks that no job can deploy under"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Documents, with the other jobs"}, {"slug": "repository-governance", "element": "sg.governance", "status": "built", "rel": "Requires before a merge"}, {"slug": "repository-governance", "element": "sg.governance", "status": "built", "rel": "Requires three checks of"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "9508c15", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "softwareSystem", "name": "GitHub", "rel": "Starts"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "systemType": "meta"
 }
 </script>
 
@@ -1495,7 +1488,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // ci-workflow — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -1552,7 +1545,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.ci "Components" "ci-workflow as built at 85c8440." {
+        component sg.ci "Components" "ci-workflow as built at 54c1f62." {
             include *
             autoLayout tb
         }

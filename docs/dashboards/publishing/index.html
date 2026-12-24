@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>publishing · SpartanGraphics</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,50 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › publishing</div>
-  <h1>publishing</h1>
-  <p class="function">Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Gradle · Maven Central's Central Portal</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s"><code>spartangraphics.publishing.gradle.kts</code></div></div>
-  <div class="kpi-tile"><div class="l">Module kinds</div><div class="v">3</div><div class="s">multiplatform, JVM and java-platform</div></div>
-  <div class="kpi-tile"><div class="l">Projects shaped</div><div class="v">3</div><div class="s">both libraries and the BOM</div></div>
-  <div class="kpi-tile"><div class="l">Published</div><div class="v">nothing</div><div class="s">no artifact is on Maven Central yet</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">it runs while Gradle configures a project</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">2</div><div class="s">touching this system · 2026-12-22</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role and files, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of publishing"></svg>
-    <div class="legend"><span><i class="pub srv"></i>applied or used by other systems · for every project</span><span><i class="srv"></i>internal · for every project</span><span><i class="cli"></i>internal · by module kind</span><span><i class="pub wir"></i>applied or used by other systems · outside the build</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -745,58 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>What runs, and where</h2>
-    <p class="lede">The system starts no thread: it runs while a project is configured, and its tasks run only when asked for.</p>
-    <div class="threads">
-      <div class="tside"><h3>for every project</h3>
-        <div class="thread server" data-t="project configuration" tabindex="0" role="button"><span class="n">project configuration <span class="k">Gradle phase</span></span><span class="pill eager">at configuration</span><span class="r">sets coordinates, POM, signing and shape</span></div>
-      </div>
-      <div class="tside"><h3>outside the build</h3>
-        <div class="thread wire" data-t="publish tasks" tabindex="0" role="button"><span class="n">publish tasks <span class="k">Gradle tasks</span></span><span class="pill lazy">on demand</span><span class="r">sign and upload; never run yet</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>for every project</span><span><i class="bw"></i>outside the build</span><span><span class="pill eager">at configuration</span>runs whenever Gradle configures the project</span><span><span class="pill lazy">on demand</span>runs when its task is asked for, directly or through another task</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Which shape does a project publish?</h2>
-    <p class="lede">Pick the project's kind; the path ends at what its publication holds.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
+    <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>Applying the publishing convention</h2>
-    <p class="lede">Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">From a configured project to an upload, and the rules between them.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>At configuration</h3>
-        <ol class="steps"><li>vanniktech is applied, with no version</li><li>Central Portal, signing, coordinates and POM</li><li>the shape for the module's kind</li><li>a project of no known kind fails</li></ol></div>
-      <div class="card ph3"><h3>Publishing <small>outside CI; not done yet</small></h3>
-        <ol class="steps"><li>sign every publication</li><li>upload to the Central Portal</li><li>release to Maven Central</li></ol>
-        <div class="callout"><b>No credential enters the build or CI.</b> The signing key and the portal token stay on the publishing machine.</div></div>
-      <div class="card ph2"><h3>Rules</h3>
-
-        <div class="callout"><b>The shape is stated, never detected</b>, so a plugin upgrade cannot change it silently.</div>
-        <div class="callout"><b>One version for every artifact</b>, the BOM included.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>configuration</span><span><i class="ph2"></i>rules that always hold</span><span><i class="ph3"></i>publication</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -807,54 +762,677 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>A project of no known kind fails after evaluation, naming the three kinds</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li>One <code>withPlugin</code> branch per module kind: a new kind adds one</li><li>Internal code: it carries no stability tier</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>1 class</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-      </div>
-      <ul><li><code>PublishedMetadataTest</code> reads the metadata and POMs of real publications</li></ul></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>Every artifact carries the version <code>0.1.0-SNAPSHOT</code>; nothing is published yet</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>The convention configures only the project it is applied to</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>It adds no dependency; it decides what the published metadata says of the libraries' own</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="7"><span data-unit="current">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">open</span></span></li>
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/9" target="_blank" rel="noopener">#9</a><span><a data-board="9">G7: Release 0.1.0</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">5 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
-      <p>No open issue outside the roadmap touches this system.</p></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — its section 5 describes this system</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — versioning and releasing</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="3">#3</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "publishing",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › publishing",
+    "name": "publishing",
+    "function": "Gives every published project the coordinates, POM, signing and artifact shape Maven Central requires, chosen by the project's kind.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle · Maven Central's Central Portal**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "1 file", "note": "`spartangraphics.publishing.gradle.kts`"},
+    {"id": "module-kinds", "label": "Module kinds", "value": "3", "note": "multiplatform, JVM and java-platform"},
+    {"id": "projects-shaped", "label": "Projects shaped", "value": "3", "note": "both libraries and the BOM"},
+    {"id": "published", "label": "Published", "value": "nothing", "note": "no artifact is on Maven Central yet"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "it runs while Gradle configures a project"},
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "touching this system · 2026-12-22"}
+  ],
+  "sides": {
+    "server": "for every project",
+    "client": "by module kind",
+    "wire": "outside the build",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of publishing",
+      "map": {
+        "h": 304,
+        "lanes": [
+          {"id": "same-for-every-project", "text": "THE SAME FOR EVERY PROJECT", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "by-module-kind", "text": "BY MODULE KIND", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "outside-build", "text": "OUTSIDE THE BUILD", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "plugin",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 204,
+            "t": "spartangraphics.publishing",
+            "s": "applies vanniktech by id, with no version",
+            "d": {
+              "role": "The convention both library conventions and the BOM apply.",
+              "vis": "plugin id",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"],
+              "threads": ["project configuration"]
+            },
+            "container": true
+          },
+          {
+            "id": "coordinates",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "coordinates",
+            "s": "group and version shared · artifact = project name",
+            "d": {
+              "role": "Taken from gradle.properties and the project's name.",
+              "vis": "mavenPublishing block",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]
+            }
+          },
+          {
+            "id": "pom",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "POM",
+            "s": "Apache 2.0, developer, source repository",
+            "d": {
+              "role": "The shared POM text. A module adds its own name and description.",
+              "vis": "mavenPublishing block",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]
+            }
+          },
+          {
+            "id": "signing",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 204,
+            "w": 276,
+            "h": 44,
+            "t": "signAllPublications()",
+            "s": "no key in the build or in CI",
+            "d": {
+              "role": "Signs when a publication task runs. The keys are never in the build or in CI.",
+              "vis": "mavenPublishing block",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]
+            }
+          },
+          {
+            "id": "kmpKind",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "Kotlin Multiplatform",
+            "s": "root, -jvm, -js · sources · Dokka javadoc",
+            "d": {
+              "role": "Every publication carries a sources jar and a javadoc jar built from Dokka's HTML.",
+              "vis": "withPlugin branch",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]
+            }
+          },
+          {
+            "id": "jvmKind",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "Kotlin/JVM",
+            "s": "jar · sources · Dokka javadoc",
+            "d": {
+              "role": "One publication with a sources jar and a javadoc jar built from Dokka's HTML.",
+              "vis": "withPlugin branch",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]
+            }
+          },
+          {
+            "id": "bomKind",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "java-platform",
+            "s": "a POM alone · no Dokka",
+            "d": {
+              "role": "The BOM: pom packaging, with no javadoc jar and no sources jar.",
+              "vis": "withPlugin branch",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]
+            }
+          },
+          {
+            "id": "kindGuard",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 230,
+            "w": 300,
+            "h": 44,
+            "t": "no known kind",
+            "s": "fails after the project is evaluated",
+            "d": {
+              "role": "A project of none of the three kinds fails, naming the kinds and the branch to add.",
+              "vis": "afterEvaluate check",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]
+            }
+          },
+          {
+            "id": "tasks",
+            "side": "wire",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 56,
+            "t": "publish tasks",
+            "s": ["publishToMavenCentral", "publishAndReleaseToMavenCentral"],
+            "d": {
+              "role": "vanniktech's tasks. They run from the merged default branch, never in CI, and have not been run for this repository.",
+              "vis": "Gradle tasks",
+              "files": ["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts", "CONTRIBUTING.md"],
+              "threads": ["publish tasks"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "applied-or-used-by-other", "mark": {"side": "server", "visibility": "public"}, "text": "applied or used by other systems · for every project"},
+        {"id": "internal-for-every-project", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · for every project"},
+        {"id": "internal-by-module-kind", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · by module kind"},
+        {"id": "applied-or-used-by-other-2", "mark": {"side": "wire", "visibility": "public"}, "text": "applied or used by other systems · outside the build"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "plugin": "sg.publishing.plugin",
+        "coordinates": "sg.publishing.coordinates",
+        "pom": "sg.publishing.pom",
+        "signing": "sg.publishing.signing",
+        "kmpKind": "sg.publishing.kmpKind",
+        "jvmKind": "sg.publishing.jvmKind",
+        "bomKind": "sg.publishing.bomKind",
+        "kindGuard": "sg.publishing.kindGuard",
+        "tasks": "sg.publishing.tasks"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: it runs while a project is configured, and its tasks run only when asked for.",
+      "groups": [
+        {"id": "for-every-project", "title": "for every project", "threads": ["project configuration"]},
+        {"id": "outside-build", "title": "outside the build", "threads": ["publish tasks"]}
+      ],
+      "threads": [
+        {
+          "name": "project configuration",
+          "side": "server",
+          "kind": "Gradle phase",
+          "daemon": false,
+          "created": "when Gradle evaluates a published project",
+          "runs": "The convention script, once per published project.",
+          "sends": [],
+          "note": "",
+          "start": {"kind": "eager", "word": "at configuration"},
+          "short": "sets coordinates, POM, signing and shape",
+          "shown": "project configuration {kind|Gradle phase}"
+        },
+        {
+          "name": "publish tasks",
+          "side": "wire",
+          "kind": "Gradle tasks",
+          "daemon": false,
+          "created": "only when a maintainer asks for them",
+          "runs": "Signing and the upload to the Central Portal.",
+          "sends": [],
+          "note": "CI never runs them.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "sign and upload; never run yet",
+          "shown": "publish tasks {kind|Gradle tasks}"
+        }
+      ],
+      "legend": [
+        {"id": "for-every-project", "mark": {"thread": "server"}, "text": "for every project"},
+        {"id": "outside-build", "mark": {"thread": "wire"}, "text": "outside the build"},
+        {
+          "id": "runs-whenever-gradle-configures-project",
+          "mark": {"start": "eager", "word": "at configuration"},
+          "text": "runs whenever Gradle configures the project"
+        },
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which shape does a project publish?",
+      "lede": "Pick the project's kind; the path ends at what its publication holds.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "one project",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "withPlugin branches, then a check after evaluation",
+          "controls": [
+            {"id": "kin", "label": "Known kind", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "cod", "label": "Kotlin library", "def": "y", "options": [["y", "yes"], ["n", "no, java-platform"]]},
+            {"id": "mpp", "label": "Multiplatform", "def": "y", "options": [["y", "yes"], ["n", "no, JVM"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["applies the", "convention"]},
+            "kin": {"c": 1, "r": 0, "k": "d", "t": ["one of the", "three kinds?"]},
+            "kinX": {"c": 1, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["fails: add a", "withPlugin branch"]},
+            "cod": {"c": 2, "r": 0, "k": "d", "t": ["a Kotlin", "library?"]},
+            "codX": {"c": 2, "r": 2, "k": "t", "lvl": "BOM", "status": "good", "t": ["a POM", "alone"]},
+            "mpp": {"c": 3, "r": 0, "k": "d", "t": ["multi-", "platform?"]},
+            "mppX": {"c": 3, "r": 2, "k": "t", "lvl": "JVM", "status": "good", "t": ["jar, sources,", "javadoc"]},
+            "OK": {"c": 4, "r": 0, "k": "t", "lvl": "KMP", "status": "good", "t": ["root, -jvm, -js", "each with both"]}
+          },
+          "edges": [
+            ["IN", "kin"],
+            ["kin", "kinX", "no"],
+            ["kin", "cod", "yes"],
+            ["cod", "codX", "no"],
+            ["cod", "mpp", "yes"],
+            ["mpp", "mppX", "no"],
+            ["mpp", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y",
+              "when": {"kin": "y", "cod": "y", "mpp": "y"},
+              "path": ["IN", "kin", "cod", "mpp", "OK"],
+              "outcome": "graphics-core publishes three artifacts, each with a sources and a javadoc jar.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"kin": "y", "cod": "y", "mpp": "n"},
+              "path": ["IN", "kin", "cod", "mpp", "mppX"],
+              "outcome": "graphics-desktop publishes one jar with its sources and its Dokka javadoc.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-n",
+              "when": {"kin": "y", "cod": "n"},
+              "path": ["IN", "kin", "cod", "codX"],
+              "outcome": "graphics-bom publishes a POM, with no sources, javadoc or Dokka.",
+              "irrelevant": ["mpp"]
+            },
+            {
+              "id": "n",
+              "when": {"kin": "n"},
+              "path": ["IN", "kin", "kinX"],
+              "outcome": "The message names the project and the three kinds.",
+              "irrelevant": ["cod", "mpp"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "Applying the publishing convention",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "library-convention", "n": "library convention", "side": "consumer"},
+          {"id": "publishing", "n": "publishing", "side": "server"},
+          {"id": "vanniktech", "n": "vanniktech", "side": "external"},
+          {"id": "kotlin-plugin", "n": "Kotlin plugin", "side": "external"},
+          {"id": "configuredokka", "n": "configureDokka()", "side": "external"},
+          {"id": "kind-branch", "n": "kind branch", "side": "client"}
+        ],
+        "steps": [
+          {"id": "apply-by-id", "from": "library-convention", "to": "publishing", "label": "apply by id", "n": "The BOM applies it the same way."},
+          {
+            "id": "publishtomavencentral",
+            "from": "publishing",
+            "to": "vanniktech",
+            "label": "publishToMavenCentral()",
+            "n": "Sets the target; it uploads nothing."
+          },
+          {
+            "id": "signallpublications",
+            "from": "publishing",
+            "to": "vanniktech",
+            "label": "signAllPublications()",
+            "n": "Takes effect when a publication task runs."
+          },
+          {
+            "id": "coordinates-pom",
+            "from": "publishing",
+            "to": "vanniktech",
+            "label": "coordinates and POM",
+            "n": "From gradle.properties, the project's name and the shared text."
+          },
+          {
+            "id": "withplugin-kind",
+            "from": "kotlin-plugin",
+            "to": "publishing",
+            "label": "withPlugin: the kind",
+            "n": "Fires whichever plugin was applied first."
+          },
+          {"id": "configuredokka", "from": "publishing", "to": "configuredokka", "label": "configureDokka()", "n": "For the two Kotlin kinds only."},
+          {
+            "id": "platform-for-kind",
+            "from": "publishing",
+            "to": "kind-branch",
+            "label": "the platform for the kind",
+            "n": "Pinned, so an upgrade cannot change the artifact's shape silently."
+          },
+          {
+            "id": "no-kind-fail",
+            "from": "publishing",
+            "to": "publishing",
+            "label": "no kind? fail",
+            "n": "Checked once the project is evaluated.",
+            "self": true
+          }
+        ],
+        "phases": [
+          {"id": "shared", "label": "SHARED", "from": "apply-by-id", "to": "coordinates-pom"},
+          {"id": "kind", "label": "KIND", "from": "withplugin-kind", "to": "no-kind-fail"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "From a configured project to an upload, and the rules between them.",
+      "cards": [
+        {
+          "id": "at-configuration",
+          "title": "At configuration",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "vanniktech-is-applied-with-no", "text": "vanniktech is applied, with no version"},
+                {"id": "central-portal-signing-coordinates-pom", "text": "Central Portal, signing, coordinates and POM"},
+                {"id": "shape-for-module-s-kind", "text": "the shape for the module's kind"},
+                {"id": "project-no-known-kind-fails", "text": "a project of no known kind fails"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "publishing",
+          "title": "Publishing",
+          "sub": "outside CI; not done yet",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "sign-every-publication", "text": "sign every publication"},
+                {"id": "upload-to-central-portal", "text": "upload to the Central Portal"},
+                {"id": "release-to-maven-central", "text": "release to Maven Central"}
+              ]
+            },
+            {
+              "id": "no-credential-enters-build-or",
+              "kind": "note",
+              "text": "**No credential enters the build or CI.** The signing key and the portal token stay on the publishing machine."
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "shape-is-stated-never-detected",
+              "kind": "note",
+              "text": "**The shape is stated, never detected**, so a plugin upgrade cannot change it silently."
+            },
+            {"id": "one-version-for-every-artifact", "kind": "note", "text": "**One version for every artifact**, the BOM included."}
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "configuration", "mark": {"phase": "start"}, "text": "configuration"},
+        {"id": "rules-that-always-hold", "mark": {"phase": "run"}, "text": "rules that always hold"},
+        {"id": "publication", "mark": {"phase": "stop"}, "text": "publication"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "project-no-known-kind-fails", "text": "A project of no known kind fails after evaluation, naming the three kinds"}]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "one-withplugin-branch-per-module", "text": "One `withPlugin` branch per module kind: a new kind adds one"},
+            {"id": "internal-code-it-carries-no", "text": "Internal code: it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "1 class",
+      "body": [
+        {"id": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"id": "integration", "name": "integration", "count": 1, "text": "1"}]},
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "publishedmetadatatest-reads-metadata-poms-real", "text": "`PublishedMetadataTest` reads the metadata and POMs of real publications"}]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "every-artifact-carries-version-0", "text": "Every artifact carries the version `0.1.0-SNAPSHOT`; nothing is published yet"}]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "convention-configures-only-project-it", "text": "The convention configures only the project it is applied to"}]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "it-adds-no-dependency-it", "text": "It adds no dependency; it decides what the published metadata says of the libraries' own"}]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "current"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartangraphics-9",
+                      "issue": 9,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G7: Release 0.1.0",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "5-more-its-issues-touch", "kind": "text", "text": "5 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-versioning-releasing",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — versioning and releasing"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton"}
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -865,7 +1443,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "asIs": {"ref": "feature/3-g1-build-skeleton", "sha": "4915039", "date": "2026-12-22T16:59:12Z"},
   "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "4915039"},
   "written": {"sha": "4915039"},
-  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:38:39Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Applies, in both library conventions"}, {"slug": "bill-of-materials", "element": "sg.bom", "status": "built", "rel": "Applies"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Adds its name and description to"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests the published metadata of"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Applies"}, {"slug": "release-workflow", "element": "sg.release", "status": "planned", "rel": "Would run its publish tasks (planned)"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "aa4fb16", "found": []}, {"repo": "OrganizationPage", "sha": "1c05739", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Would run, for a release"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:58:12Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Applies, in both library conventions"}, {"slug": "bill-of-materials", "element": "sg.bom", "status": "built", "rel": "Applies"}, {"slug": "library-module-skeletons", "element": "sg.modules", "status": "built", "rel": "Adds its name and description to"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests the published metadata of"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Applies"}, {"slug": "release-workflow", "element": "sg.release", "status": "planned", "rel": "Would run its publish tasks (planned)"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "9508c15", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Maintainer", "rel": "Would run, for a release"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "systemType": "build"
 }
 </script>
 
@@ -1164,8 +1743,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanGraphics";
-const SRC=REPO+"/blob/main/";
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1179,7 +1758,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"3":"../../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1190,7 +1769,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1232,53 +1811,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{"server":"for every project","client":"by module kind","wire":"outside the build","consumer":"the developer or a consumer's build","external":"outside the system"},
-  c4:{"plugin":"sg.publishing.plugin","coordinates":"sg.publishing.coordinates","pom":"sg.publishing.pom","signing":"sg.publishing.signing","kmpKind":"sg.publishing.kmpKind","jvmKind":"sg.publishing.jvmKind","bomKind":"sg.publishing.bomKind","kindGuard":"sg.publishing.kindGuard","tasks":"sg.publishing.tasks"},
-  structure: {
-    h:304,
-    lanes:[["THE SAME FOR EVERY PROJECT",30,40,"start"],["BY MODULE KIND",350,40,"start"],["OUTSIDE THE BUILD",670,40,"start"]],
-    notes:[],
-    nodes:[
-      {"id":"plugin","side":"server","vis":"pub","x":30,"y":56,"w":300,"h":204,"t":"spartangraphics.publishing","s":"applies vanniktech by id, with no version","d":{"role":"The convention both library conventions and the BOM apply.","vis":"plugin id","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"],"threads":["project configuration"]},"container":true},
-      {"id":"coordinates","side":"server","vis":"int","x":42,"y":100,"w":276,"h":44,"t":"coordinates","s":"group and version shared · artifact = project name","d":{"role":"Taken from gradle.properties and the project's name.","vis":"mavenPublishing block","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]}},
-      {"id":"pom","side":"server","vis":"int","x":42,"y":152,"w":276,"h":44,"t":"POM","s":"Apache 2.0, developer, source repository","d":{"role":"The shared POM text. A module adds its own name and description.","vis":"mavenPublishing block","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]}},
-      {"id":"signing","side":"server","vis":"int","x":42,"y":204,"w":276,"h":44,"t":"signAllPublications()","s":"no key in the build or in CI","d":{"role":"Signs when a publication task runs. The keys are never in the build or in CI.","vis":"mavenPublishing block","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]}},
-      {"id":"kmpKind","side":"client","vis":"int","x":350,"y":56,"w":300,"h":44,"t":"Kotlin Multiplatform","s":"root, -jvm, -js · sources · Dokka javadoc","d":{"role":"Every publication carries a sources jar and a javadoc jar built from Dokka's HTML.","vis":"withPlugin branch","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]}},
-      {"id":"jvmKind","side":"client","vis":"int","x":350,"y":114,"w":300,"h":44,"t":"Kotlin/JVM","s":"jar · sources · Dokka javadoc","d":{"role":"One publication with a sources jar and a javadoc jar built from Dokka's HTML.","vis":"withPlugin branch","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]}},
-      {"id":"bomKind","side":"client","vis":"int","x":350,"y":172,"w":300,"h":44,"t":"java-platform","s":"a POM alone · no Dokka","d":{"role":"The BOM: pom packaging, with no javadoc jar and no sources jar.","vis":"withPlugin branch","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]}},
-      {"id":"kindGuard","side":"client","vis":"int","x":350,"y":230,"w":300,"h":44,"t":"no known kind","s":"fails after the project is evaluated","d":{"role":"A project of none of the three kinds fails, naming the kinds and the branch to add.","vis":"afterEvaluate check","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts"]}},
-      {"id":"tasks","side":"wire","vis":"pub","x":670,"y":56,"w":300,"h":56,"t":"publish tasks","s":["publishToMavenCentral","publishAndReleaseToMavenCentral"],"d":{"role":"vanniktech's tasks. They run from the merged default branch, never in CI, and have not been run for this repository.","vis":"Gradle tasks","files":["build-logic/src/main/kotlin/spartangraphics.publishing.gradle.kts","CONTRIBUTING.md"],"threads":["publish tasks"]}}
-    ]
-  },
-  threads:{
-    "project configuration":{"side":"server","kind":"Gradle phase","daemon":false,"created":"when Gradle evaluates a published project","runs":"The convention script, once per published project.","sends":[],"note":""},
-    "publish tasks":{"side":"wire","kind":"Gradle tasks","daemon":false,"created":"only when a maintainer asks for them","runs":"Signing and the upload to the Central Portal.","sends":[],"note":"CI never runs them."}
-  },
-  words:{sends:"Hands on"},
-  flows:[
-    {id:"main",label:"one project",kicker:"DECISION PATH",runsOn:"",foot:"withPlugin branches, then a check after evaluation",
-     controls:[{"key":"kin","label":"Known kind","def":"y","options":[["y","yes"],["n","no"]]},{"key":"cod","label":"Kotlin library","def":"y","options":[["y","yes"],["n","no, java-platform"]]},{"key":"mpp","label":"Multiplatform","def":"y","options":[["y","yes"],["n","no, JVM"]]}],
-     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["applies the","convention"]},"kin":{"c":1,"r":0,"k":"d","t":["one of the","three kinds?"]},"kinX":{"c":1,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["fails: add a","withPlugin branch"]},"cod":{"c":2,"r":0,"k":"d","t":["a Kotlin","library?"]},"codX":{"c":2,"r":2,"k":"t","lvl":"BOM","status":"good","t":["a POM","alone"]},"mpp":{"c":3,"r":0,"k":"d","t":["multi-","platform?"]},"mppX":{"c":3,"r":2,"k":"t","lvl":"JVM","status":"good","t":["jar, sources,","javadoc"]},"OK":{"c":4,"r":0,"k":"t","lvl":"KMP","status":"good","t":["root, -jvm, -js","each with both"]}},
-     edges:[["IN","kin"],["kin","kinX","no"],["kin","cod","yes"],["cod","codX","no"],["cod","mpp","yes"],["mpp","mppX","no"],["mpp","OK","yes"]],
-     rules(s){ const go={"IN":"kin","kin":["kin",{"n":"kinX","y":"cod"}],"cod":["cod",{"n":"codX","y":"mpp"}],"mpp":["mpp",{"n":"mppX","y":"OK"}]}, out={"kinX":"The message names the project and the three kinds.","codX":"graphics-bom publishes a POM, with no sources, javadoc or Dokka.","mppX":"graphics-desktop publishes one jar with its sources and its Dokka javadoc.","OK":"graphics-core publishes three artifacts, each with a sources and a javadoc jar."}, used=new Set(), path=["IN"]; let n="IN";
-       while(go[n]){ const g=go[n]; if(typeof g==="string") n=g; else { used.add(g[0]); n=g[1][s[g[0]]]; } path.push(n); }
-       return {path,outcome:out[n],irrelevant:this.controls.map(c=>c.key).filter(k=>!used.has(k))}; }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{"n":"library convention","side":"consumer"},{"n":"publishing","side":"server"},{"n":"vanniktech","side":"external"},{"n":"Kotlin plugin","side":"external"},{"n":"configureDokka()","side":"external"},{"n":"kind branch","side":"client"}],
-    phases:[["SHARED",0,3],["KIND",4,7]],
-    steps:[
-      {"f":0,"t":1,"l":"apply by id","n":"The BOM applies it the same way."},
-      {"f":1,"t":2,"l":"publishToMavenCentral()","n":"Sets the target; it uploads nothing."},
-      {"f":1,"t":2,"l":"signAllPublications()","n":"Takes effect when a publication task runs."},
-      {"f":1,"t":2,"l":"coordinates and POM","n":"From gradle.properties, the project's name and the shared text."},
-      {"f":3,"t":1,"l":"withPlugin: the kind","n":"Fires whichever plugin was applied first."},
-      {"f":1,"t":4,"l":"configureDokka()","n":"For the two Kotlin kinds only."},
-      {"f":1,"t":5,"l":"the platform for the kind","n":"Pinned, so an upgrade cannot change the artifact's shape silently."},
-      {"f":1,"t":1,"l":"no kind? fail","n":"Checked once the project is evaluated.","self":true}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -2502,7 +3035,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });

@@ -799,7 +799,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "versions", "label": "Versions", "value": "9", "note": "in the catalog, with 8 libraries and 4 plugins"},
     {"id": "plugins-hoisted", "label": "Plugins hoisted", "value": "4", "note": "each loaded once from the root script"},
     {"id": "threads", "label": "Threads", "value": "none", "note": "Gradle runs the build; it starts none of its own"},
-    {"id": "open-issues", "label": "Open issues", "value": "4", "note": "touching this system · 2026-12-24"}
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "touching this system · 2026-12-24"}
   ],
   "sides": {
     "server": "settings and root script",
@@ -1508,23 +1508,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartangraphics-12",
-              "issue": 12,
-              "repo": "SpartanLaboratories/SpartanGraphics",
-              "title": "Adopt the organization's Dokka and project site standard",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
       "id": "plans-documents",
@@ -1547,7 +1532,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — adding a module, and the floor for an including build"
             },
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
@@ -1573,10 +1558,11 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "build-definition",
   "version": null,
-  "asIs": {"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},
-  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "85c8440"},
-  "written": {"sha": "85c8440"},
-  "consumers": {"computed": {"sha": "85c8440", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:01:09Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Reads the same aliases of"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs the wrapper of"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Explains"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "095ffaa", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs ./gradlew"}, {"kind": "person", "name": "Including build", "rel": "Includes the build with its own Gradle, 9.0.0 or newer"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "main", "sha": "54c1f62", "date": "2026-12-24T14:35:24Z"},
+  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "54c1f62"},
+  "written": {"sha": "54c1f62"},
+  "consumers": {"computed": {"sha": "54c1f62", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:57:03Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Reads the same aliases of"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs the wrapper of"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Explains"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "9508c15", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs ./gradlew"}, {"kind": "person", "name": "Including build", "rel": "Includes the build with its own Gradle, 9.0.0 or newer"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "systemType": "build"
 }
 </script>
 
@@ -1584,7 +1570,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // build-definition — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -1648,7 +1634,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.definition "Components" "build-definition as built at 85c8440." {
+        component sg.definition "Components" "build-definition as built at 54c1f62." {
             include *
             autoLayout tb
         }

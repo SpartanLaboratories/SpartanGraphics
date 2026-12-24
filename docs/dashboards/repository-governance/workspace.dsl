@@ -1,5 +1,5 @@
 // repository-governance — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -19,7 +19,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
                 message = component "title and text" "The merge commit takes its title and text from the pull request, so the title must be a valid Conventional Commit." "repository setting" "Internal"
                 cleanup = component "head branch deleted" "GitHub deletes a pull request's head branch when it merges." "repository setting" "Internal"
                 token = component "workflow token" "A workflow's token can only read unless the workflow asks for more, and no workflow can approve a pull request." "Actions setting" "Public"
-                pagesSource = component "GitHub Pages" "The project site needs GitHub Pages, with GitHub Actions as its source. It is not turned on yet: GitHub answers that the repository has no Pages site, so the site's workflow cannot deploy." "repository setting" "Public,Planned"
+                pagesSource = component "GitHub Pages" "GitHub Pages is on for the repository, with GitHub Actions as its source, so the workflow of the project site can publish it. Only main may deploy, and HTTPS is enforced." "repository setting" "Public"
             }
             ci = container "ci-workflow" "The GitHub Actions workflow that runs the build's guards." "GitHub Actions"
             repoDocs = container "repository-docs-and-rules" "README, CONTRIBUTING, CHANGELOG and the repository's file rules." "Markdown · dotfiles"
@@ -39,7 +39,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         sg.governance.checks -> sg.ci "Requires three jobs of"
         sg.governance.token -> sg.ci "Limits the token of"
         sg.governance.token -> sg.docs "Limits the token of the workflow of"
-        sg.governance.pagesSource -> sg.docs "Would let the site be deployed by (planned)"
+        sg.governance.pagesSource -> sg.docs "Lets the site be deployed by"
         sg.repoDocs -> sg.governance.pagesSource "Documents, with how to turn it on"
         sg.repoDocs -> sg.governance.protection "Documents, with how to change it"
     }
@@ -53,7 +53,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.governance "Components" "repository-governance as built at 85c8440." {
+        component sg.governance "Components" "repository-governance as built at 54c1f62." {
             include *
             autoLayout tb
         }

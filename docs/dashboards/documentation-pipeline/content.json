@@ -236,7 +236,7 @@
             "t": "build/site",
             "s": "the page, the reference and the logo, together",
             "d": {
-              "role": "The project site as it would be published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output.",
+              "role": "The project site as it is published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output.",
               "vis": "build output",
               "files": [".github/scripts/assemble-site.sh"]
             }
@@ -267,10 +267,10 @@
             "w": 300,
             "h": 56,
             "t": "the published site",
-            "s": ["on GitHub Pages: planned", "not turned on, nothing deployed"],
+            "s": ["on GitHub Pages", "the landing page, with /api/"],
             "d": {
-              "role": "The project site at spartanlaboratories.github.io/SpartanGraphics. It is not there yet: GitHub Pages is not turned on for the repository, nothing has been deployed, and the address answers 404.",
-              "vis": "planned: GitHub Pages",
+              "role": "The project site at spartanlaboratories.github.io/SpartanGraphics: the landing page, with the API reference under /api/. GitHub Pages serves what the last successful deployment of main put there.",
+              "vis": "website on GitHub Pages",
               "files": [".github/workflows/pages.yml"]
             }
           }
@@ -285,8 +285,7 @@
         },
         {"id": "internal-reference-project-site", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · reference and project site"},
         {"id": "used-by-other-systems-or-3", "mark": {"side": "wire", "visibility": "public"}, "text": "used by other systems or a contributor · guard"},
-        {"id": "internal-guard", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · guard"},
-        {"id": "planned-not-there-yet", "mark": {"state": "planned"}, "text": "planned: not there yet"}
+        {"id": "internal-guard", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · guard"}
       ]
     },
     {
@@ -384,7 +383,7 @@
           "created": "with each push to main, or by hand on any branch",
           "runs": "The render of the reference and the assembly script, on Ubuntu, for 30 minutes at most.",
           "sends": ["the site, to Deploy to GitHub Pages"],
-          "note": "Its token only reads. It has not run yet: the workflow is not on main.",
+          "note": "Its token only reads.",
           "start": {"kind": "eager", "word": "push to main"},
           "short": "renders the reference and assembles the site, on Linux",
           "shown": "Build site {kind|job}"
@@ -397,7 +396,7 @@
           "created": "after Build site, for main alone",
           "runs": "The deployment, for 15 minutes at most.",
           "sends": [],
-          "note": "The one job with the permissions a deployment needs. It has not run yet, and it fails while GitHub Pages is off.",
+          "note": "The one job with the permissions a deployment needs. It fails while GitHub Pages is off.",
           "start": {"kind": "cond", "word": "if on main"},
           "short": "hands the built site to GitHub Pages",
           "shown": "Deploy to GitHub Pages {kind|job}"
@@ -506,7 +505,7 @@
             {"id": "ref", "label": "Reference rendered", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
             {"id": "mod", "label": "Module pages", "def": "y", "options": [["y", "all there"], ["n", "one missing"]]},
             {"id": "mai", "label": "Run for", "def": "y", "options": [["y", "main"], ["n", "another branch"]]},
-            {"id": "set", "label": "GitHub Pages", "def": "n", "options": [["y", "turned on"], ["n", "off, as now"]]}
+            {"id": "set", "label": "GitHub Pages", "def": "y", "options": [["y", "on, as now"], ["n", "off"]]}
           ],
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a run of", "pages.yml"]},
@@ -536,14 +535,14 @@
               "id": "y-y-y-y",
               "when": {"ref": "y", "mod": "y", "mai": "y", "set": "y"},
               "path": ["IN", "ref", "mod", "mai", "set", "OK"],
-              "outcome": "Planned: this has not happened yet. Each deployment replaces the one before.",
+              "outcome": "The site is at spartanlaboratories.github.io/SpartanGraphics, with the reference under /api/. Each deployment replaces the one before.",
               "irrelevant": []
             },
             {
               "id": "y-y-y-n",
               "when": {"ref": "y", "mod": "y", "mai": "y", "set": "n"},
               "path": ["IN", "ref", "mod", "mai", "set", "setX"],
-              "outcome": "GitHub Pages is off as long as nobody turns it on: the deploy job fails and the address answers 404.",
+              "outcome": "While GitHub Pages is off, the deploy job fails and nothing is published. An administrator turns it on again.",
               "irrelevant": []
             },
             {
@@ -735,7 +734,7 @@
                 {"id": "script-joins-pages-logo-reference", "text": "the script joins the pages, the logo and the reference"},
                 {"id": "on-pull-request-ci-s", "text": "on a pull request, CI's Windows build runs it; a failure stops the merge"},
                 {"id": "on-main-pages-yml-renders", "text": "on `main`, `pages.yml` renders and assembles it again, on Linux"},
-                {"id": "it-is-published-on-github", "text": "it is published on GitHub Pages", "part": "published", "planned": true}
+                {"id": "it-is-published-on-github", "text": "it is published on GitHub Pages", "part": "published"}
               ]
             }
           ]
@@ -781,8 +780,7 @@
       "legend": [
         {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
         {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
-        {"id": "project-site", "mark": {"phase": "stop"}, "text": "the project site"},
-        {"id": "planned-not-there-yet", "mark": {"state": "planned"}, "text": "planned: not there yet"}
+        {"id": "project-site", "mark": {"phase": "stop"}, "text": "the project site"}
       ]
     }
   ],
@@ -870,7 +868,10 @@
           "kind": "list",
           "items": [
             {"id": "dokka-2-3-1-in", "text": "Dokka 2.3.1 in its V2 mode; an upgrade that renames a task fails the build"},
-            {"id": "project-site-is-published-nowhere", "text": "The project site is published nowhere yet"},
+            {
+              "id": "project-site-is-published-at",
+              "text": "The project site is published at [spartanlaboratories.github.io/SpartanGraphics](https://spartanlaboratories.github.io/SpartanGraphics/), on each push to `main`"
+            },
             {"id": "its-reference-is-that-main", "text": "Its reference is that of `main`, not of a release"},
             {
               "id": "pages-yml-pins-its-actions",
@@ -1010,10 +1011,10 @@
           "kind": "issues",
           "rows": [
             {
-              "id": "spartangraphics-12",
-              "issue": 12,
+              "id": "spartangraphics-18",
+              "issue": 18,
               "repo": "SpartanLaboratories/SpartanGraphics",
-              "title": "Adopt the organization's Dokka and project site standard",
+              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             }
@@ -1038,7 +1039,7 @@
               "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the documentation commands, and its section \"Project site\" for the deployment"
             },
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"

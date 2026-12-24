@@ -1,5 +1,5 @@
 // documentation-pipeline — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -8,7 +8,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         contributor = person "Contributor" "Builds, tests and changes the repository with the Gradle wrapper."
         reader = person "API reader" "Reads the rendered API."
         github = softwareSystem "GitHub" "Holds the source the links point at and a CI run's uploaded reference, and starts the deployment." "External"
-        published = softwareSystem "Project site" "The project site at spartanlaboratories.github.io/SpartanGraphics. It is not there yet: GitHub Pages is not turned on for the repository, nothing has been deployed, and the address answers 404." "External,Planned"
+        published = softwareSystem "Project site" "The project site at spartanlaboratories.github.io/SpartanGraphics: the landing page, with the API reference under /api/. GitHub Pages serves what the last successful deployment of main put there." "External"
         sg = softwareSystem "SpartanGraphics" "The repository as a software system: its Gradle build and the libraries it builds." {
             docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one API reference, assembles the project site around that reference, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1 · GitHub Actions" {
                 configure = component "configureDokka()" "Applies Dokka with no version and sets the JDK level, source links to the main branch, the theme (stylesheet, logo and footer), the guard and javadocJars, and makes a Dokka warning a failure. Called for a module that has a Kotlin plugin, never for the BOM." "Kotlin function" "Public"
@@ -21,7 +21,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
                 look = component "logo and stylesheet" "The Spartan Laboratories logo and the Dokka stylesheet. They style the reference and each module's own pages, and so the javadoc jars; the project site shows the same logo." "PNG · CSS" "Internal"
                 website = component "website/" "The landing page, the page for a missing address, their stylesheet and script, the tab's icon, robots.txt and sitemap.xml. They are published as they are, with no build step." "HTML · CSS · JavaScript" "Internal"
                 assemble = component "assemble-site.sh" "Puts website/, the logo and the rendered reference together. It fails, naming the page and leaving no build/site, when the reference has no index page, or no page for a module whose API dump records a declaration." "bash script" "Public"
-                assembled = component "build/site" "The project site as it would be published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output." "HTML" "Internal"
+                assembled = component "build/site" "The project site as it is published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output." "HTML" "Internal"
                 deployment = component "pages.yml" "The workflow GitHub Pages. For each push to main it renders the reference on Linux, runs the assembly script and deploys the result; started by hand on another branch, it builds the site and deploys nothing. Only its deploy job can deploy." "GitHub Actions workflow" "Public"
             }
             definition = container "build-definition" "The settings, root script, catalog, properties and wrapper: what the build is made of." "Gradle 9.9.4 · Kotlin DSL"
@@ -63,8 +63,8 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         github -> sg.docs.deployment "Starts, on a push to main"
         sg.docs.deployment -> sg.docs.aggregate "Renders the reference with"
         sg.docs.deployment -> sg.docs.assemble "Runs"
-        sg.docs.deployment -> published "Would deploy to (planned)"
-        reader -> published "Would read (planned)"
+        sg.docs.deployment -> published "Deploys to"
+        reader -> published "Reads, with the API reference in it"
         sg.repoDocs -> sg.docs.deployment "Documents, with what to do when it fails"
     }
 
@@ -77,7 +77,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.docs "Components" "documentation-pipeline as built at 85c8440." {
+        component sg.docs "Components" "documentation-pipeline as built at 54c1f62." {
             include *
             autoLayout tb
         }

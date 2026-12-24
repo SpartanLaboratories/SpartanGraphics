@@ -21,7 +21,7 @@
     {"id": "bytecode", "label": "Bytecode", "value": "JVM 21", "note": "toolchain and target, declared on the variants"},
     {"id": "consumer-floor", "label": "Consumer floor", "value": "Kotlin 2.2", "note": "language and API level, stdlib 2.2.0"},
     {"id": "threads", "label": "Threads", "value": "none", "note": "its code runs while Gradle configures a project"},
-    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "touching this system · 2026-12-24"}
+    {"id": "open-issues", "label": "Open issues", "value": "0", "note": "touching this system · 2026-12-24"}
   ],
   "sides": {
     "server": "convention plugins",
@@ -662,23 +662,8 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartangraphics-12",
-              "issue": 12,
-              "repo": "SpartanLaboratories/SpartanGraphics",
-              "title": "Adopt the organization's Dokka and project site standard",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
       "id": "plans-documents",
@@ -697,7 +682,7 @@
               "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the module layout and adding a module"
             },
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"

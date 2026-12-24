@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>public-api-guard · SpartanGraphics</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,50 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › public-api-guard</div>
-  <h1>public-api-guard</h1>
-  <p class="function">Makes every public declaration deliberate and every public-API change visible as a reviewed diff.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Kotlin Gradle plugin 2.4.21</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s"><code>PublicApi.kt</code>, one function, beside the three dumps</div></div>
-  <div class="kpi-tile"><div class="l">Dumps</div><div class="v">3</div><div class="s">two for <code>graphics-core</code>, one for <code>graphics-desktop</code>; all empty</div></div>
-  <div class="kpi-tile"><div class="l">Tasks</div><div class="v">2 per module</div><div class="s"><code>checkKotlinAbi</code> and <code>updateKotlinAbi</code></div></div>
-  <div class="kpi-tile"><div class="l">Guarded modules</div><div class="v">2</div><div class="s">every library module; never the BOM</div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">its checks are Gradle tasks</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">1</div><div class="s">touching this system · 2026-12-22</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role and files, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of public-api-guard"></svg>
-    <div class="legend"><span><i class="pub srv"></i>used by other systems or a contributor · the guard</span><span><i class="srv"></i>internal · the guard</span><span><i class="pub cli"></i>used by other systems or a contributor · committed dumps</span><span><i class="pub wir"></i>used by other systems or a contributor · tasks</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -745,56 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>What runs, and where</h2>
-    <p class="lede">The system starts no thread: Gradle runs its work in these tasks.</p>
-    <div class="threads">
-      <div class="tside"><h3>tasks</h3>
-        <div class="thread wire" data-t="checkKotlinAbi" tabindex="0" role="button"><span class="n">checkKotlinAbi <span class="k">Gradle task</span></span><span class="pill lazy">on demand</span><span class="r">compares the compiled API with the dumps</span></div>
-        <div class="thread wire" data-t="updateKotlinAbi" tabindex="0" role="button"><span class="n">updateKotlinAbi <span class="k">Gradle task</span></span><span class="pill lazy">on demand</span><span class="r">rewrites the dumps</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bw"></i>tasks</span><span><span class="pill lazy">on demand</span>runs when its task is asked for, directly or through another task</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>Does a declaration get through?</h2>
-    <p class="lede">Pick what holds for a new declaration in a library module.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
+    <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>An intended change to the public API</h2>
-    <p class="lede">Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">How a dump lives beside its module, and the rules the guard keeps.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>A module's first dumps</h3>
-        <ol class="steps"><li>the module applies a library convention</li><li><code>./gradlew updateKotlinAbi</code> writes its dumps</li><li>the dumps are committed, empty while there is no source</li></ol></div>
-      <div class="card ph2"><h3>An API change</h3>
-        <ol class="steps"><li>change the code</li><li><code>check</code> fails with the difference</li><li><code>updateKotlinAbi</code>, then review the diff</li><li>commit the dump with the code</li></ol></div>
-      <div class="card ph2"><h3>Rules</h3>
-
-        <div class="callout"><b>Order.</b> <code>checkKotlinAbi</code> runs after <code>updateKotlinAbi</code> when one invocation asks for both.</div>
-        <div class="callout"><b>It cannot be switched off</b> once a project has it, so a module that is no library must not apply a library convention.</div>
-        <div class="callout"><b>Dumps are LF</b> in every checkout, by <code>.gitattributes</code>.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -805,53 +762,642 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>An unrecorded public-API change fails <code>check</code>; an unwritten visibility fails the compile</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>SpartanBuild.NON_PUBLIC_API_MARKERS</code>: annotations whose declarations stay out of the dumps; empty</li><li>Internal code: it carries no stability tier</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>2 classes</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">2</span>
-      </div>
-      <ul><li><code>AbiGuardTest</code> and <code>ExplicitApiTest</code>, both nested builds</li></ul></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>It shows every change of the JVM and js API; whether a change is allowed is the reviewer's judgement</li><li>The ABI validation DSL is experimental in Kotlin 2.4, opted into once</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>Each module's check reads only its own dumps, so modules run in parallel</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>Nothing: the guard adds no dependency to a library</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="7"><span data-unit="current">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">6 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
-      <p>No open issue outside the roadmap touches this system.</p></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — its section 5 describes this system</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — recording a public-API change</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="3">#3</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "public-api-guard",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › public-api-guard",
+    "name": "public-api-guard",
+    "function": "Makes every public declaration deliberate and every public-API change visible as a reviewed diff.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Kotlin Gradle plugin 2.4.21**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "1 file", "note": "`PublicApi.kt`, one function, beside the three dumps"},
+    {"id": "dumps", "label": "Dumps", "value": "3", "note": "two for `graphics-core`, one for `graphics-desktop`; all empty"},
+    {"id": "tasks", "label": "Tasks", "value": "2 per module", "note": "`checkKotlinAbi` and `updateKotlinAbi`"},
+    {"id": "guarded-modules", "label": "Guarded modules", "value": "2", "note": "every library module; never the BOM"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "its checks are Gradle tasks"},
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "touching this system · 2026-12-22"}
+  ],
+  "sides": {"server": "the guard", "client": "committed dumps", "wire": "tasks", "consumer": "the developer or a consumer's build", "external": "outside the system"},
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of public-api-guard",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "switched-on-by-convention", "text": "SWITCHED ON BY A CONVENTION", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "tasks", "text": "TASKS", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "committed-dumps", "text": "COMMITTED DUMPS", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "guard",
+            "side": "server",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 152,
+            "t": "guardPublicApi()",
+            "s": "one function for both module kinds",
+            "d": {
+              "role": "Switches on both guards for the multiplatform and the JVM extension alike.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"]
+            },
+            "container": true
+          },
+          {
+            "id": "explicit",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "strict explicitApi()",
+            "s": "visibility and return types must be written",
+            "d": {
+              "role": "A public declaration without a written visibility or return type fails the compile. Test source sets are exempt.",
+              "vis": "compiler mode",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"]
+            }
+          },
+          {
+            "id": "abi",
+            "side": "server",
+            "vis": "int",
+            "x": 42,
+            "y": 152,
+            "w": 276,
+            "h": 44,
+            "t": "abiValidation { }",
+            "s": "the default layout and the marker filter",
+            "d": {
+              "role": "Compares the compiled public API with the committed dumps. Declarations marked with a listed annotation are left out; the list is empty.",
+              "vis": "Gradle DSL, opted in once",
+              "files": [
+                "build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt",
+                "build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"
+              ]
+            }
+          },
+          {
+            "id": "check",
+            "side": "wire",
+            "vis": "pub",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "checkKotlinAbi",
+            "s": "on check, in each library module",
+            "d": {
+              "role": "Fails when the public API differs from the dump. It runs after updateKotlinAbi when both are asked for.",
+              "vis": "Gradle task",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"],
+              "threads": ["checkKotlinAbi"]
+            }
+          },
+          {
+            "id": "update",
+            "side": "wire",
+            "vis": "pub",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "updateKotlinAbi",
+            "s": "rewrites the dumps",
+            "d": {
+              "role": "Writes the dumps after an intended change, so the change is reviewed as a diff and committed with the code.",
+              "vis": "Gradle task",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"],
+              "threads": ["updateKotlinAbi"]
+            }
+          },
+          {
+            "id": "coreDump",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "graphics-core.api",
+            "s": "the JVM API · empty: no source yet",
+            "d": {"role": "The public JVM API of graphics-core as last recorded.", "vis": "committed file", "files": ["graphics-core/api/graphics-core.api"]}
+          },
+          {
+            "id": "coreKlib",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "graphics-core.klib.api",
+            "s": "the js API · empty: no source yet",
+            "d": {"role": "The public js API of graphics-core as last recorded.", "vis": "committed file", "files": ["graphics-core/api/graphics-core.klib.api"]}
+          },
+          {
+            "id": "desktopDump",
+            "side": "client",
+            "vis": "pub",
+            "x": 670,
+            "y": 172,
+            "w": 300,
+            "h": 44,
+            "t": "graphics-desktop.api",
+            "s": "the JVM API · empty: no source yet",
+            "d": {
+              "role": "The public JVM API of graphics-desktop as last recorded.",
+              "vis": "committed file",
+              "files": ["graphics-desktop/api/graphics-desktop.api"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "used-by-other-systems-or", "mark": {"side": "server", "visibility": "public"}, "text": "used by other systems or a contributor · the guard"},
+        {"id": "internal-guard", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · the guard"},
+        {
+          "id": "used-by-other-systems-or-2",
+          "mark": {"side": "client", "visibility": "public"},
+          "text": "used by other systems or a contributor · committed dumps"
+        },
+        {"id": "used-by-other-systems-or-3", "mark": {"side": "wire", "visibility": "public"}, "text": "used by other systems or a contributor · tasks"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "guard": "sg.apiGuard.guard",
+        "explicit": "sg.apiGuard.explicit",
+        "abi": "sg.apiGuard.abi",
+        "check": "sg.apiGuard.check",
+        "update": "sg.apiGuard.update",
+        "coreDump": "sg.apiGuard.coreDump",
+        "coreKlib": "sg.apiGuard.coreKlib",
+        "desktopDump": "sg.apiGuard.desktopDump"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: Gradle runs its work in these tasks.",
+      "groups": [{"id": "tasks", "title": "tasks", "threads": ["checkKotlinAbi", "updateKotlinAbi"]}],
+      "threads": [
+        {
+          "name": "checkKotlinAbi",
+          "side": "wire",
+          "kind": "Gradle task",
+          "daemon": false,
+          "created": "when check or build runs",
+          "runs": "The comparison, once per library module; modules in parallel.",
+          "sends": [],
+          "note": "It compares line by line, so line endings cannot fail it.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "compares the compiled API with the dumps",
+          "shown": "checkKotlinAbi {kind|Gradle task}"
+        },
+        {
+          "name": "updateKotlinAbi",
+          "side": "wire",
+          "kind": "Gradle task",
+          "daemon": false,
+          "created": "only when a contributor asks for it",
+          "runs": "The dump of each library module's compiled API.",
+          "sends": ["the new dump files, for the contributor to commit"],
+          "note": "",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "rewrites the dumps",
+          "shown": "updateKotlinAbi {kind|Gradle task}"
+        }
+      ],
+      "legend": [
+        {"id": "tasks", "mark": {"thread": "wire"}, "text": "tasks"},
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Does a declaration get through?",
+      "lede": "Pick what holds for a new declaration in a library module.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "a new declaration",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "the compile, then checkKotlinAbi",
+          "controls": [
+            {"id": "vis", "label": "Visibility written", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "prv", "label": "Public", "def": "y", "options": [["y", "yes"], ["n", "internal"]]},
+            {"id": "dmp", "label": "Dump committed", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "rec", "label": "Recorded", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a declaration in", "a main source set"]},
+            "vis": {"c": 1, "r": 0, "k": "d", "t": ["visibility", "written?"]},
+            "visX": {"c": 1, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["compile", "fails"]},
+            "prv": {"c": 2, "r": 0, "k": "d", "t": ["public", "or protected?"]},
+            "prvX": {"c": 2, "r": 2, "k": "t", "lvl": "NO CHANGE", "status": "neutral", "t": ["not part of", "the API"]},
+            "dmp": {"c": 3, "r": 0, "k": "d", "t": ["dump file", "present?"]},
+            "dmpX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["check fails:", "expected file"]},
+            "rec": {"c": 4, "r": 0, "k": "d", "t": ["recorded in", "the dump?"]},
+            "recX": {"c": 4, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["check fails", "with the diff"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["the change is", "in the diff"]}
+          },
+          "edges": [
+            ["IN", "vis"],
+            ["vis", "visX", "no"],
+            ["vis", "prv", "yes"],
+            ["prv", "prvX", "no"],
+            ["prv", "dmp", "yes"],
+            ["dmp", "dmpX", "no"],
+            ["dmp", "rec", "yes"],
+            ["rec", "recX", "no"],
+            ["rec", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"vis": "y", "prv": "y", "dmp": "y", "rec": "y"},
+              "path": ["IN", "vis", "prv", "dmp", "rec", "OK"],
+              "outcome": "The declaration is deliberate and recorded, and check passes.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"vis": "y", "prv": "y", "dmp": "y", "rec": "n"},
+              "path": ["IN", "vis", "prv", "dmp", "rec", "recX"],
+              "outcome": "Run ./gradlew updateKotlinAbi, review the diff and commit it with the code.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"vis": "y", "prv": "y", "dmp": "n"},
+              "path": ["IN", "vis", "prv", "dmp", "dmpX"],
+              "outcome": "A module with no committed dump fails, naming the file it expected.",
+              "irrelevant": ["rec"]
+            },
+            {
+              "id": "y-n",
+              "when": {"vis": "y", "prv": "n"},
+              "path": ["IN", "vis", "prv", "prvX"],
+              "outcome": "An internal or private declaration never reaches the dumps.",
+              "irrelevant": ["dmp", "rec"]
+            },
+            {
+              "id": "n",
+              "when": {"vis": "n"},
+              "path": ["IN", "vis", "visX"],
+              "outcome": "Strict explicit API refuses a declaration with no written visibility.",
+              "irrelevant": ["prv", "dmp", "rec"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "An intended change to the public API",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "library-module", "n": "library module", "side": "external"},
+          {"id": "checkkotlinabi", "n": "checkKotlinAbi", "side": "wire"},
+          {"id": "updatekotlinabi", "n": "updateKotlinAbi", "side": "wire"},
+          {"id": "committed-dumps", "n": "committed dumps", "side": "client"},
+          {"id": "pull-request", "n": "pull request", "side": "external"}
+        ],
+        "steps": [
+          {"id": "add-declaration", "from": "contributor", "to": "library-module", "label": "add a declaration", "n": "With its visibility written."},
+          {"id": "gradlew-check", "from": "contributor", "to": "checkkotlinabi", "label": "./gradlew check", "n": "The guard runs with every other check."},
+          {"id": "compare", "from": "checkkotlinabi", "to": "committed-dumps", "label": "compare", "n": "The compiled API against the committed files."},
+          {
+            "id": "fails-with-diff",
+            "from": "checkkotlinabi",
+            "to": "contributor",
+            "label": "fails with the diff",
+            "n": "The change was not recorded yet.",
+            "ret": true
+          },
+          {
+            "id": "gradlew-updatekotlinabi",
+            "from": "contributor",
+            "to": "updatekotlinabi",
+            "label": "./gradlew updateKotlinAbi",
+            "n": "The contributor states that the change is intended."
+          },
+          {"id": "rewrite", "from": "updatekotlinabi", "to": "committed-dumps", "label": "rewrite", "n": "The dumps now hold the declaration."},
+          {
+            "id": "review-commit-diff",
+            "from": "contributor",
+            "to": "committed-dumps",
+            "label": "review and commit the diff",
+            "n": "In the same change as the code."
+          },
+          {
+            "id": "open-pull-request",
+            "from": "contributor",
+            "to": "pull-request",
+            "label": "open the pull request",
+            "n": "The API change reads as lines in a text file."
+          },
+          {
+            "id": "build-runs-check-again",
+            "from": "pull-request",
+            "to": "checkkotlinabi",
+            "label": "build runs the check again",
+            "n": "On every pull request that changes more than documentation."
+          }
+        ],
+        "phases": [
+          {"id": "change", "label": "CHANGE", "from": "add-declaration", "to": "fails-with-diff"},
+          {"id": "record", "label": "RECORD", "from": "gradlew-updatekotlinabi", "to": "review-commit-diff"},
+          {"id": "review", "label": "REVIEW", "from": "open-pull-request", "to": "build-runs-check-again"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "How a dump lives beside its module, and the rules the guard keeps.",
+      "cards": [
+        {
+          "id": "module-s-first-dumps",
+          "title": "A module's first dumps",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "module-applies-library-convention", "text": "the module applies a library convention"},
+                {"id": "gradlew-updatekotlinabi-writes-its-dumps", "text": "`./gradlew updateKotlinAbi` writes its dumps"},
+                {"id": "dumps-are-committed-empty-while", "text": "the dumps are committed, empty while there is no source"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "api-change",
+          "title": "An API change",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "change-code", "text": "change the code"},
+                {"id": "check-fails-with-difference", "text": "`check` fails with the difference"},
+                {"id": "updatekotlinabi-then-review-diff", "text": "`updateKotlinAbi`, then review the diff"},
+                {"id": "commit-dump-with-code", "text": "commit the dump with the code"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "order-checkkotlinabi-runs-after-updatekotlinabi",
+              "kind": "note",
+              "text": "**Order.** `checkKotlinAbi` runs after `updateKotlinAbi` when one invocation asks for both."
+            },
+            {
+              "id": "it-cannot-be-switched-off",
+              "kind": "note",
+              "text": "**It cannot be switched off** once a project has it, so a module that is no library must not apply a library convention."
+            },
+            {"id": "dumps-are-lf-in-every", "kind": "note", "text": "**Dumps are LF** in every checkout, by `.gitattributes`."}
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "unrecorded-public-api-change-fails", "text": "An unrecorded public-API change fails `check`; an unwritten visibility fails the compile"}]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "spartanbuild-non-public-api-markers",
+              "text": "`SpartanBuild.NON_PUBLIC_API_MARKERS`: annotations whose declarations stay out of the dumps; empty"
+            },
+            {"id": "internal-code-it-carries-no", "text": "Internal code: it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "2 classes",
+      "body": [
+        {"id": "bars", "kind": "bars", "label": "Test classes per test set", "rows": [{"id": "integration", "name": "integration", "count": 2, "text": "2"}]},
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "abiguardtest-explicitapitest-both-nested-builds", "text": "`AbiGuardTest` and `ExplicitApiTest`, both nested builds"}]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "it-shows-every-change-jvm", "text": "It shows every change of the JVM and js API; whether a change is allowed is the reviewer's judgement"},
+            {"id": "abi-validation-dsl-is-experimental", "text": "The ABI validation DSL is experimental in Kotlin 2.4, opted into once"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "each-module-s-check-reads", "text": "Each module's check reads only its own dumps, so modules run in parallel"}]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-guard-adds-no-dependency", "text": "Nothing: the guard adds no dependency to a library"}]}]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "current"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "6-more-its-issues-touch", "kind": "text", "text": "6 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-recording-public-api",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — recording a public-API change"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton"}
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -862,7 +1408,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "asIs": {"ref": "feature/3-g1-build-skeleton", "sha": "4915039", "date": "2026-12-22T16:59:12Z"},
   "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "4915039"},
   "written": {"sha": "4915039"},
-  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:38:38Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls, in both library conventions"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs, through build"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Keeps LF line endings on"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in nested builds"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls guardPublicApi()"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "aa4fb16", "found": []}, {"repo": "OrganizationPage", "sha": "1c05739", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs, after an intended change"}, {"kind": "person", "name": "Reviewer", "rel": "Reads the diff of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:58:12Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls, in both library conventions"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs, through build"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Keeps LF line endings on"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in nested builds"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls guardPublicApi()"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "9508c15", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs, after an intended change"}, {"kind": "person", "name": "Reviewer", "rel": "Reads the diff of"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "systemType": "meta"
 }
 </script>
 
@@ -1159,8 +1706,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanGraphics";
-const SRC=REPO+"/blob/main/";
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1174,7 +1721,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"3":"../../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1185,7 +1732,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1227,53 +1774,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{"server":"the guard","client":"committed dumps","wire":"tasks","consumer":"the developer or a consumer's build","external":"outside the system"},
-  c4:{"guard":"sg.apiGuard.guard","explicit":"sg.apiGuard.explicit","abi":"sg.apiGuard.abi","check":"sg.apiGuard.check","update":"sg.apiGuard.update","coreDump":"sg.apiGuard.coreDump","coreKlib":"sg.apiGuard.coreKlib","desktopDump":"sg.apiGuard.desktopDump"},
-  structure: {
-    h:300,
-    lanes:[["SWITCHED ON BY A CONVENTION",30,40,"start"],["TASKS",350,40,"start"],["COMMITTED DUMPS",670,40,"start"]],
-    notes:[],
-    nodes:[
-      {"id":"guard","side":"server","vis":"pub","x":30,"y":56,"w":300,"h":152,"t":"guardPublicApi()","s":"one function for both module kinds","d":{"role":"Switches on both guards for the multiplatform and the JVM extension alike.","vis":"internal function","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"]},"container":true},
-      {"id":"explicit","side":"server","vis":"int","x":42,"y":100,"w":276,"h":44,"t":"strict explicitApi()","s":"visibility and return types must be written","d":{"role":"A public declaration without a written visibility or return type fails the compile. Test source sets are exempt.","vis":"compiler mode","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"]}},
-      {"id":"abi","side":"server","vis":"int","x":42,"y":152,"w":276,"h":44,"t":"abiValidation { }","s":"the default layout and the marker filter","d":{"role":"Compares the compiled public API with the committed dumps. Declarations marked with a listed annotation are left out; the list is empty.","vis":"Gradle DSL, opted in once","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt","build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"]}},
-      {"id":"check","side":"wire","vis":"pub","x":350,"y":56,"w":300,"h":44,"t":"checkKotlinAbi","s":"on check, in each library module","d":{"role":"Fails when the public API differs from the dump. It runs after updateKotlinAbi when both are asked for.","vis":"Gradle task","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"],"threads":["checkKotlinAbi"]}},
-      {"id":"update","side":"wire","vis":"pub","x":350,"y":114,"w":300,"h":44,"t":"updateKotlinAbi","s":"rewrites the dumps","d":{"role":"Writes the dumps after an intended change, so the change is reviewed as a diff and committed with the code.","vis":"Gradle task","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/PublicApi.kt"],"threads":["updateKotlinAbi"]}},
-      {"id":"coreDump","side":"client","vis":"pub","x":670,"y":56,"w":300,"h":44,"t":"graphics-core.api","s":"the JVM API · empty: no source yet","d":{"role":"The public JVM API of graphics-core as last recorded.","vis":"committed file","files":["graphics-core/api/graphics-core.api"]}},
-      {"id":"coreKlib","side":"client","vis":"pub","x":670,"y":114,"w":300,"h":44,"t":"graphics-core.klib.api","s":"the js API · empty: no source yet","d":{"role":"The public js API of graphics-core as last recorded.","vis":"committed file","files":["graphics-core/api/graphics-core.klib.api"]}},
-      {"id":"desktopDump","side":"client","vis":"pub","x":670,"y":172,"w":300,"h":44,"t":"graphics-desktop.api","s":"the JVM API · empty: no source yet","d":{"role":"The public JVM API of graphics-desktop as last recorded.","vis":"committed file","files":["graphics-desktop/api/graphics-desktop.api"]}}
-    ]
-  },
-  threads:{
-    "checkKotlinAbi":{"side":"wire","kind":"Gradle task","daemon":false,"created":"when check or build runs","runs":"The comparison, once per library module; modules in parallel.","sends":[],"note":"It compares line by line, so line endings cannot fail it."},
-    "updateKotlinAbi":{"side":"wire","kind":"Gradle task","daemon":false,"created":"only when a contributor asks for it","runs":"The dump of each library module's compiled API.","sends":["the new dump files, for the contributor to commit"],"note":""}
-  },
-  words:{sends:"Hands on"},
-  flows:[
-    {id:"main",label:"a new declaration",kicker:"DECISION PATH",runsOn:"",foot:"the compile, then checkKotlinAbi",
-     controls:[{"key":"vis","label":"Visibility written","def":"y","options":[["y","yes"],["n","no"]]},{"key":"prv","label":"Public","def":"y","options":[["y","yes"],["n","internal"]]},{"key":"dmp","label":"Dump committed","def":"y","options":[["y","yes"],["n","no"]]},{"key":"rec","label":"Recorded","def":"y","options":[["y","yes"],["n","no"]]}],
-     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["a declaration in","a main source set"]},"vis":{"c":1,"r":0,"k":"d","t":["visibility","written?"]},"visX":{"c":1,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["compile","fails"]},"prv":{"c":2,"r":0,"k":"d","t":["public","or protected?"]},"prvX":{"c":2,"r":2,"k":"t","lvl":"NO CHANGE","status":"neutral","t":["not part of","the API"]},"dmp":{"c":3,"r":0,"k":"d","t":["dump file","present?"]},"dmpX":{"c":3,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["check fails:","expected file"]},"rec":{"c":4,"r":0,"k":"d","t":["recorded in","the dump?"]},"recX":{"c":4,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["check fails","with the diff"]},"OK":{"c":5,"r":0,"k":"t","lvl":"PASSES","status":"good","t":["the change is","in the diff"]}},
-     edges:[["IN","vis"],["vis","visX","no"],["vis","prv","yes"],["prv","prvX","no"],["prv","dmp","yes"],["dmp","dmpX","no"],["dmp","rec","yes"],["rec","recX","no"],["rec","OK","yes"]],
-     rules(s){ const go={"IN":"vis","vis":["vis",{"n":"visX","y":"prv"}],"prv":["prv",{"n":"prvX","y":"dmp"}],"dmp":["dmp",{"n":"dmpX","y":"rec"}],"rec":["rec",{"n":"recX","y":"OK"}]}, out={"visX":"Strict explicit API refuses a declaration with no written visibility.","prvX":"An internal or private declaration never reaches the dumps.","dmpX":"A module with no committed dump fails, naming the file it expected.","recX":"Run ./gradlew updateKotlinAbi, review the diff and commit it with the code.","OK":"The declaration is deliberate and recorded, and check passes."}, used=new Set(), path=["IN"]; let n="IN";
-       while(go[n]){ const g=go[n]; if(typeof g==="string") n=g; else { used.add(g[0]); n=g[1][s[g[0]]]; } path.push(n); }
-       return {path,outcome:out[n],irrelevant:this.controls.map(c=>c.key).filter(k=>!used.has(k))}; }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{"n":"contributor","side":"consumer"},{"n":"library module","side":"external"},{"n":"checkKotlinAbi","side":"wire"},{"n":"updateKotlinAbi","side":"wire"},{"n":"committed dumps","side":"client"},{"n":"pull request","side":"external"}],
-    phases:[["CHANGE",0,3],["RECORD",4,6],["REVIEW",7,8]],
-    steps:[
-      {"f":0,"t":1,"l":"add a declaration","n":"With its visibility written."},
-      {"f":0,"t":2,"l":"./gradlew check","n":"The guard runs with every other check."},
-      {"f":2,"t":4,"l":"compare","n":"The compiled API against the committed files."},
-      {"f":2,"t":0,"l":"fails with the diff","n":"The change was not recorded yet.","ret":true},
-      {"f":0,"t":3,"l":"./gradlew updateKotlinAbi","n":"The contributor states that the change is intended."},
-      {"f":3,"t":4,"l":"rewrite","n":"The dumps now hold the declaration."},
-      {"f":0,"t":4,"l":"review and commit the diff","n":"In the same change as the code."},
-      {"f":0,"t":5,"l":"open the pull request","n":"The API change reads as lines in a text file."},
-      {"f":5,"t":2,"l":"build runs the check again","n":"On every pull request that changes more than documentation."}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -2497,7 +2998,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });

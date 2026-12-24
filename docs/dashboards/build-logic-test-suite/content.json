@@ -21,7 +21,7 @@
     {"id": "test-sets", "label": "Test sets", "value": "5", "note": "component, integration, deterministic, e2e, nonfunctional"},
     {"id": "gradle-versions", "label": "Gradle versions", "value": "2", "note": "the wrapper's 9.9.4, and 9.0.0 for the consumer floor"},
     {"id": "processes", "label": "Processes", "value": "2 kinds", "note": "a test JVM per task, and nested Gradle daemons"},
-    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "touching this system · 2026-12-24"}
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "touching this system · 2026-12-24"}
   ],
   "sides": {
     "server": "nested builds",
@@ -724,23 +724,8 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "1 open · 2026-12-24",
-      "body": [
-        {
-          "id": "issues",
-          "kind": "issues",
-          "rows": [
-            {
-              "id": "spartangraphics-12",
-              "issue": 12,
-              "repo": "SpartanLaboratories/SpartanGraphics",
-              "title": "Adopt the organization's Dokka and project site standard",
-              "board": true,
-              "badges": [{"id": "open", "text": "open"}]
-            }
-          ]
-        }
-      ]
+      "sub": "0 open · 2026-12-24",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
     },
     {
       "id": "plans-documents",
@@ -759,7 +744,7 @@
               "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the test sets and the commands for the nested suites"
             },
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="template" content="templates/state/system.html">
-<title>test-set-selection · SpartanGraphics</title>
+<title>State board</title>
 <script>/* the theme switch's choice (GUIDANCE.md §1, Themes) and the inspector switch's (§6, "The inspector switch"), applied before the first paint; none chosen: the system setting, the inspector shown */try{var t=localStorage.getItem("dashboards-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("dashboards-inspector")==="hidden")document.documentElement.dataset.inspector="hidden"}catch(e){}</script>
 <style>
 /* Layout: header band → KPI strip → tabbed stage with a sticky side inspector → guarantee cards → Context cards → provenance footer.
@@ -689,50 +689,22 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 </head>
 <body>
 <div class="page">
-<header>
-  <div class="crumbs"><a href="../index.html">SpartanGraphics</a> › test-set-selection</div>
-  <h1>test-set-selection</h1>
-  <p class="function">Lets one Gradle property, <code>-PtestSet</code>, select test sets by package on every test task of every target, and refuses a request it does not know.</p>
-  <div class="chips">
-    <span class="chip" id="chip-version" hidden></span>
-    <span class="chip"><span class="ck">platform</span> <b>Gradle · Kotlin</b></span>
-    <span class="chip"><span class="ck">visibility</span> <b>not set</b></span>
-    <span class="chip" id="chip-asis" hidden></span>
-    <span class="chip" id="chip-written" hidden></span>
-    <span class="chip model"><span class="ck">C4 model</span> <b>workspace.dsl</b> · <span id="dsl-stats">…</span></span>
-  </div>
-</header>
+<template data-content="header"></template>
+<template data-content="figures"></template>
 
-<section class="kpis" aria-label="Key figures">
-  <div class="kpi-tile"><div class="l">Source</div><div class="v">1 file</div><div class="s"><code>TestSets.kt</code>: two pure functions and the one that applies them</div></div>
-  <div class="kpi-tile"><div class="l">Selectable sets</div><div class="v">6</div><div class="s">component, integration, deterministic, e2e, nonfunctional, uat</div></div>
-  <div class="kpi-tile"><div class="l">Test tasks reached</div><div class="v">3</div><div class="s"><code>jvmTest</code>, <code>jsNodeTest</code> and <code>test</code></div></div>
-  <div class="kpi-tile"><div class="l">Property</div><div class="v">1</div><div class="s"><code>-PtestSet=&lt;set&gt;[,&lt;set&gt;]</code></div></div>
-  <div class="kpi-tile"><div class="l">Threads</div><div class="v">none</div><div class="s">it runs while Gradle configures a module</div></div>
-  <div class="kpi-tile"><div class="l">Open issues</div><div class="v">1</div><div class="s">touching this system · 2026-12-22</div></div>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Views">
-  <button class="tab" role="tab" id="t-structure" aria-controls="p-structure" aria-selected="true">Structure</button>
-  <button class="tab model" role="tab" id="t-c4" aria-controls="p-c4" aria-selected="false">C4 model</button>
-  <button class="tab" role="tab" id="t-threads" aria-controls="p-threads" aria-selected="false">Threads</button>
-  <button class="tab" role="tab" id="t-datagrams" aria-controls="p-datagrams" aria-selected="false">Decision path</button>
-  <button class="tab" role="tab" id="t-reliable" aria-controls="p-reliable" aria-selected="false">Sequence</button>
-  <button class="tab" role="tab" id="t-lifecycles" aria-controls="p-lifecycles" aria-selected="false">Lifecycles</button>
-</div>
+<div class="tabs" role="tablist" aria-label="Views"><template data-content="tabs"></template></div>
 
 <div class="stage">
 <div>
   <section class="view" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
-    <h2>Component map</h2>
-    <p class="lede">Nesting is ownership. Click a box for its role and files, and its place in the C4 model.</p>
-    <svg id="svg-structure" viewBox="0 0 1000 612" role="img" aria-label="Component map of test-set-selection"></svg>
-    <div class="legend"><span><i class="pub srv"></i>used by other systems or a contributor · applies the filter</span><span><i class="srv"></i>internal · applies the filter</span><span><i class="cli"></i>internal · pure functions</span><span><i class="pub wir"></i>used by other systems or a contributor · the request</span></div>
+    <template data-content="structure-head"></template>
+    <template data-content="structure-map"></template>
+    <template data-content="structure-legend"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-c4" aria-labelledby="t-c4" hidden>
     <h2>C4 model <small style="font:11px var(--mono);color:var(--muted);font-weight:400">rendered from workspace.dsl at load</small></h2>
-    <p class="lede">Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.</p>
+    <template data-content="c4-lede"></template>
     <div class="c4wrap">
       <nav class="ladder" id="c4-ladder" aria-label="C4 levels"></nav>
       <div class="c4main">
@@ -745,58 +717,41 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   </section>
 
   <section class="view" role="tabpanel" id="p-threads" aria-labelledby="t-threads" hidden>
-    <h2>What runs, and where</h2>
-    <p class="lede">The system starts no thread: it runs while a module is configured, and Gradle runs the filtered tests.</p>
-    <div class="threads">
-      <div class="tside"><h3>applies the filter</h3>
-        <div class="thread server" data-t="project configuration" tabindex="0" role="button"><span class="n">project configuration <span class="k">Gradle phase</span></span><span class="pill eager">at configuration</span><span class="r">parses the request and adds the filters</span></div>
-      </div>
-      <div class="tside"><h3>the request</h3>
-        <div class="thread wire" data-t="test tasks" tabindex="0" role="button"><span class="n">test tasks <span class="k">Gradle tasks</span></span><span class="pill lazy">on demand</span><span class="r">run the packages the filter leaves in</span></div>
-      </div>
-    </div>
-    <div class="legend"><span><i class="bs"></i>applies the filter</span><span><i class="bw"></i>the request</span><span><span class="pill eager">at configuration</span>runs whenever Gradle configures the project</span><span><span class="pill lazy">on demand</span>runs when its task is asked for, directly or through another task</span></div>
+    <template data-content="threads-head"></template>
+    <template data-content="threads-groups"></template>
+    <template data-content="threads-legend"></template>
+    <template data-content="threads-after"></template>
   </section>
 
   <section class="view" role="tabpanel" id="p-datagrams" aria-labelledby="t-datagrams" hidden>
-    <h2>What does a request run?</h2>
-    <p class="lede">Pick what the request holds; the path ends at what runs, or at the message.</p>
+    <template data-content="datagrams-head"></template>
     <div class="ctl" id="flow-ctl"></div>
     <p class="outcome" id="outcome"></p>
-    <svg id="svg-flow" viewBox="0 0 980 580" role="img" aria-label="Decision path"></svg>
+    <template data-content="datagrams-path"></template>
+    <!-- generated from the flow on screen: its shapes, the status its ends take (each status colour with its glyph and its level's word), lit and faded, planned -->
     <div class="legend" id="flow-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-reliable" aria-labelledby="t-reliable" hidden>
-    <h2>From the command line to the filter</h2>
-    <p class="lede">Step through it, or click any message.</p>
+    <template data-content="reliable-head"></template>
     <div class="ctl">
       <button class="btn" id="seq-prev">‹ prev</button>
       <button class="btn" id="seq-next">next ›</button>
       <button class="btn" id="seq-play" aria-pressed="false">play</button>
       <span id="seq-pos" style="font:12px var(--mono);color:var(--muted)"></span>
     </div>
-    <svg id="svg-seq" viewBox="0 0 1000 600" role="img" aria-label="Sequence diagram"></svg>
+    <template data-content="reliable-steps"></template>
     <!-- generated: the lifeline owners present (their side's hue, as on Structure and Threads), the line encodings, planned -->
     <div class="legend" id="seq-key"></div>
   </section>
 
   <section class="view" role="tabpanel" id="p-lifecycles" aria-labelledby="t-lifecycles" hidden>
-    <h2>Lifecycles and invariants</h2>
-    <p class="lede">When the request is read, and the rules it follows.</p>
-    <div class="lgrid">
-      <div class="card ph1"><h3>At configuration</h3>
-        <ol class="steps"><li>the property is read</li><li>it is parsed against the six names</li><li>the filters are added to every test task</li></ol></div>
-      <div class="card ph2"><h3>At execution</h3>
-        <ol class="steps"><li>each test task runs its filtered packages</li><li>a target with none of them passes</li></ol></div>
-      <div class="card ph2"><h3>Rules</h3>
-
-        <div class="callout"><b>A set is a package.</b> Tests live in <code>com.spartanlabs.testing.&lt;set&gt;</code>, so the package alone decides the set.</div>
-        <div class="callout"><b>Matching is case-sensitive</b>, and the order of the request is kept.</div>
-        <div class="callout"><b><code>build-logic</code>'s own tests do not use it.</b> They are split by task name, because that build's script cannot import its own compiled parser.</div></div>
-    </div>
-    <div class="legend"><span><i class="ph1"></i>start · creation</span><span><i class="ph2"></i>run · steady state and its rules</span></div>
+    <template data-content="lifecycles-head"></template>
+    <template data-content="lifecycles-cards"></template>
+    <template data-content="lifecycles-legend"></template>
   </section>
+
+<template data-content="own-tabs"></template>
 </div>
 
 <aside class="inspector" id="inspector" aria-live="polite">
@@ -807,55 +762,633 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 
 <section class="guarantees" aria-label="Guarantees">
   <h2>Guarantees</h2>
-  <div class="guarantee-cards">
-    <div class="guarantee-card"><h3>Failure model</h3>
-      <ul><li>An unknown set fails the build with one message naming it and the six known sets</li></ul></div>
-    <div class="guarantee-card"><h3>Extension points</h3>
-      <ul><li><code>SpartanBuild.TEST_SETS</code>: the list a new set is added to</li><li>Internal code: it carries no stability tier</li></ul></div>
-    <div class="guarantee-card"><h3>Test sets <small>3 classes</small></h3>
-      <div class="bars" role="table" aria-label="Test classes per test set">
-        <span class="lbl">component</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-        <span class="lbl">integration</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-        <span class="lbl">deterministic</span><span class="trk"><span class="fil" style="width:100%"></span></span><span class="val">1</span>
-      </div>
-      <ul><li><code>TestSetsTest</code>, <code>ConfigureTestSetsTest</code> and <code>TestSetFilterTest</code></li></ul></div>
-    <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
-      <ul><li>In a composite build the including build's <code>-PtestSet</code> reaches this build too, and an unknown set fails with this build's message</li></ul></div>
-    <div class="guarantee-card"><h3>Thread safety</h3>
-      <ul><li>The parser and the pattern are pure functions</li><li>The filter is added per task, so tasks may run in parallel</li></ul></div>
-    <div class="guarantee-card"><h3>Resources to close</h3>
-      <ul><li>Nothing to close</li></ul></div>
-    <div class="guarantee-card"><h3>On your classpath</h3>
-      <ul><li>Nothing: it is part of the build, not of a library</li></ul></div>
-  </div>
+  <div class="guarantee-cards"><template data-content="guarantees"></template></div>
 </section>
 
 <section class="context">
   <h2>Context</h2>
-  <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-22</small></h3>
-      <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/1" target="_blank" rel="noopener">#1</a><span><a data-board="1">Phase 1: SpartanGraphics (tracking)</a> <small>tracking issue</small> <span class="chainprog" data-landed="0" data-total="7"><span data-unit="current">Build skeleton</span><span data-unit="todo">Basic types and the camera</span><span data-unit="todo">Shapes, layers and the draw model</span><span data-unit="todo">Input and the platform contracts</span><span data-unit="todo">The desktop backend</span><span data-unit="todo">Audio</span><span data-unit="todo">Release 0.1.0</span></span></span><span class="tags"><span class="badge">open</span></span></div>
-          <ul class="issues">
-            <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/issues/3" target="_blank" rel="noopener">#3</a><span><a data-board="3">G1: Build skeleton</a></span><span class="tags"><span class="badge">open</span></span></li>
-          </ul>
-          <p class="more">6 more of its issues touch other systems.</p></li>
-      </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>0 open · 2026-12-22</small></h3>
-      <p>No open issue outside the roadmap touches this system.</p></div>
-    <div class="card"><h3>Plans and documents</h3>
-      <ul class="docs">
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md" target="_blank" rel="noopener">architecture document</a> — its section 5 describes this system</li>
-        <li><a href="https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> — the test sets and the pre-commit run</li>
-        <li><code>workspace.dsl</code> — the C4 model beside this board; the C4 tab is rendered from it</li>
-        <li>Plans that shaped the system: <a data-issue="3">#3</a></li>
-        <li><a data-workboard>Repository work board</a> — every planning and development run in the repository</li>
-      </ul></div>
-  </div>
+  <div class="cards"><template data-content="context"></template></div>
 </section>
 
-<footer>Corresponds to <code>workspace.dsl</code>. Code is authoritative on any conflict.</footer>
+<footer><template data-content="footer"></template></footer>
 </div>
+
+<!-- The board's content: a verbatim copy of content.json beside the board (scripts/embed.js content.json index.html content), from which
+     everything the page says that its other blocks do not hold is drawn (system/RULES.md §2, "The content of a board, as data"). -->
+<script type="application/json" id="content">
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "test-set-selection",
+  "header": {
+    "trail": "[SpartanGraphics](at:docs/dashboards) › test-set-selection",
+    "name": "test-set-selection",
+    "function": "Lets one Gradle property, `-PtestSet`, select test sets by package on every test task of every target, and refuses a request it does not know.",
+    "chips": [
+      {"from": "version"},
+      {"id": "platform", "label": "platform", "value": "**Gradle · Kotlin**"},
+      {"id": "visibility", "label": "visibility", "value": "**not set**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "1 file", "note": "`TestSets.kt`: two pure functions and the one that applies them"},
+    {"id": "selectable-sets", "label": "Selectable sets", "value": "6", "note": "component, integration, deterministic, e2e, nonfunctional, uat"},
+    {"id": "test-tasks-reached", "label": "Test tasks reached", "value": "3", "note": "`jvmTest`, `jsNodeTest` and `test`"},
+    {"id": "property", "label": "Property", "value": "1", "note": "`-PtestSet=<set>[,<set>]`"},
+    {"id": "threads", "label": "Threads", "value": "none", "note": "it runs while Gradle configures a module"},
+    {"id": "open-issues", "label": "Open issues", "value": "1", "note": "touching this system · 2026-12-22"}
+  ],
+  "sides": {
+    "server": "applies the filter",
+    "client": "pure functions",
+    "wire": "the request",
+    "consumer": "the developer or a consumer's build",
+    "external": "outside the system"
+  },
+  "words": {"sends": "Hands on"},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of test-set-selection",
+      "map": {
+        "h": 300,
+        "lanes": [
+          {"id": "request", "text": "THE REQUEST", "at": {"x": 30, "y": 40}, "align": "start"},
+          {"id": "pure", "text": "PURE", "at": {"x": 350, "y": 40}, "align": "start"},
+          {"id": "applied-to-project", "text": "APPLIED TO A PROJECT", "at": {"x": 670, "y": 40}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "property",
+            "side": "wire",
+            "vis": "pub",
+            "x": 30,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "-PtestSet",
+            "s": "one or more sets, comma-separated",
+            "d": {
+              "role": "The Gradle property a contributor passes. Entries are trimmed, blank ones ignored and duplicates dropped; with none, every set runs.",
+              "vis": "Gradle property",
+              "files": ["CONTRIBUTING.md"]
+            }
+          },
+          {
+            "id": "sets",
+            "side": "wire",
+            "vis": "pub",
+            "x": 30,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "SpartanBuild.TEST_SETS",
+            "s": "the six selectable names, in order",
+            "d": {
+              "role": "The names a request may hold. Gating is not one: the gating set is the pre-commit run and has no package.",
+              "vis": "internal constant",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"]
+            }
+          },
+          {
+            "id": "parse",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 56,
+            "w": 300,
+            "h": 44,
+            "t": "parseTestSets(raw, known)",
+            "s": "Result: the sets, or every unknown name",
+            "d": {
+              "role": "Parses the request. A failure names every unknown value and the known sets, and for gating points to CONTRIBUTING.md.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"]
+            }
+          },
+          {
+            "id": "pattern",
+            "side": "client",
+            "vis": "int",
+            "x": 350,
+            "y": 114,
+            "w": 300,
+            "h": 44,
+            "t": "testSetFilterPattern(testSet)",
+            "s": "com.spartanlabs.testing.<set>.*",
+            "d": {
+              "role": "The filter pattern of one set: every test of that set, whatever it tests, on any target.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"]
+            }
+          },
+          {
+            "id": "configure",
+            "side": "server",
+            "vis": "pub",
+            "x": 670,
+            "y": 56,
+            "w": 300,
+            "h": 100,
+            "t": "configureTestSets(requested)",
+            "s": "the one place a failure becomes an exception",
+            "d": {
+              "role": "Reads the request while the project is configured and adds the patterns to its test tasks, those registered later included.",
+              "vis": "internal function",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"],
+              "threads": ["project configuration"]
+            },
+            "container": true
+          },
+          {
+            "id": "filter",
+            "side": "server",
+            "vis": "int",
+            "x": 682,
+            "y": 100,
+            "w": 276,
+            "h": 44,
+            "t": "filter on every AbstractTestTask",
+            "s": "no matching test is not a failure",
+            "d": {
+              "role": "Each test task includes only the chosen packages; a set with no tests on a target passes without running any.",
+              "vis": "Gradle test filter",
+              "files": ["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {
+          "id": "used-by-other-systems-or",
+          "mark": {"side": "server", "visibility": "public"},
+          "text": "used by other systems or a contributor · applies the filter"
+        },
+        {"id": "internal-applies-filter", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · applies the filter"},
+        {"id": "internal-pure-functions", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · pure functions"},
+        {"id": "used-by-other-systems-or-2", "mark": {"side": "wire", "visibility": "public"}, "text": "used by other systems or a contributor · the request"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "property": "sg.testSets.property",
+        "sets": "sg.testSets.sets",
+        "parse": "sg.testSets.parse",
+        "pattern": "sg.testSets.pattern",
+        "configure": "sg.testSets.configure",
+        "filter": "sg.testSets.filter"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "What runs, and where",
+      "lede": "The system starts no thread: it runs while a module is configured, and Gradle runs the filtered tests.",
+      "groups": [
+        {"id": "applies-filter", "title": "applies the filter", "threads": ["project configuration"]},
+        {"id": "request", "title": "the request", "threads": ["test tasks"]}
+      ],
+      "threads": [
+        {
+          "name": "project configuration",
+          "side": "server",
+          "kind": "Gradle phase",
+          "daemon": false,
+          "created": "when Gradle evaluates a library module",
+          "runs": "configureTestSets(), once per library module.",
+          "sends": [],
+          "note": "The property is an input of the configuration cache, so another request configures the build again.",
+          "start": {"kind": "eager", "word": "at configuration"},
+          "short": "parses the request and adds the filters",
+          "shown": "project configuration {kind|Gradle phase}"
+        },
+        {
+          "name": "test tasks",
+          "side": "wire",
+          "kind": "Gradle tasks",
+          "daemon": false,
+          "created": "when check or a test task is asked for",
+          "runs": "The chosen tests: jvmTest and jsNodeTest in graphics-core, test in graphics-desktop.",
+          "sends": [],
+          "note": "Neither module has a test yet.",
+          "start": {"kind": "lazy", "word": "on demand"},
+          "short": "run the packages the filter leaves in",
+          "shown": "test tasks {kind|Gradle tasks}"
+        }
+      ],
+      "legend": [
+        {"id": "applies-filter", "mark": {"thread": "server"}, "text": "applies the filter"},
+        {"id": "request", "mark": {"thread": "wire"}, "text": "the request"},
+        {
+          "id": "runs-whenever-gradle-configures-project",
+          "mark": {"start": "eager", "word": "at configuration"},
+          "text": "runs whenever Gradle configures the project"
+        },
+        {
+          "id": "runs-when-its-task-is",
+          "mark": {"start": "lazy", "word": "on demand"},
+          "text": "runs when its task is asked for, directly or through another task"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "What does a request run?",
+      "lede": "Pick what the request holds; the path ends at what runs, or at the message.",
+      "alt": "Decision path",
+      "flows": [
+        {
+          "id": "main",
+          "label": "-PtestSet",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "configureTestSets(), while the module is configured",
+          "controls": [
+            {"id": "any", "label": "Requested", "def": "y", "options": [["y", "yes"], ["n", "no, or blank"]]},
+            {"id": "gat", "label": "Name", "def": "y", "options": [["y", "a set"], ["n", "gating"]]},
+            {"id": "kno", "label": "Names known", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
+            {"id": "has", "label": "Tests present", "def": "y", "options": [["y", "yes"], ["n", "no"]]}
+          ],
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["./gradlew check", "with -PtestSet"]},
+            "any": {"c": 1, "r": 0, "k": "d", "t": ["a set", "requested?"]},
+            "anyX": {"c": 1, "r": 2, "k": "t", "lvl": "ALL", "status": "good", "t": ["every set", "runs"]},
+            "gat": {"c": 2, "r": 0, "k": "d", "t": ["other than", "gating?"]},
+            "gatX": {"c": 2, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["fails: the pre-", "commit run"]},
+            "kno": {"c": 3, "r": 0, "k": "d", "t": ["every name", "known?"]},
+            "knoX": {"c": 3, "r": 2, "k": "t", "lvl": "FAILS", "status": "critical", "t": ["fails naming", "the unknown ones"]},
+            "has": {"c": 4, "r": 0, "k": "d", "t": ["tests of the set", "on the target?"]},
+            "hasX": {"c": 4, "r": 2, "k": "t", "lvl": "NO TESTS", "status": "neutral", "t": ["passes, runs", "nothing"]},
+            "OK": {"c": 5, "r": 0, "k": "t", "lvl": "PASSES", "status": "good", "t": ["only those", "sets run"]}
+          },
+          "edges": [
+            ["IN", "any"],
+            ["any", "anyX", "no"],
+            ["any", "gat", "yes"],
+            ["gat", "gatX", "no"],
+            ["gat", "kno", "yes"],
+            ["kno", "knoX", "no"],
+            ["kno", "has", "yes"],
+            ["has", "hasX", "no"],
+            ["has", "OK", "yes"]
+          ],
+          "paths": [
+            {
+              "id": "y-y-y-y",
+              "when": {"any": "y", "gat": "y", "kno": "y", "has": "y"},
+              "path": ["IN", "any", "gat", "kno", "has", "OK"],
+              "outcome": "Each test task runs only the packages of the requested sets.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-y-n",
+              "when": {"any": "y", "gat": "y", "kno": "y", "has": "n"},
+              "path": ["IN", "any", "gat", "kno", "has", "hasX"],
+              "outcome": "A target with no test of the set passes without running any.",
+              "irrelevant": []
+            },
+            {
+              "id": "y-y-n",
+              "when": {"any": "y", "gat": "y", "kno": "n"},
+              "path": ["IN", "any", "gat", "kno", "knoX"],
+              "outcome": "The message names every unknown value and lists the six sets.",
+              "irrelevant": ["has"]
+            },
+            {
+              "id": "y-n",
+              "when": {"any": "y", "gat": "n"},
+              "path": ["IN", "any", "gat", "gatX"],
+              "outcome": "The message says the gating set is the pre-commit run in CONTRIBUTING.md and has no package.",
+              "irrelevant": ["kno", "has"]
+            },
+            {
+              "id": "n",
+              "when": {"any": "n"},
+              "path": ["IN", "any", "anyX"],
+              "outcome": "With no request nothing is filtered, and check runs every set.",
+              "irrelevant": ["gat", "kno", "has"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "From the command line to the filter",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "contributor", "n": "contributor", "side": "consumer"},
+          {"id": "library-convention", "n": "library convention", "side": "external"},
+          {"id": "configuretestsets", "n": "configureTestSets", "side": "server"},
+          {"id": "parsetestsets", "n": "parseTestSets", "side": "client"},
+          {"id": "testsetfilterpattern", "n": "testSetFilterPattern", "side": "client"},
+          {"id": "test-tasks", "n": "test tasks", "side": "server"}
+        ],
+        "steps": [
+          {
+            "id": "check-ptestset-e2e",
+            "from": "contributor",
+            "to": "library-convention",
+            "label": "check -PtestSet=e2e",
+            "n": "The request on the command line."
+          },
+          {
+            "id": "configuretestsets",
+            "from": "library-convention",
+            "to": "configuretestsets",
+            "label": "configureTestSets()",
+            "n": "Called once per library module."
+          },
+          {"id": "parse", "from": "configuretestsets", "to": "parsetestsets", "label": "parse", "n": "Against the six known names."},
+          {
+            "id": "sets-or-failure",
+            "from": "parsetestsets",
+            "to": "configuretestsets",
+            "label": "the sets, or a failure",
+            "n": "A failure becomes one GradleException with the parser's message.",
+            "ret": true
+          },
+          {
+            "id": "one-pattern-per-set",
+            "from": "configuretestsets",
+            "to": "testsetfilterpattern",
+            "label": "one pattern per set",
+            "n": "com.spartanlabs.testing.e2e.*"
+          },
+          {
+            "id": "include-only-these",
+            "from": "configuretestsets",
+            "to": "test-tasks",
+            "label": "include only these",
+            "n": "Tasks registered later are filtered too."
+          },
+          {"id": "run-what-matches", "from": "test-tasks", "to": "test-tasks", "label": "run what matches", "n": "Finding none is a pass.", "self": true}
+        ],
+        "phases": [
+          {"id": "parse", "label": "PARSE", "from": "check-ptestset-e2e", "to": "sets-or-failure"},
+          {"id": "filter", "label": "FILTER", "from": "one-pattern-per-set", "to": "run-what-matches"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and invariants",
+      "lede": "When the request is read, and the rules it follows.",
+      "cards": [
+        {
+          "id": "at-configuration",
+          "title": "At configuration",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "property-is-read", "text": "the property is read"},
+                {"id": "it-is-parsed-against-six", "text": "it is parsed against the six names"},
+                {"id": "filters-are-added-to-every", "text": "the filters are added to every test task"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "at-execution",
+          "title": "At execution",
+          "phase": "run",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "each-test-task-runs-its", "text": "each test task runs its filtered packages"},
+                {"id": "target-with-none-them-passes", "text": "a target with none of them passes"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "set-is-package-tests-live",
+              "kind": "note",
+              "text": "**A set is a package.** Tests live in `com.spartanlabs.testing.<set>`, so the package alone decides the set."
+            },
+            {"id": "matching-is-case-sensitive-order", "kind": "note", "text": "**Matching is case-sensitive**, and the order of the request is kept."},
+            {
+              "id": "build-logic-s-own-tests",
+              "kind": "note",
+              "text": "**`build-logic`'s own tests do not use it.** They are split by task name, because that build's script cannot import its own compiled parser."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
+        {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "unknown-set-fails-build-with", "text": "An unknown set fails the build with one message naming it and the six known sets"}]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "spartanbuild-test-sets-list-new", "text": "`SpartanBuild.TEST_SETS`: the list a new set is added to"},
+            {"id": "internal-code-it-carries-no", "text": "Internal code: it carries no stability tier"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "3 classes",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes per test set",
+          "rows": [
+            {"id": "component", "name": "component", "count": 1, "text": "1"},
+            {"id": "integration", "name": "integration", "count": 1, "text": "1"},
+            {"id": "deterministic", "name": "deterministic", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "testsetstest-configuretestsetstest-testsetfiltertest", "text": "`TestSetsTest`, `ConfigureTestSetsTest` and `TestSetFilterTest`"}]
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "in-composite-build-including-build",
+              "text": "In a composite build the including build's `-PtestSet` reaches this build too, and an unknown set fails with this build's message"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "parser-pattern-are-pure-functions", "text": "The parser and the pattern are pure functions"},
+            {"id": "filter-is-added-per-task", "text": "The filter is added per task, so tasks may run in parallel"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-to-close", "text": "Nothing to close"}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "nothing-it-is-part-build", "text": "Nothing: it is part of the build, not of a library"}]}]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-22",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "spartangraphics-1",
+              "issue": 1,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Phase 1: SpartanGraphics (tracking)](board:1) {small|tracking issue}",
+              "chain": {
+                "landed": 0,
+                "total": 7,
+                "units": [
+                  {"name": "Build skeleton", "state": "current"},
+                  {"name": "Basic types and the camera", "state": "todo"},
+                  {"name": "Shapes, layers and the draw model", "state": "todo"},
+                  {"name": "Input and the platform contracts", "state": "todo"},
+                  {"name": "The desktop backend", "state": "todo"},
+                  {"name": "Audio", "state": "todo"},
+                  {"name": "Release 0.1.0", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "spartangraphics-3",
+                      "issue": 3,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "G1: Build skeleton",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "6-more-its-issues-touch", "kind": "text", "text": "6 more of its issues touch other systems.", "role": "more"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-22",
+      "body": [{"id": "no-open-issue-outside-roadmap", "kind": "text", "text": "No open issue outside the roadmap touches this system."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "architecture-document-its-section-5",
+              "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — its section 5 describes this system"
+            },
+            {
+              "id": "contributing-md-test-sets-pre",
+              "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the test sets and the pre-commit run"
+            },
+            {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3)"},
+            {
+              "id": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:) — every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/SpartanGraphics",
+    "source": "https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton"}
+  }
+}
+</script>
 
 <!-- The board's state. A verbatim copy of state.json beside the board (scripts/embed.js state.json index.html state): its stamp, version and
      last amendment, which apply-state.js restamps on a feature branch and at the landing (system/RULES.md §10). -->
@@ -866,7 +1399,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "asIs": {"ref": "feature/3-g1-build-skeleton", "sha": "4915039", "date": "2026-12-22T16:59:12Z"},
   "lastAmended": {"issue": 3, "title": "G1: Build skeleton", "sha": "4915039"},
   "written": {"sha": "4915039"},
-  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T19:38:38Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls, in both library conventions"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Holds, in SpartanBuild"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in-process and in nested builds"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, as a pure function"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls configureTestSets()"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "4750232", "found": []}, {"repo": "KotlinBottools", "sha": "3a97b4a", "found": []}, {"repo": "SpartanUI", "sha": "721762d", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "aa4fb16", "found": []}, {"repo": "OrganizationPage", "sha": "1c05739", "found": []}, {"repo": ".dashboards", "sha": "58e74a6", "found": []}, {"repo": "MyGameTools", "sha": "93ac6fa", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Passes"}, {"kind": "person", "name": "Including build", "rel": "Passes on, from its own command line"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "consumers": {"computed": {"sha": "4915039", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:58:12Z", "inside": [{"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls, in both library conventions"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Holds, in SpartanBuild"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in-process and in nested builds"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, as a pure function"}, {"slug": "convention-layer", "element": "sg.conventions", "status": "built", "rel": "Calls configureTestSets()"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "9508c15", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Passes"}, {"kind": "person", "name": "Including build", "rel": "Passes on, from its own command line"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}},
+  "systemType": "testing"
 }
 </script>
 
@@ -1157,8 +1691,8 @@ const CONTENT=(()=>{ const e=document.getElementById("content"), none={slots:{},
 function localizeTimes(root){ (root||document).querySelectorAll("time[datetime]").forEach(t=>{ const u=STAMP_RE.test(t.getAttribute("datetime"))&&utcIso(t.getAttribute("datetime")); if(!u||t.dataset.local) return;
   t.dataset.local="1"; t.title=`${u} (UTC)`; t.textContent=new Date(u).toLocaleString(undefined,LOCAL_FMT); }); }
 window.addEventListener("DOMContentLoaded",()=>localizeTimes());
-const REPO="https://github.com/SpartanLaboratories/SpartanGraphics";
-const SRC=REPO+"/blob/main/";
+const REPO=CONTENT.links.repository;
+const SRC=CONTENT.links.source; // fill: every d.files entry links under here
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const txt=(p,x,y,lines,cls,anchor,dy)=>{const t=mk("text",{x,y,class:cls||"","text-anchor":anchor||"start"},p);(Array.isArray(lines)?lines:[lines]).forEach((l,i)=>{const s=mk("tspan",{x,dy:i?(dy||12):0},t);s.textContent=l;});return t;};
@@ -1172,7 +1706,7 @@ const flink=f=>SRC?`<a href="${SRC}${f}" target="_blank" rel="noopener">${f}</a>
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"3":"../../plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html"};
+const BOARDS=CONTENT.links.boards; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1183,7 +1717,7 @@ const boardOf=n=>(LIVE_BOARDS&&LIVE_BOARDS.get(String(n)))||(Object.prototype.ha
    marker, docs/plans/.live/index.js, which board.js --live writes in each checkout. A link to the repository work board opens the live view when
    its marker loads (the board on this machine), else the committed one, else stays plain text: the hand-written
    <a data-workboard>repository work board</a>, and the Plans card's line the renderer adds when the board has none. */
-const WORK_BOARD={"committed":"../../plans/index.html","live":"../../plans/.live/index.js"};
+const WORK_BOARD=CONTENT.links.workBoard; // fill: the repository work board relative to this board, on this one line: {"committed": "../../plans/index.html" or null, "live": "../../plans/.live/index.js"}
 /* A live marker (plan/RULES.md §5): a script in the git-ignored docs/plans/.live/ that sets one key of window.DASHBOARDS_LIVE; cb gets
    its value, or null when the marker is not there (a published copy, another clone, no live view on this machine). */
 function liveMark(src,key,cb){ if(!src){ cb(null); return; } const sc=document.createElement("script"); sc.src=src+(src.includes("?")?"&":"?")+"t="+Date.now();
@@ -1225,49 +1759,7 @@ function arrowDefs(svg,id,color){ const d=mk("defs",{},svg); const m=mk("marker"
    What the renderers below draw: the map, the C4 elements its boxes are, the threads, the decision paths, the sequence and the board's own
    words, taken from the content block (system/content.schema.json says what each field is). */
 const MODEL = {
-  sides:{"server":"applies the filter","client":"pure functions","wire":"the request","consumer":"the developer or a consumer's build","external":"outside the system"},
-  c4:{"property":"sg.testSets.property","sets":"sg.testSets.sets","parse":"sg.testSets.parse","pattern":"sg.testSets.pattern","configure":"sg.testSets.configure","filter":"sg.testSets.filter"},
-  structure: {
-    h:300,
-    lanes:[["THE REQUEST",30,40,"start"],["PURE",350,40,"start"],["APPLIED TO A PROJECT",670,40,"start"]],
-    notes:[],
-    nodes:[
-      {"id":"property","side":"wire","vis":"pub","x":30,"y":56,"w":300,"h":44,"t":"-PtestSet","s":"one or more sets, comma-separated","d":{"role":"The Gradle property a contributor passes. Entries are trimmed, blank ones ignored and duplicates dropped; with none, every set runs.","vis":"Gradle property","files":["CONTRIBUTING.md"]}},
-      {"id":"sets","side":"wire","vis":"pub","x":30,"y":114,"w":300,"h":44,"t":"SpartanBuild.TEST_SETS","s":"the six selectable names, in order","d":{"role":"The names a request may hold. Gating is not one: the gating set is the pre-commit run and has no package.","vis":"internal constant","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/SpartanBuild.kt"]}},
-      {"id":"parse","side":"client","vis":"int","x":350,"y":56,"w":300,"h":44,"t":"parseTestSets(raw, known)","s":"Result: the sets, or every unknown name","d":{"role":"Parses the request. A failure names every unknown value and the known sets, and for gating points to CONTRIBUTING.md.","vis":"internal function","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"]}},
-      {"id":"pattern","side":"client","vis":"int","x":350,"y":114,"w":300,"h":44,"t":"testSetFilterPattern(testSet)","s":"com.spartanlabs.testing.<set>.*","d":{"role":"The filter pattern of one set: every test of that set, whatever it tests, on any target.","vis":"internal function","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"]}},
-      {"id":"configure","side":"server","vis":"pub","x":670,"y":56,"w":300,"h":100,"t":"configureTestSets(requested)","s":"the one place a failure becomes an exception","d":{"role":"Reads the request while the project is configured and adds the patterns to its test tasks, those registered later included.","vis":"internal function","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"],"threads":["project configuration"]},"container":true},
-      {"id":"filter","side":"server","vis":"int","x":682,"y":100,"w":276,"h":44,"t":"filter on every AbstractTestTask","s":"no matching test is not a failure","d":{"role":"Each test task includes only the chosen packages; a set with no tests on a target passes without running any.","vis":"Gradle test filter","files":["build-logic/src/main/kotlin/com/spartanlabs/graphics/build/TestSets.kt"]}}
-    ]
-  },
-  threads:{
-    "project configuration":{"side":"server","kind":"Gradle phase","daemon":false,"created":"when Gradle evaluates a library module","runs":"configureTestSets(), once per library module.","sends":[],"note":"The property is an input of the configuration cache, so another request configures the build again."},
-    "test tasks":{"side":"wire","kind":"Gradle tasks","daemon":false,"created":"when check or a test task is asked for","runs":"The chosen tests: jvmTest and jsNodeTest in graphics-core, test in graphics-desktop.","sends":[],"note":"Neither module has a test yet."}
-  },
-  words:{sends:"Hands on"},
-  flows:[
-    {id:"main",label:"-PtestSet",kicker:"DECISION PATH",runsOn:"",foot:"configureTestSets(), while the module is configured",
-     controls:[{"key":"any","label":"Requested","def":"y","options":[["y","yes"],["n","no, or blank"]]},{"key":"gat","label":"Name","def":"y","options":[["y","a set"],["n","gating"]]},{"key":"kno","label":"Names known","def":"y","options":[["y","yes"],["n","no"]]},{"key":"has","label":"Tests present","def":"y","options":[["y","yes"],["n","no"]]}],
-     nodes:{"IN":{"c":0,"r":0,"k":"p","t":["./gradlew check","with -PtestSet"]},"any":{"c":1,"r":0,"k":"d","t":["a set","requested?"]},"anyX":{"c":1,"r":2,"k":"t","lvl":"ALL","status":"good","t":["every set","runs"]},"gat":{"c":2,"r":0,"k":"d","t":["other than","gating?"]},"gatX":{"c":2,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["fails: the pre-","commit run"]},"kno":{"c":3,"r":0,"k":"d","t":["every name","known?"]},"knoX":{"c":3,"r":2,"k":"t","lvl":"FAILS","status":"critical","t":["fails naming","the unknown ones"]},"has":{"c":4,"r":0,"k":"d","t":["tests of the set","on the target?"]},"hasX":{"c":4,"r":2,"k":"t","lvl":"NO TESTS","status":"neutral","t":["passes, runs","nothing"]},"OK":{"c":5,"r":0,"k":"t","lvl":"PASSES","status":"good","t":["only those","sets run"]}},
-     edges:[["IN","any"],["any","anyX","no"],["any","gat","yes"],["gat","gatX","no"],["gat","kno","yes"],["kno","knoX","no"],["kno","has","yes"],["has","hasX","no"],["has","OK","yes"]],
-     rules(s){ const go={"IN":"any","any":["any",{"n":"anyX","y":"gat"}],"gat":["gat",{"n":"gatX","y":"kno"}],"kno":["kno",{"n":"knoX","y":"has"}],"has":["has",{"n":"hasX","y":"OK"}]}, out={"anyX":"With no request nothing is filtered, and check runs every set.","gatX":"The message says the gating set is the pre-commit run in CONTRIBUTING.md and has no package.","knoX":"The message names every unknown value and lists the six sets.","hasX":"A target with no test of the set passes without running any.","OK":"Each test task runs only the packages of the requested sets."}, used=new Set(), path=["IN"]; let n="IN";
-       while(go[n]){ const g=go[n]; if(typeof g==="string") n=g; else { used.add(g[0]); n=g[1][s[g[0]]]; } path.push(n); }
-       return {path,outcome:out[n],irrelevant:this.controls.map(c=>c.key).filter(k=>!used.has(k))}; }}
-  ],
-  sequence:{
-    kicker:"SEQUENCE",
-    lifelines:[{"n":"contributor","side":"consumer"},{"n":"library convention","side":"external"},{"n":"configureTestSets","side":"server"},{"n":"parseTestSets","side":"client"},{"n":"testSetFilterPattern","side":"client"},{"n":"test tasks","side":"server"}],
-    phases:[["PARSE",0,3],["FILTER",4,6]],
-    steps:[
-      {"f":0,"t":1,"l":"check -PtestSet=e2e","n":"The request on the command line."},
-      {"f":1,"t":2,"l":"configureTestSets()","n":"Called once per library module."},
-      {"f":2,"t":3,"l":"parse","n":"Against the six known names."},
-      {"f":3,"t":2,"l":"the sets, or a failure","n":"A failure becomes one GradleException with the parser's message.","ret":true},
-      {"f":2,"t":4,"l":"one pattern per set","n":"com.spartanlabs.testing.e2e.*"},
-      {"f":2,"t":5,"l":"include only these","n":"Tasks registered later are filtered too."},
-      {"f":5,"t":5,"l":"run what matches","n":"Finding none is a pass.","self":true}
-    ]
-  }
+  ...CONTENT.model
 };
 
 /* =========================================================================
@@ -2491,7 +2983,7 @@ addDisplayPlaces();
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
-const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>"};
+const DEFAULT_INSPECT={structure:"<p>Click a component or a tag for its role, source files, threads and its place in the C4 model.</p>",threads:"<p>Click a thread for when it is created, what runs on it and what it sends.</p>",lifecycles:"<p>The lifecycle facts are on the cards themselves, each with its source.</p>",...CONTENT.hints};
 displayIdle(DEFAULT_INSPECT);
 function show(id){
   tabs.forEach(t=>{ const on=t.id===id; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute("aria-controls")).hidden=!on; });

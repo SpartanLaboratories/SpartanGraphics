@@ -1014,7 +1014,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "t": "build/site",
             "s": "the page, the reference and the logo, together",
             "d": {
-              "role": "The project site as it would be published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output.",
+              "role": "The project site as it is published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output.",
               "vis": "build output",
               "files": [".github/scripts/assemble-site.sh"]
             }
@@ -1045,10 +1045,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             "w": 300,
             "h": 56,
             "t": "the published site",
-            "s": ["on GitHub Pages: planned", "not turned on, nothing deployed"],
+            "s": ["on GitHub Pages", "the landing page, with /api/"],
             "d": {
-              "role": "The project site at spartanlaboratories.github.io/SpartanGraphics. It is not there yet: GitHub Pages is not turned on for the repository, nothing has been deployed, and the address answers 404.",
-              "vis": "planned: GitHub Pages",
+              "role": "The project site at spartanlaboratories.github.io/SpartanGraphics: the landing page, with the API reference under /api/. GitHub Pages serves what the last successful deployment of main put there.",
+              "vis": "website on GitHub Pages",
               "files": [".github/workflows/pages.yml"]
             }
           }
@@ -1063,8 +1063,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         },
         {"id": "internal-reference-project-site", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · reference and project site"},
         {"id": "used-by-other-systems-or-3", "mark": {"side": "wire", "visibility": "public"}, "text": "used by other systems or a contributor · guard"},
-        {"id": "internal-guard", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · guard"},
-        {"id": "planned-not-there-yet", "mark": {"state": "planned"}, "text": "planned: not there yet"}
+        {"id": "internal-guard", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · guard"}
       ]
     },
     {
@@ -1162,7 +1161,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "created": "with each push to main, or by hand on any branch",
           "runs": "The render of the reference and the assembly script, on Ubuntu, for 30 minutes at most.",
           "sends": ["the site, to Deploy to GitHub Pages"],
-          "note": "Its token only reads. It has not run yet: the workflow is not on main.",
+          "note": "Its token only reads.",
           "start": {"kind": "eager", "word": "push to main"},
           "short": "renders the reference and assembles the site, on Linux",
           "shown": "Build site {kind|job}"
@@ -1175,7 +1174,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "created": "after Build site, for main alone",
           "runs": "The deployment, for 15 minutes at most.",
           "sends": [],
-          "note": "The one job with the permissions a deployment needs. It has not run yet, and it fails while GitHub Pages is off.",
+          "note": "The one job with the permissions a deployment needs. It fails while GitHub Pages is off.",
           "start": {"kind": "cond", "word": "if on main"},
           "short": "hands the built site to GitHub Pages",
           "shown": "Deploy to GitHub Pages {kind|job}"
@@ -1284,7 +1283,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             {"id": "ref", "label": "Reference rendered", "def": "y", "options": [["y", "yes"], ["n", "no"]]},
             {"id": "mod", "label": "Module pages", "def": "y", "options": [["y", "all there"], ["n", "one missing"]]},
             {"id": "mai", "label": "Run for", "def": "y", "options": [["y", "main"], ["n", "another branch"]]},
-            {"id": "set", "label": "GitHub Pages", "def": "n", "options": [["y", "turned on"], ["n", "off, as now"]]}
+            {"id": "set", "label": "GitHub Pages", "def": "y", "options": [["y", "on, as now"], ["n", "off"]]}
           ],
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["a run of", "pages.yml"]},
@@ -1314,14 +1313,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "id": "y-y-y-y",
               "when": {"ref": "y", "mod": "y", "mai": "y", "set": "y"},
               "path": ["IN", "ref", "mod", "mai", "set", "OK"],
-              "outcome": "Planned: this has not happened yet. Each deployment replaces the one before.",
+              "outcome": "The site is at spartanlaboratories.github.io/SpartanGraphics, with the reference under /api/. Each deployment replaces the one before.",
               "irrelevant": []
             },
             {
               "id": "y-y-y-n",
               "when": {"ref": "y", "mod": "y", "mai": "y", "set": "n"},
               "path": ["IN", "ref", "mod", "mai", "set", "setX"],
-              "outcome": "GitHub Pages is off as long as nobody turns it on: the deploy job fails and the address answers 404.",
+              "outcome": "While GitHub Pages is off, the deploy job fails and nothing is published. An administrator turns it on again.",
               "irrelevant": []
             },
             {
@@ -1513,7 +1512,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                 {"id": "script-joins-pages-logo-reference", "text": "the script joins the pages, the logo and the reference"},
                 {"id": "on-pull-request-ci-s", "text": "on a pull request, CI's Windows build runs it; a failure stops the merge"},
                 {"id": "on-main-pages-yml-renders", "text": "on `main`, `pages.yml` renders and assembles it again, on Linux"},
-                {"id": "it-is-published-on-github", "text": "it is published on GitHub Pages", "part": "published", "planned": true}
+                {"id": "it-is-published-on-github", "text": "it is published on GitHub Pages", "part": "published"}
               ]
             }
           ]
@@ -1559,8 +1558,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
       "legend": [
         {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · creation"},
         {"id": "run-steady-state-its-rules", "mark": {"phase": "run"}, "text": "run · steady state and its rules"},
-        {"id": "project-site", "mark": {"phase": "stop"}, "text": "the project site"},
-        {"id": "planned-not-there-yet", "mark": {"state": "planned"}, "text": "planned: not there yet"}
+        {"id": "project-site", "mark": {"phase": "stop"}, "text": "the project site"}
       ]
     }
   ],
@@ -1648,7 +1646,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "kind": "list",
           "items": [
             {"id": "dokka-2-3-1-in", "text": "Dokka 2.3.1 in its V2 mode; an upgrade that renames a task fails the build"},
-            {"id": "project-site-is-published-nowhere", "text": "The project site is published nowhere yet"},
+            {
+              "id": "project-site-is-published-at",
+              "text": "The project site is published at [spartanlaboratories.github.io/SpartanGraphics](https://spartanlaboratories.github.io/SpartanGraphics/), on each push to `main`"
+            },
             {"id": "its-reference-is-that-main", "text": "Its reference is that of `main`, not of a release"},
             {
               "id": "pages-yml-pins-its-actions",
@@ -1788,10 +1789,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
           "kind": "issues",
           "rows": [
             {
-              "id": "spartangraphics-12",
-              "issue": 12,
+              "id": "spartangraphics-18",
+              "issue": 18,
               "repo": "SpartanLaboratories/SpartanGraphics",
-              "title": "Adopt the organization's Dokka and project site standard",
+              "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
               "board": true,
               "badges": [{"id": "open", "text": "open"}]
             }
@@ -1816,7 +1817,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "text": "[CONTRIBUTING.md](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/CONTRIBUTING.md) — the documentation commands, and its section \"Project site\" for the deployment"
             },
             {"id": "workspace-dsl-c4-model-beside", "text": "`workspace.dsl` — the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12)"},
+            {"id": "plans-that-shaped-system-3", "text": "Plans that shaped the system: [#3](issue:3), [#12](issue:12), both landed"},
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
@@ -1842,10 +1843,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "documentation-pipeline",
   "version": null,
-  "asIs": {"ref": "feature/12-dokka-and-project-site", "sha": "85c8440", "date": "2026-12-24T03:39:12Z"},
-  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "85c8440"},
-  "written": {"sha": "85c8440"},
-  "consumers": {"computed": {"sha": "85c8440", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T05:01:09Z", "inside": [{"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls, for each Kotlin module kind"}, {"slug": "build-definition", "element": "sg.definition", "status": "built", "rel": "Holds, in the root script"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs javadocJars"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs, before a merge"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in-process and in nested builds"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Checks the links and the accessibility basics of"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Checks who can deploy, in"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Documents, with what to do when it fails"}, {"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls configureDokka()"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Renders the reference and assembles the project site of"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Explains"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "7a580e4", "found": []}, {"repo": "KotlinBottools", "sha": "beedfda", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "095ffaa", "found": []}, {"repo": "OrganizationPage", "sha": "2ee0d26", "found": []}, {"repo": ".dashboards", "sha": "c0064bc", "found": []}, {"repo": "MyGameTools", "sha": "2c3a718", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"kind": "person", "name": "API reader", "rel": "Reads"}, {"kind": "softwareSystem", "name": "GitHub", "rel": "Starts, on a push to main"}, {"kind": "softwareSystem", "name": "GitHub", "rel": "Starts the deployment of, on a push to main"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
+  "asIs": {"ref": "main", "sha": "54c1f62", "date": "2026-12-24T14:35:24Z"},
+  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "54c1f62"},
+  "written": {"sha": "54c1f62"},
+  "consumers": {"computed": {"sha": "54c1f62", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:57:03Z", "inside": [{"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls, for each Kotlin module kind"}, {"slug": "build-definition", "element": "sg.definition", "status": "built", "rel": "Holds, in the root script"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs javadocJars"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Runs, before a merge"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests, in-process and in nested builds"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Checks the links and the accessibility basics of"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Checks who can deploy, in"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Documents, with what to do when it fails"}, {"slug": "publishing", "element": "sg.publishing", "status": "built", "rel": "Calls configureDokka()"}, {"slug": "ci-workflow", "element": "sg.ci", "status": "built", "rel": "Renders the reference and assembles the project site of"}, {"slug": "build-logic-test-suite", "element": "sg.suite", "status": "built", "rel": "Tests"}, {"slug": "repository-docs-and-rules", "element": "sg.repoDocs", "status": "built", "rel": "Explains"}], "artifact": null, "org": [{"repo": "WebTools", "sha": "bf50b40", "found": []}, {"repo": "KotlinBottools", "sha": "2dd937d", "found": []}, {"repo": "SpartanUI", "sha": "a461d4e", "found": []}, {"repo": "GeneralTools", "sha": "c196d1a", "found": []}, {"repo": "SpartanLabsBuildFramework", "sha": "4236194", "found": []}, {"repo": "OrganizationPage", "sha": "9508c15", "found": []}, {"repo": ".dashboards", "sha": "d0a3bd7", "found": []}, {"repo": "MyGameTools", "sha": "30e3109", "found": []}, {"repo": "MyGameServer", "sha": "ac3135e", "found": []}], "outside": [{"kind": "person", "name": "Contributor", "rel": "Runs :dokkaGeneratePublicationHtml"}, {"kind": "person", "name": "API reader", "rel": "Reads"}, {"kind": "softwareSystem", "name": "GitHub", "rel": "Starts, on a push to main"}, {"kind": "softwareSystem", "name": "GitHub", "rel": "Starts the deployment of, on a push to main"}], "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}}
 }
 </script>
 
@@ -1853,7 +1854,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
      and the C4 tab is parsed from this text at load, so what the tab shows is what the file says. -->
 <script type="text/plain" id="dsl">
 // documentation-pipeline — C4 model as code (Structurizr DSL). Source of truth for the structure shown on the board beside it.
-// As-is at SpartanGraphics feature/12-dokka-and-project-site 85c8440 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical
@@ -1862,7 +1863,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         contributor = person "Contributor" "Builds, tests and changes the repository with the Gradle wrapper."
         reader = person "API reader" "Reads the rendered API."
         github = softwareSystem "GitHub" "Holds the source the links point at and a CI run's uploaded reference, and starts the deployment." "External"
-        published = softwareSystem "Project site" "The project site at spartanlaboratories.github.io/SpartanGraphics. It is not there yet: GitHub Pages is not turned on for the repository, nothing has been deployed, and the address answers 404." "External,Planned"
+        published = softwareSystem "Project site" "The project site at spartanlaboratories.github.io/SpartanGraphics: the landing page, with the API reference under /api/. GitHub Pages serves what the last successful deployment of main put there." "External"
         sg = softwareSystem "SpartanGraphics" "The repository as a software system: its Gradle build and the libraries it builds." {
             docs = container "documentation-pipeline" "Renders each library module's API with Dokka into its javadoc jars and one API reference, assembles the project site around that reference, and fails the build when Dokka would document nothing or gives a warning." "Dokka 2.3.1 · GitHub Actions" {
                 configure = component "configureDokka()" "Applies Dokka with no version and sets the JDK level, source links to the main branch, the theme (stylesheet, logo and footer), the guard and javadocJars, and makes a Dokka warning a failure. Called for a module that has a Kotlin plugin, never for the BOM." "Kotlin function" "Public"
@@ -1875,7 +1876,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
                 look = component "logo and stylesheet" "The Spartan Laboratories logo and the Dokka stylesheet. They style the reference and each module's own pages, and so the javadoc jars; the project site shows the same logo." "PNG · CSS" "Internal"
                 website = component "website/" "The landing page, the page for a missing address, their stylesheet and script, the tab's icon, robots.txt and sitemap.xml. They are published as they are, with no build step." "HTML · CSS · JavaScript" "Internal"
                 assemble = component "assemble-site.sh" "Puts website/, the logo and the rendered reference together. It fails, naming the page and leaving no build/site, when the reference has no index page, or no page for a module whose API dump records a declaration." "bash script" "Public"
-                assembled = component "build/site" "The project site as it would be published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output." "HTML" "Internal"
+                assembled = component "build/site" "The project site as it is published: the landing page at the root, the reference under /api/ and the logo under /assets/brand/. A build output." "HTML" "Internal"
                 deployment = component "pages.yml" "The workflow GitHub Pages. For each push to main it renders the reference on Linux, runs the assembly script and deploys the result; started by hand on another branch, it builds the site and deploys nothing. Only its deploy job can deploy." "GitHub Actions workflow" "Public"
             }
             definition = container "build-definition" "The settings, root script, catalog, properties and wrapper: what the build is made of." "Gradle 9.9.4 · Kotlin DSL"
@@ -1917,8 +1918,8 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
         github -> sg.docs.deployment "Starts, on a push to main"
         sg.docs.deployment -> sg.docs.aggregate "Renders the reference with"
         sg.docs.deployment -> sg.docs.assemble "Runs"
-        sg.docs.deployment -> published "Would deploy to (planned)"
-        reader -> published "Would read (planned)"
+        sg.docs.deployment -> published "Deploys to"
+        reader -> published "Reads, with the API reference in it"
         sg.repoDocs -> sg.docs.deployment "Documents, with what to do when it fails"
     }
 
@@ -1931,7 +1932,7 @@ workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the w
             include *
             autoLayout lr
         }
-        component sg.docs "Components" "documentation-pipeline as built at 85c8440." {
+        component sg.docs "Components" "documentation-pipeline as built at 54c1f62." {
             include *
             autoLayout tb
         }
