@@ -418,7 +418,7 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "No, the combat package takes a later major release",
                 "Yes, it joins that release"
               ],
-              "answer": null,
+              "answer": "No, the combat package takes a later major release.",
               "asked": "2026-12-25T21:00:28Z",
               "answered": "2026-12-25T21:18:39Z"
             },
@@ -428,7 +428,7 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "Yes, it waits for C2",
                 "No, it is released on its tests alone"
               ],
-              "answer": null,
+              "answer": "Yes, it waits for C2.",
               "asked": "2026-12-25T21:00:28Z",
               "answered": "2026-12-25T21:18:39Z"
             },
@@ -439,7 +439,7 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "Inside C5, its last stage",
                 "A follow-up outside the roadmap"
               ],
-              "answer": null,
+              "answer": "A unit of its own in the roadmap.",
               "asked": "2026-12-25T21:00:28Z",
               "answered": "2026-12-25T21:18:39Z"
             }
@@ -544,7 +544,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "No, the combat package takes a later major release",
           "Yes, it joins that release"
         ],
-        "answer": null,
+        "answer": "No, the combat package takes a later major release.",
         "asked": "2026-12-25T21:00:28Z",
         "answered": "2026-12-25T21:18:39Z"
       },
@@ -555,7 +555,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "Yes, it waits for C2",
           "No, it is released on its tests alone"
         ],
-        "answer": null,
+        "answer": "Yes, it waits for C2.",
         "asked": "2026-12-25T21:00:28Z",
         "answered": "2026-12-25T21:18:39Z"
       },
@@ -567,7 +567,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "Inside C5, its last stage",
           "A follow-up outside the roadmap"
         ],
-        "answer": null,
+        "answer": "A unit of its own in the roadmap.",
         "asked": "2026-12-25T21:00:28Z",
         "answered": "2026-12-25T21:18:39Z"
       }
@@ -592,7 +592,8 @@ window.dashboardLive&&window.dashboardLive("plan",
       "column": "verdict",
       "label": "Architecture final",
       "date": "2026-12-25",
-      "ref": "architecture.md"
+      "ref": "architecture.md",
+      "note": "what is decided for each of the nineteen units in eight repositories, with what defends it and what it risks; seven units have no issue yet"
     }
   ],
   "trail": [
@@ -692,19 +693,19 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Open point resolved: Whether GameTools' release with the new wire format waits for the combat package",
-      "ref": "architecture.md#12-considerations"
+      "ref": "architecture.md#9-alternatives-considered"
     },
     {
       "date": "2026-12-25",
       "column": "built",
       "label": "Open point resolved: Whether SpartanUI's first release waits until the game client's interface runs on it",
-      "ref": "architecture.md#12-considerations"
+      "ref": "architecture.md#9-alternatives-considered"
     },
     {
       "date": "2026-12-25",
       "column": "built",
       "label": "Open point resolved: Where the game client moves to the released libraries: a unit of its own, its last stage, or a follow-up",
-      "ref": "architecture.md#12-considerations"
+      "ref": "architecture.md#9-alternatives-considered"
     }
   ],
   "rows": [
@@ -810,7 +811,7 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           },
           {
-            "text": "The build's move, #41, becomes one of its sub-issues, after the module split.",
+            "text": "The build's move, SpartanLaboratories/GeneralTools#41, becomes one of its sub-issues, after the module split.",
             "ref": "architecture.md#103-the-needs-below-the-units",
             "excerpt": {
               "ref": "architecture.md#103-the-needs-below-the-units",
@@ -819,7 +820,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "8bc166e39f01"
             }
           }
-        ]
+        ],
+        "defense": "One library's major release, built on its own branch. The module split needs nothing that is missing today, so it runs beside the framework's work, and its three modules are a real case for the design of the framework's plugin. Raising the compilers a consumer needs in the same release cuts off no known consumer.",
+        "risks": [
+          "It may be the first upload through the framework's publishing plugin: six components, in a release that cannot be taken back. The release is rehearsed and its components are counted before the landing. No rehearsal reaches the upload itself.",
+          "Whether GeneralTools' way of signing works through the publishing plugin is not established."
+        ],
+        "source": "architecture.md §10.1, unit 1",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -875,7 +883,11 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "f4d9d6d31413"
             }
           }
-        ]
+        ],
+        "defense": "The organization's release process, in one issue that stands as it is. Nothing holds it back, and GeneralTools' move and SpartanGraphics' move both need it by landing. Its plan starts from the rehearsed release of pull request SpartanLaboratories/.github#38 once that has landed.",
+        "risks": [],
+        "source": "architecture.md §10.1, unit 2",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -935,7 +947,11 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "4c6637d65530"
             }
           }
-        ]
+        ],
+        "defense": "The framework's own build, in one issue that stands as it is. It is a unit here because unit 5, which releases the markers alone, comes after it. The order is the framework's roadmap's own.",
+        "risks": [],
+        "source": "architecture.md §10.1, unit 3",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -997,7 +1013,13 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "4c6637d65530"
             }
           }
-        ]
+        ],
+        "defense": "One setting and its check. The framework's roadmap orders it before the multiplatform plugin, which is designed with it in place. Unset, a library publishes what it does today, so its release asks nothing of a consumer.",
+        "risks": [
+          "SpartanGraphics holds a floor of 2.2, which Kotlin 2.5.0 already deprecates."
+        ],
+        "source": "architecture.md §10.1, unit 4",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1061,7 +1083,13 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "8bc166e39f01"
             }
           }
-        ]
+        ],
+        "defense": "New targets for one module, in a feature release of the markers' own version line. With them the marker is on `js` from G2 on, so a seam in shared code carries it from the first code.",
+        "risks": [
+          "The new targets ask a consumer for Kotlin 2.5 or later."
+        ],
+        "source": "architecture.md §10.1, unit 5",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1122,7 +1150,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "92844b753478"
             }
           }
-        ]
+        ],
+        "defense": "The framework's own build. SpartanGraphics' wrapper is past the Gradle the framework is tested on, and the client's Gradle runs the framework's plugins once it includes a library built on them.",
+        "risks": [
+          "It may wait for a Kotlin release. Units 9 and 12, and every stage behind them, would then wait for that Kotlin too.",
+          "If it changes a published module and lands after unit 7, unit 9 waits for the framework version that carries the change (assumption A6)."
+        ],
+        "source": "architecture.md §10.1, unit 6",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1187,7 +1222,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "4c6637d65530"
             }
           }
-        ]
+        ],
+        "defense": "One plugin and the publishing plugin's support for it, designed for three libraries at once. GeneralTools' move, SpartanGraphics' move and SpartanUI's first build each take it from Maven Central, so each waits for its published version.",
+        "risks": [
+          "It has no design, and most of the roadmap waits for it. GeneralTools' module split, units 2 to 6, 12 and 16, and the design of #1 can go ahead of it.",
+          "What it does not give is built in the library's own move, or becomes a further unit of the framework ahead of that move (assumption A3)."
+        ],
+        "source": "architecture.md §10.1, unit 7",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1267,7 +1309,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "b54f0733d662"
             }
           }
-        ]
+        ],
+        "defense": "One major release of GameTools, ahead of its network change. From G2 on `graphics-core` shows GeneralTools 3 types, so C1 needs a `gametools` that runs beside them. The marker is replaced with it because GeneralTools `3.0.0` already raises the Kotlin a consumer needs, and no release holds the copy yet.",
+        "risks": [
+          "It releases all that `master` holds beyond the published 5.1.0, with seven breaks of its own. Its notes are written against the published jars, not the tag.",
+          "That it resolves one GeneralTools is first shown here, since `WebTools` `2.0.0c` asks for `2.0.1`. If it does not, the unit excludes the older one from that dependency (assumption A7)."
+        ],
+        "source": "architecture.md §10.1, unit 8",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1361,7 +1410,14 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "92844b753478"
             }
           }
-        ]
+        ],
+        "defense": "One repository's build, moved while it has three modules and no Kotlin source. G2 brings GeneralTools' web libraries, which Kotlin 2.5.0 writes, and this unit brings the compiler that reads them. Nothing of SpartanGraphics is released, so nothing breaks.",
+        "risks": [
+          "`js` consumers need Kotlin 2.5 from this unit on, where the documents promise 2.4. Each document changes with the unit that changes the fact.",
+          "The web libraries follow the compiler: a framework release that moves Kotlin moves what a `js` consumer needs. SpartanGraphics and SpartanUI move their framework version together while one is built against the other."
+        ],
+        "source": "architecture.md §10.1, unit 9",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1437,7 +1493,15 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "3a310c87095e"
             }
           }
-        ]
+        ],
+        "defense": "A release cannot be taken back, and a break in what it published is a major release. C1 is the first application that draws with `graphics-desktop`, so what it finds can be done before the release. G5 does not wait for C1, which needs it: its own tests show it.",
+        "risks": [
+          "The link that holds #9 names the client's tracking issue until C1 has an issue. Left unmoved, `0.1.0` comes after C5: late, never early.",
+          "It has no design yet, and SpartanUI's design rests on it. Nothing holds it back, so it is written first (assumption A4).",
+          "If C1 needs `ui-core` too, `0.1.0` also waits for U1 to U4 (assumption A1)."
+        ],
+        "source": "architecture.md §10.1, unit 10",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1534,7 +1598,16 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "380a0fa77bbc"
             }
           }
-        ]
+        ],
+        "defense": "SpartanUI has no screen of its own, and C2 is the first screen that shows `ui-core`'s elements. Its stages get issues from its design, so their text is not written before the designs it rests on. It starts at U1 without waiting for SpartanGraphics' stages, as the first proof that a multiplatform consumer builds against SpartanGraphics.",
+        "risks": [
+          "The link that holds U6 names the client's tracking issue until C2 has an issue. Left unmoved, `0.1.0` comes after C5.",
+          "C2 linked to SpartanUI's tracking issue would stop both repositories, since U6 waits for C2. C2 names U4's issue instead.",
+          "A sibling checkout can hold another unit's unfinished branch. The design names the checkout it builds against, at a pinned commit.",
+          "Elements added beyond the split plan's would move `0.1.0` behind further stages (assumption A2)."
+        ],
+        "source": "architecture.md §10.1, unit 11",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1605,7 +1678,13 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "f4d9d6d31413"
             }
           }
-        ]
+        ],
+        "defense": "The client's build alone, in one amended issue. C1 builds with the libraries' checkouts included, and every included build runs on the client's Gradle. The need of unit 6 adds no wait to C1, which needs unit 6 through unit 9 as well.",
+        "risks": [
+          "If unit 6 waits for a Kotlin release, this unit waits with it."
+        ],
+        "source": "architecture.md §10.1, unit 12",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1707,7 +1786,16 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "e48bf990b8a7"
             }
           }
-        ]
+        ],
+        "defense": "One application, changed in five stages under one tracking issue. Its needs stand on stages, since whole tracking issues as needs would be a circle. GameTools has no client-side session before unit 15, so the client's networking stays as it is.",
+        "risks": [
+          "The client cannot be played in full from C1 to C3, and has no sound until C2 and C4 have both landed. The commit before C1 is tagged and the server stays on the present wire format through C5, so a playable pair exists throughout.",
+          "Three builds are first composed in C1, which no build has tried (assumption A5).",
+          "The client has no CI. Its stages are shown by a build on a developer's machine and a recording of the client in play.",
+          "What the uncommitted work in the client's repository holds was not read, and a feature in it is on no stage."
+        ],
+        "source": "architecture.md §10.1, unit 13",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1797,7 +1885,11 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "380a0fa77bbc"
             }
           }
-        ]
+        ],
+        "defense": "The client's dependencies, in a unit after C5: no stage of the split plan moves the client to the published versions. Kept out of C5, the move leaves C5, and units 17 and 18 behind it, free of SpartanUI `0.1.0`.",
+        "risks": [],
+        "source": "architecture.md §10.1, unit 14",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1890,7 +1982,15 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "380a0fa77bbc"
             }
           }
-        ]
+        ],
+        "defense": "Three breaking changes are one major release only as sub-issues of one tracking issue, landed in its branch and merged together. Released without the combat package, `gametools-protocol` gives the wire types their packages, and a client's imports move once.",
+        "risks": [
+          "If its changes reach `master` one by one, each is a major release, and units 17 and 18 take the last (assumption A8).",
+          "With the new format every pair of an old and a new client and server fails at the handshake.",
+          "A version check added after the first `GameClient` would be another break of the wire format, so how the protocol states its version is settled before that release."
+        ],
+        "source": "architecture.md §10.1, unit 15",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -1948,7 +2048,13 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "f4d9d6d31413"
             }
           }
-        ]
+        ],
+        "defense": "The server's compiler, in one issue that stands as it is. The next `gametools` releases ask for Kotlin 2.2.0 or later, and the server is on 1.9.24. Nothing holds it back.",
+        "risks": [
+          "Three open pull requests of MyGameTools would compile it with Kotlin 2.4.21. Merged before unit 17, they ask the server for a newer compiler than this unit gives it."
+        ],
+        "source": "architecture.md §10.1, unit 16",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -2038,7 +2144,15 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "92844b753478"
             }
           }
-        ]
+        ],
+        "defense": "One dependency, moved in one step. Each client stage is tried against a server on the present wire format, and a push to the server's `master` deploys it, so the move comes after them.",
+        "risks": [
+          "From its landing until unit 18 lands, no client built from `master` reaches the deployed server, and an old client that tries leaves a registered player behind. If anyone outside the organization plays then, the two units land straight after each other (assumption A10).",
+          "A client of `webtools-udp` takes datagrams only from the address it connected to. Whether the deployed server's replies leave from it is first seen at this landing.",
+          "The server's latest deployment failed and most likely never reached its machine. This landing deploys, so that is settled before it."
+        ],
+        "source": "architecture.md §10.1, unit 17",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -2109,7 +2223,13 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "92844b753478"
             }
           }
-        ]
+        ],
+        "defense": "The client's networking alone. `GameClient` is shown working against a server that speaks the new format, so the server moves first.",
+        "risks": [
+          "It can only be started once unit 17 is closed, and until it lands no client built from `master` reaches the deployed server. That stretch is as long as this unit's own work."
+        ],
+        "source": "architecture.md §10.1, unit 18",
+        "link": "architecture.md#101-the-units-in-order"
       }
     },
     {
@@ -2176,11 +2296,140 @@ window.dashboardLive&&window.dashboardLive("plan",
               "hash": "f4d9d6d31413"
             }
           }
-        ]
+        ],
+        "defense": "The phase after the first release, under the tracking issue that exists. It needs the published `graphics-core` `0.1.0`, so #2 is blocked by #1. SpartanUI `0.2` and the client on `0.2.0` follow it, outside this roadmap.",
+        "risks": [],
+        "source": "architecture.md §10.1, unit 19",
+        "link": "architecture.md#101-the-units-in-order"
       }
     }
   ],
-  "impact": null,
+  "impact": {
+    "basis": "plan",
+    "summary": "The roadmap is documents: by being written it changes no module, no published file and no version. What follows comes with its units. The Kotlin a consumer needs rises, the game cannot be played in full for a stretch, and the wire format changes. No consumer in these repositories is cut off, since the client and the server move their compilers first.",
+    "none": null,
+    "release": {
+      "bump": "none",
+      "version": null,
+      "nothingPublished": true,
+      "note": "documents alone; each unit's release is its own"
+    },
+    "downstream": [
+      {
+        "who": "Consumers of GeneralTools `3.0.0` and what is built on it",
+        "kind": "consumer",
+        "system": null,
+        "effect": "breaking",
+        "summary": "The compiler a consumer needs rises to Kotlin 2.2.0 on the JVM and to 2.5 on the web targets. No consumer in these repositories is cut off: units 12 and 16 move the client's and the server's compilers first.",
+        "link": "consequences.md#4-consumers"
+      },
+      {
+        "who": "Consumers of SpartanGraphics",
+        "kind": "consumer",
+        "system": "spartangraphics",
+        "effect": "behaviour",
+        "summary": "What a consumer is promised changes with units 9 and 10. Three documents and a consumer test still name older compilers. Nothing of SpartanGraphics is released, so nothing breaks.",
+        "link": "consequences.md#21-in-this-repository"
+      },
+      {
+        "who": "Players of the game",
+        "kind": "consumer",
+        "system": null,
+        "effect": "behaviour",
+        "summary": "The game cannot be played in full from C1 to C3. The order rests on nobody outside the organization playing then (assumption A10), which no repository shows.",
+        "link": "consequences.md#4-consumers"
+      },
+      {
+        "who": "Clients of the deployed game server",
+        "kind": "consumer",
+        "system": null,
+        "effect": "breaking",
+        "summary": "Unit 17 deploys the new wire format. Between units 17 and 18 no client built from `master` reaches the deployed server.",
+        "link": "consequences.md#4-consumers"
+      },
+      {
+        "who": "The repositories' issues",
+        "kind": "repository",
+        "system": null,
+        "effect": "additive",
+        "summary": "Filing the roadmap opens seven issues and a Project, sets the links between the units, and amends open issues.",
+        "link": "consequences.md#22-on-github"
+      },
+      {
+        "who": "The build framework's roadmap",
+        "kind": "repository",
+        "system": null,
+        "effect": "none",
+        "summary": "SpartanLaboratories/SpartanLabsBuildFramework#65 shares nine issues with this roadmap. Each is worked once, and its closing frees what waits for it in both.",
+        "link": "consequences.md#6-neighbouring-issues"
+      },
+      {
+        "who": ".dashboards",
+        "kind": "repository",
+        "system": null,
+        "effect": "none",
+        "summary": "SpartanLaboratories/.dashboards#34, an application's window, waits for U1 to U5 and G1 to G5. It can be linked to SpartanUI's stages once the design of unit 11 has filed them.",
+        "link": "consequences.md#4-consumers"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "GeneralTools",
+        "system": null,
+        "need": "required",
+        "summary": "Its build takes the framework's plugins and `markers-core`, in SpartanLaboratories/GeneralTools#41, a part of unit 1.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "SpartanGraphics",
+        "system": "spartangraphics",
+        "need": "required",
+        "summary": "Its build takes the framework's plugins with unit 9, then GeneralTools' types and the marker in G2.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "SpartanUI",
+        "system": null,
+        "need": "required",
+        "summary": "Its first build, U1, is on the framework. It takes `graphics-core` from a sibling checkout, and from its release at U6.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "MyGameTools",
+        "system": null,
+        "need": "required",
+        "summary": "It takes `GeneralTools-core` `3.0.0` and `markers-core` with unit 8, then `webtools-udp` with unit 15. Its build keeps conventions of its own.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "MyGameClient",
+        "system": null,
+        "need": "required",
+        "summary": "It moves its compiler with unit 12, then takes the libraries from sibling checkouts with `gametools` `6.0.0`, then their releases, then `GameClient`: units 13, 14 and 18.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "MyGameServer",
+        "system": null,
+        "need": "required",
+        "summary": "It moves its compiler with unit 16, then from `gametools` `5.0.0` to `7.0.0` in one step with unit 17. It takes none of the libraries of this split.",
+        "link": "consequences.md#3-adoption"
+      },
+      {
+        "who": "The documents of four other repositories",
+        "system": null,
+        "need": "required",
+        "summary": "GeneralTools' design of `3.0.0`, the framework's roadmap, GameTools' milestones and roadmap document, and SpartanUI's copy of the split plan are each revised in their own repository. No rule of the organization changes.",
+        "link": "consequences.md#23-documents-of-other-repositories"
+      }
+    ],
+    "api": [],
+    "conversion": [],
+    "units": [],
+    "changes": [],
+    "source": "consequences.md",
+    "link": "consequences.md#2-blast-radius"
+  },
   "tests": null,
   "roadmap": null,
   "followUps": [],
@@ -2226,7 +2475,18 @@ window.dashboardLive&&window.dashboardLive("plan",
       "note": "the needs of every SpartanUI and client stage, each met by a landing or only by a published version"
     }
   ],
-  "notes": {},
+  "notes": {
+    "corrections": [
+      {
+        "what": "The links of the three resolved open points in the trail named `architecture.md` section 12, Considerations, a section the final document no longer has. They now open section 9, Alternatives considered, which settles each point.",
+        "when": "2026-12-25"
+      },
+      {
+        "what": "The second verdict statement of unit 1 named the build's move as an issue number alone, which this board links to its own repository. It now names SpartanLaboratories/GeneralTools#41, the issue it means.",
+        "when": "2026-12-25"
+      }
+    ]
+  },
   "spans": "repositories",
   "links": {
     "workBoard": "../index.html",
