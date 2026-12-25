@@ -314,8 +314,9 @@ Kotlin 2.5.0.
   SpartanLabsBuildFramework#70, so it can run beside GeneralTools' own move. Moved before G2, the build
   has three modules to change; moved last before the release it has seven.
 - **What does not fit:** raising the compiler alone inside G2 changes the same build twice.
-- **SpartanGraphics' promised consumers change with G2,** to Kotlin 2.2.0 on the JVM and 2.5 on `js`.
-  Nothing of SpartanGraphics is released, so nothing breaks.
+- **SpartanGraphics' promised consumers change:** `js` consumers need Kotlin 2.5 from #20 on, because
+  every web library Kotlin 2.5.0 writes has its ABI version, and JVM consumers need Kotlin 2.2.0 from G2
+  on. Nothing of SpartanGraphics is released, so nothing breaks.
 
 ### GameTools' two major releases
 
