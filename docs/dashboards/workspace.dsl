@@ -1,5 +1,5 @@
 // spartangraphics — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at SpartanGraphics main 54c1f62 (2026-12-24). Code is authoritative on any conflict.
+// As-is at SpartanGraphics docs/issue-22-split-game-client 61db0ca (2026-12-25). Code is authoritative on any conflict.
 workspace "SpartanGraphics" "Kotlin graphics libraries for the desktop and the web, built by one Gradle build." {
 
     !identifiers hierarchical

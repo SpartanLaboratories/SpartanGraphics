@@ -1276,7 +1276,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "2 items · 2026-12-24",
+      "sub": "3 items · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -1398,6 +1398,134 @@
               "note": "tracking issue",
               "badges": [{"id": "open", "text": "open"}],
               "holds": [{"id": "no-issue-is-under-it", "kind": "text", "text": "No issue is under it yet.", "role": "more"}]
+            },
+            {
+              "id": "spartangraphics-22",
+              "issue": 22,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "[Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient](board:22) {small|roadmap across repositories}",
+              "chain": {
+                "landed": 0,
+                "total": 19,
+                "units": [
+                  {"name": "GeneralTools 3.0.0, multiplatform, built on the framework", "state": "current"},
+                  {"name": "The release process recognises the publishing plugin's modules", "state": "todo"},
+                  {"name": "The framework's own release guard", "state": "todo"},
+                  {"name": "The Kotlin a library promises its consumers", "state": "todo"},
+                  {"name": "The markers for js and wasmJs", "state": "todo"},
+                  {"name": "The Gradle the framework is tested on", "state": "todo"},
+                  {"name": "The multiplatform library plugin", "state": "todo"},
+                  {"name": "GameTools on GeneralTools 3: release 6.0.0", "state": "todo"},
+                  {"name": "SpartanGraphics' build on the framework, before G2", "state": "todo"},
+                  {"name": "SpartanGraphics 0.1.0: G2 to G7", "state": "todo"},
+                  {"name": "SpartanUI 0.1.0: U1 to U6", "state": "todo"},
+                  {"name": "The client's compiler and wrapper", "state": "todo"},
+                  {"name": "The client on SpartanGraphics and SpartanUI: C1 to C5", "state": "todo"},
+                  {"name": "The client on the released SpartanGraphics and SpartanUI", "state": "todo"},
+                  {"name": "The new wire format and a client-side session: release 7.0.0", "state": "todo"},
+                  {"name": "The server's compiler", "state": "todo"},
+                  {"name": "The server on gametools 7.0.0 and its wire format", "state": "todo"},
+                  {"name": "GameClient replaces the client's own networking", "state": "todo"},
+                  {"name": "SpartanGraphics 0.2.0: fonts, text input and the audio engine", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "generaltools-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/GeneralTools",
+                      "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "github-36",
+                      "issue": 36,
+                      "repo": "SpartanLaboratories/.github",
+                      "title": "The release process recognises a module the publishing plugin publishes",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-57",
+                      "issue": 57,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-68",
+                      "issue": 68,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Kotlin a library promises its consumers",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-20",
+                      "issue": 20,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "JavaScript and Wasm targets for the markers",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-70",
+                      "issue": 70,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The Gradle the framework is built and tested on",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "spartanlabsbuildframework-15",
+                      "issue": 15,
+                      "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                      "title": "The multiplatform library plugin",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "roadmap-spartangraphics-20",
+                      "issue": 20,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "Move the build onto the build framework",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "roadmap-spartangraphics-1",
+                      "issue": 1,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "Phase 1: SpartanGraphics (tracking)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "mygameclient-9",
+                      "issue": 9,
+                      "repo": "SpartanLabsGaming/MyGameClient",
+                      "title": "The compiler moves to a Kotlin that reads the next gametools",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "mygameserver-15",
+                      "issue": 15,
+                      "repo": "SpartanLabsGaming/MyGameServer",
+                      "title": "Move to Kotlin 2 so the server can log through kotlin-logging",
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "roadmap-spartangraphics-2",
+                      "issue": 2,
+                      "repo": "SpartanLaboratories/SpartanGraphics",
+                      "title": "Phase 2: Real fonts, text input and the audio engine (tracking)",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                },
+                {"id": "units-with-no-issue-yet", "kind": "text", "text": "7 of its 19 units have no issue yet.", "role": "more"}
+              ]
             }
           ]
         }
@@ -1406,7 +1534,7 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "2 open · 2026-12-24",
+      "sub": "3 open · 2026-12-25",
       "body": [
         {
           "id": "issues",
@@ -1427,6 +1555,14 @@
               "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
               "board": true,
               "badges": [{"id": "documentation-pipeline", "text": "documentation-pipeline", "system": "documentation-pipeline"}, {"id": "open", "text": "open"}]
+            },
+            {
+              "id": "spartangraphics-21",
+              "issue": 21,
+              "repo": "SpartanLaboratories/SpartanGraphics",
+              "title": "The state board records the adoption state of the build",
+              "board": true,
+              "badges": [{"id": "open", "text": "open"}]
             }
           ]
         }
@@ -1457,7 +1593,7 @@
               "text": "[architecture document](https://github.com/SpartanLaboratories/SpartanGraphics/blob/main/docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/architecture.md) — the thirteen systems of the build, the planned one included"
             },
             {"id": "systems-json-registry-this-board", "text": "`systems.json` — the registry this board is built from"},
-            {"id": "plans-3-12", "text": "Plans: [#3](issue:3), [#12](issue:12), both landed"},
+            {"id": "plans-3-12", "text": "Plans: [#3](issue:3), [#12](issue:12), both landed; [#22](issue:22), a roadmap"},
             {
               "id": "repository-work-board-every-planning",
               "text": "[Repository work board](work-board:) — every planning and development run in the repository"
@@ -1470,6 +1606,10 @@
   "footer": "Corresponds to `docs/dashboards/systems.json` and `workspace.dsl`. Code is authoritative on any conflict.",
   "links": {
     "workBoard": "at:docs/plans",
-    "boards": {"3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton", "12": "at:docs/plans/12-dokka-and-project-site"}
+    "boards": {
+      "3": "at:docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton",
+      "12": "at:docs/plans/12-dokka-and-project-site",
+      "22": "at:docs/plans/22-split-game-client"
+    }
   }
 }

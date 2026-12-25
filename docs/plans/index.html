@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanGraphics",
-  "generated": "2026-12-24T05:08:03Z",
-  "asOf": "2026-12-24",
+  "generated": "2026-12-25T22:25:24Z",
+  "asOf": "2026-12-25",
   "tree": {
     "ref": "main",
-    "sha": "85c8440"
+    "sha": "b053ed7"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -658,6 +658,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "board": "docs/dashboards/documentation-pipeline/index.html"
     },
     {
+      "slug": "spartangraphics",
+      "name": "SpartanGraphics",
+      "slot": 0,
+      "top": "SpartanGraphics",
+      "status": "built",
+      "board": "docs/dashboards/index.html"
+    },
+    {
       "slug": "ci-workflow",
       "name": "ci-workflow",
       "slot": 9,
@@ -674,6 +682,18 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "board": null
     },
     {
+      "key": "2",
+      "issue": 2,
+      "title": "Phase 2: Real fonts, text input and the audio engine (tracking)",
+      "board": null
+    },
+    {
+      "key": "22",
+      "issue": 22,
+      "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
+      "board": "22-split-game-client/dashboard.html"
+    },
+    {
       "key": "other",
       "issue": null,
       "title": "Other runs, oldest first",
@@ -681,6 +701,34 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "rows": [
+    {
+      "issue": 1,
+      "title": "Phase 1: SpartanGraphics (tracking)",
+      "state": "OPEN",
+      "created": "2026-10-11",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": null,
+      "run": null,
+      "group": "1",
+      "order": 0
+    },
     {
       "issue": 3,
       "title": "G1: Build skeleton",
@@ -1051,21 +1099,231 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "order": 1
     },
     {
+      "issue": 2,
+      "title": "Phase 2: Real fonts, text input and the audio engine (tracking)",
+      "state": "OPEN",
+      "created": "2026-10-20",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": null,
+      "run": null,
+      "group": "2",
+      "order": 0
+    },
+    {
+      "issue": 22,
+      "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "spans": "repositories",
+      "waitsOn": [],
+      "blocks": [],
+      "board": "22-split-game-client/dashboard.html",
+      "folder": "22-split-game-client/",
+      "branch": "docs/issue-22-split-game-client",
+      "system": null,
+      "step": "document",
+      "detail": "Document: 2 of 3 stages done; Document commit current.",
+      "since": "2026-12-25T22:04:37Z",
+      "updated": "2026-12-25T22:25:15Z",
+      "qa": [],
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": 0,
+        "total": 19
+      },
+      "active": false,
+      "chain": {
+        "total": 19,
+        "landed": 0,
+        "dropped": 0,
+        "deferred": 0,
+        "left": 0,
+        "planned": false,
+        "done": false,
+        "current": [
+          {
+            "issue": 7,
+            "repo": "SpartanLaboratories/GeneralTools",
+            "slug": "generaltools-3",
+            "step": null
+          }
+        ],
+        "next": {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "slug": "release-process",
+          "blockedBy": []
+        },
+        "units": [
+          {
+            "n": 1,
+            "issue": 7,
+            "repo": "SpartanLaboratories/GeneralTools",
+            "name": "GeneralTools `3.0.0`, multiplatform, built on the framework",
+            "state": "current"
+          },
+          {
+            "n": 2,
+            "issue": 36,
+            "repo": "SpartanLaboratories/.github",
+            "name": "The release process recognises the publishing plugin's modules",
+            "state": "todo"
+          },
+          {
+            "n": 3,
+            "issue": 57,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The framework's own release guard",
+            "state": "todo"
+          },
+          {
+            "n": 4,
+            "issue": 68,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The Kotlin a library promises its consumers",
+            "state": "todo"
+          },
+          {
+            "n": 5,
+            "issue": 20,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The markers for `js` and `wasmJs`",
+            "state": "todo"
+          },
+          {
+            "n": 6,
+            "issue": 70,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The Gradle the framework is tested on",
+            "state": "todo"
+          },
+          {
+            "n": 7,
+            "issue": 15,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The multiplatform library plugin",
+            "state": "todo"
+          },
+          {
+            "n": 8,
+            "issue": null,
+            "name": "GameTools on GeneralTools 3: release `6.0.0`",
+            "state": "todo"
+          },
+          {
+            "n": 9,
+            "issue": 20,
+            "name": "SpartanGraphics' build on the framework, before G2",
+            "state": "todo"
+          },
+          {
+            "n": 10,
+            "issue": 1,
+            "name": "SpartanGraphics `0.1.0`: G2 to G7",
+            "state": "todo"
+          },
+          {
+            "n": 11,
+            "issue": null,
+            "name": "SpartanUI `0.1.0`: U1 to U6",
+            "state": "todo"
+          },
+          {
+            "n": 12,
+            "issue": 9,
+            "repo": "SpartanLabsGaming/MyGameClient",
+            "name": "The client's compiler and wrapper",
+            "state": "todo"
+          },
+          {
+            "n": 13,
+            "issue": null,
+            "name": "The client on SpartanGraphics and SpartanUI: C1 to C5",
+            "state": "todo"
+          },
+          {
+            "n": 14,
+            "issue": null,
+            "name": "The client on the released SpartanGraphics and SpartanUI",
+            "state": "todo"
+          },
+          {
+            "n": 15,
+            "issue": null,
+            "name": "The new wire format and a client-side session: release `7.0.0`",
+            "state": "todo"
+          },
+          {
+            "n": 16,
+            "issue": 15,
+            "repo": "SpartanLabsGaming/MyGameServer",
+            "name": "The server's compiler",
+            "state": "todo"
+          },
+          {
+            "n": 17,
+            "issue": null,
+            "name": "The server on `gametools` `7.0.0` and its wire format",
+            "state": "todo"
+          },
+          {
+            "n": 18,
+            "issue": null,
+            "name": "`GameClient` replaces the client's own networking",
+            "state": "todo"
+          },
+          {
+            "n": 19,
+            "issue": 2,
+            "name": "SpartanGraphics `0.2.0`: fonts, text input and the audio engine",
+            "state": "todo"
+          }
+        ]
+      },
+      "systemName": "SpartanGraphics, Another repository",
+      "run": null,
+      "group": "22",
+      "order": 0
+    },
+    {
       "issue": 12,
       "title": "Adopt the organization's Dokka and project site standard",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-08",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "12-dokka-and-project-site/dashboard.html",
       "folder": "12-dokka-and-project-site/",
-      "branch": "feature/12-dokka-and-project-site",
+      "branch": null,
       "system": "documentation-pipeline",
-      "step": "document",
-      "detail": "README.md links the project site and its API reference and says that the reference is still empty; the Dokka command's comment says that each push to main publishes it. CHANGELOG.md lists the site, the logo and the stylesheet under Unreleased, and says that a change to docs/brand/ or docs/dokka/ does not count as documentation. All documents and boards are ready to commit.",
-      "since": "2026-12-24T03:37:02Z",
-      "updated": "2026-12-24T05:03:49Z",
+      "step": "landed",
+      "detail": "Landed in PR #17.",
+      "since": "2026-12-24T14:43:49Z",
+      "updated": "2026-12-24T14:43:49Z",
       "qa": [
         {
           "pass": 1,
@@ -1124,15 +1382,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 17,
+        "merge": "54c1f627f9c7eb3c45f330145f63ed43daa189f1",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "documentation-pipeline",
       "run": {
         "visits": [
@@ -1243,15 +1506,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-24T03:35:54Z",
             "to": "2026-12-24T03:37:02Z",
             "ms": 68000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T03:37:02Z",
+            "to": "2026-12-24T14:15:42Z",
+            "ms": 38320000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T14:15:42Z",
+            "to": "2026-12-24T14:16:50Z",
+            "ms": 68000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T14:16:50Z",
+            "to": "2026-12-24T14:35:25Z",
+            "ms": 1115000
           }
         ],
-        "activeMs": 10236000,
+        "activeMs": 49739000,
         "untimed": 1,
         "rows": 5,
         "asBuilt": {
           "amended": 3,
-          "as-planned": 1,
-          "pending": 1
+          "as-planned": 2
         },
         "qa": [
           {
@@ -1286,10 +1575,79 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-24T00:24:00Z",
-        "merged": null
+        "merged": "2026-12-24T14:35:25Z"
       },
       "group": "other",
       "order": 0
+    },
+    {
+      "issue": 20,
+      "title": "Move the build onto the build framework",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 70,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 68,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 4,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 65,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "spartangraphics",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "SpartanGraphics",
+      "run": null,
+      "group": "other",
+      "order": 1
     }
   ],
   "roadmap": [
@@ -1343,22 +1701,98 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "state": "OPEN",
       "board": null,
       "items": []
+    },
+    {
+      "issue": 22,
+      "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
+      "state": "OPEN",
+      "spans": "repositories",
+      "board": "22-split-game-client/dashboard.html",
+      "items": [
+        {
+          "issue": 7,
+          "repo": "SpartanLaboratories/GeneralTools",
+          "title": null
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "title": null
+        },
+        {
+          "issue": 57,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 68,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 70,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 20,
+          "title": null,
+          "state": "OPEN"
+        },
+        {
+          "issue": 1,
+          "title": null,
+          "state": "OPEN"
+        },
+        {
+          "issue": 9,
+          "repo": "SpartanLabsGaming/MyGameClient",
+          "title": null
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLabsGaming/MyGameServer",
+          "title": null
+        },
+        {
+          "issue": 2,
+          "title": null,
+          "state": "OPEN"
+        }
+      ]
     }
   ],
   "unscheduled": [
+    {
+      "issue": 21,
+      "title": "The state board records the adoption state of the build",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 18,
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "documentation-pipeline"
+    },
     {
       "issue": 15,
       "title": "CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files",
       "labels": [],
       "created": "2026-12-23",
       "system": "ci-workflow"
-    },
-    {
-      "issue": 12,
-      "title": "Adopt the organization's Dokka and project site standard",
-      "labels": [],
-      "created": "2026-11-08",
-      "system": "documentation-pipeline"
     }
   ]
 }
@@ -1424,6 +1858,7 @@ const STATUS={
   "in-progress":{g:"▸",l:"in progress",c:"neutral",desc:"no board: a branch or an open pull request refers to it"}, merged:{g:"✓",l:"merged · awaiting close",c:"good",desc:"no board: its pull request merged, the issue still open"},
   "not-planned":{g:"⊖",l:"closed · not planned",c:"neutral",desc:"no board: closed on the tracker as not planned"},
   duplicate:{g:"⊜",l:"closed · duplicate",c:"neutral",desc:"no board: closed on the tracker as a duplicate of another issue"},
+  closed:{g:"✓",l:"closed",c:"good",desc:"a tracking issue closed with every sub-issue of it closed: no merge of its own"},
   "no-board":{g:"–",l:"no board",c:"neutral",d:1}};
 /* an issue's closed state in a list (a roadmap item, a waits-on or blocks entry): "closed · not planned" when the tracker closed it as
    not planned, "closed · duplicate" when it closed it as a duplicate, "closed" otherwise, nothing while it is open */
@@ -1492,6 +1927,9 @@ const HOLD={blocks:{g:"⊘",l:"blocks",c:"warning",desc:"this issue is still ope
 const holdOf=(x,r)=>HOLD[x.hold]?x.hold:r.state==="CLOSED"||stOf(r)==="landed"?"enables":"blocks";
 const pill=(d,word,extra)=>`<span class="verdict-pill ${d.c}${d.d?" dashed":""}${d.h?" hollow":""}${extra||""}"><i aria-hidden="true">${d.g}</i>${esc(word||d.l)}</span>`;
 const stOf=r=>STATUS[r.status]?r.status:"no-board";
+/* the state a Row shows: "closed" for a tracking issue closed with no merge of its own (plan/RULES.md §4, the closed row; §5), whose status is landed
+   and whose Row carries closed; else its status. What only asks whether the work is done reads stOf(). */
+const stShown=r=>r&&r.closed===true&&stOf(r)==="landed"?"closed":stOf(r);
 /* [route-line] A unit landed into its tracking issue's branch, not the default branch (plan/RULES.md §5; §3, "The units' own runs"): the row's
    landed.into while the tracking issue's own row is not landed (its board not built), "" otherwise; its State cell reads "landed into <name>",
    and plain "landed" once the tracking issue has landed. LANDED_INTO_KEY() is its Legend entry, drawn only where a row reads so. */
@@ -1506,10 +1944,10 @@ const LANDED_INTO_KEY=()=>ROWS.some(r=>landedInto(r))?`<span>${pill(STATUS.lande
    or "Resolution" (GUIDANCE.md §4, "A qa pass is named "Quality Review N""). */
 const unitRunWord=u=>u.step==="halted"?"waiting on you":u.step==="escalated"?"escalated":u.step==="cancelled"?"run cancelled":`in progress${u.step?` (${esc(stepLabel(u.step,{route:u.route||null}))})`:""}`;
 function chainText(c){ const extra=[c.dropped?`${c.dropped} dropped`:"",c.deferred?`${c.deferred} deferred`:"",c.left?`${c.left} left for later`:""].filter(Boolean);
-  if(c.done) return [`<b>landed</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
+  if(c.done) return [`<b>${c.closed?"closed":"landed"}</b> · ${c.landed} of ${c.total}`,...extra].join(" · ");
   if(c.planned) return [`<b>planned</b> · ${c.total?`${c.total} unit${c.total===1?"":"s"}`:"no units yet"}`,...extra].join(" · ");
-  return [`<b>${c.landed} of ${c.total} landed</b>`,...(c.current||[]).map(u=>`${u.issue?ilink(u.issue):esc(u.slug)} ${unitRunWord(u)}`),
-    c.next?`${c.next.issue?ilink(c.next.issue):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
+  return [`<b>${c.landed} of ${c.total} landed</b>`,...(c.current||[]).map(u=>`${u.issue?ilink(u.issue,u.repo):esc(u.slug)} ${unitRunWord(u)}`),
+    c.next?`${c.next.issue?ilink(c.next.issue,c.next.repo):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
 /* a run that waits on you, halted or escalated, on a row with a run board (its own, or its tracking board's unit row): its mark
    stopped to the Ring alone, still (GUIDANCE.md §1), never pulsing and never only the yellow Pill */
 const heldRow=r=>["halted","escalated"].includes(stOf(r))&&!!(r.board||r.parent);
@@ -1567,11 +2005,13 @@ const treeSave=()=>{ try{ localStorage.setItem(TREE_KEY,JSON.stringify(Object.fr
 /* the issue a folder's chain names as the folder's parent: its next-to-last numbered segment */
 const treeFolderParent=f=>{ const m=String(f||"").replace(/\\/g,"/").split("/").filter(s=>/^\d+-/.test(s)); return m.length>1?Number(m[m.length-2].split("-")[0]):null; };
 function issueForest(rows,groups,road){
-  const N=new Map(), of=n=>{ let x=N.get(n); if(!x){ x={issue:n,row:null,title:null,parent:null,byFolder:false,state:null,stateReason:null,at:null,kids:[],up:null,head:null}; N.set(n,x); } return x; };
+  const N=new Map(), of=(n,repo)=>{ const k=repo?`${repo}#${n}`:n; let x=N.get(k); if(!x){ x={key:k,issue:n,repo:repo||null,row:null,title:null,parent:null,byFolder:false,state:null,stateReason:null,at:null,kids:[],up:null,head:null}; N.set(k,x); } return x; };
   rows.forEach(r=>{ const x=of(r.issue); x.row=r; x.title=r.title; if(r.parent) x.parent=r.parent; });
   groups.forEach(g=>{ if(g.issue==null) return; const x=of(g.issue); if(!x.title) x.title=g.title; });
   road.forEach(m=>{ const x=of(m.issue); if(!x.title) x.title=m.title; x.state=m.state||x.state; x.stateReason=m.stateReason||x.stateReason;
-    (m.items||[]).forEach((i,k)=>{ const c=of(i.issue); c.at=k+1; if(!c.title) c.title=i.title||null; if(!c.state){ c.state=i.state||null; c.stateReason=i.stateReason||null; } if(c.parent==null) c.parent=m.issue; }); });
+    /* a roadmap's units keep their own parents: it nests none of them; a sub-issue in another repository is a line of its own */
+    if(m.spans) return;
+    (m.items||[]).forEach((i,k)=>{ const c=of(i.issue,i.repo); c.at=k+1; if(!c.title) c.title=i.title||null; if(!c.state){ c.state=i.state||null; c.stateReason=i.stateReason||null; } if(c.parent==null) c.parent=m.issue; }); });
   rows.forEach(r=>{ const x=N.get(r.issue); if(x.parent==null&&!r.fixOf){ const p=treeFolderParent(r.folder); if(p!=null&&p!==x.issue&&N.has(p)){ x.parent=p; x.byFolder=true; } } });
   const nodes=[...N.values()];
   /* a link that would close a loop is not drawn */
@@ -1594,29 +2034,29 @@ const treeUnitState=x=>{ const s=x.row?stOf(x.row):null;
   if(TREE_AT_WORK.has(s)) return "cur";
   const below=treeChain(x); if(below.some(u=>u.st!=="todo")) return "cur";
   return x.row||x.state==="OPEN"||below.length?"todo":null; };
-const treeChain=x=>x.kids.filter(k=>!k.byFolder).map(k=>({name:k.title||`#${k.issue}`,st:treeUnitState(k)})).filter(u=>u.st);
+const treeChain=x=>x.kids.filter(k=>!k.byFolder).map(k=>({name:k.title||`${k.repo?k.repo.split("/").pop():""}#${k.issue}`,st:treeUnitState(k)})).filter(u=>u.st);
 const treeBusy=x=>!!((x.row&&(x.row.active||TREE_BUSY.has(stOf(x.row))))||x.kids.some(treeBusy));
 const treeOpen=(k,x)=>treePref.has(k)?treePref.get(k):treeBusy(x);
 /* the tree, depth first, as the table's flat Rows; a heading entry ({head}) where the rest begin */
 function treeFlat(f,scope){ const out=[]; let last=null;
-  const walk=(x,depth,rails,isLast,up,vis)=>{ const k=scope+x.issue, open=x.kids.length?treeOpen(k,x):false; out.push({x,k,depth,rails,last:isLast,up,open,hidden:!vis});
-    x.kids.forEach((c,i)=>walk(c,depth+1,depth?[...rails,!isLast]:[],i===x.kids.length-1,String(x.issue),vis&&open)); };
+  const walk=(x,depth,rails,isLast,up,vis)=>{ const k=scope+x.key, open=x.kids.length?treeOpen(k,x):false; out.push({x,k,depth,rails,last:isLast,up,open,hidden:!vis});
+    x.kids.forEach((c,i)=>walk(c,depth+1,depth?[...rails,!isLast]:[],i===x.kids.length-1,String(x.key),vis&&open)); };
   f.roots.forEach(x=>{ if(x.head&&x.head!==last){ out.push({head:x.head}); last=x.head; } walk(x,0,[],true,"",true); });
   return out; }
 /* a Row's tree attributes; its depth goes on the Row's style (--d) */
-const treeAttrs=e=>` data-node="${esc(e.x.issue)}" data-up="${esc(e.up)}"${e.x.kids.length?" data-kids":""}${e.hidden?" hidden":""}`;
+const treeAttrs=e=>` data-node="${esc(e.x.key)}" data-up="${esc(e.up)}"${e.x.kids.length?" data-kids":""}${e.hidden?" hidden":""}`;
 const treeWord=n=>plural(n,"sub-issue");
 const treeBtn=e=>{ const x=e.x, n=x.kids.length; return n?`<button type="button" class="tw" data-tw="${esc(e.k)}" data-of="#${esc(x.issue)}, ${esc(treeWord(n))}" aria-expanded="${e.open}" aria-label="${e.open?"Collapse":"Expand"} #${esc(x.issue)}, ${esc(treeWord(n))}" title="${e.open?"Collapse":"Expand"} #${esc(x.issue)}, ${esc(treeWord(n))}"></button>`:""; };
 /* the guide lines, drawn after the cell's content and placed by CSS: a rail for each open ancestor column, then this Row's own tee or elbow */
 const treeGuides=e=>e.depth?`${e.rails.map((c,i)=>c?`<span class="tg v" style="--i:${i}"></span>`:"").join("")}<span class="tg ${e.last?"l":"t"}" style="--i:${e.depth-1}"></span>`:"";
 /* what is under a level: its direct sub-issues, and what is at work, waiting, up next and landed below it; a tracking Row with children counts only through them */
 const treeCount=(x,p)=>x.kids.length?x.kids.reduce((s,c)=>s+treeCount(c,p),0)||(x.row&&p(x.row)?1:0):(x.row&&p(x.row)?1:0);
-const treeBelow=x=>{ let w=0; x.kids.forEach(c=>{ w+=treeCount(c,r=>!!r.active); }); const sum=p=>x.kids.reduce((s,c)=>s+treeCount(c,p),0), wait=sum(r=>["halted","escalated"].includes(stOf(r))), nx=sum(r=>stOf(r)==="next"), ld=sum(r=>stOf(r)==="landed");
+const treeBelow=x=>{ let w=0; x.kids.forEach(c=>{ w+=treeCount(c,r=>!!r.active); }); const sum=p=>x.kids.reduce((s,c)=>s+treeCount(c,p),0), wait=sum(r=>["halted","escalated"].includes(stOf(r))), nx=sum(r=>stOf(r)==="next"), ld=sum(r=>stShown(r)==="landed");
   return `<div class="sub">${[treeWord(x.kids.length),w?`${w} at work`:"",wait?`${wait} waiting on you`:"",nx?`${nx} up next`:"",ld?`${ld} landed`:""].filter(Boolean).join(" · ")}</div>`; };
 /* a line with no Row of its own: the tracker's state, and "not started" (dashed) for an open sub-issue with no run; a closing reason as the status Legend names it */
 const treeBareStatus=x=>x.state==="CLOSED"?(x.stateReason==="NOT_PLANNED"?"not-planned":x.stateReason==="DUPLICATE"?"duplicate":null):(!x.kids.length&&x.state==="OPEN"?"not-started":null);
 function treeBare(e){ const x=e.x, st=treeBareStatus(x), word=closedWord(x)||String(x.state||"").toLowerCase();
-  return `<tr class="run${st==="not-started"?" nob":""}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${x.title?pair(x.issue,x.title):ilink(x.issue)}</span>${x.kids.length?treeBelow(x):""}${treeGuides(e)}</td><td>${st?pill(STATUS[st]):word?`<small>${esc(word)}</small>`:""}</td><td></td><td></td><td></td><td></td></tr>${chainRow(x,e)}`; }
+  return `<tr class="run${st==="not-started"?" nob":""}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${x.title?pair(x.issue,x.title,x.repo||undefined):ilink(x.issue,x.repo||undefined)}</span>${x.kids.length?treeBelow(x):""}${treeGuides(e)}</td><td>${st?pill(STATUS[st]):word?`<small>${esc(word)}</small>`:""}</td><td></td><td></td><td></td><td></td></tr>${chainRow(x,e)}`; }
 const treeUsed=f=>f.nodes.filter(x=>!x.row).map(treeBareStatus).filter(Boolean);
 const treeLegend=f=>f.nodes.some(x=>x.kids.length)?`<span><span class="twk" aria-hidden="true">▾ ▸</span> an issue that owns sub-issues, indented under it: its Button hides or shows them, each kept in this browser</span>`:"";
 function treeSync(tbl){ const on=new Map(); tbl.querySelectorAll("tr.run[data-node]").forEach(tr=>{ const up=tr.dataset.up, show=!up||on.get(up)===true; tr.hidden=!show; const b=tr.querySelector(":scope>td>button.tw"); on.set(tr.dataset.node,show&&!!b&&b.getAttribute("aria-expanded")==="true"); const nx=tr.nextElementSibling; if(nx&&nx.classList.contains("chainrow")) nx.hidden=!show; }); }
@@ -1634,27 +2074,27 @@ function render(){
   /* the tags (GUIDANCE.md §6, "The header"): each its label (.ck) and its value; when and from which commit it was generated are one tag */
   const tag=(ck,v,cls)=>`<span class="chip${cls?" "+cls:""}"><span class="ck">${ck}</span> ${v}</span>`;
   $("#chips").innerHTML=[tag("generated",`<b>${when(B.generated||"")}</b>${t.sha?` · from <b>${esc(t.ref||"")} ${esc(t.sha)}</b>`:""}`),B.live?tag("live view",`from <b>${esc(B.live.worktrees)}</b> worktree${B.live.worktrees===1?"":"s"}, each issue's freshest board`):"",tag("tracker as of",`<b>${day(B.asOf||"")}</b>`)].filter(Boolean).join("");
-  const n=k=>ROWS.filter(r=>stOf(r)===k).length;
+  const n=k=>ROWS.filter(r=>stShown(r)===k).length;
   const nexts=ROWS.filter(r=>stOf(r)==="next");
   /* the Runs tile's bar: every run by its state; the Landed tile's: landed, complete, merged, and the closed ones not counted */
-  const RUNSEG=[["landed","good","landed"],["merged","good","merged · awaiting close"],["complete","hollow","complete · not merged"],["building","accent","building"],["planning","accent","planning"],["in-progress","accent","in progress, no board"],["halted","warning","waiting on you"],["escalated","serious","escalated"],["next","pln","next · not started"],["not-started","pln","not started"],["no-board","pln","no board"],["abandoned","critical","cancelled"],["not-planned","neutral","closed · not planned"],["duplicate","neutral","closed · duplicate"]];
+  const RUNSEG=[["landed","good","landed"],["merged","good","merged · awaiting close"],["complete","hollow","complete · not merged"],["building","accent","building"],["planning","accent","planning"],["in-progress","accent","in progress, no board"],["halted","warning","waiting on you"],["escalated","serious","escalated"],["next","pln","next · not started"],["not-started","pln","not started"],["no-board","pln","no board"],["abandoned","critical","cancelled"],["not-planned","neutral","closed · not planned"],["duplicate","neutral","closed · duplicate"],["closed","neutral","closed, no merge of its own"]];
   const segOf=keys=>{ const parts=RUNSEG.filter(([k])=>keys.includes(k)).map(([k,c,l])=>({n:n(k),c,l:`${STATUS[k].g} ${l}`})).filter(p=>p.n);
     return parts.length?`<div class="seg-bar" role="img" aria-label="${esc(parts.map(p=>`${p.n} ${p.l}`).join(", "))}">${parts.map(p=>`<i class="${p.c}" style="flex:${p.n}" title="${esc(`${p.n} ${p.l}`)}"></i>`).join("")}</div><div class="legend">${[...new Map(parts.map(p=>[p.c+p.l,p])).values()].map(p=>`<span><i class="segk ${p.c}"></i>${esc(p.l)}</span>`).join("")}</div>`:""; };
-  const bars={Runs:segOf(RUNSEG.map(x=>x[0])),Landed:segOf(["landed","complete","merged","not-planned","duplicate"])};
-  $("#kpis").innerHTML=[["Runs",ROWS.length,`${(B.roadmap||[]).length} tracking issue${(B.roadmap||[]).length===1?"":"s"}`],["Active now",ROWS.filter(r=>r.active).length,"in a FullPulse below"],["Waiting on you",n("halted"),"halted runs"],["Landed",n("landed"),[n("complete")?`${n("complete")} more complete, not merged`:"",n("merged")?`${n("merged")} merged, awaiting close`:"",n("not-planned")?`${n("not-planned")} closed as not planned, not counted`:"",n("duplicate")?`${n("duplicate")} closed as duplicates, not counted`:""].filter(Boolean).join(" · ")||"merged"],["Up next",nexts.length,{html:nexts.length?nexts.map(r=>ilink(r.issue)).join(", ")+" · not started":"no unit named next"}],["Not started",n("not-started")+n("no-board"),(()=>{ const ns=ROWS.filter(r=>["not-started","no-board"].includes(stOf(r))), o=ns.filter(r=>r.tracker||stOf(r)==="no-board").length, u=ns.length-o; return [u?`${u} unit${u===1?"":"s"} of a tracking issue`:"",o?`${o} other issue${o===1?"":"s"}, from the tracker`:""].filter(Boolean).join(" · ")||"none"; })()]].map(([l,v,s])=>`<div class="kpi-tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s&&s.html!=null?s.html:esc(s)}</div>${bars[l]||""}</div>`).join("");
+  const bars={Runs:segOf(RUNSEG.map(x=>x[0])),Landed:segOf(["landed","complete","merged","not-planned","duplicate","closed"])};
+  $("#kpis").innerHTML=[["Runs",ROWS.length,`${(B.roadmap||[]).length} tracking issue${(B.roadmap||[]).length===1?"":"s"}`],["Active now",ROWS.filter(r=>r.active).length,"in a FullPulse below"],["Waiting on you",n("halted"),"halted runs"],["Landed",n("landed"),[n("complete")?`${n("complete")} more complete, not merged`:"",n("merged")?`${n("merged")} merged, awaiting close`:"",n("not-planned")?`${n("not-planned")} closed as not planned, not counted`:"",n("duplicate")?`${n("duplicate")} closed as duplicates, not counted`:"",n("closed")?`${n("closed")} closed with no merge of ${n("closed")===1?"its":"their"} own, not counted`:""].filter(Boolean).join(" · ")||"merged"],["Up next",nexts.length,{html:nexts.length?nexts.map(r=>ilink(r.issue)).join(", ")+" · not started":"no unit named next"}],["Not started",n("not-started")+n("no-board"),(()=>{ const ns=ROWS.filter(r=>["not-started","no-board"].includes(stOf(r))), o=ns.filter(r=>r.tracker||stOf(r)==="no-board").length, u=ns.length-o; return [u?`${u} unit${u===1?"":"s"} of a tracking issue`:"",o?`${o} other issue${o===1?"":"s"}, from the tracker`:""].filter(Boolean).join(" · ")||"none"; })()]].map(([l,v,s])=>`<div class="kpi-tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s&&s.html!=null?s.html:esc(s)}</div>${bars[l]||""}</div>`).join("");
   let h=`<thead><tr><th>Issue</th><th>State</th><th>Now</th><th>${PASS_NAME}s</th><th>Depends on</th><th>Blocks · enables</th></tr></thead><tbody>`;
   const treeFocused=treeFocus(), forest=issueForest(ROWS,B.groups||[],B.roadmap||[]);
   treeFlat(forest,"").forEach(e=>{ if(e.head){ const g=e.head; h+=`<tr class="grp"><th colspan="6">${esc(g.title)}</th></tr>`; return; } if(!e.x.row){ h+=treeBare(e); return; } const r=e.x.row;
     const st=stOf(r), qa=qaShown(r);
       /* "closed" beside a clear dependency says nothing its pill does not: only a closing reason is kept there */
       const iss=(x,bub,dep)=>{ const cw=closedWord(x), say=cw&&!(dep&&x.build==="clear"&&cw==="closed"); return `<span class="dep-item">${ilink(x.issue,x.repo)} ${bub}${say?`<small>${esc(cw)}</small>`:""}</span>`; };
-      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[st],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
+      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" data-sys="${esc(r.system||"")}" style="--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}"><span class="sw" data-sys="${esc(r.system||"")}"></span>${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[stShown(r)],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(`https://github.com/${B.repo}/pull/${r.tracker.pr.number}`,`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?`PR #${esc(r.landed.pr)}`:"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
   $("#runs").innerHTML=h+"</tbody>"; paint($("#runs")); treeRefocus(treeFocused);
   const tops=new Map(); ROWS.filter(r=>!r.systemArchived).forEach(r=>{ const s=sysOf(r.system), k=sysLit(s)?sysK(s):0; if(!tops.has(k)) tops.set(k,{c:sysColour(r.system),n:new Set()}); tops.get(k).n.add(k?(s.top||s.name):"no system colour"); });
-  const used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stOf),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
+  const used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stShown),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
   $("#runs-key").innerHTML=treeLegend(forest)+[...tops.values()].map(v=>`<span><i class="sbar" style="--c:${v.c}"></i>${esc([...v.n].join(", "))}</span>`).join("")+(ROWS.some(r=>r.systemArchived)?`<span><i class="sbar arch" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span>its system is archived: no longer developed, no colour of its own</span>`:"")+(()=>{ const sts=new Set(forest.nodes.flatMap(x=>chainUnits(x.row||x,x).map(u=>u.st))); return (sts.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"")+(sts.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress, or complete and not merged</span>`:"")+(sts.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""); })()+Object.keys(STATUS).filter(k=>used.has(k)).map(k=>`<span>${pill(STATUS[k])}${STATUS[k].desc?` ${esc(STATUS[k].desc)}`:""}</span>`).join("")+LANDED_INTO_KEY()+[...qv].filter(v=>QA[v]).map(v=>`<span>${pill(QA[v])} ${v==="running"?`the ${REVIEW} running now`:v==="none"?`a ${REVIEW} recorded as running on a board that has landed or was cancelled: no verdict on record`:`a ${REVIEW} verdict`}, by its ${PASS_NAME} number</span>`).join("")+["fixed","fixing"].map(k=>ROWS.flatMap(r=>qaShown(r)).find(p=>p.inPlace===k)).filter(Boolean).map(p=>`<span>${inPlaceMark(p)} ${esc(INPLACE.desc[p.inPlace])}</span>`).join("")+Object.keys(DEP).filter(k=>dv.has(k)).map(k=>`<span>${pill(DEP[k])} a dependency's build state: ${esc(DEP[k].desc)}</span>`).join("")+Object.keys(LOC).filter(k=>lv.has(k)).map(k=>`<span>${locChip({k},k==="external"?"external · name":"")} a dependency's locality: ${esc(LOC[k].desc)}</span>`).join("")+(dn?`<span>a dependency with no build state or locality drawn: no rule fits (its reason on hover)</span>`:"")+Object.keys(HOLD).filter(k=>hv.has(k)).map(k=>`<span>${pill(HOLD[k])} ${esc(HOLD[k].desc)}</span>`).join("")+(ROWS.some(r=>r.active)?`<span><i class="gl"></i>FullPulse, breathing: being worked on now</span>`:"")+(ROWS.some(heldRow)?`<span><i class="hold"></i>Ring alone, still: being worked on, paused while the run waits on you</span>`:"")+(used.has("next")?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"")+(ROWS.some(r=>stOf(r)==="next"&&(r.blockedBy||[]).length)?`<span>${pill(BLOCKED,"blocked by #n")} a blocker of the next unit has not landed</span>`:"")+(used.has("no-board")||used.has("not-started")||used.has("next")?`<span><i class="pln"></i>dashed: not started</span>`:"")+Object.keys(RECON).filter(k=>ROWS.some(r=>(reconOf(r)||{}).state===k)).map(k=>`<span>${pill(RECON[k])} ${esc(RECON[k].desc)}</span>`).join("")+(ROWS.length?"":`<span><i class="pln"></i>no runs recorded yet</span>`)+(typeof hook==="function"?hook("runs-legend"):"");
   const cards=[];
-  cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title):ilink(i.issue)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
+  cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title,i.repo):ilink(i.issue,i.repo)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
   const un=B.unscheduled||[];
   cards.push(`<div class="card"><h3>Unscheduled issues <small>${un.length} open · ${day(B.asOf||"")}</small></h3>${un.length?`<ul class="issues">${un.map(i=>`<li><span class="nm"><span class="sw" data-sys="${esc(i.system||"")}"></span>${pair(i.issue,i.title)}${i.labels&&i.labels.length?` <small>${esc(i.labels.join(" · "))}</small>`:""}</span></li>`).join("")}</ul>`:`<p class="lede">Every open issue sits on a roadmap item.</p>`}</div>`);
   cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${!B.live&&LIVE_WB?`<li><a href="${esc(LIVE_WB)}">The live repository work board</a> — every run as it is now, on this machine</li>`:""}<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li><li>${linkOr(docHref(sharedLink("readme")),"docs/plans/README.md")} — how to read an issue board</li>${ROWS.filter(r=>r.board).map(r=>`<li>${pair(r.issue,r.title)} — issue board</li>`).join("")}</ul></div>`);
@@ -2138,9 +2578,9 @@ function flowWire(el,id){ if(!el||el.__flowWired) return; el.__flowWired=true;
 /* The repository work board's cumulative flow: on Runs, under its lede (its host, slot-s31), from board.json rows' created and landed.date; an
    issue closed without landing (cancelled, not planned or a duplicate) is counted, not drawn, so the band stays the work still open */
 const FLOW_ID="flow", FLOW_CLOSED=["abandoned","not-planned","duplicate"];
-const flowItems=()=>(ROWS||[]).filter(r=>r&&r.issue!=null).map(r=>{ const st=stOf(r); return {issue:r.issue,title:r.title,created:r.created,landed:r.landed&&r.landed.date,isLanded:st==="landed",closed:FLOW_CLOSED.includes(st)}; });
+const flowItems=()=>(ROWS||[]).filter(r=>r&&r.issue!=null).map(r=>{ const st=stOf(r); return {issue:r.issue,title:r.title,created:r.created,landed:r.landed&&r.landed.date,isLanded:st==="landed"&&!r.closed,closed:r.closed===true||FLOW_CLOSED.includes(st)}; });
 const flowDate=()=>B.generated||B.asOf||null;
-const FLOW_OPTS={what:"issue",closedWords:"closed without landing (cancelled, not planned or a duplicate)",lede:"The issues on this board, filed and landed, day by day: the band between the two lines is the work still open.",
+const FLOW_OPTS={what:"issue",closedWords:"closed without landing (cancelled, not planned, a duplicate, or a tracking issue closed with no merge of its own)",lede:"The issues on this board, filed and landed, day by day: the band between the two lines is the work still open.",
   none:"No issue on this board has a recorded filing date: there is nothing to draw yet.",kicker:"issues on this board · one day",key:d=>"flow:"+d,issueKey:r=>issueKey(B.repo,r.issue),link:r=>ilink(r.issue),pair:r=>pair(r.issue,r.title)};
 addDisplay({id:FLOW_ID,host:"slot-s31",
   has(){ return flowItems().some(x=>!x.closed&&!!flowDay(x.created)); },
@@ -2247,7 +2687,7 @@ const keyOf=(n,repo)=>issueKey(repo||own(),n);
 /* every issue the board names: its Rows, and every issue a Row waits on */
 function model(){ const N=new Map(), rows=Array.isArray(ROWS)?ROWS:[];
   rows.forEach(r=>{ if(!r||!Number.isInteger(r.issue)) return; const k=keyOf(r.issue); if(!N.has(k)) N.set(k,{key:k,issue:r.issue,repo:null,row:r,dep:null,order:r.issue,deps:[]}); });
-  rows.forEach(r=>{ const me=r&&N.get(keyOf(r.issue)); if(!me||me.row!==r) return; (Array.isArray(r.waitsOn)?r.waitsOn:[]).forEach(x=>{ if(!x||!Number.isInteger(x.issue)) return;
+  rows.forEach(r=>{ const me=r&&N.get(keyOf(r.issue)); if(!me||me.row!==r||r.spans) return; (Array.isArray(r.waitsOn)?r.waitsOn:[]).forEach(x=>{ if(!x||!Number.isInteger(x.issue)) return;
     const rp=x.repo&&x.repo!==own()?String(x.repo):null, k=keyOf(x.issue,rp); if(!N.has(k)) N.set(k,{key:k,issue:x.issue,repo:rp,row:null,dep:x,order:(rp?1e6:0)+x.issue,deps:[]}); if(!me.deps.includes(k)) me.deps.push(k); }); });
   return N; }
 /* open: its code not merged (a Row not landed, merged or closed; another issue still open and not clear) */
@@ -2255,10 +2695,12 @@ const isOpen=n=>n.row?n.row.state!=="CLOSED"&&!["landed","merged","abandoned","n
 const short=repo=>String(repo).split("/").pop().slice(0,2).toUpperCase();
 function kit(N){ const label=k=>{ const n=N.get(k); return !n?String(k):n.repo?`${short(n.repo)}#${n.issue}`:`#${n.issue}`; };
   const cls=k=>{ const n=N.get(k); return n&&n.row?ROW_CLS[stOf(n.row)]||"st-pending":"st-none"; };
-  const state=k=>{ const n=N.get(k); if(!n) return ""; if(n.row) return STATUS[stOf(n.row)].l; return `no board here · ${n.dep&&n.dep.state==="CLOSED"?closedWord(n.dep)||"closed":"open"}`; };
+  const state=k=>{ const n=N.get(k); if(!n) return ""; if(n.row) return STATUS[stShown(n.row)].l; return `no board here · ${n.dep&&n.dep.state==="CLOSED"?closedWord(n.dep)||"closed":"open"}`; };
   const name=k=>{ const n=N.get(k); if(!n) return esc(k); return n.row?pair(n.issue,n.row.title):ilink(n.issue,n.repo); };
   const word=k=>{ const n=N.get(k); return !n?String(k):n.repo?`${n.repo}#${n.issue}`:`#${n.issue}`; };
   return {label,cls,state,name,word}; }
+/* a roadmap waits on every one of its units, so it is no more an issue waiting: its own waits are left out of the ranking and the drawing */
+const roadmapSaid=()=>(Array.isArray(ROWS)?ROWS:[]).some(r=>r&&r.spans)?`<span>a roadmap waits on all its units, and is not counted as waiting on them</span>`:"";
 function ranked(N,G){ return [...N.values()].filter(isOpen).map(n=>({n,R:W.reach(G,n.key)})).filter(x=>x.R.n>0).sort((a,b)=>b.R.n-a.R.n||b.R.K-a.R.K||G.cmp(a.n.key,b.n.key)); }
 const sel=()=>typeof SELECTION!=="undefined"&&SELECTION?SELECTION:null;
 /* the element focused inside the Tab, found again after a redraw */
@@ -2275,7 +2717,7 @@ function draw(el){ const N=model(), G=W.graph([...N.values()]), rank=ranked(N,G)
   const o={label:T.label,cls:T.cls,state:T.state,name:T.name,centre:c,pick,sel:k=>k,title:`What waits on ${T.word(CENTRE)}, by its longest chain of waits`,aria:(x,k)=>`${T.word(x)}: ${T.state(x)}, ${plural(k,"wait")} from ${T.word(CENTRE)}`};
   const item=x=>{ const k=x.n.key, t=x.n.row?`<span data-issue-title="${esc(x.n.issue)}">${codeOnly(x.n.row.title)}</span>`:esc(T.word(k));
     return `<li><button type="button" class="wait-rank-button" data-centre="${esc(k)}" data-sel-key="${esc(k)}" aria-current="${k===CENTRE}"><span class="n">${esc(T.label(k))}</span><span class="t">${t} <small>${esc(T.state(k))}</small></span><span class="c">${x.R.n}</span><span class="s">${plural(x.R.n,"issue")} waiting · the longest chain ${plural(x.R.K,"wait")}</span></button></li>`; };
-  el.innerHTML=`<p class="lede">The open issues something waits on, ranked by how many wait on each, directly or through others.</p><div class="wait-reach"><ol class="wait-rank" aria-label="Open issues by how many wait on each">${rank.map(item).join("")}</ol><div class="wait-main"><h3>What waits on ${T.name(CENTRE)} <small>${plural(R.n,"issue")} · the longest chain ${plural(R.K,"wait")}</small></h3>${many}<div class="wait-orbits">${W.svg(G,R,L,o)}</div>${W.list(G,R,o)}<div class="legend">${W.legend(G,R,L,o,WSTATE)}</div></div></div>`;
+  el.innerHTML=`<p class="lede">The open issues something waits on, ranked by how many wait on each, directly or through others.</p><div class="wait-reach"><ol class="wait-rank" aria-label="Open issues by how many wait on each">${rank.map(item).join("")}</ol><div class="wait-main"><h3>What waits on ${T.name(CENTRE)} <small>${plural(R.n,"issue")} · the longest chain ${plural(R.K,"wait")}</small></h3>${many}<div class="wait-orbits">${W.svg(G,R,L,o)}</div>${W.list(G,R,o)}<div class="legend">${W.legend(G,R,L,o,WSTATE)}${roadmapSaid()}</div></div></div>`;
   bind(el); restore(el,F); }
 function redraw(){ const d=DISPLAYS.find(x=>x.id===ID); if(d){ d.stale=true; drawDisplays(); } }
 function choose(k){ const S=sel(); if(S&&!S.many&&S.key===k&&S.from===ID){ selectKey(null); inspectClear(); } else selectKey(k,ID); redraw(); }
@@ -2409,9 +2851,9 @@ function rrWire(el){ if(el.__rrWired) return; el.__rrWired=true;
    named under the Rows; a tracking issue's Row never (its units' runs are its record), nor an issue with no board (it has no run record) */
 function rrWorkEntries(){ const rows=Array.isArray(ROWS)?ROWS:[], road=Array.isArray(B.roadmap)?B.roadmap:[], grps=Array.isArray(B.groups)?B.groups:[], repo=B.repo||"";
   const byN=new Map(rows.map(r=>[r.issue,r]));
-  const roadParent=n=>{ const m=road.find(x=>(x.items||[]).some(i=>i&&i.issue===n)); return m?m.issue:null; };
+  const roadParent=n=>{ const m=road.find(x=>!x.spans&&(x.items||[]).some(i=>i&&i.issue===n&&!i.repo)); return m?m.issue:null; };
   const parentOf=n=>{ const r=byN.get(n); return r&&r.parent!=null?r.parent:roadParent(n); };
-  const issueTitle=n=>{ const r=byN.get(n); if(r&&r.title) return r.title; const m=road.find(x=>x.issue===n); if(m&&m.title) return m.title; for(const x of road){ const i=(x.items||[]).find(y=>y&&y.issue===n); if(i&&i.title) return i.title; } return null; };
+  const issueTitle=n=>{ const r=byN.get(n); if(r&&r.title) return r.title; const m=road.find(x=>x.issue===n); if(m&&m.title) return m.title; for(const x of road){ const i=(x.items||[]).find(y=>y&&y.issue===n&&!y.repo); if(i&&i.title) return i.title; } return null; };
   const head=n=>{ const t=issueTitle(n); if(t) return pair(n,t); const g=grps.find(x=>x.issue===n); return `${ilink(n)}${g&&g.title?` ${codeOnly(g.title)}`:""}`; };
   const groups=new Map(), groupOf=n=>{ const k=n==null?"none":String(n); if(!groups.has(k)){ const gp=n==null?null:parentOf(n); groups.set(k,n==null?{key:k,head:"Not part of a tracking issue",sub:""}:{key:k,head:head(n),sub:gp!=null&&gp!==n?`part of ${ilink(gp)}`:""}); } return groups.get(k); };
   const result=r=>p=>{ const k=qaKey(r,p), d=QA[k]||QA.none; return {c:d.c+(d.d?" dashed":""),g:d.g,l:d.l,desc:k==="none"?`a ${REVIEW} recorded as running on a landed run: no verdict on record`:k==="running"?`the ${REVIEW} running now`:`a ${REVIEW}'s verdict, by its ${PASS_NAME} number`}; };
