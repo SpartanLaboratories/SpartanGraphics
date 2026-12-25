@@ -36,10 +36,10 @@
     }
   ],
   "wip": {
-    "step": "architecture",
-    "since": "2026-12-25T21:18:39Z",
-    "updated": "2026-12-25T21:18:39Z",
-    "detail": "The design is approved as proposed: nineteen units in eight repositories, with SpartanGraphics 0.1.0 waiting for C1 and SpartanUI 0.1.0 waiting for C2.",
+    "step": "document",
+    "since": "2026-12-25T22:04:37Z",
+    "updated": "2026-12-25T22:04:37Z",
+    "detail": "The follow-ups are written down: what stays outside the nineteen units, and what each of the other roadmaps has to take in.",
     "steps": [
       "sizing",
       "interview",
@@ -53,7 +53,7 @@
       "landed"
     ],
     "current": [
-      "considered"
+      "built"
     ],
     "questions": [],
     "research": null,
@@ -122,24 +122,27 @@
         "text": "Whether GameTools' release with the new wire format waits for the combat package",
         "raised": "plan-stage report",
         "ref": "architecture.md#12-considerations",
-        "shownOpen": "2026-12-25T20:58:13Z"
+        "shownOpen": "2026-12-25T20:58:13Z",
+        "resolved": "2026-12-25T21:18:39Z"
       },
       {
         "text": "Whether SpartanUI's first release waits until the game client's interface runs on it",
         "raised": "plan-stage report",
         "ref": "architecture.md#12-considerations",
-        "shownOpen": "2026-12-25T20:58:13Z"
+        "shownOpen": "2026-12-25T20:58:13Z",
+        "resolved": "2026-12-25T21:18:39Z"
       },
       {
         "text": "Where the game client moves to the released libraries: a unit of its own, its last stage, or a follow-up",
         "raised": "plan-stage report",
         "ref": "architecture.md#12-considerations",
-        "shownOpen": "2026-12-25T20:58:13Z"
+        "shownOpen": "2026-12-25T20:58:13Z",
+        "resolved": "2026-12-25T21:18:39Z"
       }
     ],
     "event": {
-      "name": "architecture-signed-off",
-      "at": "2026-12-25T21:18:39Z"
+      "name": "plan-accepted",
+      "at": "2026-12-25T22:04:37Z"
     },
     "history": {
       "sizing": [
@@ -439,6 +442,70 @@
               "answered": "2026-12-25T21:18:39Z"
             }
           ]
+        },
+        {
+          "since": "2026-12-25T21:18:39Z",
+          "ended": "2026-12-25T22:04:37Z",
+          "endedBy": "plan-accepted",
+          "to": "document",
+          "event": {
+            "name": "architecture-signed-off",
+            "at": "2026-12-25T21:18:39Z"
+          },
+          "detail": "The design is approved as proposed: nineteen units in eight repositories, with SpartanGraphics 0.1.0 waiting for C1 and SpartanUI 0.1.0 waiting for C2.",
+          "open": [
+            {
+              "text": "Whether GameTools' release with the new wire format waits for the combat package",
+              "raised": "plan-stage report",
+              "ref": "architecture.md#12-considerations",
+              "shownOpen": "2026-12-25T20:58:13Z"
+            },
+            {
+              "text": "Whether SpartanUI's first release waits until the game client's interface runs on it",
+              "raised": "plan-stage report",
+              "ref": "architecture.md#12-considerations",
+              "shownOpen": "2026-12-25T20:58:13Z"
+            },
+            {
+              "text": "Where the game client moves to the released libraries: a unit of its own, its last stage, or a follow-up",
+              "raised": "plan-stage report",
+              "ref": "architecture.md#12-considerations",
+              "shownOpen": "2026-12-25T20:58:13Z"
+            }
+          ],
+          "architecture": {
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2026-12-25T19:31:27Z",
+                "finished": "2026-12-25T20:34:24Z",
+                "report": "The draft orders nineteen units in eight repositories, marks every need as met by a landing or by a published version, and holds both libraries' first releases until the client has used them."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2026-12-25T20:34:24Z",
+                "finished": "2026-12-25T20:58:13Z",
+                "report": "The check took one settled point out of the considerations, placed GameTools' two POM defects and the openness review it still owes, and added two texts and one link the draft had missed. The order runs through without a standstill, one unit at a time or side by side.",
+                "result": "accepted"
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2026-12-25T20:58:13Z",
+                "finished": "2026-12-25T21:18:39Z",
+                "report": "The design is approved as proposed: nineteen units in eight repositories, with SpartanGraphics 0.1.0 waiting for C1 and SpartanUI 0.1.0 waiting for C2."
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2026-12-25T21:18:39Z",
+                "finished": "2026-12-25T22:04:37Z",
+                "report": "The follow-ups are written down: what stays outside the nineteen units, and what each of the other roadmaps has to take in."
+              }
+            ]
+          }
         }
       ]
     },
@@ -466,37 +533,7 @@
         "by": "halted"
       }
     ],
-    "architecture": {
-      "stages": [
-        {
-          "id": "write",
-          "state": "done",
-          "started": "2026-12-25T19:31:27Z",
-          "finished": "2026-12-25T20:34:24Z",
-          "report": "The draft orders nineteen units in eight repositories, marks every need as met by a landing or by a published version, and holds both libraries' first releases until the client has used them."
-        },
-        {
-          "id": "check",
-          "state": "done",
-          "started": "2026-12-25T20:34:24Z",
-          "finished": "2026-12-25T20:58:13Z",
-          "report": "The check took one settled point out of the considerations, placed GameTools' two POM defects and the openness review it still owes, and added two texts and one link the draft had missed. The order runs through without a standstill, one unit at a time or side by side.",
-          "result": "accepted"
-        },
-        {
-          "id": "report",
-          "state": "done",
-          "started": "2026-12-25T20:58:13Z",
-          "finished": "2026-12-25T21:18:39Z",
-          "report": "The design is approved as proposed: nineteen units in eight repositories, with SpartanGraphics 0.1.0 waiting for C1 and SpartanUI 0.1.0 waiting for C2."
-        },
-        {
-          "id": "consequences",
-          "state": "current",
-          "started": "2026-12-25T21:18:39Z"
-        }
-      ]
-    },
+    "architecture": null,
     "asked": [
       {
         "step": "architecture",
@@ -548,6 +585,12 @@
       "date": "2026-12-25",
       "ref": "architecture.md#9-alternatives-considered",
       "note": "the orders and scopes weighed for the nineteen units, with what would make a declined one win"
+    },
+    {
+      "column": "verdict",
+      "label": "Architecture final",
+      "date": "2026-12-25",
+      "ref": "architecture.md"
     }
   ],
   "trail": [
@@ -636,6 +679,30 @@
       "column": "considered",
       "label": "Architecture signed off",
       "ref": "architecture.md"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Architecture final, with its units",
+      "ref": "architecture.md"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Open point resolved: Whether GameTools' release with the new wire format waits for the combat package",
+      "ref": "architecture.md#12-considerations"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Open point resolved: Whether SpartanUI's first release waits until the game client's interface runs on it",
+      "ref": "architecture.md#12-considerations"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Open point resolved: Where the game client moves to the released libraries: a unit of its own, its last stage, or a follow-up",
+      "ref": "architecture.md#12-considerations"
     }
   ],
   "rows": [
@@ -726,6 +793,31 @@
       "asBuilt": {
         "state": "in-progress",
         "summary": "SpartanLaboratories/GeneralTools#7's run has started; it is not merged yet."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "GeneralTools 3.0.0 is released from a build on the build framework.",
+            "ref": "architecture.md#72-generaltools-design-of-300",
+            "excerpt": {
+              "ref": "architecture.md#72-generaltools-design-of-300",
+              "heading": "7.2 GeneralTools' design of 3.0.0",
+              "paragraph": "[The design][gt-design] is in force on the integration branch. The order of its remaining work changes, and with it these sections. Revising them there is the first step of [#21][gt21]'s own work, since its plan is cut from them.",
+              "hash": "8a379ce56b12"
+            }
+          },
+          {
+            "text": "The build's move, #41, becomes one of its sub-issues, after the module split.",
+            "ref": "architecture.md#103-the-needs-below-the-units",
+            "excerpt": {
+              "ref": "architecture.md#103-the-needs-below-the-units",
+              "heading": "10.3 The needs below the units",
+              "paragraph": "Unit 15's design states the order of #124 and the module, its review and how its branch reaches `master`.",
+              "hash": "8bc166e39f01"
+            }
+          }
+        ]
       }
     },
     {
@@ -767,6 +859,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLaboratories/.github#36; its run has not started. It starts first."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The release process recognises a module on the framework's publishing plugin before the first of the three libraries moves onto it.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "In \"Needs\", a number is a unit, and L or P says how the need is met. \"After\" is an order that is no need. \"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4.",
+              "hash": "f4d9d6d31413"
+            }
+          }
+        ]
       }
     },
     {
@@ -812,6 +919,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#57; its run has not started. No other unit blocks it."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The framework's release guard lands before its markers are released alone.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "4c6637d65530"
+            }
+          }
+        ]
       }
     },
     {
@@ -859,6 +981,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#68; its run has not started. No other unit blocks it."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The setting for the Kotlin a library promises its consumers is released before the multiplatform plugin is built.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "4c6637d65530"
+            }
+          }
+        ]
       }
     },
     {
@@ -908,6 +1045,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#20; its run has not started. It starts once SpartanLaboratories/SpartanLabsBuildFramework#57 has landed."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "markers-core is released for js and wasmJs before GeneralTools' build moves.",
+            "ref": "architecture.md#103-the-needs-below-the-units",
+            "excerpt": {
+              "ref": "architecture.md#103-the-needs-below-the-units",
+              "heading": "10.3 The needs below the units",
+              "paragraph": "Unit 15's design states the order of #124 and the module, its review and how its branch reaches `master`.",
+              "hash": "8bc166e39f01"
+            }
+          }
+        ]
       }
     },
     {
@@ -954,6 +1106,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#70; its run has not started. No other unit blocks it."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The framework's Gradle moves to SpartanGraphics' or past it before SpartanGraphics and the game client take it.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A number is a unit of section 10.1. Needs that another arrow already implies are left out.",
+              "hash": "92844b753478"
+            }
+          }
+        ]
       }
     },
     {
@@ -1004,6 +1171,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#15; its run has not started. It starts once SpartanLaboratories/SpartanLabsBuildFramework#68 has landed."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The plugin's design answers each thing GeneralTools, SpartanGraphics and SpartanUI need of it.",
+            "ref": "architecture.md#71-the-build-frameworks-roadmap",
+            "excerpt": {
+              "ref": "architecture.md#71-the-build-frameworks-roadmap",
+              "heading": "7.1 The build framework's roadmap",
+              "paragraph": "[The framework's roadmap][bf-roadmap] ([#65][bf65]) orders the framework's open issues and each library's move.",
+              "hash": "4c6637d65530"
+            }
+          }
+        ]
       }
     },
     {
@@ -1059,6 +1241,31 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameTools`."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "GameTools moves to GeneralTools 3 in a major release of its own, 6.0.0.",
+            "ref": "architecture.md#73-gametools-roadmap-and-milestones",
+            "excerpt": {
+              "ref": "architecture.md#73-gametools-roadmap-and-milestones",
+              "heading": "7.3 GameTools' roadmap and milestones",
+              "paragraph": "",
+              "hash": "b54f0733d662"
+            }
+          },
+          {
+            "text": "GameTools' copy of the marker is replaced in that release.",
+            "ref": "architecture.md#73-gametools-roadmap-and-milestones",
+            "excerpt": {
+              "ref": "architecture.md#73-gametools-roadmap-and-milestones",
+              "heading": "7.3 GameTools' roadmap and milestones",
+              "paragraph": "",
+              "hash": "b54f0733d662"
+            }
+          }
+        ]
       }
     },
     {
@@ -1138,6 +1345,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as #20; its run has not started. It is held for a published version."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "SpartanGraphics' build moves onto the framework before G2.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A number is a unit of section 10.1. Needs that another arrow already implies are left out.",
+              "hash": "92844b753478"
+            }
+          }
+        ]
       }
     },
     {
@@ -1199,6 +1421,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as #1; its run has not started. No other unit blocks it."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "SpartanGraphics 0.1.0 is released once the game client draws its world on it, which is C1.",
+            "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+            "excerpt": {
+              "ref": "architecture.md#104-what-changes-in-the-issues-that-exist",
+              "heading": "10.4 What changes in the issues that exist",
+              "paragraph": "Links added or removed:",
+              "hash": "3a310c87095e"
+            }
+          }
+        ]
       }
     },
     {
@@ -1271,6 +1508,31 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Not filed yet: its issue belongs in `SpartanLaboratories/SpartanUI`."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "SpartanUI gets one tracking issue, which lists the stages U1 to U6.",
+            "ref": "architecture.md#102-the-stages-of-the-two-new-tracking-issues",
+            "excerpt": {
+              "ref": "architecture.md#102-the-stages-of-the-two-new-tracking-issues",
+              "heading": "10.2 The stages of the two new tracking issues",
+              "paragraph": "Each tracking issue's body holds its table. A need becomes a link when the stage has an issue.",
+              "hash": "deac077cee56"
+            }
+          },
+          {
+            "text": "SpartanUI 0.1.0 is released once the game client's interface runs on it, which is C2.",
+            "ref": "architecture.md#9-alternatives-considered",
+            "excerpt": {
+              "ref": "architecture.md#9-alternatives-considered",
+              "heading": "9. Alternatives considered",
+              "paragraph": "GeneralTools `3.0.0` on its own conventions first, its build moved afterwards. It builds the Java floor, the POM rewrite and the API jars by hand just before the plugin that brings them, and the later move raises the compilers a consumer needs in a second major release. Raising them at once cuts off no known consumer: MyGameTools compiles with 2.2.0, the client moves with unit 12 before C1, SpartanGraphics takes 2.5.0 with unit 9 before G2, and no released GeneralTools has a web target. It wins if `3.0.0` cannot wait for unit 7, or if a consumer has to stay on Kotlin 2.1.20, or on a 2.4 …",
+              "hash": "380a0fa77bbc"
+            }
+          }
+        ]
       }
     },
     {
@@ -1317,6 +1579,31 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLabsGaming/MyGameClient#9; its run has not started. It starts once SpartanLaboratories/SpartanLabsBuildFramework#70 has landed."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The game client's compiler moves to the framework's Kotlin, 2.5.0.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "In \"Needs\", a number is a unit, and L or P says how the need is met. \"After\" is an order that is no need. \"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4.",
+              "hash": "f4d9d6d31413"
+            }
+          },
+          {
+            "text": "The game client's wrapper moves to the Gradle the framework is tested on.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "In \"Needs\", a number is a unit, and L or P says how the need is met. \"After\" is an order that is no need. \"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4.",
+              "hash": "f4d9d6d31413"
+            }
+          }
+        ]
       }
     },
     {
@@ -1394,6 +1681,31 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameClient`."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The game client gets one tracking issue, which lists the stages C1 to C5.",
+            "ref": "architecture.md#102-the-stages-of-the-two-new-tracking-issues",
+            "excerpt": {
+              "ref": "architecture.md#102-the-stages-of-the-two-new-tracking-issues",
+              "heading": "10.2 The stages of the two new tracking issues",
+              "paragraph": "Each tracking issue's body holds its table. A need becomes a link when the stage has an issue.",
+              "hash": "deac077cee56"
+            }
+          },
+          {
+            "text": "The game client keeps its own networking through C5.",
+            "ref": "architecture.md#74-the-split-plan-and-spartangraphics-own-documents",
+            "excerpt": {
+              "ref": "architecture.md#74-the-split-plan-and-spartangraphics-own-documents",
+              "heading": "7.4 The split plan and SpartanGraphics' own documents",
+              "paragraph": "What this roadmap keeps of the split plan, and what it replaces (`research/stage-needs.md`, section 3.8):",
+              "hash": "e48bf990b8a7"
+            }
+          }
+        ]
       }
     },
     {
@@ -1469,6 +1781,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameClient`."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The game client's move to the released libraries is a unit of its own.",
+            "ref": "architecture.md#9-alternatives-considered",
+            "excerpt": {
+              "ref": "architecture.md#9-alternatives-considered",
+              "heading": "9. Alternatives considered",
+              "paragraph": "GeneralTools `3.0.0` on its own conventions first, its build moved afterwards. It builds the Java floor, the POM rewrite and the API jars by hand just before the plugin that brings them, and the later move raises the compilers a consumer needs in a second major release. Raising them at once cuts off no known consumer: MyGameTools compiles with 2.2.0, the client moves with unit 12 before C1, SpartanGraphics takes 2.5.0 with unit 9 before G2, and no released GeneralTools has a web target. It wins if `3.0.0` cannot wait for unit 7, or if a consumer has to stay on Kotlin 2.1.20, or on a 2.4 …",
+              "hash": "380a0fa77bbc"
+            }
+          }
+        ]
       }
     },
     {
@@ -1537,6 +1864,31 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameTools`."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The new transport, the module gametools-protocol and GameClient are one major release, 7.0.0.",
+            "ref": "architecture.md#73-gametools-roadmap-and-milestones",
+            "excerpt": {
+              "ref": "architecture.md#73-gametools-roadmap-and-milestones",
+              "heading": "7.3 GameTools' roadmap and milestones",
+              "paragraph": "",
+              "hash": "b54f0733d662"
+            }
+          },
+          {
+            "text": "That release does not wait for the combat package.",
+            "ref": "architecture.md#9-alternatives-considered",
+            "excerpt": {
+              "ref": "architecture.md#9-alternatives-considered",
+              "heading": "9. Alternatives considered",
+              "paragraph": "GeneralTools `3.0.0` on its own conventions first, its build moved afterwards. It builds the Java floor, the POM rewrite and the API jars by hand just before the plugin that brings them, and the later move raises the compilers a consumer needs in a second major release. Raising them at once cuts off no known consumer: MyGameTools compiles with 2.2.0, the client moves with unit 12 before C1, SpartanGraphics takes 2.5.0 with unit 9 before G2, and no released GeneralTools has a web target. It wins if `3.0.0` cannot wait for unit 7, or if a consumer has to stay on Kotlin 2.1.20, or on a 2.4 …",
+              "hash": "380a0fa77bbc"
+            }
+          }
+        ]
       }
     },
     {
@@ -1580,6 +1932,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as SpartanLabsGaming/MyGameServer#15; its run has not started. No other unit blocks it."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The game server's compiler moves to Kotlin 2.2.0.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "In \"Needs\", a number is a unit, and L or P says how the need is met. \"After\" is an order that is no need. \"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4.",
+              "hash": "f4d9d6d31413"
+            }
+          }
+        ]
       }
     },
     {
@@ -1645,6 +2012,31 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameServer`."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The game server moves from gametools 5.0.0 to 7.0.0 in one step.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "In \"Needs\", a number is a unit, and L or P says how the need is met. \"After\" is an order that is no need. \"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4.",
+              "hash": "f4d9d6d31413"
+            }
+          },
+          {
+            "text": "Its move lands after the game client's stages.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A number is a unit of section 10.1. Needs that another arrow already implies are left out.",
+              "hash": "92844b753478"
+            }
+          }
+        ]
       }
     },
     {
@@ -1701,6 +2093,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameClient`."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "GameClient replaces the game client's own networking once the server speaks the new wire format.",
+            "ref": "architecture.md#6-interactions",
+            "excerpt": {
+              "ref": "architecture.md#6-interactions",
+              "heading": "6. Interactions",
+              "paragraph": "A thin arrow reads \"has to land before\" (L). A thick arrow reads \"has to be published before\" (P). A dotted arrow reads \"lands before\", an order that is no need. A number is a unit of section 10.1. Needs that another arrow already implies are left out.",
+              "hash": "92844b753478"
+            }
+          }
+        ]
       }
     },
     {
@@ -1753,6 +2160,21 @@
       "asBuilt": {
         "state": "pending",
         "summary": "Open as #2; its run has not started. It is held for a published version."
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The phase after 0.1.0 starts once 0.1.0 is on Maven Central.",
+            "ref": "architecture.md#101-the-units-in-order",
+            "excerpt": {
+              "ref": "architecture.md#101-the-units-in-order",
+              "heading": "10.1 The units, in order",
+              "paragraph": "In \"Needs\", a number is a unit, and L or P says how the need is met. \"After\" is an order that is no need. \"Kept\" means the issue stands as it is; \"amended\" is explained in section 10.4.",
+              "hash": "f4d9d6d31413"
+            }
+          }
+        ]
       }
     }
   ],
