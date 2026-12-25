@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Dokka and project site",
   "issueTitle": "Adopt the organization's Dokka and project site standard",
   "function": "The organization's standard gives every repository a project site on GitHub Pages, with a landing page, the API reference at `/api/` and the organization's branding. The build already renders that reference with Dokka, ships it in the javadoc jars, runs it in CI and fails on a Dokka warning, but nothing publishes it. This run adds what is missing: a landing page, the logo and a Dokka theme, a workflow that deploys the site on each push to `main`, and the GitHub Pages setting it needs.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-24T00:24:00Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,811 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "25732663d71a3aca903bbec0800e7a8702d0d04a",
     "date": "2026-12-23"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "54c1f627f9c7eb3c45f330145f63ed43daa189f1",
+    "merge": "54c1f627f9c7eb3c45f330145f63ed43daa189f1",
+    "pr": 17,
+    "date": "2026-12-24",
+    "at": "2026-12-24T14:35:25Z",
+    "footprint": {
+      "computed": {
+        "base": "2573266",
+        "merge": "54c1f62",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 66,
+        "add": 22369,
+        "del": 656,
+        "byKind": {
+          "tests": {
+            "files": 5,
+            "add": 764,
+            "del": 2
+          },
+          "build": {
+            "files": 6,
+            "add": 165,
+            "del": 19
+          },
+          "documents": {
+            "files": 16,
+            "add": 2653,
+            "del": 16
+          },
+          "boards": {
+            "files": 39,
+            "add": 18787,
+            "del": 619
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 44,
+          "add": 20431,
+          "del": 619,
+          "kinds": {
+            "documents": 1644,
+            "boards": 19406
+          },
+          "system": null,
+          "systems": 1,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 12,
+              "add": 16505,
+              "del": 170,
+              "kinds": {
+                "documents": 1396,
+                "boards": 15279
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/12-dokka-and-project-site/",
+                  "files": 6,
+                  "add": 14940,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 1396,
+                    "boards": 13544
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/1-phase-1-spartangraphics/",
+                  "files": 3,
+                  "add": 681,
+                  "del": 93,
+                  "kinds": {
+                    "boards": 774
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/",
+                      "files": 3,
+                      "add": 681,
+                      "del": 93,
+                      "kinds": {
+                        "boards": 774
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 30,
+              "add": 3678,
+              "del": 449,
+              "kinds": {
+                "boards": 4127
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/documentation-pipeline/",
+                  "files": 3,
+                  "add": 409,
+                  "del": 94,
+                  "kinds": {
+                    "boards": 503
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/ci-workflow/",
+                  "files": 3,
+                  "add": 300,
+                  "del": 58,
+                  "kinds": {
+                    "boards": 358
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/build-logic-test-suite/",
+                  "files": 3,
+                  "add": 303,
+                  "del": 51,
+                  "kinds": {
+                    "boards": 354
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-docs-and-rules/",
+                  "files": 3,
+                  "add": 295,
+                  "del": 41,
+                  "kinds": {
+                    "boards": 336
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/repository-governance/",
+                  "files": 3,
+                  "add": 284,
+                  "del": 35,
+                  "kinds": {
+                    "boards": 319
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/build-definition/",
+                  "files": 3,
+                  "add": 277,
+                  "del": 38,
+                  "kinds": {
+                    "boards": 315
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/convention-layer/",
+                  "files": 3,
+                  "add": 274,
+                  "del": 35,
+                  "kinds": {
+                    "boards": 309
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/bill-of-materials/",
+                  "files": 1,
+                  "add": 244,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 252
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/library-module-skeletons/",
+                  "files": 1,
+                  "add": 244,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 252
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/public-api-guard/",
+                  "files": 1,
+                  "add": 244,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 252
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/publishing/",
+                  "files": 1,
+                  "add": 244,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 252
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/dashboards/test-set-selection/",
+                  "files": 1,
+                  "add": 244,
+                  "del": 8,
+                  "kinds": {
+                    "boards": 252
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dokka/",
+              "files": 1,
+              "add": 248,
+              "del": 0,
+              "kinds": {
+                "documents": 248
+              },
+              "system": "documentation-pipeline",
+              "children": [
+                {
+                  "path": "docs/dokka/styles/",
+                  "files": 1,
+                  "add": 248,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 248
+                  },
+                  "system": "documentation-pipeline"
+                }
+              ]
+            },
+            {
+              "path": "docs/brand/",
+              "files": 1,
+              "add": 0,
+              "del": 0,
+              "kinds": {
+                "documents": 0
+              },
+              "system": "documentation-pipeline"
+            }
+          ]
+        },
+        {
+          "path": "website/",
+          "files": 8,
+          "add": 937,
+          "del": 0,
+          "kinds": {
+            "documents": 937
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": "website/assets/",
+              "files": 3,
+              "add": 691,
+              "del": 0,
+              "kinds": {
+                "documents": 691
+              },
+              "system": "documentation-pipeline"
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 7,
+          "add": 781,
+          "del": 8,
+          "kinds": {
+            "tests": 766,
+            "build": 23
+          },
+          "system": null,
+          "systems": 3,
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 7,
+              "add": 781,
+              "del": 8,
+              "kinds": {
+                "tests": 766,
+                "build": 23
+              },
+              "system": null,
+              "systems": 3,
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 5,
+                  "add": 764,
+                  "del": 2,
+                  "kinds": {
+                    "tests": 766
+                  },
+                  "system": "build-logic-test-suite",
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 5,
+                      "add": 764,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 766
+                      },
+                      "system": "build-logic-test-suite"
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 2,
+                  "add": 17,
+                  "del": 6,
+                  "kinds": {
+                    "build": 23
+                  },
+                  "system": null,
+                  "systems": 2,
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 2,
+                      "add": 17,
+                      "del": 6,
+                      "kinds": {
+                        "build": 23
+                      },
+                      "system": null,
+                      "systems": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".github/",
+          "files": 3,
+          "add": 141,
+          "del": 9,
+          "kinds": {
+            "build": 150
+          },
+          "system": null,
+          "systems": 2,
+          "children": [
+            {
+              "path": ".github/workflows/",
+              "files": 2,
+              "add": 92,
+              "del": 9,
+              "kinds": {
+                "build": 101
+              },
+              "system": null,
+              "systems": 2
+            },
+            {
+              "path": ".github/scripts/",
+              "files": 1,
+              "add": 49,
+              "del": 0,
+              "kinds": {
+                "build": 49
+              },
+              "system": "documentation-pipeline"
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/12-dokka-and-project-site/dashboard.html",
+          "add": 8285,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/12-dokka-and-project-site/plan.js",
+          "add": 2631,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/12-dokka-and-project-site/plan.json",
+          "add": 2628,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/12-dokka-and-project-site/plan.md",
+          "add": 1061,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/documentation-pipeline/index.html",
+          "add": 368,
+          "del": 78,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "website/assets/styles.css",
+          "add": 415,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 292,
+          "del": 41,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/build-logic-test-suite/index.html",
+          "add": 287,
+          "del": 41,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/ci-workflow/index.html",
+          "add": 284,
+          "del": 44,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 296,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 294,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 294,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-docs-and-rules/index.html",
+          "add": 279,
+          "del": 32,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-governance/index.html",
+          "add": 273,
+          "del": 29,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/build-definition/index.html",
+          "add": 268,
+          "del": 29,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/convention-layer/index.html",
+          "add": 266,
+          "del": 27,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "website/assets/site.js",
+          "add": 265,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
+          "add": 227,
+          "del": 31,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan.js",
+          "add": 227,
+          "del": 31,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/plan.json",
+          "add": 227,
+          "del": 31,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/bill-of-materials/index.html",
+          "add": 244,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/library-module-skeletons/index.html",
+          "add": 244,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/public-api-guard/index.html",
+          "add": 244,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/publishing/index.html",
+          "add": 244,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/test-set-selection/index.html",
+          "add": 244,
+          "del": 8,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/nonfunctional/graphics/build/ProjectSitePagesTest.kt",
+          "add": 251,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "docs/dokka/styles/dokka-styles.css",
+          "add": 248,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/PagesWorkflowTest.kt",
+          "add": 196,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "docs/plans/12-dokka-and-project-site/consequences.md",
+          "add": 187,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/ProjectSiteLinksTest.kt",
+          "add": 160,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "docs/plans/12-dokka-and-project-site/final-implementation.md",
+          "add": 148,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/support/ProjectSite.kt",
+          "add": 145,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "website/index.html",
+          "add": 134,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": ".github/workflows/pages.yml",
+          "add": 74,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "add": 56,
+          "del": 9,
+          "bin": false,
+          "kind": "documents",
+          "system": "repository-docs-and-rules"
+        },
+        {
+          "path": "website/README.md",
+          "add": 64,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "repository-docs-and-rules"
+        },
+        {
+          "path": ".github/scripts/assemble-site.sh",
+          "add": 49,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "docs/dashboards/documentation-pipeline/workspace.dsl",
+          "add": 37,
+          "del": 12,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "website/404.html",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "add": 18,
+          "del": 9,
+          "bin": false,
+          "kind": "build",
+          "system": "ci-workflow"
+        },
+        {
+          "path": "docs/dashboards/ci-workflow/workspace.dsl",
+          "add": 12,
+          "del": 10,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/build-logic-test-suite/workspace.dsl",
+          "add": 12,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 9,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/repository-docs-and-rules/workspace.dsl",
+          "add": 12,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlabs/testing/integration/graphics/build/RepositoryContractTest.kt",
+          "add": 12,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "build-logic-test-suite"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 11,
+          "del": 3,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "website/sitemap.xml",
+          "add": 13,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 8,
+          "del": 4,
+          "bin": false,
+          "kind": "documents",
+          "system": "repository-docs-and-rules"
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlabs/graphics/build/Docs.kt",
+          "add": 8,
+          "del": 4,
+          "bin": false,
+          "kind": "build",
+          "system": "documentation-pipeline"
+        },
+        {
+          "path": "README.md",
+          "add": 8,
+          "del": 3,
+          "bin": false,
+          "kind": "documents",
+          "system": "repository-docs-and-rules"
+        }
+      ],
+      "rest": {
+        "files": 16,
+        "add": 79,
+        "del": 49
+      }
+    }
+  },
   "systems": [
     {
       "slug": "documentation-pipeline",
@@ -78,10 +882,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-24T03:37:02Z",
-    "updated": "2026-12-24T05:09:11Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-24T14:43:49Z",
+    "updated": "2026-12-24T14:43:49Z",
+    "detail": "Landed in PR #17.",
     "steps": [
       "sizing",
       "interview",
@@ -96,9 +900,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -350,9 +1152,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-24T05:09:11Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-24T14:43:49Z"
     },
     "history": {
       "sizing": [
@@ -994,6 +1795,104 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-24T03:37:02Z",
+          "ended": "2026-12-24T14:15:42Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-24T05:09:11Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-24T03:39:35Z",
+                "finished": "2026-12-24T03:57:40Z",
+                "report": "The review found small points in comments, KDoc and the website folder's README, among them three statements that are not quite true: what the assembly script leaves behind when it fails, how many things are added to the published files, and a Linux job said to host tests that do not exist yet. They are being corrected. The Dokka configuration needs no change."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-24T03:57:40Z",
+                "finished": "2026-12-24T04:22:03Z",
+                "report": "The comments, the KDoc and the website folder's README are corrected, with no change in behaviour, and the tests that exercise the change pass. The API reference renders for the root and both modules without a warning. The plan and its follow-ups are being brought in line with the build."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-24T04:22:03Z",
+                "report": "The comments, the KDoc and the website folder's README are corrected, with no change in behaviour, and the tests that exercise the change pass. The API reference renders for the root and both modules without a warning. The plan and its follow-ups are being brought in line with the build."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-24T04:22:03Z",
+                "finished": "2026-12-24T04:50:54Z",
+                "report": "The as-built record holds nine deviations, none of them in a command, a step or a setting. The consequences name what is checked after the merge, the follow-ups and the known gaps. All 136 tests of the build logic pass. README.md and CHANGELOG.md are being brought up to date."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-24T04:50:54Z",
+                "finished": "2026-12-24T04:53:11Z",
+                "report": "README.md links the project site and the API reference, and CHANGELOG.md has the site, the logo and the stylesheet under Unreleased. Both now say that nothing is on Maven Central yet, where they said that nothing is published. The state boards are next."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-24T04:53:11Z",
+                "finished": "2026-12-24T05:02:39Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-24T05:02:39Z",
+                "finished": "2026-12-24T05:09:11Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-24T14:15:42Z",
+          "ended": "2026-12-24T14:16:50Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-24T14:15:42Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-24T14:16:50Z",
+          "ended": "2026-12-24T14:43:49Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-24T14:39:06Z"
+          },
+          "detail": "Landed in PR #17."
+        }
       ]
     },
     "next": null,
@@ -1148,6 +2047,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-24",
       "ref": "plan.md",
       "note": "one unit in six stages, from the theme to the verification, with no open decision and no version moved"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-24",
+      "ref": "PR #17",
+      "note": "merged as 54c1f62"
     }
   ],
   "trail": [
@@ -1321,6 +2227,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-24",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-24",
+      "column": "built",
+      "label": "Landed in PR #17, merge 54c1f62",
+      "ref": "PR #17"
     }
   ],
   "rows": [
@@ -1340,70 +2262,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "The issue's proposed change; the organization's Dokka and project site standard, \"The site\"",
         "link": "https://github.com/SpartanLaboratories/.github/blob/main/documentation/dokka.md#the-site"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "changes": [
-          {
-            "what": "The browser tab's icon is this site's own, a square and a circle on the navy and bronze badge, in place of the icon of SpartanLabsBuildFramework's site.",
-            "why": "The plan takes over an icon that shows the W of WebTools, which stands for nothing in a 2D graphics library.",
-            "when": "Correction of Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The link and page tests have more negative controls than the plan lists: the addresses of `robots.txt` and the sitemap, more dead and good links, a page titled only inside an `svg`, a blank language, a second viewport and a `frame`.",
-            "why": "The review found link and page rules that no control covered, so a rule could stop working without a test failing.",
-            "when": "Correction of Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The site's test code, the shared reader and the three new test classes, `PagesWorkflowTest` among them, has about 720 lines, where the plan estimates about 300.",
-            "why": "The negative controls take about half of the difference; the KDoc on the shared reader and the import regions are part of the rest.",
-            "when": "stage Tests, then the Corrections of Quality Review 1 and 2",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "Some narrower conditions of the link and page tests have no negative control, where the plan asks for one beside each scan: among them that an API dump is a file ending in `.api`, and the two rules that refuse a path with a `..` segment and an absolute path outside `/SpartanGraphics/`.",
-            "why": "The two path rules change nothing when they are taken out, because the lookup in the exact letter case refuses the same paths again; the main rules all have a control.",
-            "when": "Correction of Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          }
-        ],
-        "statements": [
-          {
-            "text": "`website/index.html` was built from SpartanLabsBuildFramework's page, with this project's own title, hero, module cards and API reference section; the 404 page, `robots.txt`, the sitemap, the stylesheet and the script came with it. The browser tab's icon is this project's own: a square and a circle.",
-            "state": "amended"
-          },
-          {
-            "text": "The page presents a pre-release library of three modules that hold no Kotlin source yet and says that nothing is published, so it has no install instructions.",
-            "state": "as-planned"
-          },
-          {
-            "text": "One sentence of the lede names what the Phase 1 stages bring, from the basic types to audio, and links the roadmap.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`graphics-core`, `graphics-desktop` and `graphics-bom` each got a card with its coordinates, under a line that says the coordinates are planned.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The section on the API reference says that the reference is still empty, because the modules have no public declarations yet, and links it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`ProjectSiteLinksTest` fails on a local link of a page, or an address in `robots.txt` or the sitemap, that leads to nothing on the site, a wrong letter case included. Both checks have negative controls for their main rules, that of the addresses beyond the plan's list; some narrower conditions have none. Its six tests pass.",
-            "state": "amended"
-          },
-          {
-            "text": "`ProjectSitePagesTest` holds each page's language, title, single main element and heading, zoomable viewport, an `alt` attribute on every image and a name for every button. A blank language, a second viewport and a page titled only inside an `svg` have controls beyond the plan's list; its seven tests pass. In a browser, at a desktop's and a phone's width, the menu and the theme button worked and a reload kept the theme.",
-            "state": "amended"
-          },
-          {
-            "text": "The same test fails when a page or one of the site's two stylesheets loads a script, a style or an embedded document from another site; its negative control covers each kind of load, a `frame` added in review.",
-            "state": "amended"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -1573,7 +2431,71 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#52-the-landing-page",
           "source": "plan.md §5.2"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "changes": [
+          {
+            "what": "The browser tab's icon is this site's own, a square and a circle on the navy and bronze badge, in place of the icon of SpartanLabsBuildFramework's site.",
+            "why": "The plan takes over an icon that shows the W of WebTools, which stands for nothing in a 2D graphics library.",
+            "when": "Correction of Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The link and page tests have more negative controls than the plan lists: the addresses of `robots.txt` and the sitemap, more dead and good links, a page titled only inside an `svg`, a blank language, a second viewport and a `frame`.",
+            "why": "The review found link and page rules that no control covered, so a rule could stop working without a test failing.",
+            "when": "Correction of Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The site's test code, the shared reader and the three new test classes, `PagesWorkflowTest` among them, has about 720 lines, where the plan estimates about 300.",
+            "why": "The negative controls take about half of the difference; the KDoc on the shared reader and the import regions are part of the rest.",
+            "when": "stage Tests, then the Corrections of Quality Review 1 and 2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Some narrower conditions of the link and page tests have no negative control, where the plan asks for one beside each scan: among them that an API dump is a file ending in `.api`, and the two rules that refuse a path with a `..` segment and an absolute path outside `/SpartanGraphics/`.",
+            "why": "The two path rules change nothing when they are taken out, because the lookup in the exact letter case refuses the same paths again; the main rules all have a control.",
+            "when": "Correction of Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          }
+        ],
+        "statements": [
+          {
+            "text": "`website/index.html` was built from SpartanLabsBuildFramework's page, with this project's own title, hero, module cards and API reference section; the 404 page, `robots.txt`, the sitemap, the stylesheet and the script came with it. The browser tab's icon is this project's own: a square and a circle.",
+            "state": "amended"
+          },
+          {
+            "text": "The page presents a pre-release library of three modules that hold no Kotlin source yet and says that nothing is published, so it has no install instructions.",
+            "state": "as-planned"
+          },
+          {
+            "text": "One sentence of the lede names what the Phase 1 stages bring, from the basic types to audio, and links the roadmap.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`graphics-core`, `graphics-desktop` and `graphics-bom` each got a card with its coordinates, under a line that says the coordinates are planned.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The section on the API reference says that the reference is still empty, because the modules have no public declarations yet, and links it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`ProjectSiteLinksTest` fails on a local link of a page, or an address in `robots.txt` or the sitemap, that leads to nothing on the site, a wrong letter case included. Both checks have negative controls for their main rules, that of the addresses beyond the plan's list; some narrower conditions have none. Its six tests pass.",
+            "state": "amended"
+          },
+          {
+            "text": "`ProjectSitePagesTest` holds each page's language, title, single main element and heading, zoomable viewport, an `alt` attribute on every image and a name for every button. A blank language, a second viewport and a page titled only inside an `svg` have controls beyond the plan's list; its seven tests pass. In a browser, at a desktop's and a phone's width, the menu and the theme button worked and a reload kept the theme.",
+            "state": "amended"
+          },
+          {
+            "text": "The same test fails when a page or one of the site's two stylesheets loads a script, a style or an embedded document from another site; its negative control covers each kind of load, a `frame` added in review.",
+            "state": "amended"
+          }
+        ]
+      }
     },
     {
       "id": "site-branding",
@@ -1593,40 +2515,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "The issue's proposed change; the organization's Dokka and project site standard, \"Branding\"",
         "link": "https://github.com/SpartanLaboratories/.github/blob/main/documentation/dokka.md#branding"
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`docs/brand/spartan-laboratories-logo.png` was committed byte for byte: its blob is the one the plan names.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`docs/dokka/styles/dokka-styles.css` was taken over from SpartanLabsBuildFramework, with its header comment and the rule of the logo changed as the plan lists.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The HTML configuration in the root `build.gradle.kts` loads the stylesheet and the logo; the rendered reference links the stylesheet after Dokka's own and holds the logo.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`Docs.kt` loads both for each module through two new constants of `SpartanBuild`. No module has a page of its own yet, so this was checked by hand: a module's page and its javadoc jars carried the theme.",
-            "state": "as-planned"
-          },
-          {
-            "text": "Both stylesheets draw a cream outline around the logo's shape. In a browser, in the light and the dark theme, the lettering could be read on the landing page's header and on the reference's.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The `changes` job of `ci.yml` counts `docs/brand/` and `docs/dokka/` as relevant to the build; run by hand on sample paths, the filter sorted them as planned.",
-            "state": "as-planned"
-          },
-          {
-            "text": "A new test in `RepositoryContractTest` holds that both theme files exist and that the root script names the two paths `SpartanBuild` holds; it passes.",
-            "state": "as-planned"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -1792,7 +2680,41 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#53-the-logo-and-the-dokka-theme",
           "source": "plan.md §5.3"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`docs/brand/spartan-laboratories-logo.png` was committed byte for byte: its blob is the one the plan names.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`docs/dokka/styles/dokka-styles.css` was taken over from SpartanLabsBuildFramework, with its header comment and the rule of the logo changed as the plan lists.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The HTML configuration in the root `build.gradle.kts` loads the stylesheet and the logo; the rendered reference links the stylesheet after Dokka's own and holds the logo.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`Docs.kt` loads both for each module through two new constants of `SpartanBuild`. No module has a page of its own yet, so this was checked by hand: a module's page and its javadoc jars carried the theme.",
+            "state": "as-planned"
+          },
+          {
+            "text": "Both stylesheets draw a cream outline around the logo's shape. In a browser, in the light and the dark theme, the lettering could be read on the landing page's header and on the reference's.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The `changes` job of `ci.yml` counts `docs/brand/` and `docs/dokka/` as relevant to the build; run by hand on sample paths, the filter sorted them as planned.",
+            "state": "as-planned"
+          },
+          {
+            "text": "A new test in `RepositoryContractTest` holds that both theme files exist and that the root script names the two paths `SpartanBuild` holds; it passes.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "pages-workflow",
@@ -1811,86 +2733,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "The issue's proposed change; the organization's Dokka and project site standard, \"The site\"",
         "link": "https://github.com/SpartanLaboratories/.github/blob/main/documentation/dokka.md#the-site"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`.github/workflows/pages.yml` renders the reference, assembles the site and deploys it on each push to `main`. One comment in it differs from the plan's: `ci.yml` assembles the site on every pull request that changes more than documentation. The workflow has not run yet: the first merge starts it.",
-            "state": "amended"
-          },
-          {
-            "text": "`.github/scripts/assemble-site.sh` was written as the plan gives it, and `ci.yml` and `pages.yml` both run it.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The script stops and names the page when the reference has no index page, or no page for a module with a public declaration. No test runs this; it was checked by hand.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`Build (windows-latest)` got the step \"Assemble the project site\" after the upload of the rendered reference, so a site that cannot be assembled fails a required check. The two comments on the Gradle cache in `ci.yml` were reworded, because `pages.yml` writes the cache too.",
-            "state": "amended"
-          },
-          {
-            "text": "The change adds a step to an existing job and no job to `ci.yml`, so the list of `main`'s required checks stayed as it was.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The workflow itself can only read the repository; `pages: write` and `id-token: write` stand on the deploy job alone.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The deploy job runs only for `main`. Started by hand on another branch, the workflow builds that branch's site and publishes nothing.",
-            "state": "as-planned"
-          },
-          {
-            "text": "The runs for one branch wait for one another, with `cancel-in-progress: false`, so a deployment that has started is never cancelled.",
-            "state": "as-planned"
-          },
-          {
-            "text": "`PagesWorkflowTest` holds the permissions across every workflow file, the concurrency, the deploy job's conditions and the shared script. It finds a permission in every ordinary spelling, quoted or inside braces, and counts the conditions only on the deploy job itself. Both rules have a negative control, a job after the deploy job included; the checks that compare a file as it stands have none. Its seven tests pass.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "The permission rule of `PagesWorkflowTest` also reads a scope with its key or value in quotes, with more spaces around the colon, or inside braces, where the plan names the text `pages: write`.",
-            "why": "The review found that a deploy permission written in quotes on another job would not be seen.",
-            "when": "Correction of Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The deploy job's conditions, `needs:` and `if:`, count only as keys of the job itself and have a negative control of their own.",
-            "why": "The rule accepted a condition at any depth of the job; on a step it skips that step alone, and the job still runs.",
-            "when": "Correction of Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The two comments on the Gradle cache in `ci.yml`, which the plan leaves as they were, are reworded.",
-            "why": "They called the push to `main` in `ci.yml` the only place the cache is written, and that run the cache's writer; the same push starts `pages.yml`, which writes it too.",
-            "when": "Corrections of Quality Review 1 and 2",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The comment in `pages.yml` on the assembly script says that `ci.yml` runs it on every pull request that changes more than documentation, where the plan's text says every pull request.",
-            "why": "A pull request that changes only documentation skips the job that runs the script.",
-            "when": "Correction of Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The negative controls of the permission rule and of the deploy job's conditions also hold that a job after the deploy job does not count as part of it.",
-            "why": "The review found no control for where the deploy job ends, so the test could have taken a later job's lines for the deploy job's.",
-            "when": "Correction of Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The checks of `PagesWorkflowTest` that compare a file as it stands have no negative control: the `contents: read` of `pages.yml`, its concurrency group and the assembly script's line in both workflows. Nor has the condition that a scope's key is read whole.",
-            "why": "The controls cover the main rules, the deployment's scopes and the deploy job's conditions; the as-built record now names what has none.",
-            "when": "Correction of Quality Review 2",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2073,7 +2915,87 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#55-the-check-before-the-merge",
           "source": "plan.md §5.5; the interview"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`.github/workflows/pages.yml` renders the reference, assembles the site and deploys it on each push to `main`. One comment in it differs from the plan's: `ci.yml` assembles the site on every pull request that changes more than documentation. Its first run, which the merge started, built and deployed the site in under two and a half minutes.",
+            "state": "amended"
+          },
+          {
+            "text": "`.github/scripts/assemble-site.sh` was written as the plan gives it, and `ci.yml` and `pages.yml` both run it.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The script stops and names the page when the reference has no index page, or no page for a module with a public declaration. No test runs this; it was checked by hand.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`Build (windows-latest)` got the step \"Assemble the project site\" after the upload of the rendered reference, so a site that cannot be assembled fails a required check. The two comments on the Gradle cache in `ci.yml` were reworded, because `pages.yml` writes the cache too.",
+            "state": "amended"
+          },
+          {
+            "text": "The change adds a step to an existing job and no job to `ci.yml`, so the list of `main`'s required checks stayed as it was.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The workflow itself can only read the repository; `pages: write` and `id-token: write` stand on the deploy job alone.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The deploy job runs only for `main`. Started by hand on another branch, the workflow builds that branch's site and publishes nothing.",
+            "state": "as-planned"
+          },
+          {
+            "text": "The runs for one branch wait for one another, with `cancel-in-progress: false`, so a deployment that has started is never cancelled.",
+            "state": "as-planned"
+          },
+          {
+            "text": "`PagesWorkflowTest` holds the permissions across every workflow file, the concurrency, the deploy job's conditions and the shared script. It finds a permission in every ordinary spelling, quoted or inside braces, and counts the conditions only on the deploy job itself. Both rules have a negative control, a job after the deploy job included; the checks that compare a file as it stands have none. Its seven tests pass.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "The permission rule of `PagesWorkflowTest` also reads a scope with its key or value in quotes, with more spaces around the colon, or inside braces, where the plan names the text `pages: write`.",
+            "why": "The review found that a deploy permission written in quotes on another job would not be seen.",
+            "when": "Correction of Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The deploy job's conditions, `needs:` and `if:`, count only as keys of the job itself and have a negative control of their own.",
+            "why": "The rule accepted a condition at any depth of the job; on a step it skips that step alone, and the job still runs.",
+            "when": "Correction of Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The two comments on the Gradle cache in `ci.yml`, which the plan leaves as they were, are reworded.",
+            "why": "They called the push to `main` in `ci.yml` the only place the cache is written, and that run the cache's writer; the same push starts `pages.yml`, which writes it too.",
+            "when": "Corrections of Quality Review 1 and 2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The comment in `pages.yml` on the assembly script says that `ci.yml` runs it on every pull request that changes more than documentation, where the plan's text says every pull request.",
+            "why": "A pull request that changes only documentation skips the job that runs the script.",
+            "when": "Correction of Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The negative controls of the permission rule and of the deploy job's conditions also hold that a job after the deploy job does not count as part of it.",
+            "why": "The review found no control for where the deploy job ends, so the test could have taken a later job's lines for the deploy job's.",
+            "when": "Correction of Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The checks of `PagesWorkflowTest` that compare a file as it stands have no negative control: the `contents: read` of `pages.yml`, its concurrency group and the assembly script's line in both workflows. Nor has the condition that a scope's key is read whole.",
+            "why": "The controls cover the main rules, the deployment's scopes and the deploy job's conditions; the as-built record now names what has none.",
+            "when": "Correction of Quality Review 2",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "pages-setting",
@@ -2090,9 +3012,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "The issue's proposed change; the organization's Dokka and project site standard, \"The site\"",
         "link": "https://github.com/SpartanLaboratories/.github/blob/main/documentation/dokka.md#the-site"
-      },
-      "asBuilt": {
-        "state": "pending"
       },
       "verdict": {
         "kind": "build",
@@ -2181,7 +3100,31 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "The workflow turns the setting on itself at its first run.",
           "source": "plan.md §5.7"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "GitHub Pages was turned on for the repository with GitHub Actions as its source; GitHub's API answers `workflow` as the site's build type.",
+            "state": "as-planned"
+          },
+          {
+            "text": "It was turned on just before the merge, once the required checks had passed. The merge's push to `main` started the first deployment, which succeeded: the root, `/api/` and the logo answer 200 and `/README.md` answers 404, as planned, and GitHub made the `github-pages` environment with a rule that lets `main` deploy.",
+            "state": "as-planned",
+            "ref": "consequences.md#61-after-the-merge",
+            "excerpt": {
+              "ref": "consequences.md#61-after-the-merge",
+              "heading": "6.1 After the merge",
+              "paragraph": "The merge's push to `main` starts the first deployment, which also settles the first two assumptions of plan 3. Until a deployment has succeeded, the site's address answers 404. The third assumption held: the framework's files were taken at the commit plan 6.1 names.",
+              "hash": "d810660ceea2"
+            }
+          },
+          {
+            "text": "The procedure ran once, as the plan gives it. It found GitHub Pages off, so it made its one write; had GitHub Pages been on already, it would have stopped before that write.",
+            "state": "as-planned"
+          }
+        ]
+      }
     },
     {
       "id": "site-in-the-documents",
@@ -2198,48 +3141,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "`CHANGELOG.md:29-31` — the unreleased entry lists the javadoc jars and the local API site, no published one"
         ],
         "source": "The repository's documents at the baseline"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "text": "`README.md` links the site and its API reference under the status paragraph and says that the reference is still empty; the comment on the Dokka command says that each push to `main` publishes it. The status paragraph now says that nothing is on Maven Central yet, in place of nothing being published.",
-            "state": "amended"
-          },
-          {
-            "text": "`CONTRIBUTING.md` got the section \"Project site\": how the site is published, the GitHub Pages setting, and a table of what to do when a deployment fails. Its layout, commands, checks, module steps, CI rules and release notes name the site too. The step for the organization's page in \"Releasing\" also links the repository that holds the page's source.",
-            "state": "amended"
-          },
-          {
-            "text": "`website/README.md` was rewritten: what each file of the page is, which wording will go out of date and when, what the site's checks hold and how to look at it locally. It names three additions to the published files, where the plan has two.",
-            "state": "amended"
-          },
-          {
-            "text": "`CHANGELOG.md` lists the site, with the API reference under `/api/`, and the logo and the stylesheet under \"Unreleased\", and says that a change to `docs/brand/` or `docs/dokka/` does not count as documentation. It adds that a module's javadoc jars stay empty until it has a public declaration.",
-            "state": "amended"
-          }
-        ],
-        "changes": [
-          {
-            "what": "`README.md` and `CHANGELOG.md` say that nothing is on Maven Central yet, where they said that nothing is published yet. The changelog's entry on the logo and the stylesheet adds that a module's javadoc jars stay empty until it has a public declaration, and its entry on the site names the API reference under `/api/`.",
-            "why": "The merge publishes the site, so the older words would no longer be true, and the javadoc jars hold no page today.",
-            "when": "Document step",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The step for the organization's page in `CONTRIBUTING.md`, \"Releasing\", also links the repository that holds the page's source.",
-            "why": "A reader could not tell where that page is kept.",
-            "when": "Document step",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "`website/README.md` names three additions to the published files, where the plan has two: the logo, the API reference and the empty `.nojekyll`.",
-            "why": "The assembly script makes all three.",
-            "when": "Document step",
-            "link": "final-implementation.md#deviations"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -2343,11 +3244,53 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "plan.md#62-new-files",
           "source": "plan.md §6.2"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "text": "`README.md` links the site and its API reference under the status paragraph and says that the reference is still empty; the comment on the Dokka command says that each push to `main` publishes it. The status paragraph now says that nothing is on Maven Central yet, in place of nothing being published.",
+            "state": "amended"
+          },
+          {
+            "text": "`CONTRIBUTING.md` got the section \"Project site\": how the site is published, the GitHub Pages setting, and a table of what to do when a deployment fails. Its layout, commands, checks, module steps, CI rules and release notes name the site too. The step for the organization's page in \"Releasing\" also links the repository that holds the page's source.",
+            "state": "amended"
+          },
+          {
+            "text": "`website/README.md` was rewritten: what each file of the page is, which wording will go out of date and when, what the site's checks hold and how to look at it locally. It names three additions to the published files, where the plan has two.",
+            "state": "amended"
+          },
+          {
+            "text": "`CHANGELOG.md` lists the site, with the API reference under `/api/`, and the logo and the stylesheet under \"Unreleased\", and says that a change to `docs/brand/` or `docs/dokka/` does not count as documentation. It adds that a module's javadoc jars stay empty until it has a public declaration.",
+            "state": "amended"
+          }
+        ],
+        "changes": [
+          {
+            "what": "`README.md` and `CHANGELOG.md` say that nothing is on Maven Central yet, where they said that nothing is published yet. The changelog's entry on the logo and the stylesheet adds that a module's javadoc jars stay empty until it has a public declaration, and its entry on the site names the API reference under `/api/`.",
+            "why": "The merge publishes the site, so the older words would no longer be true, and the javadoc jars hold no page today.",
+            "when": "Document step",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The step for the organization's page in `CONTRIBUTING.md`, \"Releasing\", also links the repository that holds the page's source.",
+            "why": "A reader could not tell where that page is kept.",
+            "when": "Document step",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "`website/README.md` names three additions to the published files, where the plan has two: the logo, the API reference and the empty `.nojekyll`.",
+            "why": "The assembly script makes all three.",
+            "when": "Document step",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Every push to `main` publishes a new, public project site with the API reference of `main`. Nothing goes to Maven Central and no version moves; the javadoc jars carry the theme from the first release on. CI now stops a merge that would leave the site impossible to assemble, break one of its links or give another job the right to deploy.",
     "none": null,
     "release": {
@@ -2435,15 +3378,82 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "The organization's other sites",
         "system": null,
         "need": "optional",
-        "summary": "A site that takes the current logo needs its outline as well: WebTools, KotlinBottools and SpartanLabsBuildFramework have the glow alone, which leaves the logo's navy lettering unreadable.",
-        "link": "consequences.md#6-follow-ups"
+        "summary": "A site that takes the current logo needs its outline as well, or the logo's navy lettering cannot be read on the site's dark header. SpartanLabsBuildFramework's site and API reference have the outline; those of WebTools and KotlinBottools do not have it yet.",
+        "link": "consequences.md#62-issues-in-other-repositories"
       }
     ],
     "api": [],
     "conversion": [],
-    "changes": [],
+    "changes": [
+      {
+        "entry": "adaptation.2",
+        "what": "SpartanLabsBuildFramework's site and API reference have the logo's outline already; WebTools and KotlinBottools are the two that still need it.",
+        "why": "The unreadable lettering was reported in all three repositories while this change was built, and SpartanLabsBuildFramework fixed its own before this one landed.",
+        "when": "At the landing, from the reconciled documents",
+        "link": "consequences.md#62-issues-in-other-repositories"
+      }
+    ],
     "source": "consequences.md",
-    "link": "consequences.md#1-published-artifacts"
+    "link": "consequences.md#1-published-artifacts",
+    "dump": {
+      "computed": {
+        "base": "2573266",
+        "merge": "54c1f62",
+        "from": "git"
+      },
+      "dumps": [
+        {
+          "path": "graphics-core/api/graphics-core.api",
+          "module": "graphics-core",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        },
+        {
+          "path": "graphics-desktop/api/graphics-desktop.api",
+          "module": "graphics-desktop",
+          "changed": false,
+          "before": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "after": {
+            "lines": 0,
+            "classes": 0,
+            "members": 0
+          },
+          "classes": {
+            "added": [],
+            "removed": []
+          },
+          "members": {
+            "added": 0,
+            "removed": []
+          },
+          "addedKinds": {},
+          "seams": []
+        }
+      ]
+    }
   },
   "tests": {
     "base": "main",
@@ -2602,8 +3612,20 @@ window.dashboardLive&&window.dashboardLive("plan",
       "note": "the stylesheet overrides Dokka's own rules, so the reference is looked at at every Dokka version bump, and the Linux render after its merge"
     },
     {
-      "name": "logo-outline-on-the-other-sites",
-      "note": "WebTools, KotlinBottools and SpartanLabsBuildFramework need the logo's outline when they take the current logo"
+      "issue": 124,
+      "repo": "SpartanLaboratories/WebTools",
+      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+      "note": "its stylesheets take the logo's outline; nothing changes here"
+    },
+    {
+      "issue": 83,
+      "repo": "SpartanLaboratories/KotlinBottools",
+      "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+      "note": "its stylesheets take the logo's outline; nothing changes here"
+    },
+    {
+      "name": "version-row-on-narrow-screens",
+      "note": "the API reference's header has a black row with the version on a narrow screen; SpartanLabsBuildFramework has fixed the rule in its own stylesheet, and `docs/dokka/styles/dokka-styles.css`, a copy of it, takes the same rule"
     }
   ],
   "documents": [

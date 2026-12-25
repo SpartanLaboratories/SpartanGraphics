@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanGraphics",
-  "generated": "2026-12-24T05:08:03Z",
-  "asOf": "2026-12-24",
+  "generated": "2026-12-25T17:28:54Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "main",
-    "sha": "85c8440"
+    "ref": "docs/issue-22-split-game-client",
+    "sha": "209dc49"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -44,6 +44,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 1,
       "title": "Phase 1: SpartanGraphics (tracking)",
       "board": null
+    },
+    {
+      "key": "22",
+      "issue": 22,
+      "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
+      "board": "22-split-game-client/dashboard.html"
     },
     {
       "key": "other",
@@ -423,21 +429,63 @@ window.dashboardLive&&window.dashboardLive("board",
       "order": 1
     },
     {
+      "issue": 22,
+      "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "spans": "repositories",
+      "waitsOn": [],
+      "blocks": [],
+      "board": "22-split-game-client/dashboard.html",
+      "folder": "22-split-game-client/",
+      "branch": null,
+      "system": null,
+      "step": "interview",
+      "detail": "One roadmap for the whole split of the game client, across the repositories it touches: which open issues it takes in, what is still to be filed, and what waits for what.",
+      "since": "2026-12-25T17:28:03Z",
+      "updated": "2026-12-25T17:28:03Z",
+      "qa": [],
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "chain": {
+        "total": 0,
+        "landed": 0,
+        "dropped": 0,
+        "deferred": 0,
+        "left": 0,
+        "planned": true,
+        "done": false,
+        "current": [],
+        "next": null,
+        "units": []
+      },
+      "systemName": "",
+      "run": null,
+      "group": "22",
+      "order": 0
+    },
+    {
       "issue": 12,
       "title": "Adopt the organization's Dokka and project site standard",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-08",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "12-dokka-and-project-site/dashboard.html",
       "folder": "12-dokka-and-project-site/",
-      "branch": "feature/12-dokka-and-project-site",
+      "branch": null,
       "system": "documentation-pipeline",
-      "step": "document",
-      "detail": "README.md links the project site and its API reference and says that the reference is still empty; the Dokka command's comment says that each push to main publishes it. CHANGELOG.md lists the site, the logo and the stylesheet under Unreleased, and says that a change to docs/brand/ or docs/dokka/ does not count as documentation. All documents and boards are ready to commit.",
-      "since": "2026-12-24T03:37:02Z",
-      "updated": "2026-12-24T05:03:49Z",
+      "step": "landed",
+      "detail": "Landed in PR #17.",
+      "since": "2026-12-24T14:43:49Z",
+      "updated": "2026-12-24T14:43:49Z",
       "qa": [
         {
           "pass": 1,
@@ -496,15 +544,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 17,
+        "merge": "54c1f627f9c7eb3c45f330145f63ed43daa189f1",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "documentation-pipeline",
       "run": {
         "visits": [
@@ -615,15 +668,41 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-24T03:35:54Z",
             "to": "2026-12-24T03:37:02Z",
             "ms": 68000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T03:37:02Z",
+            "to": "2026-12-24T14:15:42Z",
+            "ms": 38320000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T14:15:42Z",
+            "to": "2026-12-24T14:16:50Z",
+            "ms": 68000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T14:16:50Z",
+            "to": "2026-12-24T14:35:25Z",
+            "ms": 1115000
           }
         ],
-        "activeMs": 10236000,
+        "activeMs": 49739000,
         "untimed": 1,
         "rows": 5,
         "asBuilt": {
           "amended": 3,
-          "as-planned": 1,
-          "pending": 1
+          "as-planned": 2
         },
         "qa": [
           {
@@ -658,7 +737,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-24T00:24:00Z",
-        "merged": null
+        "merged": "2026-12-24T14:35:25Z"
       },
       "group": "other",
       "order": 0
@@ -715,22 +794,44 @@ window.dashboardLive&&window.dashboardLive("board",
       "state": "OPEN",
       "board": null,
       "items": []
+    },
+    {
+      "issue": 22,
+      "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
+      "state": "OPEN",
+      "spans": "repositories",
+      "board": "22-split-game-client/dashboard.html",
+      "items": []
     }
   ],
   "unscheduled": [
+    {
+      "issue": 21,
+      "title": "The state board records the adoption state of the build",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 20,
+      "title": "Move the build onto the build framework",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
+    {
+      "issue": 18,
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": null
+    },
     {
       "issue": 15,
       "title": "CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files",
       "labels": [],
       "created": "2026-12-23",
       "system": "ci-workflow"
-    },
-    {
-      "issue": 12,
-      "title": "Adopt the organization's Dokka and project site standard",
-      "labels": [],
-      "created": "2026-11-08",
-      "system": "documentation-pipeline"
     }
   ]
 }
