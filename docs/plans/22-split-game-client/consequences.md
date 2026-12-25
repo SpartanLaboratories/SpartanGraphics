@@ -112,8 +112,8 @@ None is a unit. The last column says what each has to come before, or what settl
 | Repository | What | When |
 |---|---|---|
 | MyGameServer | The latest deployment failed, and most likely never reached its machine ([`research/gametools-releases.md`](research/gametools-releases.md), section 8) | Before unit 17, which needs it: landing that unit deploys |
-| MyGameTools | `Stop` no longer halts a unit that walks to a directly assigned destination, and the CHANGELOG says that a moving unit still halts (same file, section 3.7) | Before unit 8 writes the notes of `6.0.0` |
-| MyGameTools | The openness review of `gametools-world` is still due ([section 4](architecture.md#4-non-goals-and-follow-ups)) | Before the major release that takes its openings is planned |
+| MyGameTools [#163](https://github.com/SpartanLabsGaming/MyGameTools/issues/163) | `Stop` no longer halts a unit that walks to a directly assigned destination, and the CHANGELOG says that a moving unit still halts (same file, section 3.7) | Before unit 8 writes the notes of `6.0.0` |
+| MyGameTools [#164](https://github.com/SpartanLabsGaming/MyGameTools/issues/164) | The openness review of `gametools-world` is still due ([section 4](architecture.md#4-non-goals-and-follow-ups)) | Before the major release that takes its openings is planned |
 | MyGameTools | Pull request [#126][mgt126] plans [#124][mgt124] for the order it had before ([section 7.3](architecture.md#73-gametools-roadmap-and-milestones)) | The design of unit 15 replaces it, and it is closed then |
 | SpartanGraphics | The roadmap document says that releases are made by hand and that seven test sets have a package ([section 7.4](architecture.md#74-the-split-plan-and-spartangraphics-own-documents)) | The design of unit 10 corrects it |
 | SpartanUI | Its copy of the split plan is out of date in all but the names of elements (same section) | The design of unit 11 says what of it holds |

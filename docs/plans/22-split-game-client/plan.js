@@ -14,7 +14,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "sized": "2026-12-25T17:28:03Z",
   "parent": null,
   "fixOf": null,
-  "branch": null,
+  "branch": "docs/issue-22-split-game-client",
   "baseline": {
     "ref": "main",
     "sha": "209dc49920a5a882db759196a5d532f5b7ae4655",
@@ -40,8 +40,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "document",
     "since": "2026-12-25T22:04:37Z",
-    "updated": "2026-12-25T22:04:37Z",
-    "detail": "The follow-ups are written down: what stays outside the nineteen units, and what each of the other roadmaps has to take in.",
+    "updated": "2026-12-25T22:14:35Z",
+    "detail": "Document: 0 of 3 stages done; The plan documents are final current.",
     "steps": [
       "sizing",
       "interview",
@@ -143,8 +143,9 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "event": {
-      "name": "plan-accepted",
-      "at": "2026-12-25T22:04:37Z"
+      "name": "document",
+      "at": "2026-12-25T22:14:35Z",
+      "note": "0 of 3 stages done"
     },
     "history": {
       "sizing": [
@@ -571,7 +572,27 @@ window.dashboardLive&&window.dashboardLive("plan",
         "asked": "2026-12-25T21:00:28Z",
         "answered": "2026-12-25T21:18:39Z"
       }
-    ]
+    ],
+    "document": {
+      "tasks": [
+        {
+          "id": "reconcile-plan",
+          "name": "The plan documents are final",
+          "state": "current",
+          "started": "2026-12-25T22:14:35Z"
+        },
+        {
+          "id": "state-boards",
+          "name": "State boards",
+          "state": "todo"
+        },
+        {
+          "id": "document-landing",
+          "name": "Document commit",
+          "state": "todo"
+        }
+      ]
+    }
   },
   "milestones": [
     {
@@ -706,6 +727,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "column": "built",
       "label": "Open point resolved: Where the game client moves to the released libraries: a unit of its own, its last stage, or a follow-up",
       "ref": "architecture.md#9-alternatives-considered"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Planning branch `docs/issue-22-split-game-client` confirmed"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: The plan documents are final current"
     }
   ],
   "rows": [
@@ -1435,7 +1466,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "versions": "SpartanGraphics `0.1.0`, its first release, at #9",
         "prior": "open",
         "reading": {
-          "unread": true
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-10-11"
         }
       },
       "gap": {
@@ -2255,7 +2289,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "versions": "SpartanGraphics `0.2.0`; its design states the kind of release",
         "prior": "open",
         "reading": {
-          "unread": true
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-10-20"
         }
       },
       "gap": {
