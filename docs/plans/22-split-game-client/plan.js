@@ -27,6 +27,14 @@ window.dashboardLive&&window.dashboardLive("plan",
       "name": "SpartanGraphics",
       "status": "built",
       "board": "docs/dashboards/index.html"
+    },
+    {
+      "slug": "another-repository",
+      "name": "Another repository",
+      "slot": 0,
+      "top": "Another repository",
+      "status": "built",
+      "board": null
     }
   ],
   "wip": {
@@ -436,7 +444,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": null,
+    "next": "release-process",
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -535,6 +543,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "ref": "research/README.md",
       "note": "four questions, each with its findings file; 58 claims about outside sources checked at their source: 56 hold, one is unclear and one fails, and no recommendation rests on those two"
+    },
+    {
+      "column": "considered",
+      "label": "Alternatives weighed",
+      "date": "2026-12-25",
+      "ref": "architecture.md#9-alternatives-considered",
+      "note": "the orders and scopes weighed for the nineteen units, with what would make a declined one win"
     }
   ],
   "trail": [
@@ -625,7 +640,1124 @@ window.dashboardLive&&window.dashboardLive("plan",
       "ref": "architecture.md"
     }
   ],
-  "rows": [],
+  "rows": [
+    {
+      "id": "generaltools-3",
+      "group": "GeneralTools 3.0.0",
+      "name": "GeneralTools `3.0.0`, multiplatform, built on the framework",
+      "system": "another-repository",
+      "where": "GeneralTools · three modules on its branch for `3.0.0`",
+      "unit": {
+        "n": 1,
+        "slug": "generaltools-3",
+        "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
+        "issue": "SpartanLaboratories/GeneralTools#7",
+        "prior": "in-progress",
+        "blockedBy": [],
+        "versions": "GeneralTools `3.0.0`, a major release of six components",
+        "reading": {
+          "status": "building",
+          "step": "implementation",
+          "board": null,
+          "asOf": "2026-12-20",
+          "created": "2026-10-07",
+          "chain": {
+            "landed": 4,
+            "total": 8,
+            "started": true
+          }
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "No released GeneralTools has a web target, so no shared code can take its basic types. `3.0.0` is half built: four of the eight sub-issues have landed on its branch, on build conventions of its own, and the build's move onto the framework stands outside it, with no link to it.",
+        "evidence": [
+          "`architecture.md:105` — `master` is one JVM module, published as 2.2.0; four of the eight sub-issues have landed on the branch that builds `3.0.0`",
+          "`architecture.md:125` — SpartanLaboratories/GeneralTools#41, the build's move, has no parent",
+          "`architecture.md:534` — no released GeneralTools has a web target"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "split-then-move",
+          "name": "The module split first, then the build's move onto the framework, the review and the release",
+          "verdict": "accepted",
+          "summary": "SpartanLaboratories/GeneralTools#21 is cut down to the module layout and needs nothing that is missing today. SpartanLaboratories/GeneralTools#41 joins `3.0.0` as a sub-issue and brings the Java floor and the root POM. The unit itself has no need; its sub-issues carry them.",
+          "source": "architecture.md §7.2",
+          "link": "architecture.md#72-generaltools-design-of-300"
+        },
+        {
+          "id": "own-conventions-first",
+          "name": "`3.0.0` on GeneralTools' own conventions first, its build moved afterwards",
+          "verdict": "declined",
+          "why": "It builds the Java floor, the POM rewrite and the API jars by hand just before the plugin that brings them, and the later move raises the compilers a consumer needs in a second major release.",
+          "wins": "If `3.0.0` cannot wait for the framework's multiplatform plugin, or if a consumer has to stay on Kotlin 2.1.20, or on a 2.4 compiler for the web, when it comes out.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "floor-split-move",
+          "name": "The remaining work as GeneralTools' design orders it: the Java floor, the module split, then the move",
+          "verdict": "declined",
+          "why": "The floor and the root POM's rewrite are built by hand just before the plugins that bring them.",
+          "wins": "Nowhere, once `3.0.0` is released from the framework's build.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "move-before-split",
+          "name": "The move before the module split",
+          "verdict": "declined",
+          "why": "Nothing is written twice, but nothing of GeneralTools could start until three units of the framework are released.",
+          "wins": "If units 4, 5 and 7 are released before the module split starts.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "after-kotlinbottools",
+          "name": "The release after KotlinBottools' move, the first library on the framework's roadmap",
+          "verdict": "declined",
+          "why": "`3.0.0` would not be the first upload through the publishing plugin, but SpartanLaboratories/KotlinBottools#89 and what it waits for join the path of every unit here.",
+          "wins": "If that move lands first anyway.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "in-progress",
+        "summary": "SpartanLaboratories/GeneralTools#7's run has started; it is not merged yet."
+      }
+    },
+    {
+      "id": "release-process",
+      "group": "The framework and the release process",
+      "name": "The release process recognises the publishing plugin's modules",
+      "system": "another-repository",
+      "where": "SpartanLaboratories/.github · the organization's release process",
+      "unit": {
+        "n": 2,
+        "slug": "release-process",
+        "title": "The release process recognises a module the publishing plugin publishes",
+        "issue": "SpartanLaboratories/.github#36",
+        "blockedBy": [],
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The release process finds a published module by its `coordinates(...)` call, which a module on the framework's publishing plugin does not have. A library that moves onto the framework is not recognised as published.",
+        "evidence": [
+          "`architecture.md:107` — the release process looks for `coordinates(...)`, as SpartanLaboratories/.github#36 records"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "recognise-plugin-modules",
+          "name": "The release process recognises a module the publishing plugin publishes",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. GeneralTools' move and unit 9 need it, by landing.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/.github#36; its run has not started. It starts first."
+      }
+    },
+    {
+      "id": "own-release-guard",
+      "group": "The framework and the release process",
+      "name": "The framework's own release guard",
+      "system": "another-repository",
+      "where": "SpartanLabsBuildFramework · its own build",
+      "unit": {
+        "n": 3,
+        "slug": "own-release-guard",
+        "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+        "issue": "SpartanLaboratories/SpartanLabsBuildFramework#57",
+        "blockedBy": [],
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-23"
+        }
+      },
+      "gap": {
+        "kind": "risk",
+        "summary": "The framework's own build does not refuse a release of one module beside an upload of another. SpartanLaboratories/SpartanLabsBuildFramework#20 releases the markers alone, which is such a release.",
+        "evidence": [
+          "`architecture.md:612` — the scope of SpartanLaboratories/SpartanLabsBuildFramework#57: the build refuses such a release",
+          "`architecture.md:379` — the release guard comes before the markers are released alone"
+        ],
+        "source": "architecture.md §10.1",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "options": [
+        {
+          "id": "guard-first",
+          "name": "The framework's build refuses a release of one module beside an upload of another",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. It is a unit here because unit 5 comes after it.",
+          "source": "architecture.md §7.1",
+          "link": "architecture.md#71-the-build-frameworks-roadmap"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#57; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "kotlin-consumer-floor",
+      "group": "The framework and the release process",
+      "name": "The Kotlin a library promises its consumers",
+      "system": "another-repository",
+      "where": "SpartanLabsBuildFramework · a setting and a published-output check",
+      "unit": {
+        "n": 4,
+        "slug": "kotlin-consumer-floor",
+        "title": "The Kotlin a library promises its consumers",
+        "issue": "SpartanLaboratories/SpartanLabsBuildFramework#68",
+        "blockedBy": [],
+        "versions": "the framework line, a feature release",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The framework has no setting for the oldest Kotlin a library promises its consumers, and no check that holds it. SpartanGraphics and GeneralTools each hold a floor of 2.2.0, while the framework's language version defaults to 2.5.",
+        "evidence": [
+          "`architecture.md:106` — the framework's defaults: `javaFloor` 11 and `kotlinLanguageVersion` \"2.5\"",
+          "`architecture.md:103` — SpartanGraphics: Kotlin 2.4.21 with a consumer floor of 2.2.0",
+          "`architecture.md:105` — GeneralTools: Kotlin 2.4.21 with a floor of 2.2.0"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "floor-setting",
+          "name": "A setting for the Kotlin a library promises, and a check that holds it",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. GeneralTools' move and unit 9 need its published version.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#68; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "markers-web-targets",
+      "group": "The framework and the release process",
+      "name": "The markers for `js` and `wasmJs`",
+      "system": "another-repository",
+      "where": "SpartanLabsBuildFramework · `markers-core`, on its own version line",
+      "unit": {
+        "n": 5,
+        "slug": "markers-web-targets",
+        "title": "JavaScript and Wasm targets for the markers",
+        "issue": "SpartanLaboratories/SpartanLabsBuildFramework#20",
+        "blockedBy": [],
+        "after": [
+          "SpartanLaboratories/SpartanLabsBuildFramework#57"
+        ],
+        "versions": "the markers line alone, a feature release",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "`markers-core` has one target, the JVM. Shared code that also compiles for `js` or `wasmJs`, as GeneralTools' and `graphics-core`'s does, cannot take the organization's `@SupportedExtension` marker from it.",
+        "evidence": [
+          "`architecture.md:106` — `markers-core` with one target, the JVM",
+          "`architecture.md:522` — from G2 on the marker is on `js`, so a seam in shared code carries it from the first code"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "web-targets",
+          "name": "`markers-core` for `js` and `wasmJs`, after the release guard",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. That it comes after unit 3 is an order and no need. GeneralTools' move needs its published version.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#20; its run has not started. It starts once SpartanLaboratories/SpartanLabsBuildFramework#57 has landed."
+      }
+    },
+    {
+      "id": "gradle-version",
+      "group": "The framework and the release process",
+      "name": "The Gradle the framework is tested on",
+      "system": "another-repository",
+      "where": "SpartanLabsBuildFramework · the one tested Gradle",
+      "unit": {
+        "n": 6,
+        "slug": "gradle-version",
+        "title": "The Gradle the framework is built and tested on",
+        "issue": "SpartanLaboratories/SpartanLabsBuildFramework#70",
+        "blockedBy": [],
+        "versions": "none, where no published module changes",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "risk",
+        "summary": "The framework is built and tested on Gradle 9.7.1 alone, and SpartanGraphics' wrapper, 9.9.4, is past it. A composite build runs every included build on the including build's Gradle, so the client's wrapper meets the same limit.",
+        "evidence": [
+          "`architecture.md:143` — tested on Gradle 9.7.1 alone; an included build runs on the including build's Gradle",
+          "`architecture.md:103` — SpartanGraphics' wrapper is at Gradle 9.9.4"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "move-tested-gradle",
+          "name": "The one Gradle the framework is tested on moves to SpartanGraphics' or past it",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. Units 9 and 12 need it, by landing.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#70; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "multiplatform-library-plugin",
+      "group": "The framework and the release process",
+      "name": "The multiplatform library plugin",
+      "system": "another-repository",
+      "where": "SpartanLabsBuildFramework · a new plugin and the publishing plugin",
+      "unit": {
+        "n": 7,
+        "slug": "multiplatform-library-plugin",
+        "title": "The multiplatform library plugin",
+        "issue": "SpartanLaboratories/SpartanLabsBuildFramework#15",
+        "blockedBy": [],
+        "after": [
+          "SpartanLaboratories/SpartanLabsBuildFramework#68"
+        ],
+        "versions": "the framework line, a feature release",
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-07"
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "The framework builds Kotlin/JVM modules only. GeneralTools, SpartanGraphics and SpartanUI's planned `ui-core` are multiplatform, and SpartanLaboratories/SpartanLabsBuildFramework#15 has no design and does not say what each of the three needs of the plugin.",
+        "evidence": [
+          "`architecture.md:106` — it covers Kotlin/JVM modules only",
+          "`architecture.md:410` — what the plugin is asked for, by library",
+          "`architecture.md:794` — no design yet, and most of the roadmap waits for it"
+        ],
+        "source": "architecture.md §7.1",
+        "link": "architecture.md#71-the-build-frameworks-roadmap"
+      },
+      "options": [
+        {
+          "id": "plugin-for-three-libraries",
+          "name": "The plugin and the publishing plugin's multiplatform module, designed for what the three libraries need",
+          "verdict": "accepted",
+          "summary": "The issue's text is amended with those needs, and its design says for each whether the plugin gives it or the library keeps it. That it comes after unit 4 is an order and no need.",
+          "source": "architecture.md §7.1",
+          "link": "architecture.md#71-the-build-frameworks-roadmap"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLaboratories/SpartanLabsBuildFramework#15; its run has not started. It starts once SpartanLaboratories/SpartanLabsBuildFramework#68 has landed."
+      }
+    },
+    {
+      "id": "gametools-on-generaltools-3",
+      "group": "GameTools",
+      "name": "GameTools on GeneralTools 3: release `6.0.0`",
+      "system": "another-repository",
+      "where": "MyGameTools · its four modules",
+      "unit": {
+        "n": 8,
+        "slug": "gametools-on-generaltools-3",
+        "blockedBy": [
+          "SpartanLaboratories/GeneralTools#7"
+        ],
+        "needs": [
+          {
+            "from": "SpartanLaboratories/GeneralTools#7",
+            "artifact": "io.github.spartanlaboratories:GeneralTools-core"
+          }
+        ],
+        "versions": "`gametools` `6.0.0`, a major release"
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "No published `gametools` runs beside GeneralTools `3.0.0`, which SpartanGraphics shows from G2 on, so the client could not take both. GameTools exposes GeneralTools 2.2.0, and its `master` already breaks the published 5.1.0. No issue holds the move.",
+        "evidence": [
+          "`architecture.md:108` — `api` on `GeneralTools:2.2.0`; `master` already breaks the published 5.1.0",
+          "`architecture.md:364` — no published `gametools` runs beside GeneralTools `3.0.0`",
+          "`architecture.md:781` — the issue is new"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "own-major",
+          "name": "A major release of its own, `6.0.0`, as soon as GeneralTools `3.0.0` is out",
+          "verdict": "accepted",
+          "summary": "It also takes `markers-core` in place of its own copy of the marker, everything `master` holds beyond 5.1.0, and the two defects of its POMs, SpartanLabsGaming/MyGameTools#153 and SpartanLabsGaming/MyGameTools#157.",
+          "source": "architecture.md §7.3",
+          "link": "architecture.md#73-gametools-roadmap-and-milestones"
+        },
+        {
+          "id": "one-major-with-wire-format",
+          "name": "One GameTools major for GeneralTools 3 and the wire format",
+          "verdict": "declined",
+          "why": "C1 would have to take the new format with it: port the client's networking to a transport it is about to drop, or wait for `GameClient` and a moved server.",
+          "wins": "If the wire format's three parts are ready before G5 lands.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameTools`."
+      }
+    },
+    {
+      "id": "move-spartangraphics",
+      "group": "SpartanGraphics",
+      "name": "SpartanGraphics' build on the framework, before G2",
+      "system": "spartangraphics",
+      "where": "the whole build: `build-logic` and the three modules",
+      "unit": {
+        "n": 9,
+        "slug": "move-spartangraphics",
+        "title": "Move the build onto the build framework",
+        "issue": 20,
+        "blockedBy": [
+          "SpartanLaboratories/.github#36",
+          "SpartanLaboratories/SpartanLabsBuildFramework#68",
+          "SpartanLaboratories/SpartanLabsBuildFramework#70",
+          "SpartanLaboratories/SpartanLabsBuildFramework#15"
+        ],
+        "needs": [
+          {
+            "from": "SpartanLaboratories/SpartanLabsBuildFramework#68",
+            "artifact": "io.github.spartanlaboratories:build-base"
+          },
+          {
+            "from": "SpartanLaboratories/SpartanLabsBuildFramework#15",
+            "artifact": "io.github.spartanlaboratories:build-multiplatform-library"
+          }
+        ],
+        "prior": "open",
+        "reading": {
+          "status": "not-started",
+          "board": null,
+          "asOf": "2026-12-25",
+          "created": "2026-12-25"
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "SpartanGraphics' compiler cannot read the basic types G2 brings. GeneralTools' web libraries are written by Kotlin 2.5.0, `graphics-core`'s shared code has a `js` target, and the build stands on conventions of its own with Kotlin 2.4.21, which refuses them.",
+        "evidence": [
+          "`architecture.md:103` — conventions of its own in `build-logic`; Kotlin 2.4.21",
+          "`architecture.md:141` — a Kotlin 2.4 compiler refuses a web library written by Kotlin 2.5.0",
+          "`architecture.md:357` — why the move comes before G2"
+        ],
+        "source": "architecture.md §6",
+        "link": "architecture.md#6-interactions"
+      },
+      "options": [
+        {
+          "id": "before-g2",
+          "name": "The whole build moves onto the framework before G2",
+          "verdict": "accepted",
+          "summary": "It brings Kotlin 2.5.0 while there are three modules to move. #20 is amended, and #4 becomes blocked by it.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "last-before-release",
+          "name": "The move last before the release, as #20 has it",
+          "verdict": "declined",
+          "why": "G2 then needs Kotlin 2.5.0 by another route: raising the compiler alone inside G2 changes the same build twice, and the move has seven modules where it has three now.",
+          "wins": "If GeneralTools' web libraries are written by Kotlin 2.4.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "gradle-as-published",
+          "name": "The need of unit 6 as a published version",
+          "verdict": "declined",
+          "why": "Unit 6 can land without moving a version, and a unit held for a version that never comes stops with a question.",
+          "wins": "If unit 6 changes a published module and lands after unit 7.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as #20; its run has not started. It is held for a published version."
+      }
+    },
+    {
+      "id": "spartangraphics-0-1-0",
+      "group": "SpartanGraphics",
+      "name": "SpartanGraphics `0.1.0`: G2 to G7",
+      "system": "spartangraphics",
+      "where": "`graphics-core`, `graphics-desktop` and the library modules still to come",
+      "unit": {
+        "n": 10,
+        "slug": "spartangraphics-0-1-0",
+        "title": "Phase 1: SpartanGraphics (tracking)",
+        "issue": 1,
+        "blockedBy": [],
+        "versions": "SpartanGraphics `0.1.0`, its first release, at #9",
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "SpartanGraphics has no library code. G1, the build, has landed with three modules and no Kotlin source; G2 to G7 are open as #4 to #9, #1 has no design, and nothing makes the release, #9, wait for an application that has drawn with it.",
+        "evidence": [
+          "`architecture.md:103` — three modules with no Kotlin source yet; G2 to G7 are #4 to #9",
+          "`architecture.md:118` — #9 is blocked by #3 to #8 alone",
+          "`architecture.md:619` — #1 has no design yet"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "release-after-c1",
+          "name": "`0.1.0` once the client draws the game world on it (C1), with a stand-in link until C1 has an issue",
+          "verdict": "accepted",
+          "summary": "#9 becomes blocked by the client's tracking issue until C1 has an issue of its own. The unit itself has no need, so its design can start at once; its stages carry the needs.",
+          "source": "architecture.md §1",
+          "link": "architecture.md#1-requirements"
+        },
+        {
+          "id": "release-after-g6",
+          "name": "`0.1.0` as soon as G2 to G6 have landed, as the split plan has it",
+          "verdict": "declined",
+          "why": "The API would be frozen before any application has drawn with it.",
+          "wins": "If `graphics-core`'s published contracts were all Experimental.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "no-stand-in",
+          "name": "No link on #9 until C1 has an issue",
+          "verdict": "declined",
+          "why": "Worked side by side, G2 to G6 can land before the client's design has filed C1, and `0.1.0` would be released with nothing holding it.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as #1; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "spartanui-0-1-0",
+      "group": "SpartanUI",
+      "name": "SpartanUI `0.1.0`: U1 to U6",
+      "system": "another-repository",
+      "where": "SpartanUI · `ui-core` on `graphics-core`",
+      "unit": {
+        "n": 11,
+        "slug": "spartanui-0-1-0",
+        "blockedBy": [
+          "SpartanLaboratories/SpartanLabsBuildFramework#15"
+        ],
+        "needs": [
+          {
+            "from": "SpartanLaboratories/SpartanLabsBuildFramework#15",
+            "artifact": "io.github.spartanlaboratories:build-multiplatform-library"
+          }
+        ],
+        "versions": "SpartanUI `0.1.0`, its first release, at U6"
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "SpartanUI holds documents only. It has no build and no code, and no issue holds its stages U1 to U6.",
+        "evidence": [
+          "`architecture.md:104` — a README, a copy of the split plan and the element vocabulary; no build",
+          "`architecture.md:777` — the tracking issue is new"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "release-after-c2",
+          "name": "One tracking issue; it starts with the framework's plugin, and `0.1.0` waits until the client's interface runs on it (C2)",
+          "verdict": "accepted",
+          "summary": "U1 needs only G1, which has landed, and the plugin, so SpartanUI is not held for SpartanGraphics' stages as a whole. Until SpartanGraphics has a release it builds against a sibling checkout.",
+          "source": "architecture.md §1",
+          "link": "architecture.md#1-requirements"
+        },
+        {
+          "id": "release-after-g7",
+          "name": "`0.1.0` straight after SpartanGraphics `0.1.0`, as the split plan has it",
+          "verdict": "declined",
+          "why": "It would come earlier by the length of C2, on the tests of `ui-core` alone, before any screen has shown its elements.",
+          "wins": "With a screen of SpartanUI's own before C2, or if `ui-core`'s published contracts were all Experimental.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "start-after-g4",
+          "name": "The start held until G4",
+          "verdict": "declined",
+          "why": "U1 is the first proof that a multiplatform consumer builds against SpartanGraphics. Held back, that proof arrives when three more stages rest on it.",
+          "wins": "If SpartanUI's design cannot be written before G4's contracts have landed.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "snapshots",
+          "name": "Snapshots, a committed file repository or a local Maven repository in place of sibling checkouts",
+          "verdict": "declined",
+          "why": "Each change of a library would need a publication before a consumer sees it.",
+          "wins": "For a consumer that cannot check out the source.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLaboratories/SpartanUI`."
+      }
+    },
+    {
+      "id": "client-compiler",
+      "group": "The game client",
+      "name": "The client's compiler and wrapper",
+      "system": "another-repository",
+      "where": "MyGameClient · its compiler and Gradle wrapper",
+      "unit": {
+        "n": 12,
+        "slug": "client-compiler",
+        "title": "The compiler moves to a Kotlin that reads the next gametools",
+        "issue": "SpartanLabsGaming/MyGameClient#9",
+        "blockedBy": [
+          "SpartanLaboratories/SpartanLabsBuildFramework#70"
+        ],
+        "versions": "none: MyGameClient publishes nothing",
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The client's compiler, Kotlin 2.1.20, cannot read what C1 brings: `markers-core` needs 2.2.0. Its Gradle, 9.0.0, would run the framework's plugins once a library built on them is included, and the framework is tested on 9.7.1 alone.",
+        "evidence": [
+          "`architecture.md:109` — Kotlin 2.1.20 and Gradle 9.0.0",
+          "`architecture.md:142` — a Kotlin 2.2.0 compiler reads `markers-core`, and 2.1.20 does not",
+          "`architecture.md:361` — why the client's Gradle follows the framework's"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "framework-versions",
+          "name": "Kotlin 2.5.0, the framework's, and the wrapper on the Gradle the framework is tested on",
+          "verdict": "accepted",
+          "summary": "The issue is amended with both versions and why: C1 builds with the libraries' checkouts included.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLabsGaming/MyGameClient#9; its run has not started. It starts once SpartanLaboratories/SpartanLabsBuildFramework#70 has landed."
+      }
+    },
+    {
+      "id": "client-on-libraries",
+      "group": "The game client",
+      "name": "The client on SpartanGraphics and SpartanUI: C1 to C5",
+      "system": "another-repository",
+      "where": "MyGameClient · renderer, interface, input and sound",
+      "unit": {
+        "n": 13,
+        "slug": "client-on-libraries",
+        "blockedBy": [
+          7,
+          {
+            "unit": 8
+          },
+          "SpartanLabsGaming/MyGameClient#9"
+        ],
+        "needs": [
+          {
+            "from": {
+              "unit": 8
+            },
+            "artifact": "io.github.spartanlabsgaming:gametools"
+          }
+        ],
+        "versions": "none: MyGameClient publishes nothing"
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The client holds its own renderer, interface, sound and networking in one module, so no other game can use any of it. No issue holds its move onto the libraries, stages C1 to C5.",
+        "evidence": [
+          "`architecture.md:109` — one module with its own renderer, interface, sound and networking",
+          "`architecture.md:778` — the tracking issue is new"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "needs-on-stages",
+          "name": "One tracking issue whose needs stand on stages: C1 on G5, the compiler and the published `gametools`",
+          "verdict": "accepted",
+          "summary": "Later stages need G6 and SpartanUI's U4. Its stages get issues from its design, which moves both stand-in links. Pull request 3 of `SpartanLabsGaming/MyGameClient` is merged or closed first, an order and no need.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "whole-tracking-issues",
+          "name": "Whole tracking issues as needs: the client after #1, SpartanUI after #1, the client after SpartanUI",
+          "verdict": "declined",
+          "why": "#1 closes with #9, which waits for C1, so the first is a circle, and so is the third: U6 waits for G7, and G7 for C1. The second holds all of SpartanUI behind SpartanGraphics' release.",
+          "wins": "Nowhere here: every need is on a stage.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "stage-issues-now",
+          "name": "Stage issues filed now for SpartanUI and the client",
+          "verdict": "declined",
+          "why": "Their text would be written before the designs of #1 and of each tracking issue exist, and rewritten after.",
+          "wins": "If those designs change nothing in the split plan's stages, and this roadmap already changes what five of them depend on.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "git-submodule",
+          "name": "A git submodule in place of sibling checkouts",
+          "verdict": "declined",
+          "why": "The client would hold two directories of SpartanGraphics, its own and SpartanUI's, and Gradle takes one directory as one build.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameClient`."
+      }
+    },
+    {
+      "id": "client-on-released-libraries",
+      "group": "The game client",
+      "name": "The client on the released SpartanGraphics and SpartanUI",
+      "system": "another-repository",
+      "where": "MyGameClient · its dependencies and settings",
+      "unit": {
+        "n": 14,
+        "slug": "client-on-released-libraries",
+        "blockedBy": [
+          {
+            "unit": 13
+          },
+          1,
+          {
+            "unit": 11
+          }
+        ],
+        "needs": [
+          {
+            "from": 1,
+            "artifact": "io.github.spartanlaboratories:graphics-desktop"
+          },
+          {
+            "from": {
+              "unit": 11
+            },
+            "artifact": "io.github.spartanlaboratories:ui-core"
+          }
+        ],
+        "versions": "none: MyGameClient publishes nothing"
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "No stage of the split plan moves the client to the published libraries. After C5 it would still be built from three repositories, its own and the two sibling checkouts.",
+        "evidence": [
+          "`architecture.md:496` — no stage of the plan moves the client to the published versions",
+          "`architecture.md:779` — the issue is new"
+        ],
+        "source": "architecture.md §7.4",
+        "link": "architecture.md#74-the-split-plan-and-spartangraphics-own-documents"
+      },
+      "options": [
+        {
+          "id": "own-unit",
+          "name": "A unit of its own, after C5 and both first releases",
+          "verdict": "accepted",
+          "summary": "The client names the published `0.1.0` of `graphics-desktop`, `audio-desktop` and `ui-core`, and builds with no sibling checkout unless one is asked for.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "part-of-c5",
+          "name": "A part of C5, with no unit of its own",
+          "verdict": "declined",
+          "why": "C5 would wait for SpartanUI `0.1.0`, and units 17 and 18 with it. A stand-in link that is not moved would be a standstill where it is now a delay.",
+          "wins": "If one unit fewer is worth both.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "follow-up",
+          "name": "A follow-up outside this roadmap",
+          "verdict": "declined",
+          "why": "The roadmap would end for the client with C5 and unit 18, and the client would still be built from three repositories.",
+          "wins": "If the roadmap is to hold only the stages the split plan names.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameClient`."
+      }
+    },
+    {
+      "id": "gametools-wire-format",
+      "group": "GameTools",
+      "name": "The new wire format and a client-side session: release `7.0.0`",
+      "system": "another-repository",
+      "where": "MyGameTools · the transport, `gametools-protocol` and `GameClient`",
+      "unit": {
+        "n": 15,
+        "slug": "gametools-wire-format",
+        "blockedBy": [
+          {
+            "unit": 8
+          }
+        ],
+        "needs": [
+          {
+            "from": {
+              "unit": 8
+            },
+            "artifact": "io.github.spartanlabsgaming:gametools"
+          }
+        ],
+        "versions": "`gametools` `7.0.0`, a major release with three breaking changes"
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "GameTools has no client-side session, so the client carries its own networking. SpartanLabsGaming/MyGameTools#124 and SpartanLabsGaming/MyGameTools#132 hold two of the three parts with no parent, and no issue holds the module `gametools-protocol`. Landed apart, each breaking change would be a major release of its own.",
+        "evidence": [
+          "`architecture.md:128` — neither issue has a parent or a link",
+          "`architecture.md:463` — no issue holds the module `gametools-protocol`",
+          "`architecture.md:166` — each breaking change is a major release unless they reach `master` as one"
+        ],
+        "source": "architecture.md §7.3",
+        "link": "architecture.md#73-gametools-roadmap-and-milestones"
+      },
+      "options": [
+        {
+          "id": "one-release-after-6",
+          "name": "One tracking issue and one release, `7.0.0`, once `6.0.0` is published and without the combat package",
+          "verdict": "accepted",
+          "summary": "It takes in SpartanLabsGaming/MyGameTools#124 and SpartanLabsGaming/MyGameTools#132. The need is a published version, so a break of the wire format cannot reach `master` before `6.0.0` is out.",
+          "source": "architecture.md §7.3",
+          "link": "architecture.md#73-gametools-roadmap-and-milestones"
+        },
+        {
+          "id": "with-combat",
+          "name": "The new wire format released with the combat package",
+          "verdict": "declined",
+          "why": "The combat issues have other parents, and one release takes several breaking changes only from one tracking issue's branch. The server's move and the client's switch would wait for them.",
+          "wins": "If SpartanLabsGaming/MyGameTools#71 cannot leave the wire types in the packages `gametools-protocol` gives them.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        },
+        {
+          "id": "order-only",
+          "name": "After unit 8 as an order, with no need",
+          "verdict": "declined",
+          "why": "An order holds until unit 8 is closed, and a landing can wait unreleased when the month's releases are spent. The wire format could reach `master` before `6.0.0` is out, and one release would carry both.",
+          "wins": "Nowhere: only a published version says that `6.0.0` exists.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameTools`."
+      }
+    },
+    {
+      "id": "server-compiler",
+      "group": "The game server",
+      "name": "The server's compiler",
+      "system": "another-repository",
+      "where": "MyGameServer · its compiler",
+      "unit": {
+        "n": 16,
+        "slug": "server-compiler",
+        "title": "Move to Kotlin 2 so the server can log through kotlin-logging",
+        "issue": "SpartanLabsGaming/MyGameServer#15",
+        "blockedBy": [],
+        "versions": "its plan says whether the server's published artifact moves",
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The server compiles with Kotlin 1.9.24. From `6.0.0` on `gametools` asks a consumer for Kotlin 2.2.0 or later, so the server cannot take the new wire format before its compiler moves.",
+        "evidence": [
+          "`architecture.md:110` — Kotlin 1.9.24 and `gametools:5.0.0`",
+          "`architecture.md:761` — `gametools` `6.0.0` asks for Kotlin 2.2.0 or later"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "kotlin-2-2",
+          "name": "Kotlin 2.2.0 in place of 1.9.24",
+          "verdict": "accepted",
+          "summary": "The issue stands as it is. Unit 17 needs it, by landing.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as SpartanLabsGaming/MyGameServer#15; its run has not started. No other unit blocks it."
+      }
+    },
+    {
+      "id": "server-wire-format",
+      "group": "The game server",
+      "name": "The server on `gametools` `7.0.0` and its wire format",
+      "system": "another-repository",
+      "where": "MyGameServer · its `gametools` dependency and what it deploys",
+      "unit": {
+        "n": 17,
+        "slug": "server-wire-format",
+        "blockedBy": [
+          {
+            "unit": 15
+          },
+          "SpartanLabsGaming/MyGameServer#15"
+        ],
+        "needs": [
+          {
+            "from": {
+              "unit": 15
+            },
+            "artifact": "io.github.spartanlabsgaming:gametools"
+          }
+        ],
+        "after": [
+          {
+            "unit": 13
+          }
+        ],
+        "versions": "its plan says whether the server's published artifact moves"
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The server speaks the present wire format, on `gametools` 5.0.0. With the new format every pair of an old and a new side fails at the handshake, so a client on `GameClient` cannot reach it. No issue holds its move.",
+        "evidence": [
+          "`architecture.md:110` — `gametools:5.0.0`; every push to `master` deploys",
+          "`architecture.md:150` — with the new format every pair of old and new fails at the handshake",
+          "`architecture.md:783` — the issue is new"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "after-client-stages",
+          "name": "From `5.0.0` to `7.0.0` in one step, after the client's stages",
+          "verdict": "accepted",
+          "summary": "That it comes after unit 13 is an order and no need: each client stage is tried against a server on the present format, and this landing deploys the new one.",
+          "source": "architecture.md §10.1",
+          "link": "architecture.md#101-the-units-in-order"
+        },
+        {
+          "id": "before-client-stages",
+          "name": "The server's move before the client's stages",
+          "verdict": "declined",
+          "why": "The client's own networking could then not reach a server built from `master`, and C1 to C5 would be tried against an old commit.",
+          "wins": "If `GameClient` is ready before C1.",
+          "source": "architecture.md §9",
+          "link": "architecture.md#9-alternatives-considered"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameServer`."
+      }
+    },
+    {
+      "id": "client-gameclient",
+      "group": "The game client",
+      "name": "`GameClient` replaces the client's own networking",
+      "system": "another-repository",
+      "where": "MyGameClient · `NetworkClient`, `ProtocolParsing` and `ClientCommands`",
+      "unit": {
+        "n": 18,
+        "slug": "client-gameclient",
+        "blockedBy": [
+          {
+            "unit": 15
+          },
+          {
+            "unit": 17
+          },
+          {
+            "unit": 13
+          }
+        ],
+        "needs": [
+          {
+            "from": {
+              "unit": 15
+            },
+            "artifact": "io.github.spartanlabsgaming:gametools-protocol"
+          }
+        ],
+        "versions": "none: MyGameClient publishes nothing"
+      },
+      "gap": {
+        "kind": "debt",
+        "summary": "The client keeps networking code of its own through C5, on the wire format GameTools leaves with `7.0.0`. From the server's move on, no client built from `master` reaches the deployed server until this lands. No issue holds the switch.",
+        "evidence": [
+          "`architecture.md:627` — what is replaced: `NetworkClient`, `ProtocolParsing` and `ClientCommands`",
+          "`architecture.md:811` — the stretch between units 17 and 18",
+          "`architecture.md:780` — the issue is new"
+        ],
+        "source": "architecture.md §10.1",
+        "link": "architecture.md#101-the-units-in-order"
+      },
+      "options": [
+        {
+          "id": "after-server",
+          "name": "`GameClient` from `gametools-protocol`, after the server's move and the client's C5",
+          "verdict": "accepted",
+          "summary": "`GameClient` is shown working against a server that speaks the new format.",
+          "source": "architecture.md §6",
+          "link": "architecture.md#6-interactions"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Not filed yet: its issue belongs in `SpartanLabsGaming/MyGameClient`."
+      }
+    },
+    {
+      "id": "spartangraphics-0-2-0",
+      "group": "SpartanGraphics",
+      "name": "SpartanGraphics `0.2.0`: fonts, text input and the audio engine",
+      "system": "spartangraphics",
+      "where": "the libraries after `0.1.0`",
+      "unit": {
+        "n": 19,
+        "slug": "spartangraphics-0-2-0",
+        "title": "Phase 2: Real fonts, text input and the audio engine (tracking)",
+        "issue": 2,
+        "blockedBy": [
+          1
+        ],
+        "needs": [
+          {
+            "from": 1,
+            "artifact": "io.github.spartanlaboratories:graphics-core"
+          }
+        ],
+        "versions": "SpartanGraphics `0.2.0`; its design states the kind of release",
+        "prior": "open",
+        "reading": {
+          "unread": true
+        }
+      },
+      "gap": {
+        "kind": "missing",
+        "summary": "Real fonts, text input, the audio engine and the performance check are no part of `0.1.0`. #2 holds them with no design, no sub-issue and no link to #1.",
+        "evidence": [
+          "`architecture.md:103` — #2 is a tracking issue with no sub-issue yet",
+          "`architecture.md:120` — #2 is blocked by nothing",
+          "`architecture.md:628` — its scope, and no design yet"
+        ],
+        "source": "architecture.md §2.1",
+        "link": "architecture.md#21-the-repositories"
+      },
+      "options": [
+        {
+          "id": "after-0-1-0",
+          "name": "The phase after `0.1.0`, once that version is published",
+          "verdict": "accepted",
+          "summary": "#2 is amended and becomes blocked by #1. SpartanUI `0.2`, which pairs with it, is a follow-up.",
+          "source": "architecture.md §10.4",
+          "link": "architecture.md#104-what-changes-in-the-issues-that-exist"
+        }
+      ],
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Open as #2; its run has not started. It is held for a published version."
+      }
+    }
+  ],
   "impact": null,
   "tests": null,
   "roadmap": null,
@@ -680,6 +1812,9 @@ window.dashboardLive&&window.dashboardLive("plan",
     "boards": {
       "spartangraphics": "../../dashboards/index.html"
     }
+  },
+  "issueBoards": {
+    "3": "../1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html"
   }
 }
 );
