@@ -147,8 +147,9 @@ code; vision (#50) has neither. #78 and #79 are not started on `master`. What to
 `com.spartanlabs.webtools.udp` and the channel API; refusal (full, blank name, not ready) happens at the handshake
 in `admit()`; the test harness is rebuilt. The `STATE` / `INPUT` / `COMMAND` text and JSON do not change.
 
-**What it needs.** Only `webtools-udp` from Maven Central: `2.0.0`, `2.0.1` and `2.0.1a` are all published (L2).
-It has no GeneralTools dependency.
+**What it needs.** Only `webtools-udp` from Maven Central: `2.0.0`, `2.0.1`, `2.0.1a` and, since 2026-12-25, `2.1.0`
+are all published (L2). `2.1.0` holds the fix of `2.0.1a`, changes nothing on the wire, and asks for Java 11 and
+`kotlin-stdlib` 2.2.0 as `2.0.1a` does. `webtools-udp` has no GeneralTools dependency.
 
 **What breaks between old and new** (L3): handshake reply `REGISTERED` becomes `REGISTERED 2`; later datagrams are
 framed; unframed ones are dropped. Source: consumers that import `com.spartanlabs.webtools.*` through
@@ -285,9 +286,9 @@ GameTools itself names `io.github.spartanlaboratories:GeneralTools-core:3.0.0` (
 - **The umbrella `GeneralTools` in `api`** hands every server the desktop module (mouse, keyboard, screen).
   Narrowing it after 6.0.0 is another break.
 - **Lettered versions:** `webtools-udp:2.0.1a` sorts below `2.0.1`, so it must be pinned `strictly` or a graph
-  silently takes the unfixed one (L4).
-- **`2.0.1a`'s origin screening** drops a server's datagrams when its replies leave from another address than the
-  client sent to (L4): check on the deployed VM.
+  silently takes the unfixed one (L4). `2.1.0` sorts above both and needs no strict pin.
+- **The origin screening of `2.0.1a` and later** drops a server's datagrams when its replies leave from another
+  address than the client sent to (L4): check on the deployed VM.
 - **A release order enforced only by prose.** #124's "after 5.x" text outlived the facts; a `blocked by` link to
   the 6.0.0 release issue states it better.
 - **Two majors in a row is two migrations for the client.** Its cost is small here, because the first touches
@@ -305,7 +306,7 @@ server once.
 | **New: move to GeneralTools 3.0.0, release 6.0.0.** `Rectangle`; `GeneralTools-core`; exclude `GeneralTools` from the `WebTools` dependency (or prove the constraint lifts it); `markers-core` for the marker; notes against the published `5.1.0`; renumber the milestone and documents | MyGameTools | `GeneralTools-core:3.0.0` **published** | — |
 | #9: compiler | MyGameClient | — | before C1's bump |
 | C1 | MyGameClient | `gametools:6.0.0` **published**; #9 landed | — |
-| #124, plan revised to `webtools-udp:2.0.1a`, `strictly` | MyGameTools | `webtools-udp:2.0.1a` published (it is) | merged after 6.0.0 is released |
+| #124, plan revised to `webtools-udp:2.1.0` | MyGameTools | `webtools-udp:2.1.0` published (it is) | merged after 6.0.0 is released |
 | #71, if it is to be in 7.0.0 (recommended, so snapshot imports move once) | MyGameTools | — | before the module split |
 | **New or part of #132: `gametools-protocol` module** | MyGameTools | — | after #71 |
 | #132 `GameClient`, retitled, in the 7.0.0 milestone | MyGameTools | #124 and the module **landed** | then release 7.0.0 |
@@ -329,9 +330,10 @@ Kotlin 2.1.20 floor for SpartanGraphics' JVM consumers no longer holds (inferred
 - **L1.** GeneralTools 3.0.0 is not yet published. "`<latest>2.2.0</latest>`"
   ([maven-metadata](https://repo1.maven.org/maven2/io/github/spartanlaboratories/GeneralTools/maven-metadata.xml),
   2026-12-25; `GeneralTools-core` has no metadata there).
-- **L2.** "`<latest>2.0.1a</latest>`", with versions `1.0.0`, `1.1.0`, `2.0.0`, `2.0.1`, `2.0.1a`
+- **L2.** "`<latest>2.1.0</latest>`", with versions `1.0.0`, `1.1.0`, `2.0.0`, `2.0.1`, `2.0.1a`, `2.1.0`
   ([maven-metadata](https://repo1.maven.org/maven2/io/github/spartanlaboratories/webtools-udp/maven-metadata.xml),
-  last updated 2026-11-23).
+  last updated 2026-12-25). Of `2.1.0`: "there is no wire change"
+  ([WebTools#132](https://github.com/SpartanLaboratories/WebTools/pull/132)).
 - **L3.** "A `2.x` server answers an accepted `Iam` with `REGISTERED 2` ... This is a one-way **version
   assertion**, not a negotiation: there is no downgrade path." Table rows: `2.0` client, `1.x` server:
   "`Result.failure(IncompatibleProtocolException(remote = 1, local = 2))`"; `1.x` client, `2.0` server:
@@ -389,6 +391,8 @@ Kotlin 2.1.20 floor for SpartanGraphics' JVM consumers no longer holds (inferred
 - No document says which packages the wire types take in `gametools-protocol`, or how `applyTo` and the
   `from(...)` factories divide. The module split needs a design of its own.
 - The openness review of the `gametools-world` surfaces is asked for "before `6.0.0` is planned" and has no issue.
-- MyGameServer's latest deployment run (2026-12-13) failed at the service restart; the cause was not examined, so
-  whether a live server is running is unknown.
+- MyGameServer's latest deployment ([run 49088244904](https://github.com/SpartanLabsGaming/MyGameServer/actions/runs/49088244904),
+  2026-12-13) failed in the step that deploys to its machine, after 15 seconds and without a message. That fits the
+  step's first command on the network, an SSH key scan that waits 15 seconds for an answer and discards its errors
+  (`deploy.yml`). Whether a live server is running is unknown.
 - Whether anything outside these repositories consumes `gametools` is unknown.
