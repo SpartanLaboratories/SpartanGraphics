@@ -40,8 +40,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "document",
     "since": "2026-12-25T22:04:37Z",
-    "updated": "2026-12-25T22:14:35Z",
-    "detail": "Document: 0 of 3 stages done; The plan documents are final current.",
+    "updated": "2026-12-25T22:27:17Z",
+    "detail": "Document: 3 of 3 stages done; every stage done.",
     "steps": [
       "sizing",
       "interview",
@@ -144,8 +144,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     ],
     "event": {
       "name": "document",
-      "at": "2026-12-25T22:14:35Z",
-      "note": "0 of 3 stages done"
+      "at": "2026-12-25T22:27:17Z",
+      "note": "3 of 3 stages done"
     },
     "history": {
       "sizing": [
@@ -578,18 +578,23 @@ window.dashboardLive&&window.dashboardLive("plan",
         {
           "id": "reconcile-plan",
           "name": "The plan documents are final",
-          "state": "current",
-          "started": "2026-12-25T22:14:35Z"
+          "state": "done",
+          "started": "2026-12-25T22:14:35Z",
+          "finished": "2026-12-25T22:20:45Z"
         },
         {
           "id": "state-boards",
           "name": "State boards",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-25T22:22:08Z",
+          "finished": "2026-12-25T22:25:15Z"
         },
         {
           "id": "document-landing",
           "name": "Document commit",
-          "state": "todo"
+          "state": "done",
+          "started": "2026-12-25T22:25:15Z",
+          "finished": "2026-12-25T22:27:17Z"
         }
       ]
     }
@@ -737,6 +742,26 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: The plan documents are final current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: 1 of 3 stages done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: State boards current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: Document commit current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: every stage done"
     }
   ],
   "rows": [
@@ -1383,6 +1408,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-25",
           "created": "2026-12-25"
+        },
+        "dates": {
+          "created": "2026-12-25",
+          "landed": null
         }
       },
       "gap": {
@@ -1470,6 +1499,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-25",
           "created": "2026-10-11"
+        },
+        "dates": {
+          "created": "2026-10-11",
+          "landed": null
         }
       },
       "gap": {
@@ -2293,6 +2326,10 @@ window.dashboardLive&&window.dashboardLive("plan",
           "board": null,
           "asOf": "2026-12-25",
           "created": "2026-10-20"
+        },
+        "dates": {
+          "created": "2026-10-20",
+          "landed": null
         }
       },
       "gap": {
@@ -2469,7 +2506,149 @@ window.dashboardLive&&window.dashboardLive("plan",
   },
   "tests": null,
   "roadmap": null,
-  "followUps": [],
+  "followUps": [
+    {
+      "issue": 15,
+      "title": "CI: the Windows jobs never save their Gradle cache, because the Gradle daemon still holds its lock files",
+      "note": "no order against this roadmap"
+    },
+    {
+      "issue": 18,
+      "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+      "note": "no order against this roadmap; the framework's plugin and its shared theme later take over this repository's theme files"
+    },
+    {
+      "issue": 21,
+      "title": "The state board records the adoption state of the build",
+      "note": "its record changes with unit 9"
+    },
+    {
+      "issue": 2,
+      "repo": "SpartanLaboratories/SpartanUI",
+      "title": "Adopt the organization's Dokka and project site standard",
+      "note": "the API reference and its CI job with or after U1; the jar Maven Central asks for before U6, with the framework's publishing plugin; the site at any time"
+    },
+    {
+      "issue": 71,
+      "repo": "SpartanLabsGaming/MyGameTools",
+      "title": "Combat Package",
+      "note": "with SpartanLabsGaming/MyGameTools#78, the experience system, and SpartanLabsGaming/MyGameTools#79, `WorldSystem` out of Experimental: after unit 15, in a later major release; the second needs the first's package, and the third needs the second"
+    },
+    {
+      "issue": 49,
+      "repo": "SpartanLabsGaming/MyGameTools",
+      "title": "Phase 1: physics — motion integration + collision resolution (push-out / slide)",
+      "note": "with SpartanLabsGaming/MyGameTools#50, vision: no order against the wire format, which uses neither; released after unit 8, since no `5.x` release follows, and their own plans give the kind of release"
+    },
+    {
+      "issue": 127,
+      "repo": "SpartanLabsGaming/MyGameTools",
+      "title": "docs(kdoc): fix pre-existing unresolved KDoc links in gametools-core",
+      "note": "with SpartanLabsGaming/MyGameTools#162, the build's move onto the framework, which needs it; if that move lands before unit 17 and raises the Kotlin a consumer needs, the Kotlin 2.2.0 of unit 16 no longer reads `gametools`"
+    },
+    {
+      "issue": 145,
+      "repo": "SpartanLabsGaming/MyGameTools",
+      "title": "release.yml creates a GitHub release on a pushed v* tag, colliding with the release made when a version is published",
+      "note": "before unit 8's release, whose tag is the next one"
+    },
+    {
+      "issue": 103,
+      "repo": "SpartanLabsGaming/MyGameTools",
+      "title": "Phase 3: GameServer rework",
+      "note": "with the openness review of `GameServer`, `ClientCommandCodec` and `ApplyResult`: after unit 15, whose design places `ClientCommandCodec` when it moves it"
+    },
+    {
+      "issue": 164,
+      "repo": "SpartanLabsGaming/MyGameTools",
+      "title": "Review the openness of gametools-world's public surface",
+      "note": "unit 8 does not wait for it; it comes before the major release that takes the openings of `docs/api-openness-decisions-6.0.0.md` is planned"
+    },
+    {
+      "issue": 33,
+      "repo": "SpartanLaboratories/.dashboards",
+      "title": "The SpartanUI application: Layout",
+      "note": "holds itself back until U2, with no build need of it, and waits for the framework's conventions for an application (SpartanLaboratories/SpartanLabsBuildFramework#67)"
+    },
+    {
+      "issue": 34,
+      "repo": "SpartanLaboratories/.dashboards",
+      "title": "The SpartanUI application: the window",
+      "note": "after U1 to U5 and G1 to G5, by landing, and after SpartanUI stages for `Line` and each specific element it uses, which no stage here holds (A2)"
+    },
+    {
+      "issue": 6,
+      "repo": "SpartanLabsGaming/MyGameClient",
+      "title": "Log through kotlin-logging instead of slf4j directly",
+      "note": "with SpartanLabsGaming/MyGameClient#7, a Java floor: after C1; the stages remove or rewrite six of the eight files of the first, and the floor cannot be below what the `gametools` jars of C1 need"
+    },
+    {
+      "issue": 8,
+      "repo": "SpartanLabsGaming/MyGameClient",
+      "title": "Group imports as the Commenting page sets out",
+      "note": "after C4"
+    },
+    {
+      "issue": 4,
+      "repo": "SpartanLabsGaming/MyGameClient",
+      "title": "Adopt the organization's Dokka and project site standard",
+      "note": "after C5; its CI job would be the client's first, and needs the libraries"
+    },
+    {
+      "issue": 10,
+      "repo": "SpartanLabsGaming/MyGameClient",
+      "title": "A state board for the repository",
+      "note": "no order against this roadmap"
+    },
+    {
+      "issue": 7,
+      "repo": "SpartanLabsGaming/MyGameServer",
+      "title": "Replace hand-rolled game loop with GameTools SimulationLoop",
+      "note": "not at once with unit 17: both change `Main.kt`"
+    },
+    {
+      "issue": 13,
+      "repo": "SpartanLabsGaming/MyGameServer",
+      "title": "Main.kt reports events and failures with println instead of a logger",
+      "note": "needs unit 16: the logging library is read by no Kotlin 1.9 compiler (SpartanLabsGaming/MyGameServer#15)"
+    },
+    {
+      "issue": 17,
+      "repo": "SpartanLabsGaming/MyGameServer",
+      "title": "Set a Java floor apart from the toolchain",
+      "note": "any time; its value is 23 or more while GameTools is compiled for 23"
+    },
+    {
+      "issue": 12,
+      "repo": "SpartanLabsGaming/MyGameServer",
+      "title": "Generate API docs with Dokka: javadoc jar and GitHub Pages site",
+      "note": "with SpartanLabsGaming/MyGameServer#16, import order, and SpartanLabsGaming/MyGameServer#18, a state board: no order against this roadmap"
+    },
+    {
+      "issue": 19,
+      "repo": "SpartanLaboratories/GeneralTools",
+      "title": "Generate API docs with Dokka: javadoc jar and GitHub Pages site",
+      "note": "its jar comes with SpartanLaboratories/GeneralTools#41; its CI job and site stay open beside `3.0.0`"
+    },
+    {
+      "name": "spartanui-0.2",
+      "note": "SpartanUI `0.2`, the release that pairs with SpartanGraphics `0.2.0`: after unit 19"
+    },
+    {
+      "name": "client-on-spartangraphics-0.2.0",
+      "note": "the client on SpartanGraphics `0.2.0`: after unit 19 and SpartanUI `0.2`"
+    },
+    {
+      "name": "mygameserver-failed-deployment",
+      "note": "MyGameServer's latest deployment failed, and most likely never reached its machine: before unit 17, which needs it, since landing that unit deploys"
+    },
+    {
+      "issue": 163,
+      "repo": "SpartanLabsGaming/MyGameTools",
+      "title": "Stop does not halt a unit whose destination was assigned directly",
+      "note": "`Stop` no longer halts a unit that walks to a directly assigned destination, and the CHANGELOG says that a moving unit still halts: before unit 8 writes the notes of `6.0.0`"
+    }
+  ],
   "documents": [
     {
       "label": "Issue #22",

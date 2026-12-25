@@ -1,8 +1,8 @@
 {
   "slug": "spartangraphics",
   "version": null,
-  "asIs": {"ref": "main", "sha": "54c1f62", "date": "2026-12-24T14:35:24Z"},
-  "lastAmended": {"issue": 12, "title": "Adopt the organization's Dokka and project site standard", "sha": "54c1f62"},
-  "written": {"sha": "54c1f62"},
-  "consumers": {"computed": {"sha": "54c1f62", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T14:57:02Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
+  "asIs": {"ref": "docs/issue-22-split-game-client", "sha": "61db0ca", "date": "2026-12-25T22:17:46Z"},
+  "lastAmended": {"issue": 22, "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient", "sha": "61db0ca"},
+  "written": {"sha": "61db0ca"},
+  "consumers": {"computed": {"sha": "61db0ca", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T22:24:30Z", "scanned": {"read": 11, "noCheckout": 2, "noCheckoutPublic": [".dashboards", ".scripts"]}, "systems": [{"slug": "bill-of-materials", "org": 0, "repos": [], "inside": 4, "outside": 2}, {"slug": "library-module-skeletons", "org": 0, "repos": [], "inside": 1, "outside": 2}]}
 }

@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/SpartanGraphics",
-  "generated": "2026-12-25T17:28:54Z",
+  "generated": "2026-12-25T22:25:24Z",
   "asOf": "2026-12-25",
   "tree": {
-    "ref": "docs/issue-22-split-game-client",
-    "sha": "209dc49"
+    "ref": "main",
+    "sha": "b053ed7"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -30,6 +30,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": "docs/dashboards/documentation-pipeline/index.html"
     },
     {
+      "slug": "spartangraphics",
+      "name": "SpartanGraphics",
+      "slot": 0,
+      "top": "SpartanGraphics",
+      "status": "built",
+      "board": "docs/dashboards/index.html"
+    },
+    {
       "slug": "ci-workflow",
       "name": "ci-workflow",
       "slot": 9,
@@ -46,6 +54,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": null
     },
     {
+      "key": "2",
+      "issue": 2,
+      "title": "Phase 2: Real fonts, text input and the audio engine (tracking)",
+      "board": null
+    },
+    {
       "key": "22",
       "issue": 22,
       "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
@@ -59,6 +73,34 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "rows": [
+    {
+      "issue": 1,
+      "title": "Phase 1: SpartanGraphics (tracking)",
+      "state": "OPEN",
+      "created": "2026-10-11",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": null,
+      "run": null,
+      "group": "1",
+      "order": 0
+    },
     {
       "issue": 3,
       "title": "G1: Build skeleton",
@@ -429,6 +471,34 @@ window.dashboardLive&&window.dashboardLive("board",
       "order": 1
     },
     {
+      "issue": 2,
+      "title": "Phase 2: Real fonts, text input and the audio engine (tracking)",
+      "state": "OPEN",
+      "created": "2026-10-20",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": null,
+      "run": null,
+      "group": "2",
+      "order": 0
+    },
+    {
       "issue": 22,
       "title": "Roadmap: split the game client into SpartanGraphics, SpartanUI and MyGameClient",
       "state": "OPEN",
@@ -439,32 +509,172 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [],
       "board": "22-split-game-client/dashboard.html",
       "folder": "22-split-game-client/",
-      "branch": null,
+      "branch": "docs/issue-22-split-game-client",
       "system": null,
-      "step": "interview",
-      "detail": "One roadmap for the whole split of the game client, across the repositories it touches: which open issues it takes in, what is still to be filed, and what waits for what.",
-      "since": "2026-12-25T17:28:03Z",
-      "updated": "2026-12-25T17:28:03Z",
+      "step": "document",
+      "detail": "Document: 2 of 3 stages done; Document commit current.",
+      "since": "2026-12-25T22:04:37Z",
+      "updated": "2026-12-25T22:25:15Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",
       "fixOf": null,
       "landed": null,
-      "reconciliation": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": 0,
+        "total": 19
+      },
       "active": false,
       "chain": {
-        "total": 0,
+        "total": 19,
         "landed": 0,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
-        "planned": true,
+        "planned": false,
         "done": false,
-        "current": [],
-        "next": null,
-        "units": []
+        "current": [
+          {
+            "issue": 7,
+            "repo": "SpartanLaboratories/GeneralTools",
+            "slug": "generaltools-3",
+            "step": null
+          }
+        ],
+        "next": {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "slug": "release-process",
+          "blockedBy": []
+        },
+        "units": [
+          {
+            "n": 1,
+            "issue": 7,
+            "repo": "SpartanLaboratories/GeneralTools",
+            "name": "GeneralTools `3.0.0`, multiplatform, built on the framework",
+            "state": "current"
+          },
+          {
+            "n": 2,
+            "issue": 36,
+            "repo": "SpartanLaboratories/.github",
+            "name": "The release process recognises the publishing plugin's modules",
+            "state": "todo"
+          },
+          {
+            "n": 3,
+            "issue": 57,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The framework's own release guard",
+            "state": "todo"
+          },
+          {
+            "n": 4,
+            "issue": 68,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The Kotlin a library promises its consumers",
+            "state": "todo"
+          },
+          {
+            "n": 5,
+            "issue": 20,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The markers for `js` and `wasmJs`",
+            "state": "todo"
+          },
+          {
+            "n": 6,
+            "issue": 70,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The Gradle the framework is tested on",
+            "state": "todo"
+          },
+          {
+            "n": 7,
+            "issue": 15,
+            "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+            "name": "The multiplatform library plugin",
+            "state": "todo"
+          },
+          {
+            "n": 8,
+            "issue": null,
+            "name": "GameTools on GeneralTools 3: release `6.0.0`",
+            "state": "todo"
+          },
+          {
+            "n": 9,
+            "issue": 20,
+            "name": "SpartanGraphics' build on the framework, before G2",
+            "state": "todo"
+          },
+          {
+            "n": 10,
+            "issue": 1,
+            "name": "SpartanGraphics `0.1.0`: G2 to G7",
+            "state": "todo"
+          },
+          {
+            "n": 11,
+            "issue": null,
+            "name": "SpartanUI `0.1.0`: U1 to U6",
+            "state": "todo"
+          },
+          {
+            "n": 12,
+            "issue": 9,
+            "repo": "SpartanLabsGaming/MyGameClient",
+            "name": "The client's compiler and wrapper",
+            "state": "todo"
+          },
+          {
+            "n": 13,
+            "issue": null,
+            "name": "The client on SpartanGraphics and SpartanUI: C1 to C5",
+            "state": "todo"
+          },
+          {
+            "n": 14,
+            "issue": null,
+            "name": "The client on the released SpartanGraphics and SpartanUI",
+            "state": "todo"
+          },
+          {
+            "n": 15,
+            "issue": null,
+            "name": "The new wire format and a client-side session: release `7.0.0`",
+            "state": "todo"
+          },
+          {
+            "n": 16,
+            "issue": 15,
+            "repo": "SpartanLabsGaming/MyGameServer",
+            "name": "The server's compiler",
+            "state": "todo"
+          },
+          {
+            "n": 17,
+            "issue": null,
+            "name": "The server on `gametools` `7.0.0` and its wire format",
+            "state": "todo"
+          },
+          {
+            "n": 18,
+            "issue": null,
+            "name": "`GameClient` replaces the client's own networking",
+            "state": "todo"
+          },
+          {
+            "n": 19,
+            "issue": 2,
+            "name": "SpartanGraphics `0.2.0`: fonts, text input and the audio engine",
+            "state": "todo"
+          }
+        ]
       },
-      "systemName": "",
+      "systemName": "SpartanGraphics, Another repository",
       "run": null,
       "group": "22",
       "order": 0
@@ -741,6 +951,75 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "group": "other",
       "order": 0
+    },
+    {
+      "issue": 20,
+      "title": "Move the build onto the build framework",
+      "state": "OPEN",
+      "created": "2026-12-25",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 70,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 68,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 4,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 65,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "spartangraphics",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "SpartanGraphics",
+      "run": null,
+      "group": "other",
+      "order": 1
     }
   ],
   "roadmap": [
@@ -801,7 +1080,68 @@ window.dashboardLive&&window.dashboardLive("board",
       "state": "OPEN",
       "spans": "repositories",
       "board": "22-split-game-client/dashboard.html",
-      "items": []
+      "items": [
+        {
+          "issue": 7,
+          "repo": "SpartanLaboratories/GeneralTools",
+          "title": null
+        },
+        {
+          "issue": 36,
+          "repo": "SpartanLaboratories/.github",
+          "title": null
+        },
+        {
+          "issue": 57,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 68,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 70,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": null
+        },
+        {
+          "issue": 20,
+          "title": null,
+          "state": "OPEN"
+        },
+        {
+          "issue": 1,
+          "title": null,
+          "state": "OPEN"
+        },
+        {
+          "issue": 9,
+          "repo": "SpartanLabsGaming/MyGameClient",
+          "title": null
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLabsGaming/MyGameServer",
+          "title": null
+        },
+        {
+          "issue": 2,
+          "title": null,
+          "state": "OPEN"
+        }
+      ]
     }
   ],
   "unscheduled": [
@@ -813,18 +1153,11 @@ window.dashboardLive&&window.dashboardLive("board",
       "system": null
     },
     {
-      "issue": 20,
-      "title": "Move the build onto the build framework",
-      "labels": [],
-      "created": "2026-12-25",
-      "system": null
-    },
-    {
       "issue": 18,
       "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
       "labels": [],
       "created": "2026-12-24",
-      "system": null
+      "system": "documentation-pipeline"
     },
     {
       "issue": 15,
